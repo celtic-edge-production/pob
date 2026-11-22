@@ -1,0 +1,654 @@
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace PirateBomb
+{
+    /// <summary>
+    /// HUD de la scène de jeu : cartes joueurs, phases, bannières, textes flottants, étiquettes monde,
+    /// vignette de danger, écran de résultats (XP, titres, déblocages) et menu pause.
+    /// </summary>
+    public class HudUI : MonoBehaviour
+    {
+        static HudUI _i;
+
+        Canvas _canvas;
+        RectTransform _root, _cardsRoot, _worldRoot, _feedRoot;
+        Text _phaseLabel, _phaseTimer, _banner, _hint, _lobbyInfo, _big;
+        Image _flash, _vignette;
+        Button _copyBtn, _botAdd, _botRemove, _botLevel, _modeBtn;
+        Text _botLevelText, _modeText;
+        float _nextInfectionTick;
+        bool _spotOn;
+        RectTransform _results, _pause;
+        bool _paused;
+
+        class Card
+        {
+            public PlayerState p;
+            public RectTransform rt;
+            public Image bg, stripe, portrait, bomb, crown;
+            public Text name, score;
+            public Image[] hearts;
+            public float shownScore, punch, heartPunch;
+            public int lastScore = int.MinValue;
+        }
+
+        class Label { public Text t; public bool used; }
+        class Floater { public Text t; public Vector2 world; public float life, max, scale; }
+        class FeedLine { public Text t; public float until; }
+
+        readonly List<Card> _cards = new List<Card>();
+        readonly Dictionary<object, Label> _labels = new Dictionary<object, Label>();
+        readonly List<Floater> _floaters = new List<Floater>();
+        readonly List<FeedLine> _feed = new List<FeedLine>();
+
+        float _bannerUntil, _bannerStart, _bannerScale = 1f;
+        float _bigUntil, _bigStart;
+        GamePhase _lastPhase = (GamePhase)255;
+        int _lastCount = -1;
+        GameManager _boundGm;
+
+        static GameDatabase Db => GameDatabase.I;
+        static GameConfig C => GameDatabase.Config;
+
+        // ================================================================ API statique
+
+        public static void FloatingText(Vector2 world, string text, Color color, float scale = 1f)
+        {
+            if (_i == null) return;
+            var t = UI.Text(_i._worldRoot, text, 34, color, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(600, 60), true);
+            _i._floaters.Add(new Floater { t = t, world = world, life = 1.2f, max = 1.2f, scale = scale });
+        }
+
+        public static void Banner(string text, Color color, float scale = 1f, float duration = 1.2f)
+        {
+            if (_i == null) return;
+            _i._banner.text = text;
+            _i._banner.color = color;
+            _i._bannerStart = Time.unscaledTime;
+            _i._bannerUntil = Time.unscaledTime + duration;
+            _i._bannerScale = scale;
+        }
+
+        public static void Feed(string text, Color color)
+        {
+            if (_i == null) return;
+            var t = UI.Text(_i._feedRoot, text, 26, color, TextAnchor.MiddleRight, new Vector2(1, 1), new Vector2(1, 1), Vector2.zero, new Vector2(900, 36), false);
+            _i._feed.Insert(0, new FeedLine { t = t, until = Time.unscaledTime + 4.5f });
+            while (_i._feed.Count > 6)
+            {
+                Destroy(_i._feed[_i._feed.Count - 1].t.gameObject);
+                _i._feed.RemoveAt(_i._feed.Count - 1);
+            }
+        }
+
+        public static void ScreenFlash(Color color)
+        {
+            if (_i == null) return;
+            _i._flash.color = color;
+        }
+
+        public static void HeartPop(PlayerState p, int hearts)
+        {
+            if (_i == null) return;
+            var c = _i._cards.FirstOrDefault(x => x.p == p);
+            if (c != null) c.heartPunch = 1f;
+        }
+
+        /// <summary>Étiquette en mode immédiat : à rappeler chaque frame, masquée sinon.</summary>
+        public static void WorldLabel(object key, Vector2 world, string text, Color color, float size = 1f)
+        {
+            if (_i == null) return;
+            if (!_i._labels.TryGetValue(key, out var l) || l.t == null)
+            {
+                l = new Label { t = UI.Text(_i._worldRoot, text, 30, color, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(700, 50), true) };
+                _i._labels[key] = l;
+            }
+            l.used = true;
+            l.t.gameObject.SetActive(true);
+            l.t.text = text;
+            l.t.color = color;
+            l.t.rectTransform.localScale = Vector3.one * size;
+            l.t.rectTransform.localPosition = _i.WorldToCanvas(world);
+        }
+
+        // ================================================================ Construction
+
+        void Awake()
+        {
+            _i = this;
+            _canvas = UI.Canvas("HUD", 10);
+            _canvas.transform.SetParent(transform, false);
+            _root = (RectTransform)_canvas.transform;
+
+            _worldRoot = UI.Stretch(_root, "world");
+            _vignette = UI.Image(_root, "vignette", Db.vignette, new Color(1, 0, 0, 0), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
+            _vignette.rectTransform.anchorMin = Vector2.zero;
+            _vignette.rectTransform.anchorMax = Vector2.one;
+            _vignette.rectTransform.sizeDelta = Vector2.zero;
+            _vignette.preserveAspect = false;
+
+            _cardsRoot = UI.Rect(_root, "cards", new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -12), new Vector2(1800, 110));
+            _phaseLabel = UI.Text(_root, "", 30, UI.Paper, TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -128), new Vector2(900, 40), true);
+            _phaseTimer = UI.Text(_root, "", 44, UI.Accent, TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -170), new Vector2(300, 50), true);
+            _feedRoot = UI.Rect(_root, "feed", new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -190), new Vector2(900, 300));
+            _banner = UI.Text(_root, "", 96, Color.white, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 160), new Vector2(1800, 140), true);
+            _banner.GetComponent<Outline>().effectDistance = new Vector2(5, -5);
+            _big = UI.Text(_root, "", 220, Color.white, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 40), new Vector2(800, 300), true);
+            _big.GetComponent<Outline>().effectDistance = new Vector2(8, -8);
+            _hint = UI.Text(_root, "", 24, UI.Muted, TextAnchor.MiddleCenter, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 18), new Vector2(1800, 34), false);
+            _lobbyInfo = UI.Text(_root, "", 30, UI.Paper, TextAnchor.LowerLeft, new Vector2(0, 0), new Vector2(0, 0), new Vector2(28, 60), new Vector2(900, 120), true);
+            _copyBtn = UI.Button(_root, "Copier", CopyJoinInfo, new Vector2(0, 0), new Vector2(0, 0), new Vector2(28, 186), new Vector2(150, 48), null, 24);
+            // bots (hôte, salon)
+            _botAdd = UI.Button(_root, "+ Bot", () => GameManager.Instance?.ServerAddBot(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-28, 172), new Vector2(230, 48), null, 24);
+            _botRemove = UI.Button(_root, "- Bot", () => GameManager.Instance?.ServerRemoveBot(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-28, 116), new Vector2(230, 48), UI.Muted, 24);
+            _botLevel = UI.Button(_root, "Bots : Normal", () => GameManager.Instance?.ServerCycleBotLevel(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-28, 60), new Vector2(230, 48), UI.Muted, 24);
+            _botLevelText = _botLevel.GetComponentInChildren<Text>();
+            _modeBtn = UI.Button(_root, "Mode : Classique", () => GameManager.Instance?.ServerCycleMode(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-28, 228), new Vector2(300, 48), new Color(1f, 0.6f, 0.3f), 24);
+            _modeText = _modeBtn.GetComponentInChildren<Text>();
+            _flash = UI.Image(_root, "flash", Db.white, new Color(1, 1, 1, 0), Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero);
+            _flash.rectTransform.anchorMin = Vector2.zero;
+            _flash.rectTransform.anchorMax = Vector2.one;
+            _flash.preserveAspect = false;
+
+            PlayerState.Added += OnPlayerAdded;
+            PlayerState.Removed += OnPlayerRemoved;
+            foreach (var p in PlayerState.ById.Values) OnPlayerAdded(p);
+            AudioFx.Music(Db.sfx.music);
+        }
+
+        void OnDestroy()
+        {
+            PlayerState.Added -= OnPlayerAdded;
+            PlayerState.Removed -= OnPlayerRemoved;
+            if (_boundGm != null) _boundGm.ResultsReceived -= ShowResults;
+            PlayerController.UiBlocksInput = false;
+            if (_i == this) _i = null;
+        }
+
+        void CopyJoinInfo()
+        {
+            var info = NetBootstrap.I != null ? NetBootstrap.I.JoinInfo : null;
+            if (string.IsNullOrEmpty(info)) return;
+            GUIUtility.systemCopyBuffer = info;
+            Feed("Copié : " + info, UI.Accent);
+        }
+
+        Vector2 WorldToCanvas(Vector2 world)
+        {
+            var cam = CameraRig.Cam;
+            if (cam == null) return Vector2.zero;
+            Vector2 screen = cam.WorldToScreenPoint(world);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(_worldRoot, screen, null, out var local);
+            return local;
+        }
+
+        // ================================================================ Cartes joueurs
+
+        void OnPlayerAdded(PlayerState p)
+        {
+            if (p == null || _cards.Any(c => c.p == p)) return;
+            var c = new Card { p = p };
+            c.rt = UI.Rect(_cardsRoot, "card", new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(210, 104));
+            c.bg = UI.Panel(c.rt, "bg", UI.Ink, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(210, 104));
+            c.stripe = UI.Panel(c.rt, "stripe", p.Color, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(0, 0), new Vector2(10, 104));
+            c.portrait = UI.Image(c.rt, "portrait", null, Color.white, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(14, 6), new Vector2(64, 64));
+            c.name = UI.Text(c.rt, "", 20, p.Color, TextAnchor.UpperLeft, new Vector2(0, 1), new Vector2(0, 1), new Vector2(84, -8), new Vector2(122, 26), true);
+            c.name.horizontalOverflow = HorizontalWrapMode.Overflow;
+            c.score = UI.Text(c.rt, "100", 40, UI.Paper, TextAnchor.MiddleLeft, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(84, 2), new Vector2(110, 44), true);
+            c.hearts = new Image[C.startHearts];
+            for (int i = 0; i < c.hearts.Length; i++)
+                c.hearts[i] = UI.Image(c.rt, "heart", Db.heart, Color.white, new Vector2(0, 0), new Vector2(0, 0), new Vector2(86 + i * 26, 8), new Vector2(22, 20));
+            c.bomb = UI.Image(c.rt, "bomb", Db.fx.bombOff != null && Db.fx.bombOff.IsValid ? Db.fx.bombOff.frames[0] : null, Color.white, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(6, 0), new Vector2(72, 80));
+            c.crown = UI.Image(c.rt, "crown", Db.crown, Color.white, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(46, -6), new Vector2(34, 24));
+            c.shownScore = p.Score.Value;
+            _cards.Add(c);
+            LayoutCards();
+        }
+
+        void OnPlayerRemoved(PlayerState p)
+        {
+            var c = _cards.FirstOrDefault(x => x.p == p);
+            if (c == null) return;
+            Destroy(c.rt.gameObject);
+            _cards.Remove(c);
+            LayoutCards();
+        }
+
+        void LayoutCards()
+        {
+            var ordered = _cards.OrderBy(c => c.p != null ? c.p.Slot.Value : 99).ToList();
+            float w = 222f;
+            float x0 = -(ordered.Count - 1) * w * 0.5f;
+            for (int i = 0; i < ordered.Count; i++) ordered[i].rt.anchoredPosition = new Vector2(x0 + i * w, 0);
+        }
+
+        void UpdateCards(bool hideHearts)
+        {
+            int best = _cards.Count > 0 ? _cards.Where(c => c.p != null).Select(c => c.p.Score.Value).DefaultIfEmpty(0).Max() : 0;
+            bool anyBelow = _cards.Any(c => c.p != null && c.p.Score.Value < best);
+            foreach (var c in _cards)
+            {
+                var p = c.p;
+                if (p == null) continue;
+                c.name.text = p.Name;
+                c.name.color = p.Color;
+                c.stripe.color = p.Color;
+                c.portrait.sprite = SkinPalette.Portrait(p.Skin.Value, p.Variant.Value);
+                c.portrait.color = Db.Variant(p.Variant.Value).tint;
+                int score = p.Score.Value;
+                if (c.lastScore != int.MinValue && score != c.lastScore) c.punch = 1f;
+                c.lastScore = score;
+                c.shownScore = Mathf.MoveTowards(c.shownScore, score, Time.unscaledDeltaTime * 40f);
+                c.score.text = Mathf.RoundToInt(c.shownScore).ToString();
+                c.score.color = score <= 20 ? Color.Lerp(UI.Paper, new Color(1f, 0.3f, 0.3f), Mathf.PingPong(Time.unscaledTime * 3f, 1f)) : UI.Paper;
+                c.punch = Mathf.MoveTowards(c.punch, 0, Time.unscaledDeltaTime * 3f);
+                c.score.rectTransform.localScale = Vector3.one * (1f + c.punch * 0.4f);
+                c.heartPunch = Mathf.MoveTowards(c.heartPunch, 0, Time.unscaledDeltaTime * 3f);
+                for (int i = 0; i < c.hearts.Length; i++)
+                {
+                    bool full = i < p.Hearts.Value;
+                    c.hearts[i].enabled = !hideHearts;
+                    c.hearts[i].color = full ? Color.white : new Color(0.25f, 0.2f, 0.3f, 0.8f);
+                    c.hearts[i].rectTransform.localScale = Vector3.one * (1f + c.heartPunch * 0.5f);
+                }
+                bool owner = p.IsBombOwner;
+                bool holder = p.IsHolder || owner;
+                c.bomb.enabled = holder;
+                c.bomb.color = owner ? new Color(1f, 1f, 1f, 0.45f + 0.55f * Mathf.PingPong(Time.unscaledTime * 3f, 1f)) : Color.white;
+                if (holder) c.bomb.rectTransform.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(Time.unscaledTime * 12f) * 10f);
+                c.crown.enabled = anyBelow && score == best;
+                c.bg.color = p.IsMe ? new Color(0.16f, 0.12f, 0.2f, 0.95f) : UI.Ink;
+            }
+        }
+
+        // ================================================================ Boucle
+
+        void Update()
+        {
+            var gm = GameManager.Instance;
+            if (gm != _boundGm)
+            {
+                if (_boundGm != null) _boundGm.ResultsReceived -= ShowResults;
+                _boundGm = gm;
+                if (gm != null) gm.ResultsReceived += ShowResults;
+            }
+            var phase = gm != null ? gm.Phase.Value : GamePhase.Lobby;
+            if (phase != _lastPhase) OnPhaseChanged(_lastPhase, phase);
+
+            foreach (var l in _labels.Values) l.used = false;
+
+            // repérage : Tab / Select bascule l'effet (une pression l'allume, une autre l'éteint)
+            var meSpot = PlayerState.Local;
+            bool spotPhase = phase == GamePhase.Playing || phase == GamePhase.Lobby || phase == GamePhase.Countdown;
+            var spotInput = meSpot != null && meSpot.Controller != null ? meSpot.Controller.Input : null;
+            if (spotInput != null && !PlayerController.UiBlocksInput && spotInput.Spotlight.WasPressedThisFrame()) _spotOn = !_spotOn;
+            if (meSpot == null) _spotOn = false;
+            Spotlight.Tick(_spotOn && spotPhase);
+
+            UpdateCards(phase == GamePhase.Lobby);
+            UpdatePhaseTexts(gm, phase);
+            UpdateWorld(phase);
+            UpdateTransient();
+            UpdatePause();
+
+            foreach (var l in _labels.Values)
+                if (!l.used && l.t != null && l.t.gameObject.activeSelf) l.t.gameObject.SetActive(false);
+        }
+
+        void OnPhaseChanged(GamePhase from, GamePhase to)
+        {
+            _lastPhase = to;
+            _lastCount = -1;
+            if (to == GamePhase.Playing && from == GamePhase.Countdown)
+            {
+                ShowBig("GO !", new Color(1f, 0.85f, 0.3f));
+                AudioFx.Play(Db.sfx.go, 1f, 0f);
+                CameraRig.Punch(0.6f);
+            }
+            if (to == GamePhase.Explosion) Banner("BOOM !", new Color(1f, 0.55f, 0.2f), 1.6f, 1.6f);
+            if (to == GamePhase.Place) Banner("POSE TON OBJET", new Color(0.6f, 0.9f, 1f), 1.1f, 0.9f);
+            if (to != GamePhase.Results && _results != null) { Destroy(_results.gameObject); _results = null; }
+            if (to == GamePhase.Lobby) Banner("SALON", UI.Paper, 1f, 0.8f);
+        }
+
+        void ShowBig(string text, Color color)
+        {
+            _big.text = text;
+            _big.color = color;
+            _bigStart = Time.unscaledTime;
+            _bigUntil = Time.unscaledTime + 0.8f;
+        }
+
+        void UpdatePhaseTexts(GameManager gm, GamePhase phase)
+        {
+            string label = "", timer = "", hint = "";
+            bool host = NetBootstrap.I != null && NetBootstrap.I.Net.IsServer;
+            int remaining = gm != null ? Mathf.CeilToInt((float)gm.PhaseRemaining) : 0;
+            switch (phase)
+            {
+                case GamePhase.Lobby:
+                    label = "SALON";
+                    hint = (host ? "<color=#ffb050>Entrée / Start : lancer la partie   ·   + / - (ou Page haut / bas) : ajouter / retirer un bot</color>   ·   " : "En attente de l'hôte...   ·   ")
+                           + "C / LB : personnage   ·   V / LT : chroma   ·   T : provoquer   ·   Clic droit / K : frapper   ·   Maintenir clic : lancer";
+                    break;
+                case GamePhase.Countdown:
+                    label = "PRÊTS ?";
+                    if (remaining != _lastCount && remaining > 0)
+                    {
+                        _lastCount = remaining;
+                        ShowBig(remaining.ToString(), Color.white);
+                        AudioFx.Play(Db.sfx.countdown, 0.9f, 0f);
+                    }
+                    hint = Controls();
+                    break;
+                case GamePhase.Playing:
+                    label = gm != null ? $"MANCHE {gm.Round.Value}" : "";
+                    hint = Controls();
+                    if (gm != null && gm.IsInfection)
+                    {
+                        int survivors = gm.SurvivorCount;
+                        label = $"INFECTION · MANCHE {gm.Round.Value} · {survivors} survivant{(survivors > 1 ? "s" : "")}";
+                        float rem = (float)gm.InfectionRemaining;
+                        if (!float.IsInfinity(rem))
+                        {
+                            timer = Mathf.CeilToInt(rem).ToString();
+                            _phaseTimer.color = rem < 5f ? Color.Lerp(UI.Accent, Color.red, Mathf.PingPong(Time.unscaledTime * 6, 1)) : UI.Accent;
+                            // tic-tac commun, de plus en plus pressant
+                            if (Time.unscaledTime >= _nextInfectionTick)
+                            {
+                                _nextInfectionTick = Time.unscaledTime + Mathf.Clamp(rem / 12f, 0.09f, 0.9f);
+                                var me = PlayerState.Local;
+                                AudioFx.Play(rem < C.finalPhaseThreshold ? Db.sfx.tickHot : Db.sfx.tick, me != null && me.Infected.Value ? 1f : 0.55f, 0.02f);
+                            }
+                            AudioFx.MusicPitch(rem < C.finalPhaseThreshold ? 1.12f : 1f);
+                        }
+                        var meInf = PlayerState.Local;
+                        hint = meInf != null && meInf.Infected.Value ? "<color=#ff8050>TU ES UNE BOMBE : touche les survivants avant l'explosion !</color>" : "<color=#80ff90>SURVIVANT : ne te fais pas toucher, tiens jusqu'à l'explosion !</color>";
+                    }
+                    break;
+                case GamePhase.Explosion:
+                    label = "BOOM !";
+                    break;
+                case GamePhase.Pick:
+                    label = "CHOISIS UN OBJET";
+                    timer = remaining.ToString();
+                    hint = "Souris : clic sur un objet   ·   Manette : stick + A";
+                    break;
+                case GamePhase.Place:
+                    label = "POSE TON OBJET";
+                    timer = remaining.ToString();
+                    hint = "Clic / A : poser   ·   R / RB : tourner (4 directions)   ·   Les objets restent d'une manche à l'autre (sauf s'ils explosent !)";
+                    break;
+            }
+            _phaseLabel.text = label;
+            _phaseTimer.text = timer;
+            if (phase == GamePhase.Pick || phase == GamePhase.Place)
+                _phaseTimer.color = remaining <= 5 ? Color.Lerp(UI.Accent, Color.red, Mathf.PingPong(Time.unscaledTime * 4, 1)) : UI.Accent;
+            _hint.text = hint;
+
+            bool lobby = phase == GamePhase.Lobby;
+            string info = NetBootstrap.I != null ? NetBootstrap.I.JoinInfo : null;
+            _lobbyInfo.gameObject.SetActive(lobby);
+            _copyBtn.gameObject.SetActive(lobby && !string.IsNullOrEmpty(info));
+            bool botUi = lobby && host && gm != null;
+            _modeBtn.gameObject.SetActive(botUi);
+            if (botUi && _modeText != null) _modeText.text = "Mode : " + GameManager.ModeName(gm.Mode.Value);
+            _botAdd.gameObject.SetActive(botUi);
+            _botRemove.gameObject.SetActive(botUi && gm.BotCount > 0);
+            _botLevel.gameObject.SetActive(botUi);
+            if (botUi && _botLevelText != null) _botLevelText.text = "Bots : " + BotBrain.LevelNames[Mathf.Clamp(gm.BotLevel.Value, 0, BotBrain.LevelNames.Length - 1)];
+            if (lobby)
+            {
+                int n = PlayerState.ById.Count;
+                string svc = NetBootstrap.I != null && NetBootstrap.I.Active != null ? NetBootstrap.I.Active.DisplayName : "";
+                _lobbyInfo.text = (string.IsNullOrEmpty(info) ? "" : $"<color=#ffb050>{svc}</color>  <size=44>{info}</size>\n") + (gm != null ? $"<color=#ffb050>Mode {GameManager.ModeName(gm.Mode.Value)}</color> · " : "") + $"{n} joueur{(n > 1 ? "s" : "")}{(gm != null && gm.BotCount > 0 ? $" (dont {gm.BotCount} bot{(gm.BotCount > 1 ? "s" : "")})" : "")} · min. {C.minPlayersToStart}";
+            }
+        }
+
+        static string Controls() =>
+            "ZQSD : bouger   ·   S / flèche bas : traverser une plateforme   ·   Tab : me repérer (on/off)   ·   B : danser   ·   Espace : sauter (x2, wall-jump contre un mur)   ·   Maj : dash   ·   Clic droit / K : frapper   ·   Maintenir clic / J : charger le lancer   ·   Touche un joueur pour lui passer la bombe";
+
+        void UpdateWorld(GamePhase phase)
+        {
+            bool build = phase == GamePhase.Pick || phase == GamePhase.Place;
+            // étiquettes de nom
+            if (!build)
+            {
+                foreach (var p in PlayerState.ById.Values)
+                {
+                    if (p == null || !p.IsSpawned) continue;
+                    float head = p.Visual != null && p.Visual.body != null && p.Visual.body.sprite != null ? p.Visual.body.sprite.bounds.max.y : 1f;
+                    WorldLabel(("name", p.PlayerId), (Vector2)p.transform.position + new Vector2(0, head + 0.75f), p.IsMe ? "TOI" : p.Name, p.Color, p.IsMe ? 0.6f : 0.55f);
+                }
+            }
+
+            // grande carte : la bombe hors écran est signalée sur le bord
+            var bombOff = Bomb.Instance;
+            var cam = CameraRig.Cam;
+            if (CameraRig.IsFollowing && cam != null && bombOff != null && (phase == GamePhase.Playing || phase == GamePhase.Lobby)
+                && bombOff.State.Value != BombState.Hidden)
+            {
+                Vector3 vp = cam.WorldToViewportPoint(bombOff.VisualPosition);
+                if (vp.x < 0f || vp.x > 1f || vp.y < 0f || vp.y > 1f)
+                {
+                    float x = Mathf.Clamp(vp.x, 0.06f, 0.94f), y = Mathf.Clamp(vp.y, 0.08f, 0.9f);
+                    string arrow = vp.x < 0f ? "< " : vp.x > 1f ? "" : vp.y > 1f ? "^ " : "v ";
+                    string tail = vp.x > 1f ? " >" : "";
+                    string who = bombOff.State.Value == BombState.Held && PlayerState.ById.TryGetValue(bombOff.Holder.Value, out var bh) && bh != null ? $" ({(bh.IsMe ? "TOI" : bh.Name)})" : "";
+                    Vector2 w = cam.ViewportToWorldPoint(new Vector3(x, y, 10f));
+                    float pulse = 1f + 0.12f * Mathf.Abs(Mathf.Sin(Time.unscaledTime * 6f));
+                    WorldLabel("bomb-offscreen", w, arrow + "BOMBE" + who + tail, new Color(1f, 0.55f, 0.3f), 0.7f * pulse);
+                }
+            }
+
+            // compte à rebours au-dessus de la bombe en surtemps + vignette du porteur
+            var bomb = Bomb.Instance;
+            float vig = 0f;
+            if (bomb != null && bomb.Armed.Value && phase == GamePhase.Playing)
+            {
+                float rem = (float)bomb.Remaining;
+                if (bomb.InOvertime)
+                {
+                    float pulse = 1f + 0.15f * Mathf.Abs(Mathf.Sin(Time.unscaledTime * 8f));
+                    WorldLabel("bomb-count", bomb.VisualPosition + new Vector2(0, 0.9f), Mathf.CeilToInt(rem).ToString(), Color.Lerp(new Color(1f, 0.85f, 0.3f), Color.red, 1f - rem / C.finalPhaseThreshold), 1.6f * pulse);
+                }
+                var local = PlayerState.Local;
+                if (local != null && local.IsHolder)
+                {
+                    float danger = 1f - Mathf.Clamp01(rem / 15f);
+                    vig = 0.25f + 0.45f * danger * Mathf.Abs(Mathf.Sin(Time.unscaledTime * Mathf.Lerp(2f, 9f, danger)));
+                }
+            }
+            // mode Infection : vignette pour les bombes
+            if (GameManager.Instance != null && GameManager.Instance.IsInfection && phase == GamePhase.Playing)
+            {
+                var me = PlayerState.Local;
+                float rem = (float)GameManager.Instance.InfectionRemaining;
+                if (me != null && me.Infected.Value && !float.IsInfinity(rem))
+                {
+                    float danger = 1f - Mathf.Clamp01(rem / 15f);
+                    vig = 0.2f + 0.45f * danger * Mathf.Abs(Mathf.Sin(Time.unscaledTime * Mathf.Lerp(2f, 9f, danger)));
+                }
+            }
+            var vc = _vignette.color;
+            vc.a = Mathf.Lerp(vc.a, vig, 1f - Mathf.Exp(-10f * Time.unscaledDeltaTime));
+            _vignette.color = new Color(0.85f, 0.1f, 0.05f, vc.a);
+        }
+
+        void UpdateTransient()
+        {
+            float now = Time.unscaledTime;
+            // bannière
+            float bt = (now - _bannerStart);
+            bool bannerOn = now < _bannerUntil + 0.25f;
+            _banner.gameObject.SetActive(bannerOn);
+            if (bannerOn)
+            {
+                float appear = Mathf.Clamp01(bt / 0.15f);
+                float fade = Mathf.Clamp01((_bannerUntil + 0.25f - now) / 0.25f);
+                float s = _bannerScale * (appear < 1f ? Mathf.Lerp(1.8f, 1f, appear) : 1f);
+                _banner.rectTransform.localScale = Vector3.one * s;
+                var c = _banner.color; c.a = fade; _banner.color = c;
+            }
+            // grand texte (compte à rebours)
+            bool bigOn = now < _bigUntil;
+            _big.gameObject.SetActive(bigOn);
+            if (bigOn)
+            {
+                float t = (now - _bigStart) / 0.8f;
+                _big.rectTransform.localScale = Vector3.one * Mathf.Lerp(1.6f, 0.9f, Mathf.Sqrt(t));
+                var c = _big.color; c.a = 1f - t * t; _big.color = c;
+            }
+            // flash plein écran
+            var fc = _flash.color;
+            fc.a = Mathf.MoveTowards(fc.a, 0, Time.unscaledDeltaTime * 3f);
+            _flash.color = fc;
+            // textes flottants
+            for (int i = _floaters.Count - 1; i >= 0; i--)
+            {
+                var f = _floaters[i];
+                f.life -= Time.unscaledDeltaTime;
+                if (f.life <= 0 || f.t == null) { if (f.t) Destroy(f.t.gameObject); _floaters.RemoveAt(i); continue; }
+                float k = 1f - f.life / f.max;
+                f.t.rectTransform.localPosition = WorldToCanvas(f.world + Vector2.up * (k * 1.2f));
+                float pop = k < 0.12f ? Mathf.Lerp(0.3f, 1.3f, k / 0.12f) : Mathf.Lerp(1.3f, 1f, Mathf.Clamp01((k - 0.12f) * 5f));
+                f.t.rectTransform.localScale = Vector3.one * f.scale * pop;
+                var c = f.t.color; c.a = Mathf.Clamp01(f.life / 0.4f); f.t.color = c;
+            }
+            // fil d'actualité
+            for (int i = 0; i < _feed.Count; i++)
+            {
+                var l = _feed[i];
+                if (l.t == null) continue;
+                l.t.rectTransform.anchoredPosition = Vector2.Lerp(l.t.rectTransform.anchoredPosition, new Vector2(0, -i * 38), 1f - Mathf.Exp(-14f * Time.unscaledDeltaTime));
+                var c = l.t.color; c.a = Mathf.Clamp01(l.until - now); l.t.color = c;
+            }
+            for (int i = _feed.Count - 1; i >= 0; i--)
+                if (now > _feed[i].until) { if (_feed[i].t) Destroy(_feed[i].t.gameObject); _feed.RemoveAt(i); }
+        }
+
+        // ================================================================ Pause
+
+        void UpdatePause()
+        {
+            var local = PlayerState.Local;
+            var input = local != null ? local.Controller.Input : null;
+            if (input != null && input.Pause.WasPressedThisFrame()) SetPaused(!_paused);
+            PlayerController.UiBlocksInput = _paused;
+        }
+
+        void SetPaused(bool paused)
+        {
+            _paused = paused;
+            if (_pause != null) { Destroy(_pause.gameObject); _pause = null; }
+            if (!paused) return;
+            _pause = UI.Stretch(_root, "pause");
+            UI.Image(_pause, "dim", Db.white, new Color(0, 0, 0, 0.6f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(4000, 3000));
+            var panel = UI.Panel(_pause, "panel", UI.Ink, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(620, 560)).transform;
+            UI.Text(panel, "PAUSE", 64, UI.Accent, TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -30), new Vector2(600, 80), true);
+            UI.Button(panel, "Reprendre", () => SetPaused(false), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -140), new Vector2(420, 70));
+            var music = UI.Text(panel, "", 28, UI.Paper, TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -250), new Vector2(300, 50));
+            var sfx = UI.Text(panel, "", 28, UI.Paper, TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -320), new Vector2(300, 50));
+            System.Action refresh = () =>
+            {
+                music.text = $"Musique : {Mathf.RoundToInt(Profile.Data.musicVolume * 100)} %";
+                sfx.text = $"Effets : {Mathf.RoundToInt(Profile.Data.sfxVolume * 100)} %";
+                Profile.Save();
+            };
+            UI.Button(panel, "-", () => { Profile.Data.musicVolume = Mathf.Clamp01(Profile.Data.musicVolume - 0.1f); refresh(); }, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(-220, -250), new Vector2(60, 50));
+            UI.Button(panel, "+", () => { Profile.Data.musicVolume = Mathf.Clamp01(Profile.Data.musicVolume + 0.1f); refresh(); }, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(220, -250), new Vector2(60, 50));
+            UI.Button(panel, "-", () => { Profile.Data.sfxVolume = Mathf.Clamp01(Profile.Data.sfxVolume - 0.1f); refresh(); }, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(-220, -320), new Vector2(60, 50));
+            UI.Button(panel, "+", () => { Profile.Data.sfxVolume = Mathf.Clamp01(Profile.Data.sfxVolume + 0.1f); refresh(); }, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(220, -320), new Vector2(60, 50));
+            refresh();
+            UI.Button(panel, "Quitter le salon", () => NetBootstrap.I.Leave(), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -440), new Vector2(420, 70), new Color(1f, 0.45f, 0.4f));
+        }
+
+        // ================================================================ Résultats
+
+        void ShowResults(ResultEntry[] results)
+        {
+            if (_results != null) Destroy(_results.gameObject);
+            _results = UI.Stretch(_root, "results");
+            UI.Image(_results, "dim", Db.white, new Color(0.03f, 0.02f, 0.05f, 0.82f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(4000, 3000));
+
+            var winners = results.Where(r => r.rank == 1).ToList();
+            var local = PlayerState.Local;
+            bool localWon = local != null && winners.Any(w => w.clientId == local.PlayerId);
+            string title;
+            Color titleColor = UI.Accent;
+            if (winners.Count == 1 && PlayerState.ById.TryGetValue(winners[0].clientId, out var wp))
+            {
+                title = localWon ? "VICTOIRE !" : $"VICTOIRE DE {wp.Name.ToUpperInvariant()} !";
+                titleColor = wp.Color;
+            }
+            else title = localWon ? "ÉGALITÉ EN TÊTE !" : "ÉGALITÉ !";
+            var t = UI.Text(_results, title, 88, titleColor, TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -60), new Vector2(1800, 120), true);
+            t.GetComponent<Outline>().effectDistance = new Vector2(5, -5);
+            AudioFx.Play(localWon ? Db.sfx.win : Db.sfx.scoreDown, 1f, 0f);
+            if (localWon) { CameraRig.Punch(1f); for (int i = 0; i < 4; i++) Fx.Burst(CameraRig.Cam.transform.position + new Vector3(Random.Range(-8f, 8f), Random.Range(-3f, 4f)), Color.HSVToRGB(Random.value, 0.6f, 1f), 20, 9f); }
+
+            // classement
+            for (int i = 0; i < results.Length; i++)
+            {
+                var r = results[i];
+                PlayerState.ById.TryGetValue(r.clientId, out var p);
+                float y = -200 - i * 84;
+                var row = UI.Panel(_results, "row", p != null && p.IsMe ? new Color(0.2f, 0.15f, 0.25f, 0.95f) : UI.Ink, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(-260, y), new Vector2(1000, 76)).transform;
+                Color medal = r.rank == 1 ? new Color(1f, 0.82f, 0.3f) : r.rank == 2 ? new Color(0.8f, 0.85f, 0.9f) : r.rank == 3 ? new Color(0.85f, 0.55f, 0.3f) : UI.Muted;
+                UI.Text(row, "#" + r.rank, 40, medal, TextAnchor.MiddleCenter, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(10, 0), new Vector2(80, 70), true);
+                if (p != null) UI.Image(row, "portrait", SkinPalette.Portrait(p.Skin.Value, p.Variant.Value), Db.Variant(p.Variant.Value).tint, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(96, 0), new Vector2(64, 64));
+                UI.Text(row, p != null ? p.Name : "?", 30, p != null ? p.Color : Color.white, TextAnchor.MiddleLeft, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(176, 12), new Vector2(360, 40), true);
+                var awards = new List<string>();
+                for (int a = 0; a < 6; a++) if ((r.awards & (1 << a)) != 0) awards.Add(GameManager.AwardName((Award)a));
+                string stats = $"passes {r.passes} · lancers {r.throwHits} · pièges {r.trapKills} · explosions {r.bombDeaths}";
+                UI.Text(row, stats + (awards.Count > 0 ? "   <color=#ffcc55>★ " + string.Join(" ★ ", awards) + "</color>" : ""), 18, UI.Muted, TextAnchor.MiddleLeft, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(176, -20), new Vector2(720, 30), false);
+                UI.Text(row, r.score.ToString(), 44, UI.Paper, TextAnchor.MiddleRight, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-20, 0), new Vector2(140, 70), true);
+            }
+
+            // progression locale
+            var mine = results.FirstOrDefault(r => local != null && r.clientId == local.PlayerId);
+            if (local != null && results.Any(r => r.clientId == local.PlayerId))
+            {
+                int awardsCount = 0;
+                for (int a = 0; a < 6; a++) if ((mine.awards & (1 << a)) != 0) awardsCount++;
+                int xp = C.xpParticipation + (mine.rank == 1 ? C.xpWin : 0) + mine.passes * C.xpPerPass + mine.trapKills * C.xpPerTrapKill + awardsCount * C.xpPerAward;
+                float before = Profile.LevelProgress(Profile.Data.xp);
+                var d = Profile.Data;
+                d.gamesPlayed++;
+                if (mine.rank == 1) d.wins++;
+                d.totalPasses += mine.passes;
+                d.totalTrapKills += mine.trapKills;
+                d.totalBombDeaths += mine.bombDeaths;
+                var res = Profile.AddXp(xp);
+                var panel = UI.Panel(_results, "xp", UI.Ink, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(560, -200), new Vector2(440, 400)).transform;
+                UI.Text(panel, $"+{xp} XP", 56, new Color(0.6f, 1f, 0.5f), TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -20), new Vector2(420, 70), true);
+                var lvl = UI.Text(panel, $"Niveau {res.oldLevel}", 34, UI.Paper, TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -100), new Vector2(420, 50), true);
+                UI.Panel(panel, "bar-bg", new Color(0.25f, 0.22f, 0.3f), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -160), new Vector2(380, 26));
+                var fill = UI.Panel(panel, "bar", new Color(0.6f, 1f, 0.5f), new Vector2(0.5f, 1), new Vector2(0, 1), new Vector2(-190, -160), new Vector2(380 * before, 26));
+                var anim = panel.gameObject.AddComponent<XpBarAnimator>();
+                anim.Init(fill.rectTransform, lvl, before, res, 380f);
+                float uy = -210;
+                foreach (var u in res.unlocks)
+                {
+                    UI.Text(panel, "DÉBLOQUÉ : " + u, 24, new Color(1f, 0.82f, 0.3f), TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, uy), new Vector2(420, 34), true);
+                    uy -= 36;
+                }
+                if (awardsCount > 0)
+                {
+                    for (int a = 0; a < 6; a++)
+                        if ((mine.awards & (1 << a)) != 0)
+                        {
+                            UI.Text(panel, $"★ {GameManager.AwardName((Award)a)} : {GameManager.AwardDescription((Award)a)}", 20, UI.Accent, TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, uy), new Vector2(420, 30), false);
+                            uy -= 30;
+                        }
+                }
+            }
+
+            bool host = NetBootstrap.I != null && NetBootstrap.I.Net.IsServer;
+            UI.Text(_results, host ? "<color=#ffb050>Entrée / Start : revanche (retour au salon)</color>   ·   Échap : menu" : "En attente de l'hôte pour la revanche...   ·   Échap : menu", 28, UI.Paper, TextAnchor.MiddleCenter, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 70), new Vector2(1800, 40), false);
+        }
+    }
+}

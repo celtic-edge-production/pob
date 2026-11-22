@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bc941e934e53904eb2ac5dd525bdb29, type: 3}
+  m_Name: potion_heal
+  m_EditorClassIdentifier: PirateBomb.Runtime::PirateBomb.ItemData
+  id: potion_heal
+  displayName: Potion de vie
+  description: "Rend un c\u0153ur. R\xE9appara\xEEt apr\xE8s un moment."
+  category: 2
+  icon: {fileID: 21300000, guid: 7f8d9d7afcc65714281c48ec1ddc064c, type: 3}
+  prefab: {fileID: 31679186307962481, guid: be7416e585bb3fe41a72d491e67403b9, type: 3}
+  size: {x: 1, y: 1}
+  scale: 1
+  rotation: 0
+  rotateVisual: 1
+  weight: 0.55
+  isTool: 0
+  facesSideways: 0
+  overlay: 0
+  isSurface: 0

@@ -1,0 +1,32 @@
+{
+    "name": "PirateBomb.Editor",
+    "rootNamespace": "PirateBomb.EditorTools",
+    "references": [
+        "PirateBomb.Runtime",
+        "Unity.Netcode.Runtime",
+        "Unity.Netcode.Components",
+        "Unity.Networking.Transport",
+        "Unity.InputSystem",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.RenderPipelines.Universal.2D.Runtime"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "PB_NGO",
+        "PB_INPUT"
+    ],
+    "versionDefines": [
+        { "name": "com.unity.netcode.gameobjects", "expression": "2.0.0", "define": "PB_NGO" },
+        { "name": "com.unity.inputsystem", "expression": "1.7.0", "define": "PB_INPUT" },
+        { "name": "com.unity.render-pipelines.universal", "expression": "0.0.1", "define": "PB_URP" }
+    ],
+    "noEngineReferences": false
+}

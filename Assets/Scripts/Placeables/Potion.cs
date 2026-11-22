@@ -1,0 +1,101 @@
+using Unity.Netcode;
+using UnityEngine;
+
+namespace PirateBomb
+{
+    public enum PotionKind : byte { Heal, Speed, Poison }
+
+    /// <summary>Potion de vie à ramasser : +1 cœur. Réapparaît après un délai. (Vitesse et poison ont été retirés du jeu.)</summary>
+    public class Potion : Placeable
+    {
+        public PotionKind kind;
+        public SpriteRenderer sprite;
+        public SpriteRenderer glow;
+
+        public readonly NetworkVariable<bool> Available = new NetworkVariable<bool>(true);
+        double _respawnAt;
+        bool _requested;
+
+        public override void ServerResetForRound()
+        {
+            Available.Value = true;
+        }
+
+        public override void OnLocalPlayerTouch(PlayerState player, Collider2D collider)
+        {
+            if (!Playing || !Available.Value || _requested) return;
+            _requested = true;
+            if (kind == PotionKind.Poison) player.LocalHit((Vector2)transform.position + Vector2.down, Owner.Value, 7f);
+            ConsumeRpc(player.PlayerId);
+        }
+
+        [Rpc(SendTo.Server)]
+        void ConsumeRpc(ulong actor, RpcParams rpcParams = default)
+        {
+            ulong sender = actor;
+            if (!Available.Value || !Playing || !PlayerState.TryGetControlled(actor, rpcParams.Receive.SenderClientId, out var p)) { ResetRequestRpc(); return; }
+            Available.Value = false;
+            _respawnAt = Now + C.potionRespawn;
+            switch (kind)
+            {
+                case PotionKind.Heal: p.ServerHeal(); break;
+                case PotionKind.Speed: p.ServerBoost(); break;
+                case PotionKind.Poison: p.Stats.potions++; break; // les dégâts passent par LocalHit (crédit au poseur)
+            }
+            ConsumeFxRpc(sender);
+        }
+
+        [Rpc(SendTo.ClientsAndHost)]
+        void ResetRequestRpc() { _requested = false; }
+
+        [Rpc(SendTo.ClientsAndHost)]
+        void ConsumeFxRpc(ulong who)
+        {
+            _requested = false;
+            PlayerState.ById.TryGetValue(who, out var p);
+            bool mine = p != null && p.IsMe;
+            Vector2 pos = transform.position;
+            switch (kind)
+            {
+                case PotionKind.Heal:
+                    AudioFx.Play(Db.sfx.heal, mine ? 1f : 0.4f);
+                    Fx.Burst(pos, new Color(1f, 0.4f, 0.45f), 14, 4f);
+                    if (p != null) { HudUI.FloatingText(p.BodyCenter + Vector2.up, "+1 VIE", new Color(1f, 0.45f, 0.5f)); Fx.Play(Db.fx.heartGain, p.BodyCenter + Vector2.up * 0.8f, 1.5f, false, 80); }
+                    break;
+                case PotionKind.Speed:
+                    AudioFx.Play(Db.sfx.speed, mine ? 1f : 0.4f);
+                    Fx.Burst(pos, new Color(0.4f, 0.7f, 1f), 14, 5f);
+                    if (p != null) HudUI.FloatingText(p.BodyCenter + Vector2.up, "VITESSE !", new Color(0.5f, 0.8f, 1f));
+                    break;
+                case PotionKind.Poison:
+                    AudioFx.Play(Db.sfx.poison, mine ? 1f : 0.4f);
+                    Fx.Burst(pos, new Color(0.5f, 0.9f, 0.3f), 18, 4f);
+                    if (p != null) HudUI.FloatingText(p.BodyCenter + Vector2.up, "BEURK !", new Color(0.55f, 0.95f, 0.35f));
+                    break;
+            }
+        }
+
+        protected override void Update()
+        {
+            base.Update();
+            bool on = Available.Value;
+            if (sprite != null)
+            {
+                sprite.enabled = on;
+                sprite.transform.localPosition = new Vector3(0, Mathf.Sin(Time.time * 3f + CellX.Value) * 0.08f, 0);
+            }
+            if (glow != null)
+            {
+                glow.enabled = on;
+                Color gc = kind == PotionKind.Heal ? new Color(1f, 0.35f, 0.4f) : kind == PotionKind.Speed ? new Color(0.35f, 0.6f, 1f) : new Color(0.45f, 1f, 0.35f);
+                gc.a = 0.25f + 0.15f * Mathf.Sin(Time.time * 4f);
+                glow.color = gc;
+            }
+            if (IsServer && !on && Now >= _respawnAt && _respawnAt > 0)
+            {
+                _respawnAt = 0;
+                Available.Value = true;
+            }
+        }
+    }
+}

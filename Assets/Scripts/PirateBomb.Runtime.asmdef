@@ -1,0 +1,39 @@
+{
+    "name": "PirateBomb.Runtime",
+    "rootNamespace": "PirateBomb",
+    "references": [
+        "Unity.Netcode.Runtime",
+        "Unity.Netcode.Components",
+        "Unity.Networking.Transport",
+        "Unity.Collections",
+        "Unity.InputSystem",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.RenderPipelines.Universal.2D.Runtime",
+        "Unity.Services.Core",
+        "Unity.Services.Authentication",
+        "Unity.Services.Multiplayer",
+        "Facepunch.Steamworks.Win64",
+        "Facepunch.Steamworks.Posix",
+        "Netcode.Transports.Facepunch",
+        "Unity.Netcode.Transports.Facepunch"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "PB_NGO",
+        "PB_INPUT"
+    ],
+    "versionDefines": [
+        { "name": "com.unity.netcode.gameobjects", "expression": "2.0.0", "define": "PB_NGO" },
+        { "name": "com.unity.inputsystem", "expression": "1.7.0", "define": "PB_INPUT" },
+        { "name": "com.unity.render-pipelines.universal", "expression": "0.0.1", "define": "PB_URP" },
+        { "name": "com.unity.services.multiplayer", "expression": "1.0.0", "define": "PB_UGS" },
+        { "name": "com.community.netcode.transport.facepunch", "expression": "0.0.1", "define": "PB_STEAM" }
+    ],
+    "noEngineReferences": false
+}

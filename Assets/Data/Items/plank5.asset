@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bc941e934e53904eb2ac5dd525bdb29, type: 3}
+  m_Name: plank5
+  m_EditorClassIdentifier: PirateBomb.Runtime::PirateBomb.ItemData
+  id: plank5
+  displayName: Planche (5)
+  description: 'Plateforme traversable par en dessous, 5 cases. R : tourner.'
+  category: 0
+  icon: {fileID: 21300000, guid: 3b4cdae4da72df94bb5584e2b1f90464, type: 3}
+  prefab: {fileID: 3785258893715102344, guid: 00952097f39c0ae42bcf83d45bbf7fe0, type: 3}
+  size: {x: 5, y: 1}
+  scale: 1
+  rotation: 2
+  rotateVisual: 1
+  weight: 0.18
+  isTool: 0
+  facesSideways: 0
+  overlay: 0
+  isSurface: 1

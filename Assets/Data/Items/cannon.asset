@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0bc941e934e53904eb2ac5dd525bdb29, type: 3}
+  m_Name: cannon
+  m_EditorClassIdentifier: PirateBomb.Runtime::PirateBomb.ItemData
+  id: cannon
+  displayName: Canon
+  description: "Tire un boulet r\xE9guli\xE8rement, renvoie la bombe. R : 8 directions."
+  category: 1
+  icon: {fileID: 21300000, guid: a1ef6dfd4340c224ab2dda38ac855319, type: 3}
+  prefab: {fileID: 6869164024846922357, guid: 4ffd87fcafbb6db41841e5f4b94fa543, type: 3}
+  size: {x: 1, y: 1}
+  scale: 1
+  rotation: 3
+  rotateVisual: 1
+  weight: 1
+  isTool: 0
+  facesSideways: 1
+  overlay: 0
+  isSurface: 1

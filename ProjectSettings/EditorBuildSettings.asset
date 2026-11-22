@@ -6,14 +6,20 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Main Menu.unity
-    guid: e1e6f32ea241c494ba75e77e405b86df
+    path: Assets/Scenes/Bootstrap.unity
+    guid: 50717ebdd05d54c4fadfd5722826ceb0
   - enabled: 1
-    path: Assets/Scenes/Lobby.unity
-    guid: 49557ea5eca88064e8e4d1a0dd2cb89d
+    path: Assets/Scenes/Menu.unity
+    guid: 96cb11e79f450c94b90bfaef81ae8703
   - enabled: 1
-    path: Assets/Scenes/Old Galleon.unity
-    guid: 7335248eeed975a45b040883ea0eddba
+    path: Assets/Scenes/Game.unity
+    guid: 6ee2f14e281937842b737bab3c6fb535
+  - enabled: 1
+    path: Assets/Scenes/Game_Fort.unity
+    guid: 3440cb7c4ca94284dbcacfd22eed5e5f
+  - enabled: 1
+    path: Assets/Scenes/Game_Isles.unity
+    guid: 2d199090814f46948adc32fc3a2e079f
   m_configObjects:
-    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 0c3757d8958709740957509bf587808d, type: 3}
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

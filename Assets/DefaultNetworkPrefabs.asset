@@ -11,136 +11,141 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e651dbb3fbac04af2b8f5abf007ddc23, type: 3}
   m_Name: DefaultNetworkPrefabs
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkPrefabsList
   IsDefault: 1
   List:
   - Override: 0
-    Prefab: {fileID: 973314123952644420, guid: b4434804cc64fe54e91cc61d715316ef, type: 3}
+    Prefab: {fileID: 2721156275807412433, guid: ba7c672bfcbc0cd469b87f8b396fd4c6, type: 3}
     SourcePrefabToOverride: {fileID: 0}
     SourceHashToOverride: 0
     OverridingTargetPrefab: {fileID: 0}
   - Override: 0
-    Prefab: {fileID: 7070436459644640042, guid: 5007140400f4de24aa83b361b92b0304, type: 3}
+    Prefab: {fileID: 1643256497046614963, guid: bddfd49cb22271b44ba9d9bd390c0e28, type: 3}
     SourcePrefabToOverride: {fileID: 0}
     SourceHashToOverride: 0
     OverridingTargetPrefab: {fileID: 0}
   - Override: 0
-    Prefab: {fileID: 5003247762390589024, guid: fff37d78d9846d8499168a9155c7f391, type: 3}
+    Prefab: {fileID: 4027624289301660120, guid: 022b9365a80e6754e92502d7c42c0684, type: 3}
     SourcePrefabToOverride: {fileID: 0}
     SourceHashToOverride: 0
     OverridingTargetPrefab: {fileID: 0}
   - Override: 0
-    Prefab: {fileID: 3915564223245348154, guid: 0bebd720f9251a94da4edebce895b1df, type: 3}
+    Prefab: {fileID: 3946165023318707851, guid: 23d14945eb927cc46be6c0290405ca14, type: 3}
     SourcePrefabToOverride: {fileID: 0}
     SourceHashToOverride: 0
     OverridingTargetPrefab: {fileID: 0}
   - Override: 0
-    Prefab: {fileID: 8978977063728586129, guid: 234218bd08a7b5040b4e547d37a3b347, type: 3}
+    Prefab: {fileID: 4912997186880057799, guid: 3a435bd7c0cf9fc4aa6aaccf0985e4ef, type: 3}
     SourcePrefabToOverride: {fileID: 0}
     SourceHashToOverride: 0
     OverridingTargetPrefab: {fileID: 0}
   - Override: 0
-    Prefab: {fileID: 845028398676703419, guid: 988dcd23729b0ac49b25de2fa319b533, type: 3}
+    Prefab: {fileID: 5410110799701616781, guid: 54e858a63eee0bd4ba2f4cce07870137, type: 3}
     SourcePrefabToOverride: {fileID: 0}
     SourceHashToOverride: 0
     OverridingTargetPrefab: {fileID: 0}
   - Override: 0
-    Prefab: {fileID: 7912953175915040880, guid: c6484b11bfa1b47408fb91d760f99200, type: 3}
+    Prefab: {fileID: 5566475792555194578, guid: af31770088a5cb948906ae66de51f086, type: 3}
     SourcePrefabToOverride: {fileID: 0}
     SourceHashToOverride: 0
     OverridingTargetPrefab: {fileID: 0}
   - Override: 0
-    Prefab: {fileID: 1018492288795770688, guid: 93397947ee04153439842b3e99443cd9, type: 3}
+    Prefab: {fileID: 6869164024846922357, guid: 4ffd87fcafbb6db41841e5f4b94fa543, type: 3}
     SourcePrefabToOverride: {fileID: 0}
     SourceHashToOverride: 0
     OverridingTargetPrefab: {fileID: 0}
   - Override: 0
-    Prefab: {fileID: 7264504140744408918, guid: 502aa71d3e2bdfd4fa65371842298c41, type: 3}
+    Prefab: {fileID: 4462618617128353449, guid: 77323b319633cba45ae3876802f7a837, type: 3}
     SourcePrefabToOverride: {fileID: 0}
     SourceHashToOverride: 0
     OverridingTargetPrefab: {fileID: 0}
   - Override: 0
-    Prefab: {fileID: 4395522467666056738, guid: 59c4f3ad45710d14d94bf9de72f1fa08, type: 3}
+    Prefab: {fileID: 8383573010086314551, guid: d95593b422fe3944fa38590855255155, type: 3}
     SourcePrefabToOverride: {fileID: 0}
     SourceHashToOverride: 0
     OverridingTargetPrefab: {fileID: 0}
   - Override: 0
-    Prefab: {fileID: 4281991580509232612, guid: bd39cdd71cffdde4c87adcaeee9fff78, type: 3}
+    Prefab: {fileID: 31679186307962481, guid: be7416e585bb3fe41a72d491e67403b9, type: 3}
     SourcePrefabToOverride: {fileID: 0}
     SourceHashToOverride: 0
     OverridingTargetPrefab: {fileID: 0}
   - Override: 0
-    Prefab: {fileID: 4516152510616055716, guid: 0157cd8c730205c429d1d485c6f5447b, type: 3}
+    Prefab: {fileID: 6003858751242791638, guid: 75ed207d0bc062c4a88ddcb0e2eae63c, type: 3}
     SourcePrefabToOverride: {fileID: 0}
     SourceHashToOverride: 0
     OverridingTargetPrefab: {fileID: 0}
   - Override: 0
-    Prefab: {fileID: 5553404621031258259, guid: d4ebead667d7bc44eb6ba024bbcb42c2, type: 3}
+    Prefab: {fileID: 4624711043151721101, guid: ac86006927ddc444ea39e00b48a3157a, type: 3}
     SourcePrefabToOverride: {fileID: 0}
     SourceHashToOverride: 0
     OverridingTargetPrefab: {fileID: 0}
   - Override: 0
-    Prefab: {fileID: 5191040181382189535, guid: 01a534907994f7a4187de0dbba002bbd, type: 3}
+    Prefab: {fileID: 3012467691471422097, guid: 74e4a9c66e9f30f4c9557e6c48510658, type: 3}
     SourcePrefabToOverride: {fileID: 0}
     SourceHashToOverride: 0
     OverridingTargetPrefab: {fileID: 0}
   - Override: 0
-    Prefab: {fileID: 4272611147724797538, guid: 6c5fc85113a91ea4dad4520728cb322c, type: 3}
+    Prefab: {fileID: 4061166960785304108, guid: 9a00031c278c40d4fa96e96b55dac54b, type: 3}
     SourcePrefabToOverride: {fileID: 0}
     SourceHashToOverride: 0
     OverridingTargetPrefab: {fileID: 0}
   - Override: 0
-    Prefab: {fileID: 5843663691379939765, guid: 1b66818de8afd6c4da5cbabc001ef4e0, type: 3}
+    Prefab: {fileID: 3880574127033572443, guid: 32d3366e8c5786746af99b150785c22e, type: 3}
     SourcePrefabToOverride: {fileID: 0}
     SourceHashToOverride: 0
     OverridingTargetPrefab: {fileID: 0}
   - Override: 0
-    Prefab: {fileID: 4700258274019568648, guid: 69767c67795fa7842a5370eded0b800b, type: 3}
+    Prefab: {fileID: 6932323208275088625, guid: 4074348e13c60714484b4fdbb83575cd, type: 3}
     SourcePrefabToOverride: {fileID: 0}
     SourceHashToOverride: 0
     OverridingTargetPrefab: {fileID: 0}
   - Override: 0
-    Prefab: {fileID: 961635395452629597, guid: 6879ae110ede2c0488e52f96db313f4e, type: 3}
+    Prefab: {fileID: 833585164442574578, guid: f96ddaa0444098d48bd3c6530ecf0ccf, type: 3}
     SourcePrefabToOverride: {fileID: 0}
     SourceHashToOverride: 0
     OverridingTargetPrefab: {fileID: 0}
   - Override: 0
-    Prefab: {fileID: 1041826393532336070, guid: fc7c18a494cd33c429fffc77c225ec5f, type: 3}
+    Prefab: {fileID: 1832276752684616355, guid: d4500c9e64350914bbc457d1a4186f92, type: 3}
     SourcePrefabToOverride: {fileID: 0}
     SourceHashToOverride: 0
     OverridingTargetPrefab: {fileID: 0}
   - Override: 0
-    Prefab: {fileID: 2607272477777116135, guid: 1f6f34f27144b6a428756320608045c9, type: 3}
+    Prefab: {fileID: 4033355400942389843, guid: ce6fcf29689ad674784187e769bf1ccb, type: 3}
     SourcePrefabToOverride: {fileID: 0}
     SourceHashToOverride: 0
     OverridingTargetPrefab: {fileID: 0}
   - Override: 0
-    Prefab: {fileID: 857964773446375142, guid: 5a92b6a49d9f4a4438c73176d6791099, type: 3}
+    Prefab: {fileID: 1173388445914144479, guid: b6f29484c86418841b36b9a6d442b6df, type: 3}
     SourcePrefabToOverride: {fileID: 0}
     SourceHashToOverride: 0
     OverridingTargetPrefab: {fileID: 0}
   - Override: 0
-    Prefab: {fileID: 1196133973316607299, guid: 2152417615dd27f44be79929a2d3a2dc, type: 3}
+    Prefab: {fileID: 6180385007507377606, guid: b0aa2680301748a4eb4cc704ae06bfa3, type: 3}
     SourcePrefabToOverride: {fileID: 0}
     SourceHashToOverride: 0
     OverridingTargetPrefab: {fileID: 0}
   - Override: 0
-    Prefab: {fileID: 1964043943242167576, guid: a752ce935c276f44d87f1336d1bbca0b, type: 3}
+    Prefab: {fileID: 2507381923612829, guid: 5ee07681a6179d4458bdc89025e4ebb9, type: 3}
     SourcePrefabToOverride: {fileID: 0}
     SourceHashToOverride: 0
     OverridingTargetPrefab: {fileID: 0}
   - Override: 0
-    Prefab: {fileID: 3915564223245348154, guid: e15cb542414ce624284998c5f12aa15d, type: 3}
+    Prefab: {fileID: 6118741161477265447, guid: 07b1eac780f87cd4c8bd8b1852a0f404, type: 3}
     SourcePrefabToOverride: {fileID: 0}
     SourceHashToOverride: 0
     OverridingTargetPrefab: {fileID: 0}
   - Override: 0
-    Prefab: {fileID: 3915564223245348154, guid: 07031f3425bde3d42bb14de13268c03c, type: 3}
+    Prefab: {fileID: 3785258893715102344, guid: 00952097f39c0ae42bcf83d45bbf7fe0, type: 3}
     SourcePrefabToOverride: {fileID: 0}
     SourceHashToOverride: 0
     OverridingTargetPrefab: {fileID: 0}
   - Override: 0
-    Prefab: {fileID: 3915564223245348154, guid: f8e6b9b055a3391419c943793cbc50d3, type: 3}
+    Prefab: {fileID: 4831516287370727281, guid: ea6c304ad0674aa4993e98b28db8e23b, type: 3}
+    SourcePrefabToOverride: {fileID: 0}
+    SourceHashToOverride: 0
+    OverridingTargetPrefab: {fileID: 0}
+  - Override: 0
+    Prefab: {fileID: 7010127810384738172, guid: d2e0c483f8e3f2c4ba6b06f1ca7cba1f, type: 3}
     SourcePrefabToOverride: {fileID: 0}
     SourceHashToOverride: 0
     OverridingTargetPrefab: {fileID: 0}

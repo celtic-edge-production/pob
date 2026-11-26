@@ -290,6 +290,7 @@ namespace PirateBomb
                     if (Now - _thrownAt > C.throwerCatchDelay) { ServerTransfer(p, false, false); return; }
                     continue;
                 }
+                if (!ServerThrowHitCounts(p)) continue;
                 ServerTransfer(p, true, true);
                 return;
             }
@@ -544,7 +545,7 @@ namespace PirateBomb
             if (Now - _lastTransfer < C.tagCooldown) return;
             if (!PlayerState.ById.TryGetValue(targetId, out var to)) return;
             if (from == null || to == null || to == from || to.Dead.Value || to.IsImmune || from.IsStunned) return;
-            if (Vector2.Distance(from.transform.position, to.transform.position) > C.tagServerRange) return;
+            if (!ServerContactCounts(from, to, rpcParams.Receive.SenderClientId)) return;
             ServerTransfer(to, true, false);
         }
 
@@ -577,6 +578,37 @@ namespace PirateBomb
             body.linearVelocity = dir * PlayerController.ThrowSpeed(power);
             body.angularVelocity = -Mathf.Sign(dir.x) * 720f;
             ThrowFxRpc(start, sender, Mathf.Clamp01(power));
+        }
+
+        /// <summary>
+        /// A pass on contact counts when both screens roughly agree: the target was within range on the
+        /// passer's screen (the target rewound by the passer's lag), and is not already far away now.
+        /// The advantage goes to whoever flees: the worst feeling is getting the bomb from a player who was far.
+        /// Also used by the Infection mode's contacts.
+        /// </summary>
+        public static bool ServerContactCounts(PlayerState from, PlayerState to, ulong senderClientId)
+        {
+            Vector2 passer = from.BodyCenter;
+            float seen = Vector2.Distance(passer, to.BodyCenterSeenBy(senderClientId));
+            float now = Vector2.Distance(passer, to.BodyCenter);
+            bool counts = seen <= C.tagServerRange && now <= C.tagServerRange + C.tagFleeMargin;
+            if (NetTuning.LogContacts)
+                Debug.Log($"[PirateBomb] Contact {from.Name} -> {to.Name}: {(counts ? "accepted" : "refused")} (seen {seen:0.00}, now {now:0.00}, range {C.tagServerRange:0.00} + {C.tagFleeMargin:0.00})");
+            return counts;
+        }
+
+        /// <summary>
+        /// A thrown bomb that reaches a client on the server may have missed him on his own screen, where he is
+        /// ahead by his lag: it misses when he is clearly out of reach there. Host and bots are judged as is.
+        /// </summary>
+        bool ServerThrowHitCounts(PlayerState target)
+        {
+            const float BodyRadius = 0.5f;
+            float own = Vector2.Distance(body.position, target.BodyCenterOnOwnScreen());
+            bool counts = own <= C.throwHitRadius + BodyRadius + C.tagFleeMargin;
+            if (!counts && NetTuning.LogContacts)
+                Debug.Log($"[PirateBomb] Throw missed {target.Name} on his screen ({own:0.00})");
+            return counts;
         }
 
         // ================================================================ Effets (tous les pairs)

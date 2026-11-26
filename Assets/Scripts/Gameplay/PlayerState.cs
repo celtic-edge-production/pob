@@ -156,6 +156,25 @@ namespace PirateBomb
         public Vector2 FeetPosition => transform.position;
         public Vector2 BodyCenter => (Vector2)transform.position + new Vector2(0, 0.42f);
 
+        /// <summary>Server: where this player's body was lately (contacts judged as the other players saw them).</summary>
+        public readonly PositionHistory History = new PositionHistory(48);
+
+        /// <summary>Server: where <paramref name="viewer"/> saw this player when acting (rewound by the viewer's lag).</summary>
+        public Vector2 BodyCenterSeenBy(ulong viewerClientId) =>
+            History.At(Now - NetTuning.ViewLagOf(viewerClientId), BodyCenter);
+
+        /// <summary>Server: where this player is on his own screen, ahead of the server by his own lag.</summary>
+        public Vector2 BodyCenterOnOwnScreen()
+        {
+            float lag = IsBot ? 0f : NetTuning.ViewLagOf(OwnerClientId);
+            return lag <= 0f ? BodyCenter : BodyCenter + History.Velocity(Now, 0.1f) * lag;
+        }
+
+        void FixedUpdate()
+        {
+            if (IsServer && IsSpawned) History.Record(Now, BodyCenter);
+        }
+
         // ================================================================ Propriétaire
 
         /// <summary>Changement de skin (lobby uniquement), sauvegardé dans le profil.</summary>
@@ -247,6 +266,7 @@ namespace PirateBomb
 
         public void ServerTeleportToSpawn()
         {
+            History.Clear(); // no rewinding across a teleport
             var arena = ArenaMap.Instance;
             Vector2 pos = arena != null ? arena.SpawnPosition(Slot.Value) : Vector2.zero;
             TeleportRpc(pos);

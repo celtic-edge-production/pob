@@ -34,6 +34,8 @@ namespace PirateBomb
         public float tagCooldown = 0.2f;
         [Tooltip("Distance max validée par le serveur pour un contact (latence comprise).")]
         public float tagServerRange = 1.9f;
+        [Tooltip("Advantage to whoever flees: a contact counts if the target was within range on the passer's screen AND is not further than range + this margin now. A thrown bomb misses a client who is this far beyond its reach on his own screen.")]
+        public float tagFleeMargin = 0.6f;
         [Tooltip("Lancer à charger : vitesse min (tapotement) et max (charge complète).")]
         public float throwMinSpeed = 7f;
         public float throwMaxSpeed = 20f;

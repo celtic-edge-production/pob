@@ -387,7 +387,7 @@ namespace PirateBomb
             if (!PlayerState.ById.TryGetValue(targetId, out var to) || to == null || to == from) return;
             if (!from.Infected.Value || from.Dead.Value || from.IsStunned) return;
             if (to.Infected.Value || to.Dead.Value || to.IsImmune) return;
-            if (Vector2.Distance(from.transform.position, to.transform.position) > C.tagServerRange) return;
+            if (!Bomb.ServerContactCounts(from, to, rpcParams.Receive.SenderClientId)) return;
 
             to.Infected.Value = true;
             Coin.ServerDropFrom(to, to.BodyCenter); // contaminé : ses pièces tombent
@@ -561,8 +561,13 @@ namespace PirateBomb
                 var s = ps[i].Stats;
                 entries[i] = new ResultEntry
                 {
-                    clientId = ps[i].PlayerId, score = ps[i].Score.Value, rank = rank,
-                    passes = s.passes, throwHits = s.throwHits, trapKills = s.trapKills, bombDeaths = s.bombDeaths
+                    clientId = ps[i].PlayerId,
+                    score = ps[i].Score.Value,
+                    rank = rank,
+                    passes = s.passes,
+                    throwHits = s.throwHits,
+                    trapKills = s.trapKills,
+                    bombDeaths = s.bombDeaths
                 };
             }
             if (ps.Count > 1)

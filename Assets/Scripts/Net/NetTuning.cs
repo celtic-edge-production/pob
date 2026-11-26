@@ -34,6 +34,20 @@ namespace PirateBomb
             catch { return 0.1f; }
         }
 
+        /// <summary>
+        /// How far in the past <paramref name="clientId"/> sees the other players, as the server records them:
+        /// the trip from the server to that client plus the interpolation. 0 for the host and the bots.
+        /// </summary>
+        public static float ViewLagOf(ulong clientId)
+        {
+            float rtt = RttSeconds(clientId);
+            if (rtt <= 0f) return 0f;
+            return Mathf.Clamp(rtt * 0.5f + 1f / TickRate + MaxInterpolation * 0.5f, 0f, 0.3f);
+        }
+
+        /// <summary>Server: logs each judged contact (development builds), to tune the ranges with real latency.</summary>
+        public static bool LogContacts => Debug.isDebugBuild;
+
         /// <summary>Retard d'affichage estimé, côté client, des objets simulés par le serveur.</summary>
         public static float ClientViewLag()
         {

@@ -1,103 +1,161 @@
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
 #if PB_STEAM
-using Netcode.Transports.Facepunch;
+using Netcode.Transports;
 using Steamworks;
-using Steamworks.Data;
 #endif
 
 namespace PirateBomb
 {
     /// <summary>
-    /// Salon Steam (amis + invitations) via le transport Facepunch de la communauté Netcode.
-    /// S'active automatiquement quand le package com.community.netcode.transport.facepunch est installé.
-    /// En dev, l'AppID 480 (Spacewar) fonctionne avec le client Steam ouvert.
+    /// Steam lobby with a room code, through Steamworks.NET and the SteamNetworkingSockets transport
+    /// (Valve's relays: no port to open, nothing to pay). The host creates a lobby tagged with a short
+    /// code; the others find it by that code, or join from a Steam invite. Same backend as the
+    /// former PanicOnBoard, already tested there, behind the prototype's IOnlineService.
+    /// Enabled when the transport package is installed (define PB_STEAM).
     /// </summary>
     public class SteamService : IOnlineService
     {
-        public string DisplayName => "Steam (amis)";
+        public string DisplayName => "Steam";
         public string JoinInfo { get; private set; }
 
 #if PB_STEAM
-        FacepunchTransport _transport;
-        Lobby? _lobby;
-        bool _callbacks;
+        const string RoomCodeKey = "RoomCode";
+        const string GameKey = "game";
+        const string GameValue = "piratebombparty";
+        const int SteamTimeoutMs = 15000;
 
-        FacepunchTransport Transport
+        // CallResults must stay referenced until Steam answers, or they are collected and never called.
+        static readonly HashSet<object> PendingCalls = new HashSet<object>();
+
+        CSteamID _lobby = CSteamID.Nil;
+        SteamNetworkingSocketsTransport _transport;
+
+        public bool IsAvailable => SteamBootstrap.Initialized;
+        public string UnavailableReason => SteamBootstrap.Error ?? "Client Steam non lancé.";
+
+        SteamNetworkingSocketsTransport Transport
         {
             get
             {
                 if (_transport == null)
                 {
                     var go = NetBootstrap.I.gameObject;
-                    _transport = go.GetComponent<FacepunchTransport>();
-                    if (_transport == null) _transport = go.AddComponent<FacepunchTransport>();
-                }
-                if (!_callbacks)
-                {
-                    _callbacks = true;
-                    SteamFriends.OnGameLobbyJoinRequested += OnJoinRequested;
+                    _transport = go.GetComponent<SteamNetworkingSocketsTransport>();
+                    if (_transport == null) _transport = go.AddComponent<SteamNetworkingSocketsTransport>();
                 }
                 return _transport;
             }
         }
 
-        public bool IsAvailable
-        {
-            get
-            {
-                try { return Transport != null && SteamClient.IsValid; }
-                catch (Exception) { return false; }
-            }
-        }
-
-        public string UnavailableReason => "Client Steam non lancé";
-
         public async Task HostAsync()
         {
-            var t = Transport;
-            Lobby? lobby = await SteamMatchmaking.CreateLobbyAsync(GameDatabase.Config.maxPlayers);
-            if (!lobby.HasValue) throw new Exception("Création du lobby Steam impossible.");
-            _lobby = lobby;
-            lobby.Value.SetFriendsOnly();
-            lobby.Value.SetJoinable(true);
-            lobby.Value.SetData("game", "piratebombparty");
-            NetBootstrap.I.UseTransport(t);
-            if (!NetBootstrap.I.Net.StartHost()) throw new Exception("Impossible de démarrer l'hôte Steam.");
-            JoinInfo = "Invite tes amis : Maj+Tab";
-            SteamFriends.OpenGameInviteOverlay(lobby.Value.Id);
+            var b = NetBootstrap.I;
+            var created = await Call<LobbyCreated_t>(
+                SteamMatchmaking.CreateLobby(ELobbyType.k_ELobbyTypePublic, GameDatabase.Config.maxPlayers));
+            if (created.m_eResult != EResult.k_EResultOK)
+                throw new Exception("Création du salon Steam impossible (" + created.m_eResult + ").");
+
+            _lobby = new CSteamID(created.m_ulSteamIDLobby);
+            string code = RoomCode.Generate();
+            SteamMatchmaking.SetLobbyData(_lobby, RoomCodeKey, code);
+            SteamMatchmaking.SetLobbyData(_lobby, GameKey, GameValue);
+            SteamMatchmaking.SetLobbyJoinable(_lobby, true);
+
+            b.UseTransport(Transport);
+            if (!b.Net.StartHost()) throw new Exception("Impossible de démarrer l'hôte Steam.");
+            JoinInfo = code;
         }
 
-        public async Task JoinAsync(string lobbyId)
+        /// <param name="target">A room code typed by the player, or a lobby id from a Steam invite.</param>
+        public async Task JoinAsync(string target)
         {
-            var t = Transport;
-            if (!ulong.TryParse(lobbyId, out ulong id)) throw new Exception("Identifiant de lobby invalide.");
-            Lobby? lobby = await SteamMatchmaking.JoinLobbyAsync(id);
-            if (!lobby.HasValue) throw new Exception("Lobby Steam introuvable.");
-            _lobby = lobby;
-            t.targetSteamId = lobby.Value.Owner.Id;
-            NetBootstrap.I.UseTransport(t);
-            if (!NetBootstrap.I.Net.StartClient()) throw new Exception("Connexion Steam impossible.");
-            JoinInfo = "Steam";
-        }
+            if (string.IsNullOrWhiteSpace(target)) throw new Exception("Entre un code de salon.");
+            var b = NetBootstrap.I;
 
-        void OnJoinRequested(Lobby lobby, SteamId friend)
-        {
-            NetBootstrap.I.JoinFromExternal(this, lobby.Id.Value.ToString());
+            CSteamID lobby = IsLobbyId(target, out ulong lobbyId)
+                ? new CSteamID(lobbyId)
+                : await FindLobbyByCode(RoomCode.Normalize(target));
+
+            var entered = await Call<LobbyEnter_t>(SteamMatchmaking.JoinLobby(lobby));
+            var response = (EChatRoomEnterResponse)entered.m_EChatRoomEnterResponse;
+            if (response != EChatRoomEnterResponse.k_EChatRoomEnterResponseSuccess)
+                throw new Exception(response == EChatRoomEnterResponse.k_EChatRoomEnterResponseFull
+                    ? "Salon complet."
+                    : "Impossible de rejoindre le salon Steam (" + response + ").");
+
+            _lobby = lobby;
+            CSteamID host = SteamMatchmaking.GetLobbyOwner(lobby);
+            Transport.ConnectToSteamID = host.m_SteamID;
+            b.UseTransport(Transport);
+            if (!b.Net.StartClient()) throw new Exception("Connexion Steam impossible.");
+            JoinInfo = SteamMatchmaking.GetLobbyData(lobby, RoomCodeKey);
         }
 
         public void Leave()
         {
-            if (_lobby.HasValue) _lobby.Value.Leave();
-            _lobby = null;
+            if (_lobby.IsValid()) SteamMatchmaking.LeaveLobby(_lobby);
+            _lobby = CSteamID.Nil;
+            JoinInfo = null;
+        }
+
+        /// <summary>Steam's invite window, for the host or anyone in the lobby (also Shift+Tab).</summary>
+        public void OpenInviteOverlay()
+        {
+            if (_lobby.IsValid()) SteamFriends.ActivateGameOverlayInviteDialog(_lobby);
+        }
+
+        static async Task<CSteamID> FindLobbyByCode(string code)
+        {
+            SteamMatchmaking.AddRequestLobbyListStringFilter(RoomCodeKey, code, ELobbyComparison.k_ELobbyComparisonEqual);
+            SteamMatchmaking.AddRequestLobbyListStringFilter(GameKey, GameValue, ELobbyComparison.k_ELobbyComparisonEqual);
+            // Default search is limited to nearby regions: a friend abroad would never be found.
+            SteamMatchmaking.AddRequestLobbyListDistanceFilter(ELobbyDistanceFilter.k_ELobbyDistanceFilterWorldwide);
+            var list = await Call<LobbyMatchList_t>(SteamMatchmaking.RequestLobbyList());
+            if (list.m_nLobbiesMatching == 0) throw new Exception("Aucun salon pour ce code.");
+            return SteamMatchmaking.GetLobbyByIndex(0);
+        }
+
+        // A lobby id from an invite is a long number; a room code is 6 letters and digits.
+        static bool IsLobbyId(string target, out ulong id)
+        {
+            id = 0;
+            target = target.Trim();
+            return target.Length > RoomCode.Length && ulong.TryParse(target, out id);
+        }
+
+        /// <summary>A Steam asynchronous call as a Task, answered on the main thread by SteamAPI.RunCallbacks.</summary>
+        static async Task<T> Call<T>(SteamAPICall_t handle)
+        {
+            var answer = new TaskCompletionSource<T>();
+            CallResult<T> callResult = null;
+            callResult = CallResult<T>.Create((result, ioFailure) =>
+            {
+                PendingCalls.Remove(callResult);
+                if (ioFailure) answer.TrySetException(new Exception("Steam ne répond pas (erreur réseau)."));
+                else answer.TrySetResult(result);
+            });
+            PendingCalls.Add(callResult);
+            callResult.Set(handle);
+
+            var finished = await Task.WhenAny(answer.Task, Task.Delay(SteamTimeoutMs));
+            if (finished != answer.Task)
+            {
+                PendingCalls.Remove(callResult);
+                callResult.Dispose();
+                throw new Exception("Steam ne répond pas.");
+            }
+            return await answer.Task;
         }
 #else
         public bool IsAvailable => false;
-        public string UnavailableReason => "Transport Steam non installé";
+        public string UnavailableReason => "Transport Steam non installé.";
         public Task HostAsync() => throw new NotSupportedException(UnavailableReason);
         public Task JoinAsync(string target) => throw new NotSupportedException(UnavailableReason);
         public void Leave() { }
+        public void OpenInviteOverlay() { }
 #endif
     }
 }

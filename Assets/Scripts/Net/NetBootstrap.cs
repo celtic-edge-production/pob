@@ -50,6 +50,30 @@ namespace PirateBomb
         public readonly RelayService Relay = new RelayService();
         public readonly SteamService Steam = new SteamService();
 
+        const int OnlineSteam = 0, OnlineRelay = 1;
+
+        /// <summary>
+        /// The online service of the menu's room code: the player's choice (a tester without Steam uses Relay,
+        /// and so must the host), else Steam when it runs, else Relay. Host and guests must use the same one.
+        /// TODO(release): Relay in the editor only (see RelayService), and no choice left.
+        /// </summary>
+        public IOnlineService Online
+        {
+            get
+            {
+                int choice = Profile.Data.onlineService;
+                if (choice == OnlineRelay && Relay.IsAvailable) return Relay;
+                if (choice == OnlineSteam && Steam.IsAvailable) return Steam;
+                return Steam.IsAvailable || !Relay.IsAvailable ? (IOnlineService)Steam : Relay;
+            }
+        }
+
+        public void ChooseOnline(IOnlineService service)
+        {
+            Profile.Data.onlineService = service == Relay ? OnlineRelay : OnlineSteam;
+            Profile.Save();
+        }
+
         bool _leaving;
         static bool _prefabsRegistered;
 
@@ -67,6 +91,7 @@ namespace PirateBomb
             I = this;
             DontDestroyOnLoad(gameObject);
             Application.runInBackground = true;
+            gameObject.AddComponent<SteamBootstrap>(); // before any online call: starts the Steam API
             Net = GetComponent<NetworkManager>();
             Utp = GetComponent<UnityTransport>();
             Configure();

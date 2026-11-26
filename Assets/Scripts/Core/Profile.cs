@@ -24,6 +24,8 @@ namespace PirateBomb
         public string lastJoinCode = "";
         public string lastIp = "127.0.0.1";
         public int map;
+        /// <summary>Online service of the menu: -1 automatic (Steam if running), 0 Steam, 1 Unity Relay.</summary>
+        public int onlineService = -1;
     }
 
     public struct XpResult

@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace PirateBomb
 {
-    /// <summary>Menu principal : profil (pseudo, personnage, couleur, niveau) et connexion (Relay, LAN, Steam).</summary>
+    /// <summary>Menu principal : profil (pseudo, personnage, couleur, niveau) et connexion (Steam avec code de salon, Relay si Steam n'est pas lancé, LAN).</summary>
     public class MenuUI : MonoBehaviour
     {
         RectTransform _root;
@@ -13,8 +13,12 @@ namespace PirateBomb
         Image _preview, _lock, _xpFill, _titleBomb;
         SpriteAnimator _previewAnim;
         TextField _name, _code, _ip;
+        Text _onlineLabel, _steamHint;
+        Button _steamTab, _relayTab, _onlineHost, _onlineJoin;
         RectTransform _title;
         readonly List<Button> _buttons = new List<Button>();
+        // Buttons of a connection that is not available here (Steam not running...): never re-enabled.
+        readonly HashSet<Button> _unavailable = new HashSet<Button>();
         int _skin, _variant;
         bool _busy;
 
@@ -85,8 +89,8 @@ namespace PirateBomb
             _buttons.Add(UI.Button(card, "<", () => ChangeVariant(-1), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(-170, -397), new Vector2(50, 44), UI.Muted));
             _buttons.Add(UI.Button(card, ">", () => ChangeVariant(1), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(170, -397), new Vector2(50, 44), UI.Muted));
 
-            UI.Text(card, "Pseudo", 22, UI.Muted, TextAnchor.MiddleLeft, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(-170, -488), new Vector2(200, 28), false);
-            _name = UI.Input(card, "Ton pseudo", p.playerName, 20, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -520), new Vector2(520, 54));
+            UI.Text(card, "Pseudo", 22, UI.Muted, TextAnchor.MiddleLeft, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(-170, -462), new Vector2(200, 28), false);
+            _name = UI.Input(card, "Ton pseudo", p.playerName, 20, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -492), new Vector2(520, 54));
             _name.EndEdit += v =>
             {
                 Profile.Data.playerName = string.IsNullOrWhiteSpace(v) ? Profile.RandomName() : v.Trim();
@@ -94,24 +98,39 @@ namespace PirateBomb
                 Profile.Save();
             };
 
-            _levelText = UI.Text(card, "", 26, UI.Paper, TextAnchor.MiddleLeft, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(-50, -585), new Vector2(520, 36), true);
-            UI.Panel(card, "xp-bg", new Color(0.25f, 0.22f, 0.3f), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -615), new Vector2(520, 16));
-            _xpFill = UI.Panel(card, "xp", new Color(0.6f, 1f, 0.5f), new Vector2(0.5f, 1), new Vector2(0, 1), new Vector2(-260, -615), new Vector2(520 * Profile.LevelProgress(p.xp), 16));
+            _levelText = UI.Text(card, "", 26, UI.Paper, TextAnchor.MiddleLeft, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -560), new Vector2(520, 36), true);
+            UI.Panel(card, "xp-bg", new Color(0.25f, 0.22f, 0.3f), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -606), new Vector2(520, 16));
+            _xpFill = UI.Panel(card, "xp", new Color(0.6f, 1f, 0.5f), new Vector2(0.5f, 1), new Vector2(0, 1), new Vector2(-260, -606), new Vector2(520 * Profile.LevelProgress(p.xp), 16));
             RefreshProfile(false);
         }
 
         void BuildPlayCard()
         {
             var b = NetBootstrap.I;
+            var top = new Vector2(0.5f, 1);
             var card = UI.Panel(_root, "play", UI.Ink, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(380, -110), new Vector2(760, 640)).transform;
-            UI.Text(card, "JOUER", 40, UI.Accent, TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -24), new Vector2(700, 50), true);
+            UI.Text(card, "JOUER", 40, UI.Accent, TextAnchor.MiddleCenter, top, top, new Vector2(0, -24), new Vector2(700, 50), true);
 
-            // En ligne (Unity Relay)
-            bool relay = b != null && b.Relay.IsAvailable;
-            UI.Text(card, relay ? "EN LIGNE  ·  code de salon" : "EN LIGNE  ·  " + (b != null ? b.Relay.UnavailableReason : ""), 24, UI.Muted, TextAnchor.MiddleLeft, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(-40, -90), new Vector2(640, 30), false);
+            // En ligne, par code de salon : Steam ou Unity Relay. Le choix sert aux tests : un testeur sans Steam
+            // passe par Relay, l'hôte aussi. TODO(release) : Relay réservé à l'éditeur, le choix disparaît.
+            _onlineLabel = UI.Text(card, "", 24, UI.Muted, TextAnchor.MiddleLeft, top, top, new Vector2(-130, -90), new Vector2(460, 30), false);
+            _steamTab = UI.Button(card, "Steam", () => ChooseOnline(b.Steam), top, top, new Vector2(200, -90), new Vector2(110, 40), null, 22);
+            _relayTab = UI.Button(card, "Relay", () => ChooseOnline(b.Relay), top, top, new Vector2(315, -90), new Vector2(110, 40), null, 22);
+            _onlineHost = UI.Button(card, "Créer un salon", () => Run(() => b.Host(b.Online), "Création du salon..."), top, top, new Vector2(-180, -150), new Vector2(320, 64));
+            _code = UI.Input(card, "CODE", Profile.Data.lastJoinCode, 12, top, top, new Vector2(90, -150), new Vector2(190, 64), true);
+            _onlineJoin = UI.Button(card, "Rejoindre", () => { Profile.Data.lastJoinCode = _code.text.Trim(); Profile.Save(); Run(() => b.Join(b.Online, _code.text), "Connexion au salon..."); }, top, top, new Vector2(275, -150), new Vector2(160, 64));
+            _steamHint = UI.Text(card, "Tes amis Steam peuvent aussi te rejoindre par invitation (Maj+Tab).", 20, UI.Muted, TextAnchor.MiddleLeft, top, top, new Vector2(-10, -222), new Vector2(700, 28), false);
+            _buttons.Add(_steamTab); _buttons.Add(_relayTab); _buttons.Add(_onlineHost); _buttons.Add(_onlineJoin);
+
+            // LAN / IP directe
+            UI.Text(card, "RÉSEAU LOCAL / IP  ·  port 7777", 24, UI.Muted, TextAnchor.MiddleLeft, top, top, new Vector2(-40, -258), new Vector2(640, 30), false);
+            _buttons.Add(UI.Button(card, "Héberger", () => Run(() => b.Host(b.Direct), "Démarrage de l'hôte..."), top, top, new Vector2(-180, -300), new Vector2(320, 64)));
+            _ip = UI.Input(card, "127.0.0.1", Profile.Data.lastIp, 40, top, top, new Vector2(90, -300), new Vector2(190, 64));
+            _buttons.Add(UI.Button(card, "Rejoindre", () => { Profile.Data.lastIp = _ip.text.Trim(); Profile.Save(); Run(() => b.Join(b.Direct, _ip.text), "Connexion..."); }, top, top, new Vector2(275, -300), new Vector2(160, 64)));
+
             // carte (choisie par celui qui héberge)
-            var mapName = UI.Text(card, "", 26, UI.Paper, TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -500), new Vector2(520, 40), false);
-            var mapDesc = UI.Text(card, "", 20, UI.Muted, TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -534), new Vector2(700, 30), false);
+            var mapName = UI.Text(card, "", 26, UI.Paper, TextAnchor.MiddleCenter, top, top, new Vector2(0, -408), new Vector2(520, 40), false);
+            var mapDesc = UI.Text(card, "", 20, UI.Muted, TextAnchor.UpperCenter, top, top, new Vector2(0, -448), new Vector2(660, 56), false);
             void ShowMap()
             {
                 var m = NetBootstrap.Maps[NetBootstrap.SelectedMap];
@@ -119,29 +138,47 @@ namespace PirateBomb
                 mapDesc.text = m.desc;
             }
             ShowMap();
-            _buttons.Add(UI.Button(card, "<", () => { NetBootstrap.SelectedMap--; ShowMap(); AudioFx.Play(Db.sfx.uiClick, 0.7f); }, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(-300, -497), new Vector2(50, 44), UI.Muted));
-            _buttons.Add(UI.Button(card, ">", () => { NetBootstrap.SelectedMap++; ShowMap(); AudioFx.Play(Db.sfx.uiClick, 0.7f); }, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(300, -497), new Vector2(50, 44), UI.Muted));
-
-            var host = UI.Button(card, "Créer un salon", () => Run(() => b.Host(b.Relay), "Création du salon..."), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(-180, -150), new Vector2(320, 64));
-            _code = UI.Input(card, "CODE", Profile.Data.lastJoinCode, 12, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(90, -150), new Vector2(190, 64), true);
-            var join = UI.Button(card, "Rejoindre", () => { Profile.Data.lastJoinCode = _code.text.Trim(); Profile.Save(); Run(() => b.Join(b.Relay, _code.text), "Connexion au salon..."); }, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(275, -150), new Vector2(160, 64));
-            host.interactable = join.interactable = relay;
-            _buttons.Add(host); _buttons.Add(join);
-
-            // LAN / IP directe
-            UI.Text(card, "RÉSEAU LOCAL / IP  ·  port 7777", 24, UI.Muted, TextAnchor.MiddleLeft, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(-40, -230), new Vector2(640, 30), false);
-            _buttons.Add(UI.Button(card, "Héberger", () => Run(() => b.Host(b.Direct), "Démarrage de l'hôte..."), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(-180, -290), new Vector2(320, 64)));
-            _ip = UI.Input(card, "127.0.0.1", Profile.Data.lastIp, 40, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(90, -290), new Vector2(190, 64));
-            _buttons.Add(UI.Button(card, "Rejoindre", () => { Profile.Data.lastIp = _ip.text.Trim(); Profile.Save(); Run(() => b.Join(b.Direct, _ip.text), "Connexion..."); }, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(275, -290), new Vector2(160, 64)));
-
-            // Steam
-            bool steam = b != null && b.Steam.IsAvailable;
-            UI.Text(card, steam ? "STEAM  ·  invite tes amis" : "STEAM  ·  " + (b != null ? b.Steam.UnavailableReason : ""), 24, UI.Muted, TextAnchor.MiddleLeft, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(-40, -370), new Vector2(640, 30), false);
-            var steamBtn = UI.Button(card, "Créer un salon Steam", () => Run(() => b.Host(b.Steam), "Création du lobby Steam..."), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -430), new Vector2(680, 64), new Color(0.55f, 0.75f, 1f));
-            steamBtn.interactable = steam;
-            _buttons.Add(steamBtn);
+            _buttons.Add(UI.Button(card, "<", () => { NetBootstrap.SelectedMap--; ShowMap(); AudioFx.Play(Db.sfx.uiClick, 0.7f); }, top, top, new Vector2(-300, -405), new Vector2(50, 44), UI.Muted));
+            _buttons.Add(UI.Button(card, ">", () => { NetBootstrap.SelectedMap++; ShowMap(); AudioFx.Play(Db.sfx.uiClick, 0.7f); }, top, top, new Vector2(300, -405), new Vector2(50, 44), UI.Muted));
 
             _buttons.Add(UI.Button(card, "Quitter", Quit, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 30), new Vector2(300, 60), new Color(1f, 0.45f, 0.4f)));
+
+            RefreshOnline();
+        }
+
+        void ChooseOnline(IOnlineService service)
+        {
+            if (_busy || NetBootstrap.I == null) return;
+            NetBootstrap.I.ChooseOnline(service);
+            RefreshOnline();
+        }
+
+        // The online section follows the chosen service: highlighted tab, label, buttons, Steam hint.
+        void RefreshOnline()
+        {
+            var b = NetBootstrap.I;
+            if (b == null) return;
+            var online = b.Online;
+            bool ready = online.IsAvailable;
+            _onlineLabel.text = ready ? "EN LIGNE  ·  code de salon" : "EN LIGNE  ·  " + online.UnavailableReason;
+            SetTab(_steamTab, online == b.Steam, b.Steam.IsAvailable);
+            SetTab(_relayTab, online == b.Relay, b.Relay.IsAvailable);
+            SetAvailable(_onlineHost, ready);
+            SetAvailable(_onlineJoin, ready);
+            _steamHint.gameObject.SetActive(ready && online == b.Steam);
+        }
+
+        void SetTab(Button tab, bool selected, bool available)
+        {
+            tab.image.color = selected ? UI.Accent : UI.Muted;
+            SetAvailable(tab, available);
+        }
+
+        void SetAvailable(Button button, bool available)
+        {
+            if (available) _unavailable.Remove(button);
+            else _unavailable.Add(button);
+            button.interactable = available && !_busy;
         }
 
         async void Run(System.Func<Task<string>> action, string pending)
@@ -156,7 +193,7 @@ namespace PirateBomb
             catch (System.Exception e) { error = e.Message; }
             if (this == null) return; // scène changée
             _busy = false;
-            foreach (var btn in _buttons) btn.interactable = true;
+            foreach (var btn in _buttons) btn.interactable = !_unavailable.Contains(btn);
             if (error != null) SetStatus(error, new Color(1f, 0.55f, 0.45f));
             else SetStatus("Connecté ! Chargement de l'arène...", new Color(0.6f, 1f, 0.5f));
         }

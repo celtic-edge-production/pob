@@ -12,10 +12,13 @@ namespace PirateBomb
     /// <summary>
     /// Salon en ligne via Unity Multiplayer Services (Relay + code de session).
     /// Nécessite de lier le projet à un projet Unity Cloud (Edit > Project Settings > Services).
+    /// Fallback when Steam is not running, in the editor and in builds for now.
+    /// TODO(release): editor only (#if PB_UGS && UNITY_EDITOR, and a "réservé à l'éditeur" reason in
+    /// builds): the released game goes online through Steam, and Relay costs beyond its free tier.
     /// </summary>
     public class RelayService : IOnlineService
     {
-        public string DisplayName => "En ligne (code)";
+        public string DisplayName => "Unity Relay";
         public string JoinInfo { get; private set; }
 
 #if PB_UGS

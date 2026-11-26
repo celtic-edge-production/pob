@@ -1,8 +1,15 @@
+using Unity.Netcode;
 using UnityEngine;
 
 namespace PirateBomb
 {
-    /// <summary>Hitstop et ralenti, purement locaux (le temps réseau n'est pas affecté).</summary>
+    /// <summary>
+    /// Hitstop et ralenti, purement locaux (le temps réseau n'est pas affecté).
+    /// Time.timeScale slows the whole machine: on a host, that is the simulation everyone plays on
+    /// (bomb physics, bots, server checks). So a host with remote players never freezes time for a
+    /// hitstop, which happens mid-round; the camera shake and punch called alongside still play.
+    /// The slow motion is kept: it only follows an explosion, when the round is already over.
+    /// </summary>
     public class TimeFx : MonoBehaviour
     {
         static TimeFx _instance;
@@ -27,6 +34,7 @@ namespace PirateBomb
 
         public static void Hitstop(float duration)
         {
+            if (SimulatesForOthers) return;
             var i = Instance;
             i._stopUntil = Mathf.Max(i._stopUntil, Time.unscaledTime + duration);
         }
@@ -36,6 +44,16 @@ namespace PirateBomb
             var i = Instance;
             i._slowScale = scale;
             i._slowUntil = Time.unscaledTime + duration;
+        }
+
+        /// <summary>This machine is the host and other players' game runs on it.</summary>
+        static bool SimulatesForOthers
+        {
+            get
+            {
+                var nm = NetworkManager.Singleton;
+                return nm != null && nm.IsListening && nm.IsServer && nm.ConnectedClientsIds.Count > 1;
+            }
         }
 
         public static void ResetTime()

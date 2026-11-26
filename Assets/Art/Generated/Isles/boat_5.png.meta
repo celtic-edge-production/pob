@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      boat_5_0: 4902080773221975656
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

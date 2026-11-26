@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      isle_sasa_0: -364595208619812998
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

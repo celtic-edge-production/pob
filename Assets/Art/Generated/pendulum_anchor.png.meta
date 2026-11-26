@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      pendulum_anchor_0: -9146299428502827468
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

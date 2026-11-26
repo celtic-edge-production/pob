@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      sail_0_0: 6029311840490247853
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

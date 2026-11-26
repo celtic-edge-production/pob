@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      item_whale_0: 3202773937948731992
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

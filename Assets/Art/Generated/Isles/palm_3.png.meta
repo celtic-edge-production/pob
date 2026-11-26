@@ -134,7 +134,8 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      palm_3_0: -5950706389729305002
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

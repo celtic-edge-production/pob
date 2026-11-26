@@ -189,8 +189,12 @@ namespace PirateBomb
             Profile.Save();
         }
 
-        /// <summary>Le joueur local touche un danger : recul immédiat (prédiction), dégâts confirmés par le serveur.</summary>
-        public void LocalHit(Vector2 from, ulong attacker, float knockback = -1f)
+        /// <summary>
+        /// Le joueur local touche un danger : recul immédiat (prédiction), dégâts confirmés par le serveur.
+        /// <paramref name="source"/> is the trap that hit (for a cannonball, its cannon): the server reads
+        /// the trap's owner itself, a client can no longer credit whoever it wants.
+        /// </summary>
+        public void LocalHit(Vector2 from, Placeable source, float knockback = -1f)
         {
             if (!IsOwner || Dead.Value || IsInvulnerable || Time.time < _localHitGuard) return;
             var gm = GameManager.Instance;
@@ -200,13 +204,17 @@ namespace PirateBomb
             if (dir.sqrMagnitude < 0.01f) dir = Vector2.up;
             dir = (dir.normalized + Vector2.up * 0.6f).normalized;
             Controller.ApplyKnockback(dir * (knockback > 0 ? knockback : C.hazardKnockback), C.stunDuration);
-            ReportHitRpc(attacker, from);
+            if (source != null) ReportHitRpc(source, from);
         }
 
-        [Rpc(SendTo.Server)]
-        void ReportHitRpc(ulong attacker, Vector2 from)
+        // Only this player's owner reports its hits (the host for a bot). The trap must still exist and be
+        // within reach of the player as the server sees him.
+        [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
+        void ReportHitRpc(NetworkBehaviourReference sourceRef, Vector2 from)
         {
-            ServerDamage(attacker, from);
+            if (!sourceRef.TryGet(out Placeable source) || !source.IsSpawned) return;
+            if (!source.CanHitAt(BodyCenter)) return;
+            ServerDamage(source.Owner.Value, from);
         }
 
         // ================================================================ Serveur

@@ -46,6 +46,22 @@ namespace PirateBomb
         /// <summary>+1 : orienté vers la droite, -1 : vers la gauche (mode Flip).</summary>
         public int FlipSign => Rot.Value == 2 ? -1 : 1;
 
+        /// <summary>
+        /// Distance from the trap within which it can hurt a player, checked by the server on a reported hit;
+        /// 0 = anywhere (a cannon's balls fly across the map). Generous: covers the pendulum, the keg's blast,
+        /// the saw's travel and multi-cell items.
+        /// </summary>
+        protected virtual float HitReach => 5f;
+
+        /// <summary>Server: can this trap have hit a player at <paramref name="playerPos"/>? Allows for the
+        /// delay with which the server sees a client's position.</summary>
+        public bool CanHitAt(Vector2 playerPos)
+        {
+            if (HitReach <= 0f) return true;
+            float lagAllowance = GameDatabase.Config.moveSpeed * 0.3f;
+            return Vector2.Distance(transform.position, playerPos) <= HitReach + lagAllowance;
+        }
+
         public Color OwnerColor => PlayerState.ById.TryGetValue(Owner.Value, out var p) && p != null ? p.Color : Color.white;
 
         public override void OnNetworkSpawn()

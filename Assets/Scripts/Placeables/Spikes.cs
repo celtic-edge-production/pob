@@ -10,7 +10,7 @@ namespace PirateBomb
             if (!Playing) return;
             // recul dans la direction des pointes
             Vector2 from = (Vector2)transform.position - (Vector2)(transform.up * 0.6f * Scale);
-            player.LocalHit(from, Owner.Value);
+            player.LocalHit(from, this);
         }
     }
 }

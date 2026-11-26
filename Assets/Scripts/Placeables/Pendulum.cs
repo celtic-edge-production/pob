@@ -94,7 +94,7 @@ namespace PirateBomb
             if (!Playing) return;
             foreach (var local in PlayerState.Simulated)
                 if (local != null && !local.Dead.Value && Vector2.Distance(local.BodyCenter, ballPos) < Radius + 0.2f)
-                    local.LocalHit(ballPos, Owner.Value, 14f);
+                    local.LocalHit(ballPos, this, 14f);
         }
     }
 }

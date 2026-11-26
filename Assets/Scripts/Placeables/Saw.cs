@@ -35,7 +35,7 @@ namespace PirateBomb
             foreach (var local in PlayerState.Simulated)
                 if (local != null && !local.Dead.Value && Vector2.Distance(local.BodyCenter, bp) < BladeRadius * Scale + 0.2f)
                 {
-                    local.LocalHit(bp, Owner.Value, 12f);
+                    local.LocalHit(bp, this, 12f);
                     Fx.Burst(bp, new Color(1f, 0.9f, 0.5f), 10, 6f, 0.05f, 0.3f);
                 }
             if ((_sparks -= Time.deltaTime) <= 0f)

@@ -76,7 +76,7 @@ namespace PirateBomb
             Prop.Blast(pos, C.kegRadius * 2f, 14f);
             foreach (var local in PlayerState.Simulated)
                 if (local != null && Vector2.Distance(local.BodyCenter, pos) < C.kegRadius)
-                    local.LocalHit(pos, Owner.Value, 14f);
+                    local.LocalHit(pos, this, 14f);
         }
     }
 }

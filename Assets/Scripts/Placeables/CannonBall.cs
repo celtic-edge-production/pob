@@ -18,7 +18,7 @@ namespace PirateBomb
         static GameConfig C => GameDatabase.Config;
 
         Vector2 _vel;
-        ulong _owner;
+        Placeable _cannon;
         float _life = 8f;
         Whale _inside, _spitter;
         int _swallows;
@@ -26,10 +26,10 @@ namespace PirateBomb
         float _holdTimer, _spitterTimer;
         SpriteRenderer _sr;
 
-        public void Init(Vector2 velocity, ulong owner)
+        public void Init(Vector2 velocity, Placeable cannon)
         {
             _vel = velocity;
-            _owner = owner;
+            _cannon = cannon;
             _sr = GetComponent<SpriteRenderer>();
         }
 
@@ -128,7 +128,7 @@ namespace PirateBomb
             foreach (var local in PlayerState.Simulated)
                 if (local != null && !local.Dead.Value && Vector2.Distance(local.BodyCenter, next) < 0.55f)
                 {
-                    local.LocalHit(next - _vel.normalized * 0.5f, _owner);
+                    local.LocalHit(next - _vel.normalized * 0.5f, _cannon);
                     Fx.Burst(next, new Color(0.35f, 0.33f, 0.4f), 10, 5f);
                     Destroy(gameObject);
                     return;

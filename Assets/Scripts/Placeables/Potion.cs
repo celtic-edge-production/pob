@@ -25,7 +25,7 @@ namespace PirateBomb
         {
             if (!Playing || !Available.Value || _requested) return;
             _requested = true;
-            if (kind == PotionKind.Poison) player.LocalHit((Vector2)transform.position + Vector2.down, Owner.Value, 7f);
+            if (kind == PotionKind.Poison) player.LocalHit((Vector2)transform.position + Vector2.down, this, 7f);
             ConsumeRpc(player.PlayerId);
         }
 

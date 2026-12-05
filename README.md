@@ -1,12 +1,12 @@
 # Pirate Bomb Party
 
-Party game 2D en réseau (2 à 8 joueurs), Unity 6000.2.15f1, Netcode for GameObjects 2.13.
+Party game 2D en réseau (2 à 8 joueurs), 6000.3.9f1, Netcode for GameObjects 2.13.
 Patate chaude explosive + phase de construction façon Ultimate Chicken Horse.
 
 ## Installation
 
 1. Cloner le dépôt, puis l'ajouter dans Unity Hub (**Add > Add project from disk**).
-2. Ouvrir avec **Unity 6000.2.15f1** : les packages s'installent depuis `Packages/manifest.json`
+2. Ouvrir avec **6000.3.9f1** : les packages s'installent depuis `Packages/manifest.json`
    (Netcode for GameObjects, Multiplayer Services, Multiplayer Play Mode, Input System).
    S'il en manque un : menu **Pirate Bomb > Installer les packages requis**.
 3. Si Unity demande d'activer le nouveau Input System → **Yes** (redémarrage).

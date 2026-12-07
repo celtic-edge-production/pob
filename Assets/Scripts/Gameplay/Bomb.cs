@@ -56,7 +56,7 @@ namespace PirateBomb
         public double ServerThrownAge => Now - _thrownAt;
         public bool IsHeldBy(ulong id) => State.Value == BombState.Held && Holder.Value == id;
         public double Remaining => Armed.Value ? Math.Max(0, ExplodeAt.Value - Now) : double.PositiveInfinity;
-        public bool InOvertime => Armed.Value && (OvertimeNext.Value >= 0f || Remaining <= C.finalPhaseThreshold);
+        public bool InOvertime => FuseRules.InOvertime(Armed.Value, OvertimeNext.Value, Remaining, C.finalPhaseThreshold);
         public Vector2 VisualPosition => visualRoot.position;
 
         void Awake() => NetTuning.Apply(GetComponent<Unity.Netcode.Components.NetworkTransform>());
@@ -305,9 +305,8 @@ namespace PirateBomb
                 if (p == null || p.Dead.Value) continue;
                 // bombe au sol : le premier qui marche dessus la ramasse (sauf s'il vient de la passer : immunité).
                 // Si personne ne la ramasse, c'est le dernier porteur qui explose.
-                bool allowed = Practice.Value || p.PlayerId == LastHolder.Value || !p.IsImmune;
-                if (p.PlayerId == _thrower && Now - _thrownAt < C.throwerCatchDelay) allowed = false;
-                if (!allowed) continue;
+                bool throwerTooSoon = p.PlayerId == _thrower && Now - _thrownAt < C.throwerCatchDelay;
+                if (!ContactRules.CanPickUp(Practice.Value, p.PlayerId == LastHolder.Value, p.IsImmune, throwerTooSoon)) continue;
                 ServerTransfer(p, false, false);
                 return;
             }
@@ -345,12 +344,12 @@ namespace PirateBomb
         /// <summary>Règle de surtemps. Retourne la nouvelle durée de mèche, ou -1 si non appliquée.</summary>
         float ApplyOvertime()
         {
-            double rem = ExplodeAt.Value - Now;
-            if (OvertimeNext.Value < 0f && rem > C.finalPhaseThreshold) return -1f;
-            float next = OvertimeNext.Value < 0f ? C.finalPhaseThreshold : OvertimeNext.Value;
-            ExplodeAt.Value = Now + Mathf.Max(next, C.finalPhaseMinDelay);
-            OvertimeNext.Value = Mathf.Max(0f, next - C.finalPhaseStep);
-            return next;
+            var overtime = FuseRules.ApplyOnPass(ExplodeAt.Value - Now, OvertimeNext.Value,
+                C.finalPhaseThreshold, C.finalPhaseStep, C.finalPhaseMinDelay);
+            if (!overtime.Applied) return -1f;
+            ExplodeAt.Value = Now + overtime.Fuse;
+            OvertimeNext.Value = overtime.NextOvertime;
+            return overtime.Announced;
         }
 
         void ServerExplode()
@@ -591,7 +590,7 @@ namespace PirateBomb
             Vector2 passer = from.BodyCenter;
             float seen = Vector2.Distance(passer, to.BodyCenterSeenBy(senderClientId));
             float now = Vector2.Distance(passer, to.BodyCenter);
-            bool counts = seen <= C.tagServerRange && now <= C.tagServerRange + C.tagFleeMargin;
+            bool counts = ContactRules.PassCounts(seen, now, C.tagServerRange, C.tagFleeMargin);
             if (NetTuning.LogContacts)
                 Debug.Log($"[PirateBomb] Contact {from.Name} -> {to.Name}: {(counts ? "accepted" : "refused")} (seen {seen:0.00}, now {now:0.00}, range {C.tagServerRange:0.00} + {C.tagFleeMargin:0.00})");
             return counts;
@@ -605,7 +604,7 @@ namespace PirateBomb
         {
             const float BodyRadius = 0.5f;
             float own = Vector2.Distance(body.position, target.BodyCenterOnOwnScreen());
-            bool counts = own <= C.throwHitRadius + BodyRadius + C.tagFleeMargin;
+            bool counts = ContactRules.ThrowHitCounts(own, C.throwHitRadius, BodyRadius, C.tagFleeMargin);
             if (!counts && NetTuning.LogContacts)
                 Debug.Log($"[PirateBomb] Throw missed {target.Name} on his screen ({own:0.00})");
             return counts;

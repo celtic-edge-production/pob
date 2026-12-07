@@ -83,27 +83,10 @@ namespace PirateBomb
         static readonly string[] Nouns = { "Mèche", "Poudre", "Boulet", "Tonneau", "Perroquet", "Sabre", "Rhum", "Ancre" };
         public static string RandomName() => Adjectives[UnityEngine.Random.Range(0, Adjectives.Length)] + " " + Nouns[UnityEngine.Random.Range(0, Nouns.Length)];
 
-        // Courbe : niveau n -> n+1 coûte 120 + 60 * (n - 1) XP
-        public static int XpForLevel(int level)
-        {
-            int total = 0;
-            for (int l = 1; l < level; l++) total += 120 + 60 * (l - 1);
-            return total;
-        }
-
-        public static int LevelForXp(int xp)
-        {
-            int l = 1;
-            while (xp >= XpForLevel(l + 1) && l < 99) l++;
-            return l;
-        }
-
-        public static float LevelProgress(int xp)
-        {
-            int l = LevelForXp(xp);
-            int a = XpForLevel(l), b = XpForLevel(l + 1);
-            return Mathf.Clamp01((xp - a) / (float)Mathf.Max(1, b - a));
-        }
+        // The level curve lives in ProgressionRules (tested in EditMode).
+        public static int XpForLevel(int level) => ProgressionRules.XpForLevel(level);
+        public static int LevelForXp(int xp) => ProgressionRules.LevelForXp(xp);
+        public static float LevelProgress(int xp) => ProgressionRules.LevelProgress(xp);
 
         public static bool IsSkinUnlocked(int skin) => GameDatabase.Config.unlockAllCosmetics || GameDatabase.I.Skin(skin).unlockLevel <= Data.level;
         public static bool IsVariantUnlocked(int v) => GameDatabase.Config.unlockAllCosmetics || GameDatabase.I.Variant(v).unlockLevel <= Data.level;

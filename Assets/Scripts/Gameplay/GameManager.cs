@@ -265,9 +265,8 @@ namespace PirateBomb
             _build.ServerResetRoundState();
 
             // tirage du porteur : aléatoire, en évitant la dernière victime si possible
-            var pool = players.Where(p => !(C.excludeLastVictim && p.PlayerId == _lastVictim)).ToList();
-            if (pool.Count == 0) pool = players;
-            var holder = pool[UnityEngine.Random.Range(0, pool.Count)];
+            var pool = ContactRules.HolderCandidates(players.Select(p => p.PlayerId).ToList(), _lastVictim, C.excludeLastVictim);
+            var holder = PlayerState.ById[pool[UnityEngine.Random.Range(0, pool.Count)]];
             if (IsInfection)
             {
                 Bomb.Instance.ServerHide();
@@ -349,7 +348,7 @@ namespace PirateBomb
                 case GamePhase.Explosion:
                     if (timeUp)
                     {
-                        bool over = _gameOverPending || Players.Any(p => p.Score.Value <= 0);
+                        bool over = _gameOverPending || ScoreRules.IsGameOver(Players.Select(p => p.Score.Value));
                         if (over) ServerEndGame();
                         else
                         {
@@ -554,10 +553,10 @@ namespace PirateBomb
         {
             var ps = Players.OrderByDescending(p => p.Score.Value).ToList();
             var entries = new ResultEntry[ps.Count];
-            int rank = 0, lastScore = int.MinValue;
+            var ranks = ScoreRules.CompetitionRanks(ps.Select(p => p.Score.Value).ToList());
             for (int i = 0; i < ps.Count; i++)
             {
-                if (ps[i].Score.Value != lastScore) { rank = i + 1; lastScore = ps[i].Score.Value; }
+                int rank = ranks[i];
                 var s = ps[i].Stats;
                 entries[i] = new ResultEntry
                 {
@@ -582,14 +581,12 @@ namespace PirateBomb
             return entries;
         }
 
+        // entries and ps are in the same order (BuildResults).
         static void GiveAward(ResultEntry[] entries, List<PlayerState> ps, Award award, Func<PlayerState, int> metric, bool allowZero = false)
         {
-            int best = ps.Max(metric);
-            if (!allowZero && best <= 0) return;
-            var winners = ps.Where(p => metric(p) == best).ToList();
-            if (winners.Count == ps.Count) return; // tout le monde à égalité : pas de titre
+            var winners = ScoreRules.TitleWinners(ps.Select(metric).ToList(), allowZero);
             for (int i = 0; i < entries.Length; i++)
-                if (winners.Any(w => w.PlayerId == entries[i].clientId)) entries[i].awards |= 1 << (int)award;
+                if (winners[i]) entries[i].awards |= 1 << (int)award;
         }
 
         public static string AwardName(Award a)

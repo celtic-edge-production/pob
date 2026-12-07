@@ -2,6 +2,7 @@
     "name": "PirateBomb.Runtime",
     "rootNamespace": "PirateBomb",
     "references": [
+        "PirateBomb.Rules",
         "Unity.Netcode.Runtime",
         "Unity.Netcode.Components",
         "Unity.Networking.Transport",

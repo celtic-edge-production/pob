@@ -612,9 +612,9 @@ namespace PirateBomb
             var mine = results.FirstOrDefault(r => local != null && r.clientId == local.PlayerId);
             if (local != null && results.Any(r => r.clientId == local.PlayerId))
             {
-                int awardsCount = 0;
-                for (int a = 0; a < 6; a++) if ((mine.awards & (1 << a)) != 0) awardsCount++;
-                int xp = C.xpParticipation + (mine.rank == 1 ? C.xpWin : 0) + mine.passes * C.xpPerPass + mine.trapKills * C.xpPerTrapKill + awardsCount * C.xpPerAward;
+                var rewards = new ScoreRules.XpRewards(C.xpParticipation, C.xpWin, C.xpPerPass, C.xpPerTrapKill, C.xpPerAward);
+                int awardsCount = ScoreRules.TitleCount(mine.awards);
+                int xp = ScoreRules.XpForGame(mine.rank, mine.passes, mine.trapKills, awardsCount, rewards);
                 float before = Profile.LevelProgress(Profile.Data.xp);
                 var d = Profile.Data;
                 d.gamesPlayed++;

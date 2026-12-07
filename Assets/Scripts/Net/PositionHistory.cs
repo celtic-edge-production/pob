@@ -56,6 +56,20 @@ namespace PirateBomb
             return _positions[newer]; // older than the whole history: the oldest record
         }
 
+        /// <summary>Closest distance between <paramref name="point"/> and the records since <paramref name="since"/>
+        /// (infinity if there is none).</summary>
+        public float MinDistance(Vector2 point, double since)
+        {
+            float best = float.PositiveInfinity;
+            for (int n = 0; n < _count; n++)
+            {
+                int i = (_head - n + _positions.Length) % _positions.Length;
+                if (_times[i] < since) break;
+                best = Mathf.Min(best, Vector2.Distance(point, _positions[i]));
+            }
+            return best;
+        }
+
         /// <summary>Average velocity over the last <paramref name="window"/> seconds (zero if unknown).</summary>
         public Vector2 Velocity(double now, float window)
         {

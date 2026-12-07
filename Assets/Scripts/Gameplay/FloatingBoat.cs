@@ -43,20 +43,4 @@ namespace PirateBomb
 
         void FixedUpdate() => _body.MovePosition(Target());
     }
-
-    /// <summary>Eau du premier plan : suit le niveau de l'eau de l'arène (marée de l'Archipel).</summary>
-    public class WaterRig : MonoBehaviour
-    {
-        [Tooltip("Décalage entre la surface logique et le haut du sprite des vagues (u).")]
-        public float surfaceOffset = 0.2f;
-
-        void LateUpdate()
-        {
-            var arena = ArenaMap.Instance;
-            if (arena == null || !arena.HasWater) return;
-            var p = transform.position;
-            p.y = arena.WaterSurface + surfaceOffset;
-            transform.position = p;
-        }
-    }
 }

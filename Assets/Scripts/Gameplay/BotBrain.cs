@@ -928,11 +928,11 @@ namespace PirateBomb
                 {
                     Vector2 pos = arena.CellCenter(cell);
                     int size = Mathf.Max(1, item.size.x);
-                    int destroyed = BuildManager.DemolitionCells(pos, size).Count;
-                    var area = BuildManager.DemolitionArea(pos, size);
+                    int destroyed = PlacementRules.DemolitionCells(pos, size).Count;
+                    var area = PlacementRules.DemolitionArea(pos, size);
                     int traps = 0;
                     foreach (var pl in Placeable.All)
-                        if (pl != null && pl.Item != null && pl.Item.category != ItemCategory.Bonus && BuildManager.InDemolition(pl, area)) traps++;
+                        if (pl != null && pl.Item != null && pl.Item.category != ItemCategory.Bonus && PlacementRules.InDemolition(pl, area)) traps++;
                     if (destroyed + traps == 0) continue;
                     if (size >= 5 && destroyed + traps < 4) continue; // la grosse charge, pas pour une seule caisse
                     float s = destroyed * 0.6f + traps * 2.5f - Vector2.Distance(pos, arena.Center) * 0.08f + Random.value * 2f;
@@ -941,7 +941,7 @@ namespace PirateBomb
                 }
                 foreach (int rot in rots)
                 {
-                    if (!BuildManager.CanPlace(item, cell, rot)) continue;
+                    if (!PlacementRules.CanPlace(item, cell, rot)) continue;
                     var fp = item.Footprint(rot);
                     Vector2 center = BuildGrid.FootprintCenter(cell, fp);
                     float s = ScorePlacement(item, arena, cell, rot, center) + Random.value * 2.5f;

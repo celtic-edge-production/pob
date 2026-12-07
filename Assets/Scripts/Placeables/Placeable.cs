@@ -64,8 +64,33 @@ namespace PirateBomb
 
         public Color OwnerColor => PlayerState.ById.TryGetValue(Owner.Value, out var p) && p != null ? p.Color : Color.white;
 
+        /// <summary>Network state given before Spawn, written in OnNetworkSpawn (writing a NetworkVariable before
+        /// the object is spawned warns in Netcode). Still part of what clients receive with the spawn.</summary>
+        struct SpawnState
+        {
+            public int itemIndex, cellX, cellY;
+            public ulong owner;
+            public byte rot;
+        }
+        SpawnState? _spawnState;
+
+        /// <summary>Server, before Spawn: what this item is, who placed it and where.</summary>
+        public void ServerSetSpawnState(int itemIndex, ulong owner, Vector2Int cell, byte rot)
+        {
+            _spawnState = new SpawnState { itemIndex = itemIndex, owner = owner, cellX = cell.x, cellY = cell.y, rot = rot };
+        }
+
         public override void OnNetworkSpawn()
         {
+            if (IsServer && _spawnState is SpawnState s)
+            {
+                ItemIndex.Value = s.itemIndex;
+                Owner.Value = s.owner;
+                CellX.Value = s.cellX;
+                CellY.Value = s.cellY;
+                Rot.Value = s.rot;
+                _spawnState = null;
+            }
             All.Add(this);
             ApplyRotation();
             _placedPos = transform.position;
@@ -97,7 +122,7 @@ namespace PirateBomb
         }
         float FlipY => UpsideDownFix(Item, Rot.Value) ? -1f : 1f;
 
-        /// <summary>Applique la rotation (serveur avant Spawn, puis chaque pair au spawn).</summary>
+        /// <summary>Applique la rotation (chaque pair au spawn).</summary>
         public void ApplyRotation()
         {
             var item = Item;

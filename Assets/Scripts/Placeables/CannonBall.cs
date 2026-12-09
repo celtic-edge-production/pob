@@ -106,7 +106,7 @@ namespace PirateBomb
                 AudioFx.Play(GameDatabase.I.sfx.bounce, 0.5f, 0.15f);
             }
 
-            // gloup
+            // gulp
             var whale = canEat ? Whale.MouthAt(next, SwallowRadius, _spitter) : null;
             if (whale != null)
             {

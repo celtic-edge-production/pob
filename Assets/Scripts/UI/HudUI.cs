@@ -506,7 +506,7 @@ namespace PirateBomb
             var fc = _flash.color;
             fc.a = Mathf.MoveTowards(fc.a, 0, Time.unscaledDeltaTime * 3f);
             _flash.color = fc;
-            // textes flottants
+            // floating texts
             for (int i = _floaters.Count - 1; i >= 0; i--)
             {
                 var f = _floaters[i];
@@ -590,7 +590,7 @@ namespace PirateBomb
             AudioFx.Play(localWon ? Db.sfx.win : Db.sfx.scoreDown, 1f, 0f);
             if (localWon) { CameraRig.Punch(1f); for (int i = 0; i < 4; i++) Fx.Burst(CameraRig.Cam.transform.position + new Vector3(Random.Range(-8f, 8f), Random.Range(-3f, 4f)), Color.HSVToRGB(Random.value, 0.6f, 1f), 20, 9f); }
 
-            // classement
+            // ranking
             for (int i = 0; i < results.Length; i++)
             {
                 var r = results[i];
@@ -608,7 +608,7 @@ namespace PirateBomb
                 UI.Text(row, r.score.ToString(), 44, UI.Paper, TextAnchor.MiddleRight, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-20, 0), new Vector2(140, 70), true);
             }
 
-            // progression locale
+            // local progression
             var mine = results.FirstOrDefault(r => local != null && r.clientId == local.PlayerId);
             if (local != null && results.Any(r => r.clientId == local.PlayerId))
             {

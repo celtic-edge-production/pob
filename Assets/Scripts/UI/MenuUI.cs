@@ -122,7 +122,7 @@ namespace PirateBomb
             _steamHint = UI.Text(card, "Tes amis Steam peuvent aussi te rejoindre par invitation (Maj+Tab).", 20, UI.Muted, TextAnchor.MiddleLeft, top, top, new Vector2(-10, -222), new Vector2(700, 28), false);
             _buttons.Add(_steamTab); _buttons.Add(_relayTab); _buttons.Add(_onlineHost); _buttons.Add(_onlineJoin);
 
-            // LAN / IP directe
+            // LAN / direct IP
             UI.Text(card, "RÉSEAU LOCAL / IP  ·  port 7777", 24, UI.Muted, TextAnchor.MiddleLeft, top, top, new Vector2(-40, -258), new Vector2(640, 30), false);
             _buttons.Add(UI.Button(card, "Héberger", () => Run(() => b.Host(b.Direct), "Démarrage de l'hôte..."), top, top, new Vector2(-180, -300), new Vector2(320, 64)));
             _ip = UI.Input(card, "127.0.0.1", Profile.Data.lastIp, 40, top, top, new Vector2(90, -300), new Vector2(190, 64));

@@ -45,7 +45,7 @@ namespace PirateBomb
         /// <summary>Throw charge (0-20), visible to all for the gauge above the head.</summary>
         public readonly NetworkVariable<byte> Charge = new NetworkVariable<byte>(0, R, Owner);
 
-        // Serveur
+        // Server
         public readonly NetworkVariable<int> Slot = new NetworkVariable<int>(0);
         public readonly NetworkVariable<int> Score = new NetworkVariable<int>(100);
         public readonly NetworkVariable<int> Hearts = new NetworkVariable<int>(3);

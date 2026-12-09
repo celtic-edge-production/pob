@@ -172,9 +172,18 @@ namespace PirateBomb.EditorTools
 
         // ================================================================ Menus
 
+        /// <summary>
+        /// False (default): create only what is missing, never touch an asset or a scene that exists, so that
+        /// whatever was edited by hand stays. True: the explicit "Régénérer" menus, which overwrite.
+        /// </summary>
+        static bool _overwrite;
+        static int _created, _kept;
+
         [MenuItem("Pirate Bomb/Setup complet du projet", priority = 0)]
         public static void SetupAll()
         {
+            _overwrite = false;
+            _created = _kept = 0;
             try
             {
                 Step("Couches physiques", 0.02f);
@@ -195,7 +204,9 @@ namespace PirateBomb.EditorTools
                 EditorUtility.ClearProgressBar();
                 EditorSceneManager.OpenScene(SceneDir + "/Bootstrap.unity");
                 EditorUtility.DisplayDialog("Pirate Bomb Party",
-                    "Setup terminé !\n\n• Appuie sur Play (scène Bootstrap).\n• « Héberger » en LAN pour tester seul (mets minPlayersToStart à 1 dans Data/GameConfig).\n• Window > Multiplayer > Multiplayer Play Mode pour lancer jusqu'à 4 joueurs dans l'éditeur.\n• Relay : lie le projet à Unity Cloud (Project Settings > Services).", "En avant !");
+                    $"Setup terminé : {_created} élément(s) créé(s), {_kept} existant(s) laissé(s) tels quels.\n\n" +
+                    "Le setup ne crée que ce qui manque. Pour écraser des données, des prefabs ou des scènes, utilise Pirate Bomb > Régénérer.\n\n" +
+                    "• Appuie sur Play (scène Bootstrap).\n• « Héberger » en LAN pour tester seul (mets minPlayersToStart à 1 dans Data/GameConfig).\n• Window > Multiplayer > Multiplayer Play Mode pour lancer jusqu'à 4 joueurs dans l'éditeur.\n• Relay : lie le projet à Unity Cloud (Project Settings > Services).", "En avant !");
             }
             catch (Exception e)
             {
@@ -205,14 +216,61 @@ namespace PirateBomb.EditorTools
             }
         }
 
-        [MenuItem("Pirate Bomb/Reconstruire uniquement les scènes", priority = 1)]
+        [MenuItem("Pirate Bomb/Régénérer/Données (objets, skins, effets, sons)", priority = 20)]
+        public static void RegenerateData()
+        {
+            if (!Confirm("Régénérer les données ?",
+                "Les réglages des objets (nom, description, taille, poids...), des skins, des chromas, des effets et des sons sont remis à leurs valeurs du code. " +
+                "Tout ce qui a été modifié à la main dans ces assets est perdu. GameConfig n'est pas touché.")) return;
+            RunOverwrite(() => { EnsureLayers(); EnsureFolders(); BuildDatabase(); });
+        }
+
+        [MenuItem("Pirate Bomb/Régénérer/Prefabs (joueur, bombe, objets)", priority = 21)]
+        public static void RegeneratePrefabs()
+        {
+            if (!Confirm("Régénérer les prefabs ?",
+                "Les prefabs du joueur, de la bombe, du GameManager et de tous les objets posables sont reconstruits. Tout ce qui a été modifié à la main dans ces prefabs est perdu.")) return;
+            RunOverwrite(() =>
+            {
+                EnsureLayers();
+                var db = AssetDatabase.LoadAssetAtPath<GameDatabase>(ResDir + "/PirateBombDatabase.asset");
+                if (db == null) { Debug.LogWarning("[PirateBomb] Base de données introuvable : lance d'abord le setup complet."); return; }
+                BuildPrefabs(db);
+            });
+        }
+
+        [MenuItem("Pirate Bomb/Régénérer/Scènes (Bootstrap, menu, cartes)", priority = 22)]
         public static void RebuildScenesOnly()
         {
-            EnsureLayers();
-            var db = AssetDatabase.LoadAssetAtPath<GameDatabase>(ResDir + "/PirateBombDatabase.asset");
-            if (db == null) { SetupAll(); return; }
-            BuildScenes(db);
-            AssetDatabase.SaveAssets();
+            if (!Confirm("Régénérer les scènes ?",
+                "Bootstrap, Menu, Game, Game_Fort et Game_Isles sont reconstruites à partir du code. Tout ce qui a été modifié à la main dans ces scènes est perdu.")) return;
+            RunOverwrite(() =>
+            {
+                EnsureLayers();
+                var db = AssetDatabase.LoadAssetAtPath<GameDatabase>(ResDir + "/PirateBombDatabase.asset");
+                if (db == null) { Debug.LogWarning("[PirateBomb] Base de données introuvable : lance d'abord le setup complet."); return; }
+                BuildScenes(db);
+            });
+        }
+
+        static bool Confirm(string title, string message) =>
+            EditorUtility.DisplayDialog(title, message, "Écraser", "Annuler");
+
+        static void RunOverwrite(Action work)
+        {
+            _overwrite = true;
+            _created = _kept = 0;
+            try
+            {
+                work();
+                AssetDatabase.SaveAssets();
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+                EditorUtility.DisplayDialog("Pirate Bomb Party", "La régénération a échoué : " + e.Message + "\nVoir la console.", "OK");
+            }
+            finally { _overwrite = false; }
         }
 
         static void Step(string msg, float p) => EditorUtility.DisplayProgressBar("Pirate Bomb Party", msg, p);
@@ -292,25 +350,53 @@ namespace PirateBomb.EditorTools
             if (string.IsNullOrEmpty(PlayerSettings.bundleVersion) || PlayerSettings.bundleVersion == "1.0") PlayerSettings.bundleVersion = "0.1.0";
             PlayerSettings.runInBackground = true;
             PlayerSettings.visibleInBackground = true;
-            EditorBuildSettings.scenes = new[]
-            {
-                new EditorBuildSettingsScene(SceneDir + "/Bootstrap.unity", true),
-                new EditorBuildSettingsScene(SceneDir + "/Menu.unity", true),
-                new EditorBuildSettingsScene(SceneDir + "/Game.unity", true),
-                new EditorBuildSettingsScene(SceneDir + "/Game_Fort.unity", true),
-                new EditorBuildSettingsScene(SceneDir + "/Game_Isles.unity", true),
-            };
+            // the game's scenes first, in order; scenes added by hand to the build stay after them
+            var required = new[] { "Bootstrap", "Menu", "Game", "Game_Fort", "Game_Isles" }.Select(n => SceneDir + "/" + n + ".unity").ToList();
+            var scenes = required.Select(path => new EditorBuildSettingsScene(path, true)).ToList();
+            foreach (var sc in EditorBuildSettings.scenes)
+                if (!required.Contains(sc.path)) scenes.Add(sc);
+            EditorBuildSettings.scenes = scenes.ToArray();
         }
 
         // ================================================================ Asset helpers
 
-        static T LoadOrCreate<T>(string path) where T : ScriptableObject
+        static T LoadOrCreate<T>(string path) where T : ScriptableObject => LoadOrCreate<T>(path, out _);
+
+        static T LoadOrCreate<T>(string path, out bool created) where T : ScriptableObject
         {
             var a = AssetDatabase.LoadAssetAtPath<T>(path);
-            if (a != null) return a;
+            created = a == null;
+            if (!created) return a;
             a = ScriptableObject.CreateInstance<T>();
             AssetDatabase.CreateAsset(a, path);
             return a;
+        }
+
+        /// <summary>Keeps a reference set in the inspector (unless regenerating); fills it only when empty.</summary>
+        static T Fill<T>(T current, Func<T> make) where T : Object
+        {
+            if (!_overwrite && current != null) return current;
+            return make();
+        }
+
+        static SpriteAnim Fill(SpriteAnim current, Func<SpriteAnim> make)
+        {
+            if (!_overwrite && current != null && current.IsValid) return current;
+            return make();
+        }
+
+        static T[] Fill<T>(T[] current, Func<T[]> make)
+        {
+            if (!_overwrite && current != null && current.Length > 0) return current;
+            return make();
+        }
+
+        /// <summary>Should a generated asset be (re)written? Counts what is created and what is kept.</summary>
+        static bool ShouldWrite(bool created)
+        {
+            if (created || _overwrite) { _created++; return true; }
+            _kept++;
+            return false;
         }
 
         static Sprite S(string path)
@@ -348,94 +434,94 @@ namespace PirateBomb.EditorTools
             var config = LoadOrCreate<GameConfig>(DataDir + "/GameConfig.asset");
             var db = LoadOrCreate<GameDatabase>(ResDir + "/PirateBombDatabase.asset");
             db.config = config;
-            db.font = AssetDatabase.LoadAssetAtPath<Font>(Root + "/Fonts/PixelifySans-400.ttf");
-            db.fontBold = AssetDatabase.LoadAssetAtPath<Font>(Root + "/Fonts/PixelifySans-700.ttf");
+            db.font = Fill(db.font, () => AssetDatabase.LoadAssetAtPath<Font>(Root + "/Fonts/PixelifySans-400.ttf"));
+            db.fontBold = Fill(db.fontBold, () => AssetDatabase.LoadAssetAtPath<Font>(Root + "/Fonts/PixelifySans-700.ttf"));
 
-            // Sprites utilitaires
-            db.white = S(Gen + "/white.png");
-            db.circle = S(Gen + "/circle.png");
-            db.ring = S(Gen + "/ring.png");
-            db.glow = S(Gen + "/glow.png");
-            db.dot = S(Gen + "/dot.png");
-            db.vignette = S(Gen + "/vignette.png");
-            db.cursor = S(Gen + "/cursor.png");
-            db.indicator = S(Gen + "/indicator.png");
-            db.panel = S(Gen + "/panel.png");
-            db.panelOutline = S(Gen + "/panel_outline.png");
-            db.lockIcon = S(Gen + "/lock.png");
-            db.crown = S(Gen + "/crown.png");
-            db.heart = S(Pack + "/7-Objects/11-Health Bar/Heart.png");
-            db.heartEmpty = db.heart;
+            // Utility sprites
+            db.white = Fill(db.white, () => S(Gen + "/white.png"));
+            db.circle = Fill(db.circle, () => S(Gen + "/circle.png"));
+            db.ring = Fill(db.ring, () => S(Gen + "/ring.png"));
+            db.glow = Fill(db.glow, () => S(Gen + "/glow.png"));
+            db.dot = Fill(db.dot, () => S(Gen + "/dot.png"));
+            db.vignette = Fill(db.vignette, () => S(Gen + "/vignette.png"));
+            db.cursor = Fill(db.cursor, () => S(Gen + "/cursor.png"));
+            db.indicator = Fill(db.indicator, () => S(Gen + "/indicator.png"));
+            db.panel = Fill(db.panel, () => S(Gen + "/panel.png"));
+            db.panelOutline = Fill(db.panelOutline, () => S(Gen + "/panel_outline.png"));
+            db.lockIcon = Fill(db.lockIcon, () => S(Gen + "/lock.png"));
+            db.crown = Fill(db.crown, () => S(Gen + "/crown.png"));
+            db.heart = Fill(db.heart, () => S(Pack + "/7-Objects/11-Health Bar/Heart.png"));
+            db.heartEmpty = Fill(db.heartEmpty, () => db.heart);
 
             // Effects & scenery
             string o = Pack + "/7-Objects";
             var fx = db.fx ?? new FxLibrary();
-            fx.runDust = Anim(o + "/13-Run Particles", 18, false);
-            fx.jumpDust = Anim(o + "/14-Jump Particles", 18, false);
-            fx.landDust = Anim(o + "/15-Fall Particles", 18, false);
-            fx.explosion = Anim(o + "/1-BOMB/3-Explotion", 16, false);
-            fx.bombOn = Anim(o + "/1-BOMB/2-Bomb On", 14, true);
-            fx.bombOff = Anim(o + "/1-BOMB/1-Bomb Off", 1, true);
-            fx.exclamation = Anim(o + "/5-Exclamation Dialog/1-Opening", 12, false);
-            fx.interrogation = Anim(o + "/4-Interrogation Dialog/1-Opening", 12, false);
-            fx.doorOpening = Anim(o + "/2-Door/2-Opening", 12, false);
-            fx.doorClosing = Anim(o + "/2-Door/3-Closing", 12, false);
-            fx.heartIdle = Anim(o + "/17-Heart/1-Idle", 12, true);
-            fx.heartGain = Anim(o + "/17-Heart/2-Live+1", 10, false);
-            fx.candle = Anim(o + "/6-Candle", 10, true);
+            fx.runDust = Fill(fx.runDust, () => Anim(o + "/13-Run Particles", 18, false));
+            fx.jumpDust = Fill(fx.jumpDust, () => Anim(o + "/14-Jump Particles", 18, false));
+            fx.landDust = Fill(fx.landDust, () => Anim(o + "/15-Fall Particles", 18, false));
+            fx.explosion = Fill(fx.explosion, () => Anim(o + "/1-BOMB/3-Explotion", 16, false));
+            fx.bombOn = Fill(fx.bombOn, () => Anim(o + "/1-BOMB/2-Bomb On", 14, true));
+            fx.bombOff = Fill(fx.bombOff, () => Anim(o + "/1-BOMB/1-Bomb Off", 1, true));
+            fx.exclamation = Fill(fx.exclamation, () => Anim(o + "/5-Exclamation Dialog/1-Opening", 12, false));
+            fx.interrogation = Fill(fx.interrogation, () => Anim(o + "/4-Interrogation Dialog/1-Opening", 12, false));
+            fx.doorOpening = Fill(fx.doorOpening, () => Anim(o + "/2-Door/2-Opening", 12, false));
+            fx.doorClosing = Fill(fx.doorClosing, () => Anim(o + "/2-Door/3-Closing", 12, false));
+            fx.heartIdle = Fill(fx.heartIdle, () => Anim(o + "/17-Heart/1-Idle", 12, true));
+            fx.heartGain = Fill(fx.heartGain, () => Anim(o + "/17-Heart/2-Live+1", 10, false));
+            fx.candle = Fill(fx.candle, () => Anim(o + "/6-Candle", 10, true));
             var cannonFrames = Enumerable.Range(1, 9).Select(i => S(Gen + $"/cannon_{i}.png")).Where(s => s != null).ToArray();
-            fx.cannonFire = Anim("Cannon Fire", cannonFrames, 18, false);
-            fx.cannonIdle = S(Gen + "/cannon_0.png");
-            fx.cannonBall = S(o + "/16-Enemy-Cannon/3-Cannon Ball/1.png");
-            fx.chainBig = S(o + "/10-Big Chain/1.png");
-            fx.chainSmall = S(o + "/9-Small Chain/1.png");
-            fx.window = S(o + "/12-Other Objects/Windows.png");
-            fx.windowLight = S(o + "/8-Window Light/1.png");
-            fx.table = S(o + "/12-Other Objects/Table.png");
-            fx.chair = S(o + "/12-Other Objects/Chair.png");
-            fx.skull = S(o + "/12-Other Objects/Skull.png");
-            fx.barrel = S(o + "/12-Other Objects/Barrel.png");
-            fx.bottles = new[] { S(o + "/12-Other Objects/Blue Bottle.png"), S(o + "/12-Other Objects/Green Bottle.png"), S(o + "/12-Other Objects/Red Bottle.png") };
-            fx.chargeBar = Anim(o + "/3-Bomb Bar/1-Charging Bar", 1, false);
-            fx.chargeFull = Anim(o + "/3-Bomb Bar/2-Full (Intermitent)", 14, true);
-            fx.whaleIdle = Anim(Pack + "/6-Enemy-Whale/1-Idle", 14, true);
-            fx.whaleSwallow = Anim(Pack + "/6-Enemy-Whale/8-Swalow (Bomb)", 16, false);
-            fx.whaleSpit = Anim(Pack + "/6-Enemy-Whale/7-Attack", 20, false);
-            fx.springIdle = Anim("Spring Idle", new[] { S(Gen + "/spring_0.png") }, 1, true);
-            fx.springBounce = Anim("Spring Bounce", new[] { S(Gen + "/spring_1.png"), S(Gen + "/spring_0.png"), S(Gen + "/spring_1.png"), S(Gen + "/spring_0.png") }, 16, false);
-            fx.fanSpin = Anim("Fan", new[] { S(Gen + "/fan_0.png"), S(Gen + "/fan_1.png"), S(Gen + "/fan_2.png") }, 20, true);
-            fx.star = S(Gen + "/star.png");
-            fx.impact = S(Gen + "/impact.png");
-            fx.swing = S(Gen + "/swing.png");
-            fx.saw = S(Gen + "/saw.png");
-            fx.pendulumAnchor = S(Gen + "/pendulum_anchor.png");
-            fx.chainLink = S(o + "/9-Small Chain/1.png");
-            fx.arrow = S(Gen + "/arrow.png");
-            fx.sawBar = S(Gen + "/saw_bar.png");
-            fx.pendulumBlock = S(Gen + "/pendulum_block.png");
-            fx.springBase = S(Gen + "/spring_0.png");
-            fx.splash = Anim("Splash", new[] { S(Gen + "/Isles/splash_0.png"), S(Gen + "/Isles/splash_1.png"), S(Gen + "/Isles/splash_2.png"), S(Gen + "/Isles/splash_3.png"), S(Gen + "/Isles/splash_4.png") }, 14, false);
-            fx.coinSpin = Anim("Coin", new[] { S(Gen + "/coin_0.png"), S(Gen + "/coin_1.png"), S(Gen + "/coin_2.png"), S(Gen + "/coin_3.png"), S(Gen + "/coin_4.png"), S(Gen + "/coin_5.png") }, 12, true);
-            fx.fanWideSpin = Anim("Fan Wide", new[] { S(Gen + "/fanw_0.png"), S(Gen + "/fanw_1.png"), S(Gen + "/fanw_2.png") }, 20, true);
+            fx.cannonFire = Fill(fx.cannonFire, () => Anim("Cannon Fire", cannonFrames, 18, false));
+            fx.cannonIdle = Fill(fx.cannonIdle, () => S(Gen + "/cannon_0.png"));
+            fx.cannonBall = Fill(fx.cannonBall, () => S(o + "/16-Enemy-Cannon/3-Cannon Ball/1.png"));
+            fx.chainBig = Fill(fx.chainBig, () => S(o + "/10-Big Chain/1.png"));
+            fx.chainSmall = Fill(fx.chainSmall, () => S(o + "/9-Small Chain/1.png"));
+            fx.window = Fill(fx.window, () => S(o + "/12-Other Objects/Windows.png"));
+            fx.windowLight = Fill(fx.windowLight, () => S(o + "/8-Window Light/1.png"));
+            fx.table = Fill(fx.table, () => S(o + "/12-Other Objects/Table.png"));
+            fx.chair = Fill(fx.chair, () => S(o + "/12-Other Objects/Chair.png"));
+            fx.skull = Fill(fx.skull, () => S(o + "/12-Other Objects/Skull.png"));
+            fx.barrel = Fill(fx.barrel, () => S(o + "/12-Other Objects/Barrel.png"));
+            fx.bottles = Fill(fx.bottles, () => new[] { S(o + "/12-Other Objects/Blue Bottle.png"), S(o + "/12-Other Objects/Green Bottle.png"), S(o + "/12-Other Objects/Red Bottle.png") });
+            fx.chargeBar = Fill(fx.chargeBar, () => Anim(o + "/3-Bomb Bar/1-Charging Bar", 1, false));
+            fx.chargeFull = Fill(fx.chargeFull, () => Anim(o + "/3-Bomb Bar/2-Full (Intermitent)", 14, true));
+            fx.whaleIdle = Fill(fx.whaleIdle, () => Anim(Pack + "/6-Enemy-Whale/1-Idle", 14, true));
+            fx.whaleSwallow = Fill(fx.whaleSwallow, () => Anim(Pack + "/6-Enemy-Whale/8-Swalow (Bomb)", 16, false));
+            fx.whaleSpit = Fill(fx.whaleSpit, () => Anim(Pack + "/6-Enemy-Whale/7-Attack", 20, false));
+            fx.springIdle = Fill(fx.springIdle, () => Anim("Spring Idle", new[] { S(Gen + "/spring_0.png") }, 1, true));
+            fx.springBounce = Fill(fx.springBounce, () => Anim("Spring Bounce", new[] { S(Gen + "/spring_1.png"), S(Gen + "/spring_0.png"), S(Gen + "/spring_1.png"), S(Gen + "/spring_0.png") }, 16, false));
+            fx.fanSpin = Fill(fx.fanSpin, () => Anim("Fan", new[] { S(Gen + "/fan_0.png"), S(Gen + "/fan_1.png"), S(Gen + "/fan_2.png") }, 20, true));
+            fx.star = Fill(fx.star, () => S(Gen + "/star.png"));
+            fx.impact = Fill(fx.impact, () => S(Gen + "/impact.png"));
+            fx.swing = Fill(fx.swing, () => S(Gen + "/swing.png"));
+            fx.saw = Fill(fx.saw, () => S(Gen + "/saw.png"));
+            fx.pendulumAnchor = Fill(fx.pendulumAnchor, () => S(Gen + "/pendulum_anchor.png"));
+            fx.chainLink = Fill(fx.chainLink, () => S(o + "/9-Small Chain/1.png"));
+            fx.arrow = Fill(fx.arrow, () => S(Gen + "/arrow.png"));
+            fx.sawBar = Fill(fx.sawBar, () => S(Gen + "/saw_bar.png"));
+            fx.pendulumBlock = Fill(fx.pendulumBlock, () => S(Gen + "/pendulum_block.png"));
+            fx.springBase = Fill(fx.springBase, () => S(Gen + "/spring_0.png"));
+            fx.splash = Fill(fx.splash, () => Anim("Splash", new[] { S(Gen + "/Isles/splash_0.png"), S(Gen + "/Isles/splash_1.png"), S(Gen + "/Isles/splash_2.png"), S(Gen + "/Isles/splash_3.png"), S(Gen + "/Isles/splash_4.png") }, 14, false));
+            fx.coinSpin = Fill(fx.coinSpin, () => Anim("Coin", new[] { S(Gen + "/coin_0.png"), S(Gen + "/coin_1.png"), S(Gen + "/coin_2.png"), S(Gen + "/coin_3.png"), S(Gen + "/coin_4.png"), S(Gen + "/coin_5.png") }, 12, true));
+            fx.fanWideSpin = Fill(fx.fanWideSpin, () => Anim("Fan Wide", new[] { S(Gen + "/fanw_0.png"), S(Gen + "/fanw_1.png"), S(Gen + "/fanw_2.png") }, 20, true));
             db.fx = fx;
 
-            // Sons
+            // Sounds
             var sfx = db.sfx ?? new SfxLibrary();
-            sfx.jump = Clip("jump"); sfx.doubleJump = Clip("double_jump"); sfx.land = Clip("land"); sfx.dash = Clip("dash");
-            sfx.throwBomb = Clip("throw"); sfx.bounce = Clip("bounce"); sfx.pickup = Clip("pickup"); sfx.pass = Clip("pass");
-            sfx.tick = Clip("tick"); sfx.tickHot = Clip("tick_hot"); sfx.explosion = Clip("explosion"); sfx.keg = Clip("keg");
-            sfx.cannon = Clip("cannon"); sfx.hit = Clip("hit"); sfx.heal = Clip("heal"); sfx.speed = Clip("speed"); sfx.poison = Clip("poison");
-            sfx.countdown = Clip("countdown"); sfx.go = Clip("go"); sfx.uiClick = Clip("ui_click"); sfx.uiHover = Clip("ui_hover");
-            sfx.place = Clip("place"); sfx.pick = Clip("pick"); sfx.denied = Clip("denied"); sfx.scoreDown = Clip("score_down");
-            sfx.scoreUp = Clip("score_up"); sfx.taunt = Clip("taunt"); sfx.respawn = Clip("respawn"); sfx.shield = Clip("shield");
-            sfx.win = Clip("win"); sfx.whoosh = Clip("whoosh"); sfx.music = Clip("music_loop");
-            sfx.punch = Clip("punch"); sfx.swing = Clip("swing"); sfx.glass = Clip("glass"); sfx.boing = Clip("boing");
-            sfx.gulp = Clip("gulp"); sfx.spit = Clip("spit"); sfx.wallJump = Clip("walljump"); sfx.charge = Clip("charge");
+            sfx.jump = Fill(sfx.jump, () => Clip("jump")); sfx.doubleJump = Fill(sfx.doubleJump, () => Clip("double_jump")); sfx.land = Fill(sfx.land, () => Clip("land")); sfx.dash = Fill(sfx.dash, () => Clip("dash"));
+            sfx.throwBomb = Fill(sfx.throwBomb, () => Clip("throw")); sfx.bounce = Fill(sfx.bounce, () => Clip("bounce")); sfx.pickup = Fill(sfx.pickup, () => Clip("pickup")); sfx.pass = Fill(sfx.pass, () => Clip("pass"));
+            sfx.tick = Fill(sfx.tick, () => Clip("tick")); sfx.tickHot = Fill(sfx.tickHot, () => Clip("tick_hot")); sfx.explosion = Fill(sfx.explosion, () => Clip("explosion")); sfx.keg = Fill(sfx.keg, () => Clip("keg"));
+            sfx.cannon = Fill(sfx.cannon, () => Clip("cannon")); sfx.hit = Fill(sfx.hit, () => Clip("hit")); sfx.heal = Fill(sfx.heal, () => Clip("heal")); sfx.speed = Fill(sfx.speed, () => Clip("speed")); sfx.poison = Fill(sfx.poison, () => Clip("poison"));
+            sfx.countdown = Fill(sfx.countdown, () => Clip("countdown")); sfx.go = Fill(sfx.go, () => Clip("go")); sfx.uiClick = Fill(sfx.uiClick, () => Clip("ui_click")); sfx.uiHover = Fill(sfx.uiHover, () => Clip("ui_hover"));
+            sfx.place = Fill(sfx.place, () => Clip("place")); sfx.pick = Fill(sfx.pick, () => Clip("pick")); sfx.denied = Fill(sfx.denied, () => Clip("denied")); sfx.scoreDown = Fill(sfx.scoreDown, () => Clip("score_down"));
+            sfx.scoreUp = Fill(sfx.scoreUp, () => Clip("score_up")); sfx.taunt = Fill(sfx.taunt, () => Clip("taunt")); sfx.respawn = Fill(sfx.respawn, () => Clip("respawn")); sfx.shield = Fill(sfx.shield, () => Clip("shield"));
+            sfx.win = Fill(sfx.win, () => Clip("win")); sfx.whoosh = Fill(sfx.whoosh, () => Clip("whoosh")); sfx.music = Fill(sfx.music, () => Clip("music_loop"));
+            sfx.punch = Fill(sfx.punch, () => Clip("punch")); sfx.swing = Fill(sfx.swing, () => Clip("swing")); sfx.glass = Fill(sfx.glass, () => Clip("glass")); sfx.boing = Fill(sfx.boing, () => Clip("boing"));
+            sfx.gulp = Fill(sfx.gulp, () => Clip("gulp")); sfx.spit = Fill(sfx.spit, () => Clip("spit")); sfx.wallJump = Fill(sfx.wallJump, () => Clip("walljump")); sfx.charge = Fill(sfx.charge, () => Clip("charge"));
             db.sfx = sfx;
 
-            db.skins = BuildSkins();
+            db.skins = BuildSkins(db.skins);
             // Chromas: reference colour per clothing slot (main, secondary, accessory)
-            db.variants = new[]
+            db.variants = Fill(db.variants, () => new[]
             {
                 new SkinVariant { name = "Classique", unlockLevel = 1 },
                 new SkinVariant { name = "Océan", targets = Cols("#4d8fe0", "#3fb6b0", "#d9b27c"), unlockLevel = 2 },
@@ -446,15 +532,16 @@ namespace PirateBomb.EditorTools
                 new SkinVariant { name = "Lave", targets = Cols("#ff6a2a", "#6a4040", "#ffd040"), unlockLevel = 8 },
                 new SkinVariant { name = "Or massif", targets = Cols("#f0c040", "#f0c040", "#f0c040"), unlockLevel = 10 },
                 new SkinVariant { name = "Fantôme", targets = Cols("#c8e0ff", "#e8f0ff", "#c8e0ff"), tint = new Color(1f, 1f, 1f, 0.7f), unlockLevel = 12 },
-            };
-            db.items = BuildItems();
+            });
+            db.items = BuildItems(db.items);
             EditorUtility.SetDirty(config);
             EditorUtility.SetDirty(db);
             AssetDatabase.SaveAssets();
             return db;
         }
 
-        static SkinData[] BuildSkins()
+        /// <summary>Generated skins, in the code's order; skins added by hand to the list stay after them.</summary>
+        static SkinData[] BuildSkins(SkinData[] current)
         {
             var defs = new (string folder, string name, bool right, int level, Vector2 hand)[]
             {
@@ -470,7 +557,9 @@ namespace PirateBomb.EditorTools
             foreach (var d in defs)
             {
                 string folder = Pack + "/" + d.folder;
-                var skin = LoadOrCreate<SkinData>(SkinDir + "/" + d.folder + ".asset");
+                var skin = LoadOrCreate<SkinData>(SkinDir + "/" + d.folder + ".asset", out bool created);
+                result.Add(skin);
+                if (!ShouldWrite(created)) continue;
                 skin.displayName = d.name;
                 skin.facesRight = d.right;
                 skin.unlockLevel = d.level;
@@ -495,9 +584,8 @@ namespace PirateBomb.EditorTools
                         else if (n.Contains("toupie")) skin.anims[(int)AnimKey.Dance4] = Anim(sub, 14f, true);
                     }
                 EditorUtility.SetDirty(skin);
-                result.Add(skin);
             }
-            return result.ToArray();
+            return KeepExtras(result, current);
         }
 
         static Color[] Cols(params string[] hex)
@@ -596,12 +684,15 @@ namespace PirateBomb.EditorTools
             new ItemDef { id = "demo5", name = "Démolition (5x5)", desc = "Grosse charge : détruit tout sur 5x5 cases (pas la coque).", icon = "item_demolition_5", cat = ItemCategory.Tool, size = new Vector2Int(5, 5), weight = 0.15f, tool = true },
         };
 
-        static ItemData[] BuildItems()
+        /// <summary>Generated items, in the code's order; items added by hand to the list stay after them.</summary>
+        static ItemData[] BuildItems(ItemData[] current)
         {
             var list = new List<ItemData>();
             foreach (var d in ItemDefs)
             {
-                var item = LoadOrCreate<ItemData>(ItemDir + "/" + d.id + ".asset");
+                var item = LoadOrCreate<ItemData>(ItemDir + "/" + d.id + ".asset", out bool created);
+                list.Add(item);
+                if (!ShouldWrite(created)) continue;
                 item.id = d.id;
                 item.displayName = d.name;
                 item.description = d.desc;
@@ -617,9 +708,17 @@ namespace PirateBomb.EditorTools
                 item.overlay = d.overlay;
                 item.scale = d.scale > 0f ? d.scale : 1f;
                 EditorUtility.SetDirty(item);
-                list.Add(item);
             }
-            return list.ToArray();
+            return KeepExtras(list, current);
+        }
+
+        /// <summary>The generated list, then whatever was added by hand to the current one (not regenerating).</summary>
+        static T[] KeepExtras<T>(List<T> generated, T[] current) where T : Object
+        {
+            if (!_overwrite && current != null)
+                foreach (var c in current)
+                    if (c != null && !generated.Contains(c)) generated.Add(c);
+            return generated.ToArray();
         }
 
         // ================================================================ Prefabs
@@ -666,6 +765,7 @@ namespace PirateBomb.EditorTools
                 m = new PhysicsMaterial2D(name);
                 AssetDatabase.CreateAsset(m, path);
             }
+            else if (!_overwrite) return m; // tuned in the inspector: keep it
             m.friction = friction;
             m.bounciness = bounce;
             EditorUtility.SetDirty(m);
@@ -693,22 +793,38 @@ namespace PirateBomb.EditorTools
             var frictionless = Material("Frictionless", 0f, 0f);
             var bouncy = Material("BombBounce", 0.4f, 0.45f);
 
-            db.playerPrefab = BuildPlayer(db, frictionless);
-            db.bombPrefab = BuildBomb(db, bouncy);
-
-            var gm = NewGO("GameManager");
-            gm.AddComponent<NetworkObject>();
-            gm.AddComponent<GameManager>();
-            gm.AddComponent<BuildManager>();
-            db.gameManagerPrefab = SavePrefab(gm, PrefabDir + "/GameManager.prefab");
+            db.playerPrefab = PrefabOrBuild(PrefabDir + "/Player.prefab", () => BuildPlayer(db, frictionless));
+            db.bombPrefab = PrefabOrBuild(PrefabDir + "/Bomb.prefab", () => BuildBomb(db, bouncy));
+            db.gameManagerPrefab = PrefabOrBuild(PrefabDir + "/GameManager.prefab", () =>
+            {
+                var gm = NewGO("GameManager");
+                gm.AddComponent<NetworkObject>();
+                gm.AddComponent<GameManager>();
+                gm.AddComponent<BuildManager>();
+                return SavePrefab(gm, PrefabDir + "/GameManager.prefab");
+            });
 
             foreach (var item in db.items)
             {
-                item.prefab = item.isTool ? null : BuildPlaceable(item, db);
+                if (item == null) continue;
+                if (item.isTool) { item.prefab = null; EditorUtility.SetDirty(item); continue; }
+                if (!_overwrite && item.prefab != null) { _kept++; continue; }
+                var existing = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabDir + "/Item_" + item.id + ".prefab");
+                if (!_overwrite && existing != null) { item.prefab = existing; _kept++; }
+                else { item.prefab = BuildPlaceable(item, db); _created++; }
                 EditorUtility.SetDirty(item);
             }
             EditorUtility.SetDirty(db);
             AssetDatabase.SaveAssets();
+        }
+
+        /// <summary>The prefab at <paramref name="path"/> if it exists (unless regenerating), else built.</summary>
+        static GameObject PrefabOrBuild(string path, Func<GameObject> build)
+        {
+            var existing = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            if (!_overwrite && existing != null) { _kept++; return existing; }
+            _created++;
+            return build();
         }
 
         static GameObject BuildPlayer(GameDatabase db, PhysicsMaterial2D mat)
@@ -893,12 +1009,12 @@ namespace PirateBomb.EditorTools
                     sp.animator = visual.AddComponent<SpriteAnimator>();
                     sp.animator.spriteRenderer = sr;
                     sp.animator.randomStart = false;
-                    // socle plein (sol)
+                    // solid base (ground)
                     var baseGo = NewGO("Base", visual.transform, LGround);
                     var b = baseGo.AddComponent<BoxCollider2D>();
                     b.size = new Vector2(0.98f, 0.34f);
                     b.offset = new Vector2(0f, -0.33f);
-                    // plateau rebondissant
+                    // bouncing pad
                     var padGo = NewGO("Pad", visual.transform, LHazard);
                     var c = padGo.AddComponent<BoxCollider2D>();
                     c.isTrigger = true;
@@ -1039,11 +1155,18 @@ namespace PirateBomb.EditorTools
 
         static void BuildScenes(GameDatabase db)
         {
-            BuildBootstrapScene();
-            BuildMenuScene(db);
-            BuildGameScene(db, Layout, "Game", "Le Navire", 0f, false);
-            BuildGameScene(db, LayoutFort, "Game_Fort", "La Forteresse", 2f, true);
-            BuildGameScene(db, LayoutIsles, "Game_Isles", "L'Archipel", 1f, false, ArenaMap.TileStyle.Island);
+            if (SceneNeeded("Bootstrap")) BuildBootstrapScene();
+            if (SceneNeeded("Menu")) BuildMenuScene(db);
+            if (SceneNeeded("Game")) BuildGameScene(db, Layout, "Game", "Le Navire", 0f, false);
+            if (SceneNeeded("Game_Fort")) BuildGameScene(db, LayoutFort, "Game_Fort", "La Forteresse", 2f, true);
+            if (SceneNeeded("Game_Isles")) BuildGameScene(db, LayoutIsles, "Game_Isles", "L'Archipel", 1f, false, ArenaMap.TileStyle.Island);
+        }
+
+        /// <summary>Build this scene? Only if it does not exist yet, unless regenerating.</summary>
+        static bool SceneNeeded(string name)
+        {
+            bool exists = File.Exists(SceneDir + "/" + name + ".unity");
+            return ShouldWrite(!exists);
         }
 
         static Camera MakeCamera(Color bg, float size = 8.7f)
@@ -1162,7 +1285,7 @@ namespace PirateBomb.EditorTools
                 }
             if (isles) BuildIslesBackdrop(db, Layout);
 
-            // Plateformes traversables
+            // Pass-through platforms
             var platforms = new GameObject("Platforms");
             for (int y = 0; y < h; y++)
             {

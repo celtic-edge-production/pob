@@ -203,7 +203,7 @@ namespace PirateBomb
             var list = new List<Edge>();
             var c = CellOf(i);
             int x = c.x, y = c.y;
-            // marcher / tomber
+            // walk / fall
             for (int s = -1; s <= 1; s += 2)
             {
                 int nx = x + s;
@@ -218,7 +218,7 @@ namespace PirateBomb
                 int land = LandBelow(x, y - 2);
                 if (land >= 0 && Free(x, y - 1)) Add(list, x, land, Move.Drop, 1.4f + (y - land) * 0.35f);
             }
-            // sauts
+            // jumps
             for (int dy = -MaxJumpDown; dy <= MaxJumpUp; dy++)
                 for (int dx = -MaxJumpDx; dx <= MaxJumpDx; dx++)
                 {

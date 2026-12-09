@@ -70,7 +70,7 @@ namespace PirateBomb
             float target = 1f;
             if (now < _slowUntil) target = _slowScale;
             if (now < _stopUntil) target = 0.03f;
-            // hitstop : retour sec ; ralenti : retour progressif
+            // hitstop: snaps back; slow motion: eases back
             bool stopping = now < _stopUntil;
             if (stopping || target < Time.timeScale || _wasStopping) Time.timeScale = target;
             else Time.timeScale = Mathf.MoveTowards(Time.timeScale, target, Time.unscaledDeltaTime * 3f);

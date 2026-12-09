@@ -28,6 +28,7 @@ MonoBehaviour:
   passImmunity: 2.5
   tagCooldown: 0.2
   tagServerRange: 1.9
+  tagFleeMargin: 0.6
   throwMinSpeed: 7
   throwMaxSpeed: 20
   throwChargeTime: 0.8

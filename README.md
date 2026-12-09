@@ -12,10 +12,12 @@ Patate chaude explosive + phase de construction façon Ultimate Chicken Horse.
 3. Si Unity demande d'activer le nouveau Input System → **Yes** (redémarrage).
 4. Play depuis `Scenes/Bootstrap` (le jeu y repasse tout seul si on lance une autre scène).
 
-Les scènes, prefabs et sprites générés sont versionnés. *Pirate Bomb > Setup complet du projet* régénère
-l'import des sprites, les skins, les objets, les prefabs réseau, les tuiles, les scènes Bootstrap/Menu/Game et les
-build settings ; *Reconstruire uniquement les scènes* ne refait que les scènes. **Ne pas les relancer** sur une carte
-retouchée à la main : ils l'écrasent.
+Les scènes, prefabs, données et sprites générés sont versionnés : ce sont eux qui font foi, et on peut les
+retoucher à la main. *Pirate Bomb > Setup complet du projet* ne crée que ce qui manque (import des sprites,
+données, prefabs, scènes, build settings) et ne touche à rien de ce qui existe.
+Pour écraser volontairement, *Pirate Bomb > Régénérer* propose trois menus, chacun avec une confirmation :
+*Données* (objets, skins, chromas, effets, sons ; pas `GameConfig`), *Prefabs* et *Scènes*. Ils remettent ces
+éléments aux valeurs du code et effacent les retouches faites à la main.
 
 ### Tester à plusieurs dans l'éditeur
 - **Window > Multiplayer > Multiplayer Play Mode** → active Player 2/3/4.
@@ -72,8 +74,8 @@ Editor/       PirateBombSetup (génération), import des textures, installeur de
 - Mouvement : autorité **propriétaire** (réactif), score/cœurs/bombe : autorité **serveur**.
 - Contacts avec les pièges détectés par le propriétaire du joueur puis validés par le serveur.
 - Boulets de canon simulés localement sur chaque pair (zéro objet réseau).
-- Ajouter un objet : un `ItemDef` dans `PirateBombSetup.ItemDefs` + un `case` dans `BuildPlaceable`.
-- Modifier l'arène : tableau `Layout` dans `PirateBombSetup` (`#` bloc, `=` plateforme, `S` spawn, `B` bombe d'entraînement, `c w k t h b x` décor), puis *Reconstruire uniquement les scènes*.
+- Ajouter un objet : un `ItemDef` dans `PirateBombSetup.ItemDefs` + un `case` dans `BuildPlaceable`, puis le setup complet (il crée l'asset et le prefab manquants).
+- Modifier l'arène : tableau `Layout` dans `PirateBombSetup` (`#` bloc, `=` plateforme, `S` spawn, `B` bombe d'entraînement, `c w k t h b x` décor), puis *Régénérer > Scènes* (écrase les cinq scènes).
 
 ## Crédits
 Sprites : Pirate Bomb par Pixel Frog. Police : Pixelify Sans (OFL, voir `Fonts/`). SFX et musique : générés procéduralement pour le projet.

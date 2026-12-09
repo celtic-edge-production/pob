@@ -324,7 +324,7 @@ namespace PirateBomb
             }
             else squashRoot.localPosition = Vector3.zero;
 
-            // Squash & stretch (ressort)
+            // Squash & stretch (spring)
             _scaleVel += (Vector2.one - _scale) * 260f * Time.deltaTime;
             _scaleVel *= Mathf.Exp(-16f * Time.deltaTime);
             _scale += _scaleVel * Time.deltaTime;

@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -157,6 +158,37 @@ namespace PirateBomb
             PlayerState.Removed += OnPlayerRemoved;
             foreach (var p in PlayerState.ById.Values) OnPlayerAdded(p);
             AudioFx.Music(Db.sfx.music);
+            StartCoroutine(WarmUpResults());
+        }
+
+        /// <summary>Text sizes of the results screen (size, bold), the only big texts not seen before the end of a game.</summary>
+        static readonly (int size, bool bold)[] ResultsTextSizes =
+        {
+            (88, true), (56, true), (44, true), (40, true), (34, true), (30, true), (24, true),
+            (28, false), (24, false), (20, false), (18, false),
+        };
+
+        const string WarmChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
+                                 + "ÀÂÇÉÈÊËÎÏÔÙÛÜàâçéèêëîïôùûü +-:!?.,'()/%×«»";
+
+        /// <summary>
+        /// The first results screen froze for an instant, the first time only: most likely the fonts drawing their
+        /// letters at the results' big sizes. Ask for them now, one size per frame, while the map loads.
+        /// </summary>
+        IEnumerator WarmUpResults()
+        {
+            yield return null; // the canvas knows its scale after its first frame
+            float scale = _canvas != null ? _canvas.scaleFactor : 1f;
+            var normal = Db.font != null ? Db.font : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            var bold = Db.fontBold != null ? Db.fontBold : normal;
+            foreach (var (size, isBold) in ResultsTextSizes)
+            {
+                var font = isBold ? bold : normal;
+                if (font != null && font.dynamic) font.RequestCharactersInTexture(WarmChars, Mathf.Max(1, Mathf.RoundToInt(size * scale)), FontStyle.Normal);
+                yield return null;
+            }
+            if (Db.sfx.win != null) Db.sfx.win.LoadAudioData();
+            if (Db.sfx.scoreDown != null) Db.sfx.scoreDown.LoadAudioData();
         }
 
         void OnDestroy()

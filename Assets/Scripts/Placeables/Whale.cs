@@ -114,5 +114,27 @@ namespace PirateBomb
             Vector2 from = MouthPosition + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * C.whaleSuckRadius * Random.Range(0.55f, 0.95f);
             Fx.Streak(from, (MouthPosition - from) * 2.2f, 0.4f, new Color(0.6f, 0.95f, 0.85f, 0.3f));
         }
+
+        // ================================================================ Item behaviour (called on the prefab too)
+
+        public override void DrawPreview(BuildPreview preview, ItemData item, Vector2 center, int rot, float alpha)
+        {
+            Quaternion q = Quaternion.Euler(0, 0, item.Angle(rot));
+            Vector2 dir = q * Vector3.left;
+            Vector2 mouth = center + dir * 0.35f - (Vector2)(q * Vector3.up) * (UpsideDownFix(item, rot) ? -0.15f : 0.15f);
+            Vector2 g = Physics2D.gravity * C.bombGravityScale;
+            preview.Path(BuildPreview.Ballistic(mouth + dir * 0.5f, dir * C.whaleSpitSpeed + Vector2.up * 2f, _ => g), BuildPreview.InfoColor(alpha), 0.35f);
+            // suction area
+            var ring = new List<Vector2>();
+            for (int a = 0; a <= 360; a += 10) ring.Add(mouth + new Vector2(Mathf.Cos(a * Mathf.Deg2Rad), Mathf.Sin(a * Mathf.Deg2Rad)) * C.whaleSuckRadius);
+            preview.Path(ring, new Color(0.5f, 0.95f, 0.7f, alpha * 0.6f), 0.4f, 0.55f);
+        }
+
+        public override float BotPlacementScore(BotPlacementQuery q, ItemData item, Vector2 center, int rot)
+        {
+            Vector2 dir = Quaternion.Euler(0, 0, item.Angle(rot)) * Vector3.left;
+            var arena = q.Arena;
+            return Vector2.Dot(dir, (arena.Center - center).normalized) * 4f - Vector2.Distance(center, arena.Center) * 0.15f;
+        }
     }
 }

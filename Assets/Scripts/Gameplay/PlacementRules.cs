@@ -36,15 +36,9 @@ namespace PirateBomb
                     if (!BuildGrid.IsBuildable(c) || Placeable.Occupies(c)) return false;
                 }
 
-            switch (item.id)
-            {
-                case "spikes":
-                    // only against a surface (ground, wall, ceiling, placed block, moving platform)
-                    return IsSurface(cell - upI, upI);
-                case "pendulum":
-                    return PendulumArcFree(arena, BuildGrid.FootprintCenter(cell, fp), item.scale);
-            }
-            return true;
+            // the item's own rule (spikes need a surface behind them, a pendulum a free arc)
+            var behaviour = item.Behaviour;
+            return behaviour == null || behaviour.PlacementAllowed(item, cell, rot, BuildGrid.FootprintCenter(cell, fp));
         }
 
         /// <summary>
@@ -133,30 +127,9 @@ namespace PirateBomb
         }
 
         /// <summary>
-        /// Side an item is stuck to (spikes, spring: against their back; puddle, keg, potions, door: standing on the
-        /// ground; pendulum: hanging from the ceiling). Null: the item holds by itself (crate, plank, cannon...).
+        /// Side an item is stuck to (see <see cref="Placeable.SupportSide"/>): it falls with what holds it.
+        /// Null: the item holds by itself (crate, plank, cannon...).
         /// </summary>
-        public static Vector2Int? SupportDirection(Placeable pl)
-        {
-            var item = pl.Item;
-            if (item == null) return null;
-            switch (item.id)
-            {
-                case "spikes":
-                {
-                    Vector2 up = ItemData.Up(pl.Rot.Value);
-                    return new Vector2Int(-Mathf.RoundToInt(up.x), -Mathf.RoundToInt(up.y));
-                }
-                case "puddle":
-                    return Vector2Int.zero; // honey is INSIDE the block carrying it
-                case "keg":
-                case "potion_heal":
-                case "coin":
-                case "door":
-                    return Vector2Int.down;
-                default:
-                    return null;
-            }
-        }
+        public static Vector2Int? SupportDirection(Placeable pl) => pl.Item == null ? null : pl.SupportSide(pl.Rot.Value);
     }
 }

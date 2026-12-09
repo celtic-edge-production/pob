@@ -215,5 +215,19 @@ namespace PirateBomb
                 Fx.Burst(_shown + Random.insideUnitCircle * 0.25f, new Color(1f, 0.95f, 0.6f), 1, 0.6f, 0.04f, 0.3f);
             }
         }
+
+        // ================================================================ Item behaviour (called on the prefab too)
+
+        public override Vector2Int? SupportSide(int rot) => Vector2Int.down;
+
+        // a coin dangerous to fetch: near traps
+        public override float BotPlacementScore(BotPlacementQuery q, ItemData item, Vector2 center, int rot)
+        {
+            if (!q.OnFloor(item, center)) return BotPlacementQuery.Never;
+            float s = Mathf.Min(q.Traffic(center, 2f), 4) * 0.3f;
+            foreach (var pl in All)
+                if (pl != null && pl.Item != null && pl.Item.category == ItemCategory.Trap && Vector2.Distance(pl.Center, center) < 2.5f) s += 1.5f;
+            return s;
+        }
     }
 }

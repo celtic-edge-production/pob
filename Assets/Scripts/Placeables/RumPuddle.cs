@@ -48,5 +48,20 @@ namespace PirateBomb
             Vector2 side = new Vector2(up.y, -up.x) * Random.Range(-0.4f, 0.4f) * Scale;
             Fx.Burst((Vector2)transform.position + up * 0.52f * Scale + side, new Color(1f, 0.78f, 0.25f), 1, 0.8f, 0.05f, 0.45f);
         }
+
+        // ================================================================ Item behaviour (called on the prefab too)
+
+        // honey is INSIDE the block carrying it
+        public override Vector2Int? SupportSide(int rot) => Vector2Int.zero;
+
+        // face of the block covered with honey
+        public override void DrawPreview(BuildPreview preview, ItemData item, Vector2 center, int rot, float alpha)
+            => preview.Dot(center + ItemData.Up(rot) * (0.5f * item.scale + 0.2f), new Color(1f, 0.75f, 0.2f, alpha), Mathf.Max(0.7f, item.scale), Db.fx.arrow, item.Angle(rot) + 180f);
+
+        public override void MarkDanger() => BotNav.Stamp(Center + Up * 0.6f * Scale, 0.7f, 1f);
+
+        // honey is inside the block: aim at a face people walk on
+        public override float BotPlacementScore(BotPlacementQuery q, ItemData item, Vector2 center, int rot)
+            => q.Traffic(center + ItemData.Up(rot) * 0.7f, 1.2f) * 1.1f;
     }
 }

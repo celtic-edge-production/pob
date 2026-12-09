@@ -97,5 +97,12 @@ namespace PirateBomb
                 Available.Value = true;
             }
         }
+
+        // ================================================================ Item behaviour (called on the prefab too)
+
+        public override Vector2Int? SupportSide(int rot) => Vector2Int.down;
+
+        public override float BotPlacementScore(BotPlacementQuery q, ItemData item, Vector2 center, int rot)
+            => !q.OnFloor(item, center) && rot == 0 ? BotPlacementQuery.Never : q.Traffic(center, 2f) * 0.4f;
     }
 }

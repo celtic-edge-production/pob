@@ -78,5 +78,22 @@ namespace PirateBomb
                 if (local != null && Vector2.Distance(local.BodyCenter, pos) < C.kegRadius)
                     local.LocalHit(pos, this, 14f);
         }
+
+        // ================================================================ Item behaviour (called on the prefab too)
+
+        public override Vector2Int? SupportSide(int rot) => Vector2Int.down;
+        public override bool RidesPlatforms => true;
+
+        public override void DrawPreview(BuildPreview preview, ItemData item, Vector2 center, int rot, float alpha)
+        {
+            var pts = new System.Collections.Generic.List<Vector2>();
+            for (int i = 0; i <= 28; i++) pts.Add(center + (Vector2)(Quaternion.Euler(0, 0, i * 360f / 28f) * Vector2.right) * C.kegRadius);
+            preview.Path(pts, BuildPreview.TrapColor(alpha), 0.4f, 0.7f);
+        }
+
+        public override void MarkDanger() => BotNav.Stamp(Center, C.kegRadius, 5f);
+
+        public override float BotPlacementScore(BotPlacementQuery q, ItemData item, Vector2 center, int rot)
+            => q.OnFloor(item, center) ? q.Traffic(center, 2f) * 1.2f : BotPlacementQuery.Never;
     }
 }

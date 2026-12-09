@@ -153,101 +153,17 @@ namespace PirateBomb
             return found;
         }
 
-        static int Traffic(Vector2 center, float radius)
-        {
-            int n = 0;
-            float r2 = radius * radius;
-            foreach (int i in BotNav.Nodes)
-                if ((BotNav.FeetOf(i) + new Vector2(0, 0.4f) - center).sqrMagnitude <= r2) n++;
-            return n;
-        }
-
-        static bool SolidAt(ArenaMap arena, Vector2 p) => Physics2D.OverlapPoint(p, Layers.SolidMask) != null || arena.IsSolid(arena.WorldToCell(p));
-
         float ScorePlacement(ItemData item, ArenaMap arena, Vector2Int cell, int rot, Vector2 center)
         {
-            Vector2 up = ItemData.Up(rot);
-            float reach = item.scale * 0.5f + 0.25f;               // from the centre to just behind the item
-            bool backed = SolidAt(arena, center - up * reach);       // backed against a surface (its "back" side)
-            bool floor = SolidAt(arena, center + Vector2.down * reach);
             float s = 0f;
             // no trap right next to spawn points
             foreach (var sc in arena.SpawnCells)
                 if (Vector2.Distance(arena.CellCenter(sc), center) < 1.8f) s -= 8f;
-
-            switch (item.id)
-            {
-                case "spikes":
-                    if (!backed) return -100f;
-                    s += Traffic(center, 1.6f) * 2f;
-                    break;
-                case "saw":
-                {
-                    Vector2 axis = Quaternion.Euler(0, 0, item.Angle(rot)) * Vector3.right;
-                    Vector2 rail = center + up * Saw.BladeLocalY * item.scale;
-                    float travel = C.sawTrackTravel * item.scale;
-                    for (float k = -travel; k <= travel; k += 0.75f) s += Traffic(rail + axis * k, 1f);
-                    break;
-                }
-                case "pendulum":
-                    s += Traffic(center + Vector2.down * Pendulum.LengthFor(item.scale) * 0.8f, 2.2f) * 1.5f;
-                    break;
-                case "cannon":
-                {
-                    Vector2 dir = Quaternion.Euler(0, 0, item.Angle(rot)) * Vector3.left;
-                    for (int k = 1; k <= 12; k++)
-                    {
-                        Vector2 p = center + dir * k;
-                        if (SolidAt(arena, p)) break;
-                        s += Traffic(p, 0.9f) * 0.8f;
-                    }
-                    if (SolidAt(arena, center + dir * 0.9f)) return -100f; // cannon facing a wall
-                    break;
-                }
-                case "keg":
-                    if (!floor) return -100f;
-                    s += Traffic(center, 2f) * 1.2f;
-                    break;
-                case "puddle":
-                    // honey is inside the block: aim at a face people walk on
-                    s += Traffic(center + up * 0.7f, 1.2f) * 1.1f;
-                    break;
-                case "coin":
-                    // a coin dangerous to fetch: near traps
-                    if (!floor) return -100f;
-                    s += Mathf.Min(Traffic(center, 2f), 4) * 0.3f;
-                    foreach (var pl in Placeable.All)
-                        if (pl != null && pl.Item != null && pl.Item.category == ItemCategory.Trap && Vector2.Distance(pl.Center, center) < 2.5f) s += 1.5f;
-                    break;
-                case "potion_heal":
-                case "spring":
-                    if (!floor && rot == 0) return -100f;
-                    s += Traffic(center, 2f) * 0.4f;
-                    break;
-                case "whale":
-                {
-                    Vector2 dir = Quaternion.Euler(0, 0, item.Angle(rot)) * Vector3.left;
-                    s += Vector2.Dot(dir, (arena.Center - center).normalized) * 4f - Vector2.Distance(center, arena.Center) * 0.15f;
-                    break;
-                }
-                case "fan":
-                    s += Traffic(center + up * 2f, 2f) * 0.5f;
-                    break;
-                case "plank1":
-                case "plank2":
-                case "plank3":
-                case "plank4":
-                case "plank5":
-                case "plank6":
-                case "platform":
-                    if (floor) s -= 3f;
-                    s += Mathf.Min(Traffic(center, 3f), 6) * 0.3f;
-                    break;
-                default:
-                    s += Mathf.Min(Traffic(center, 2.5f), 8) * 0.4f;
-                    break;
-            }
-            return s;
+            // the item knows where it hurts most (or helps most)
+            var q = new BotPlacementQuery(arena);
+            var behaviour = item.Behaviour;
+            float own = behaviour != null ? behaviour.BotPlacementScore(q, item, center, rot) : Mathf.Min(q.Traffic(center, 2.5f), 8) * 0.4f;
+            return own <= BotPlacementQuery.Never ? BotPlacementQuery.Never : s + own;
         }
     }
 }

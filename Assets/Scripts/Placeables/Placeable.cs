@@ -178,5 +178,41 @@ namespace PirateBomb
         public virtual void OnLocalPlayerTouch(PlayerState player, Collider2D collider) { }
 
         protected static bool Playing => GameManager.Instance != null && GameManager.Instance.Phase.Value == GamePhase.Playing;
+
+        // ================================================================ Item behaviour (called on the prefab too)
+
+        // These describe what the item does. They are called on placed items and on the item's prefab (through
+        // ItemData.Behaviour) before it is placed: they must only use their arguments, never the network state.
+
+        /// <summary>
+        /// Cell offset of what holds this item for rotation <paramref name="rot"/>, from each of its cells: the item
+        /// falls when that cell is destroyed. Null: holds by itself. Zero: inside the block it coats (honey).
+        /// </summary>
+        public virtual Vector2Int? SupportSide(int rot) => null;
+
+        /// <summary>Follows a moving platform it holds on to through <see cref="SupportSide"/>.</summary>
+        public virtual bool RidesPlatforms => false;
+
+        /// <summary>Placing rule on top of free cells (spikes need a surface behind them, a pendulum a free arc).</summary>
+        public virtual bool PlacementAllowed(ItemData item, Vector2Int cell, int rot, Vector2 center) => true;
+
+        /// <summary>Build preview: shows where the item will act.</summary>
+        public virtual void DrawPreview(BuildPreview preview, ItemData item, Vector2 center, int rot, float alpha) { }
+
+        /// <summary>Bots: marks the cells this placed item makes dangerous (<see cref="BotNav.Stamp"/>).</summary>
+        public virtual void MarkDanger() { }
+
+        /// <summary>Bots: how good this spot is for this item; <see cref="BotPlacementQuery.Never"/> to rule it out.</summary>
+        public virtual float BotPlacementScore(BotPlacementQuery q, ItemData item, Vector2 center, int rot)
+        {
+            // walkways (planks, platforms): where players go, rather off the floor
+            if (IsWalkway) return (q.OnFloor(item, center) ? -3f : 0f) + Mathf.Min(q.Traffic(center, 3f), 6) * 0.3f;
+            return Mathf.Min(q.Traffic(center, 2.5f), 8) * 0.4f;
+        }
+
+        /// <summary>A plank or platform players walk on, passable from below.</summary>
+        protected virtual bool IsWalkway => GetComponentInChildren<PlatformEffector2D>(true) != null;
+
+        protected static Vector2Int ToCell(Vector2 v) => new Vector2Int(Mathf.RoundToInt(v.x), Mathf.RoundToInt(v.y));
     }
 }

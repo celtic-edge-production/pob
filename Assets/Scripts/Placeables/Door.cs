@@ -161,5 +161,23 @@ namespace PirateBomb
             }
             if (!paired && visible) HudUI.WorldLabel(("door", NetworkObjectId), (Vector2)transform.position + Vector2.up * 1.3f, "?", new Color(0.8f, 0.8f, 0.9f), 0.7f);
         }
+
+        // ================================================================ Item behaviour (called on the prefab too)
+
+        public override Vector2Int? SupportSide(int rot) => Vector2Int.down;
+        public override bool RidesPlatforms => true;
+
+        // link to the partner door (placed), or to the door waiting for one (ghost)
+        public override void DrawPreview(BuildPreview preview, ItemData item, Vector2 center, int rot, float alpha)
+        {
+            Door target = null;
+            bool placed = false;
+            foreach (var d in AllDoors)
+                if (d != null && Vector2.Distance(d.Center, center) < 0.1f) { target = d.PartnerDoor; placed = true; break; }
+            if (!placed)
+                foreach (var d in AllDoors)
+                    if (d != null && d.Partner.Value == 0) { target = d; break; }
+            if (target != null) preview.Path(new List<Vector2> { center, target.Center }, BuildPreview.InfoColor(alpha), 0.45f, 0.7f);
+        }
     }
 }

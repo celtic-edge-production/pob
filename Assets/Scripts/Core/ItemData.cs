@@ -31,6 +31,21 @@ namespace PirateBomb
         [Tooltip("Bloc sur lequel on peut coller pics, miel... (caisse, mur, planche, plateforme, socle de scie, de pendule, de ressort...).")]
         public bool isSurface;
 
+        [NonSerialized] Placeable _behaviour;
+
+        /// <summary>
+        /// The <see cref="Placeable"/> on the item's prefab: what the item does (placing rules, preview, bots).
+        /// Null for tools, which have no prefab.
+        /// </summary>
+        public Placeable Behaviour
+        {
+            get
+            {
+                if (_behaviour == null && prefab != null) _behaviour = prefab.GetComponent<Placeable>();
+                return _behaviour;
+            }
+        }
+
         /// <summary>Number of orientations offered by R.</summary>
         public int RotationCount => rotation == RotationMode.Eight ? 8 : rotation == RotationMode.Four ? 4 : rotation == RotationMode.Flip ? 2 : 1;
 

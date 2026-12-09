@@ -96,5 +96,29 @@ namespace PirateBomb
                 if (local != null && !local.Dead.Value && Vector2.Distance(local.BodyCenter, ballPos) < Radius + 0.2f)
                     local.LocalHit(ballPos, this, 14f);
         }
+
+        // ================================================================ Item behaviour (called on the prefab too)
+
+        public override bool PlacementAllowed(ItemData item, Vector2Int cell, int rot, Vector2 center)
+            => PlacementRules.PendulumArcFree(ArenaMap.Instance, center, item.scale);
+
+        public override void DrawPreview(BuildPreview preview, ItemData item, Vector2 center, int rot, float alpha)
+        {
+            var pts = new System.Collections.Generic.List<Vector2>();
+            Vector2 anchor = AnchorOf(center, item.scale);
+            float len = LengthFor(item.scale);
+            for (float a = -C.pendulumAngle; a <= C.pendulumAngle + 0.01f; a += 4f)
+                pts.Add(anchor + (Vector2)(Quaternion.Euler(0, 0, a) * Vector2.down) * len);
+            preview.Path(pts, BuildPreview.TrapColor(alpha), 0.3f);
+        }
+
+        public override void MarkDanger()
+        {
+            double now = PlayerState.Now;
+            for (int k = 0; k < 24; k++) BotNav.Stamp(BallPosition(now + k * 0.15), 0.9f, 7f);
+        }
+
+        public override float BotPlacementScore(BotPlacementQuery q, ItemData item, Vector2 center, int rot)
+            => q.Traffic(center + Vector2.down * LengthFor(item.scale) * 0.8f, 2.2f) * 1.5f;
     }
 }

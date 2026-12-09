@@ -74,7 +74,7 @@ Editor/       PirateBombSetup (génération), import des textures, installeur de
 - Mouvement : autorité **propriétaire** (réactif), score/cœurs/bombe : autorité **serveur**.
 - Contacts avec les pièges détectés par le propriétaire du joueur puis validés par le serveur.
 - Boulets de canon simulés localement sur chaque pair (zéro objet réseau).
-- Ajouter un objet : un `ItemDef` dans `PirateBombSetup.ItemDefs` + un `case` dans `BuildPlaceable`, puis le setup complet (il crée l'asset et le prefab manquants).
+- Ajouter un objet : un `ItemDef` dans `PirateBombSetup.ItemDefs` + un `case` dans `BuildPlaceable`, puis le setup complet (il crée l'asset et le prefab manquants). Ce que fait l'objet (règle de pose, ce qui le tient, aperçu, danger et choix de l'emplacement pour les bots) se décrit dans sa classe `Placeable` en surchargeant `PlacementAllowed`, `SupportSide`, `RidesPlatforms`, `DrawPreview`, `MarkDanger` et `BotPlacementScore`.
 - Modifier l'arène : tableau `Layout` dans `PirateBombSetup` (`#` bloc, `=` plateforme, `S` spawn, `B` bombe d'entraînement, `c w k t h b x` décor), puis *Régénérer > Scènes* (écrase les cinq scènes).
 
 ## Crédits

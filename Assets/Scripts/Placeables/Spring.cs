@@ -70,5 +70,18 @@ namespace PirateBomb
             base.Update();
             if (animator != null && animator.IsDone) animator.Play(Db.fx.springIdle, true);
         }
+
+        // ================================================================ Item behaviour (called on the prefab too)
+
+        public override void DrawPreview(BuildPreview preview, ItemData item, Vector2 center, int rot, float alpha)
+        {
+            Vector2 up = ItemData.Up(rot);
+            Vector2 v = up * C.springSpeed;
+            if (Mathf.Abs(up.x) > 0.5f) v += Vector2.up * C.springSpeed * 0.35f;
+            preview.Path(BuildPreview.Ballistic(center + up * 0.3f * item.scale, v, vel => Vector2.down * (vel.y > 0 ? C.gravity : C.gravity * C.fallGravityMult)), BuildPreview.InfoColor(alpha), 0.35f);
+        }
+
+        public override float BotPlacementScore(BotPlacementQuery q, ItemData item, Vector2 center, int rot)
+            => !q.OnFloor(item, center) && rot == 0 ? BotPlacementQuery.Never : q.Traffic(center, 2f) * 0.4f;
     }
 }

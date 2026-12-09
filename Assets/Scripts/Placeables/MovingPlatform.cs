@@ -50,6 +50,15 @@ namespace PirateBomb
             var fp = item.Footprint(Rot.Value);
             return c.x >= CellX.Value && c.x < CellX.Value + fp.x && c.y >= CellY.Value && c.y < CellY.Value + fp.y;
         }
+
+        // ================================================================ Item behaviour (called on the prefab too)
+
+        public override void DrawPreview(BuildPreview preview, ItemData item, Vector2 center, int rot, float alpha)
+        {
+            Vector2 axis = (rot & 1) == 0 ? Vector2.right : Vector2.up;
+            float sign = rot >= 2 ? -1f : 1f;
+            preview.Path(new List<Vector2> { center - axis * C.platformTravel * sign, center + axis * C.platformTravel * sign }, BuildPreview.InfoColor(alpha), 0.3f, 0.8f);
+        }
     }
 
     /// <summary>
@@ -85,19 +94,17 @@ namespace PirateBomb
             var item = p.Item;
             if (item == null) yield break;
             if (item.overlay) { yield return p.Cell; yield break; }   // the honey is inside the block carrying it
-            Vector2 up = ItemData.Up(p.Rot.Value);
+            var side = p.SupportSide(p.Rot.Value);
+            if (side == null || !p.RidesPlatforms) yield break;
+            // every cell outside the item that one of its cells holds on to (spikes' back, the floor under a keg...)
             var fp = item.Footprint(p.Rot.Value);
-            switch (item.id)
-            {
-                case "spikes":
-                    yield return p.Cell - new Vector2Int(Mathf.RoundToInt(up.x), Mathf.RoundToInt(up.y));
-                    break;
-                case "keg":
-                case "door":
-                    // standing on it: they follow (flasks and coins stay where they are)
-                    for (int x = 0; x < fp.x; x++) yield return new Vector2Int(p.CellX.Value + x, p.CellY.Value - 1);
-                    break;
-            }
+            for (int x = 0; x < fp.x; x++)
+                for (int y = 0; y < fp.y; y++)
+                {
+                    var c = new Vector2Int(p.CellX.Value + x, p.CellY.Value + y) + side.Value;
+                    bool inside = c.x >= p.CellX.Value && c.x < p.CellX.Value + fp.x && c.y >= p.CellY.Value && c.y < p.CellY.Value + fp.y;
+                    if (!inside) yield return c;
+                }
         }
 
         public static void Refresh()

@@ -57,5 +57,42 @@ namespace PirateBomb
             float d = PlayerState.Local != null ? Vector2.Distance(PlayerState.Local.transform.position, transform.position) : 10f;
             AudioFx.Play(Db.sfx.cannon, Mathf.Clamp01(1.2f - d / 18f), 0.08f);
         }
+
+        // ================================================================ Item behaviour (called on the prefab too)
+
+        // same simulation as the real ball: fans' wind, whales' suction and spitting
+        public override void DrawPreview(BuildPreview preview, ItemData item, Vector2 center, int rot, float alpha)
+        {
+            Vector2 dir = Quaternion.Euler(0, 0, item.Angle(rot)) * Vector3.left;
+            var paths = CannonBall.Simulate(center + dir * 0.6f * item.scale, dir * C.cannonBallSpeed);
+            for (int i = 0; i < paths.Count; i++) preview.Path(paths[i], BuildPreview.TrapColor(alpha), 0.35f, i == 0 ? 0.9f : 0.75f);
+        }
+
+        public override void MarkDanger()
+        {
+            var arena = ArenaMap.Instance;
+            Vector2 dir = transform.rotation * Vector3.left;
+            Vector2 p = Center + dir * 0.6f * Scale;
+            for (int k = 0; k < 14; k++)
+            {
+                var cell = arena.WorldToCell(p + dir * k);
+                if (!arena.InBounds(cell) || BotNav.IsSolid(cell)) break;
+                BotNav.Stamp(p + dir * k, 0.5f, 2.5f);
+            }
+        }
+
+        public override float BotPlacementScore(BotPlacementQuery q, ItemData item, Vector2 center, int rot)
+        {
+            Vector2 dir = Quaternion.Euler(0, 0, item.Angle(rot)) * Vector3.left;
+            float s = 0f;
+            for (int k = 1; k <= 12; k++)
+            {
+                Vector2 p = center + dir * k;
+                if (q.SolidAt(p)) break;
+                s += q.Traffic(p, 0.9f) * 0.8f;
+            }
+            if (q.SolidAt(center + dir * 0.9f)) return BotPlacementQuery.Never; // cannon facing a wall
+            return s;
+        }
     }
 }

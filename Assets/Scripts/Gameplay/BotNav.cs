@@ -292,46 +292,18 @@ namespace PirateBomb
         static void ComputeDanger(ArenaMap arena)
         {
             foreach (var pl in Placeable.All)
-            {
-                if (pl == null || pl.Item == null) continue;
-                Vector2 c = pl.Center;
-                switch (pl.Item.id)
-                {
-                    case "spikes": Stamp(arena, c, 0.6f + 0.5f * pl.Scale, 10f); break;
-                    case "keg": Stamp(arena, c, C.kegRadius, 5f); break;
-                    case "puddle": Stamp(arena, c + pl.Up * 0.6f * pl.Scale, 0.7f, 1f); break;
-                    case "saw":
-                    {
-                        // the blade runs along the top row of the bar
-                        Vector2 axis = pl.transform.rotation * Vector3.right;
-                        Vector2 rail = c + pl.Up * Saw.BladeLocalY * pl.Scale;
-                        float travel = C.sawTrackTravel * pl.Scale;
-                        for (float t = -travel; t <= travel + 0.01f; t += 0.5f) Stamp(arena, rail + axis * t, 0.9f, 8f);
-                        break;
-                    }
-                    case "pendulum":
-                    {
-                        var pen = pl as Pendulum;
-                        if (pen == null) break;
-                        double now = PlayerState.Now;
-                        for (int k = 0; k < 24; k++) Stamp(arena, pen.BallPosition(now + k * 0.15), 0.9f, 7f);
-                        break;
-                    }
-                    case "cannon":
-                    {
-                        Vector2 dir = pl.transform.rotation * Vector3.left;
-                        Vector2 p = c + dir * 0.6f * pl.Scale;
-                        for (int k = 0; k < 14; k++)
-                        {
-                            var cell = arena.WorldToCell(p + dir * k);
-                            if (!arena.InBounds(cell) || _solid[Index(cell)]) break;
-                            Stamp(arena, p + dir * k, 0.5f, 2.5f);
-                        }
-                        break;
-                    }
-                }
-            }
+                if (pl != null && pl.Item != null) pl.MarkDanger();
         }
+
+        /// <summary>Makes the cells around <paramref name="pos"/> dangerous for the bots (while the graph is built).</summary>
+        public static void Stamp(Vector2 pos, float radius, float value)
+        {
+            var arena = ArenaMap.Instance;
+            if (arena != null && _danger != null) Stamp(arena, pos, radius, value);
+        }
+
+        /// <summary>Is this arena cell solid in the graph (scenery or placed block)?</summary>
+        public static bool IsSolid(Vector2Int cell) => _solid != null && cell.x >= 0 && cell.y >= 0 && cell.x < _w && cell.y < _h && _solid[Index(cell)];
 
         static void Stamp(ArenaMap arena, Vector2 pos, float radius, float value)
         {

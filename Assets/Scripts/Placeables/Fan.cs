@@ -56,5 +56,19 @@ namespace PirateBomb
             Vector2 side = new Vector2(up.y, -up.x) * Random.Range(-0.45f, 0.45f) * Scale;
             Fx.Streak(Origin + side + up * Random.Range(0f, 0.5f), up * Random.Range(5f, 8f), 0.45f, new Color(1f, 1f, 1f, 0.35f));
         }
+
+        // ================================================================ Item behaviour (called on the prefab too)
+
+        public override void DrawPreview(BuildPreview preview, ItemData item, Vector2 center, int rot, float alpha)
+        {
+            Vector2 up = ItemData.Up(rot);
+            Vector2 origin = center + up * 0.3f * item.scale;
+            Vector2 side = new Vector2(up.y, -up.x);
+            for (int s = -2; s <= 2; s++)
+                preview.Path(BuildPreview.Ray(origin + side * 0.2f * item.scale * s, up, C.fanRange), BuildPreview.InfoColor(alpha), 0.45f, 0.8f);
+        }
+
+        public override float BotPlacementScore(BotPlacementQuery q, ItemData item, Vector2 center, int rot)
+            => q.Traffic(center + ItemData.Up(rot) * 2f, 2f) * 0.5f;
     }
 }

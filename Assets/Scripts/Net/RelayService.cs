@@ -12,16 +12,15 @@ namespace PirateBomb
     /// <summary>
     /// Online lobby through Unity Multiplayer Services (Relay + session code).
     /// Needs the project linked to a Unity Cloud project (Edit > Project Settings > Services).
-    /// Fallback when Steam is not running, in the editor and in builds for now.
-    /// TODO(release): editor only (#if PB_UGS && UNITY_EDITOR, and a "réservé à l'éditeur" reason in
-    /// builds): the released game goes online through Steam, and Relay costs beyond its free tier.
+    /// Editor only: the game goes online through Steam, and Relay costs beyond its free tier. A test build can
+    /// still offer it with the PB_RELAY_IN_BUILD scripting define (Project Settings > Player).
     /// </summary>
     public class RelayService : IOnlineService
     {
         public string DisplayName => "Unity Relay";
         public string JoinInfo { get; private set; }
 
-#if PB_UGS
+#if PB_UGS && (UNITY_EDITOR || PB_RELAY_IN_BUILD)
         ISession _session;
 
         public bool IsAvailable => true;
@@ -76,7 +75,11 @@ namespace PirateBomb
         }
 #else
         public bool IsAvailable => false;
+#if PB_UGS
+        public string UnavailableReason => "Unity Relay est réservé à l'éditeur";
+#else
         public string UnavailableReason => "Package com.unity.services.multiplayer manquant";
+#endif
         public Task HostAsync() => throw new NotSupportedException(UnavailableReason);
         public Task JoinAsync(string code) => throw new NotSupportedException(UnavailableReason);
         public void Leave() { }

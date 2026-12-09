@@ -111,8 +111,7 @@ namespace PirateBomb
             var card = UI.Panel(_root, "play", UI.Ink, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(380, -110), new Vector2(760, 640)).transform;
             UI.Text(card, "JOUER", 40, UI.Accent, TextAnchor.MiddleCenter, top, top, new Vector2(0, -24), new Vector2(700, 50), true);
 
-            // Online, by room code: Steam or Unity Relay. The choice is for testing: a tester without Steam
-            // goes through Relay, and so does the host. TODO(release): Relay editor only, the choice goes away.
+            // Online, by room code: Steam. In the editor, Unity Relay too (tabs), to test without Steam.
             _onlineLabel = UI.Text(card, "", 24, UI.Muted, TextAnchor.MiddleLeft, top, top, new Vector2(-130, -90), new Vector2(460, 30), false);
             _steamTab = UI.Button(card, "Steam", () => ChooseOnline(b.Steam), top, top, new Vector2(200, -90), new Vector2(110, 40), null, 22);
             _relayTab = UI.Button(card, "Relay", () => ChooseOnline(b.Relay), top, top, new Vector2(315, -90), new Vector2(110, 40), null, 22);
@@ -161,6 +160,10 @@ namespace PirateBomb
             var online = b.Online;
             bool ready = online.IsAvailable;
             _onlineLabel.text = ready ? "EN LIGNE  ·  code de salon" : "EN LIGNE  ·  " + online.UnavailableReason;
+            // the choice only exists where Relay does (the editor)
+            bool choice = b.Relay.IsAvailable;
+            _steamTab.gameObject.SetActive(choice);
+            _relayTab.gameObject.SetActive(choice);
             SetTab(_steamTab, online == b.Steam, b.Steam.IsAvailable);
             SetTab(_relayTab, online == b.Relay, b.Relay.IsAvailable);
             SetAvailable(_onlineHost, ready);

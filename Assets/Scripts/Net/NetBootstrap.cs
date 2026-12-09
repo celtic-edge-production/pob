@@ -53,9 +53,8 @@ namespace PirateBomb
         const int OnlineSteam = 0, OnlineRelay = 1;
 
         /// <summary>
-        /// The online service of the menu's room code: the player's choice (a tester without Steam uses Relay,
-        /// and so must the host), else Steam when it runs, else Relay. Host and guests must use the same one.
-        /// TODO(release): Relay in the editor only (see RelayService), and no choice left.
+        /// The online service of the menu's room code: Steam in a build (Relay is editor only). In the editor, the
+        /// player's choice (to test without Steam, host and guests on Relay), else Steam when it runs, else Relay.
         /// </summary>
         public IOnlineService Online
         {

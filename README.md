@@ -25,13 +25,12 @@ Pour écraser volontairement, *Pirate Bomb > Régénérer* propose trois menus, 
 - Pour tester seul : `Data/GameConfig` → `minPlayersToStart = 1`, ou ajouter des bots dans le salon.
 
 ### En ligne
-- **Steam** : réseau de sortie. Steamworks.NET et le transport SteamNetworkingSockets, en cours d'intégration (roadmap, phase 1).
-  En attendant, le code Steam du prototype (`SteamService`, API Facepunch, jamais testé) s'active en installant le package
-  `https://github.com/Unity-Technologies/multiplayer-community-contributions.git?path=/Transports/com.community.netcode.transport.facepunch`
-  (define `PB_STEAM`, AppID 480 Spacewar en dev, client Steam ouvert). Il sera remplacé en phase 1.
-- **Unity Relay** : réservé aux tests dans l'éditeur. Lier le projet à Unity Cloud (**Edit > Project Settings > Services**),
-  puis *Créer un salon* et partager le code affiché en bas à gauche (bouton *Copier*). Gratuit dans les limites du
-  niveau gratuit d'Unity Gaming Services.
+- **Steam** : réseau de sortie, par code de salon ou invitation (Steamworks.NET et le transport SteamNetworkingSockets,
+  AppID 480 Spacewar en dev, client Steam ouvert).
+- **Unity Relay** : réservé aux tests dans l'éditeur (onglets Steam / Relay du menu). Lier le projet à Unity Cloud
+  (**Edit > Project Settings > Services**), puis *Créer un salon* et partager le code affiché en bas à gauche (bouton
+  *Copier*). Gratuit dans les limites du niveau gratuit d'Unity Gaming Services. Pour un build de test sans Steam,
+  ajouter le define `PB_RELAY_IN_BUILD` (**Project Settings > Player > Scripting Define Symbols**).
 - **EOS** : plus tard, seulement pour l'Epic Games Store ou le jeu croisé.
 
 L'historique de l'ancien projet (PanicOnBoard) est conservé sous le tag `legacy-panic-on-board`.

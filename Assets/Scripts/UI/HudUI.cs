@@ -23,6 +23,7 @@ namespace PirateBomb
         float _nextInfectionTick;
         bool _spotOn;
         RectTransform _results, _pause;
+        PromptBar _prompts;
         bool _paused;
 
         class Card
@@ -140,6 +141,8 @@ namespace PirateBomb
             _big = UI.Text(_root, "", 220, Color.white, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 40), new Vector2(800, 300), true);
             _big.GetComponent<Outline>().effectDistance = new Vector2(8, -8);
             _hint = UI.Text(_root, "", 24, UI.Muted, TextAnchor.MiddleCenter, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 18), new Vector2(1800, 34), false);
+            // build phase: keys and buttons as icons, for the device in use
+            _prompts = PromptBar.Create(_root, new Vector2(0.5f, 0), new Vector2(0, 38), 24, UI.Muted);
             _lobbyInfo = UI.Text(_root, "", 30, UI.Paper, TextAnchor.LowerLeft, new Vector2(0, 0), new Vector2(0, 0), new Vector2(28, 60), new Vector2(900, 120), true);
             _copyBtn = UI.Button(_root, "Copier", CopyJoinInfo, new Vector2(0, 0), new Vector2(0, 0), new Vector2(28, 186), new Vector2(150, 48), null, 24);
             // bots (host, lobby)
@@ -357,6 +360,7 @@ namespace PirateBomb
         void UpdatePhaseTexts(GameManager gm, GamePhase phase)
         {
             string label = "", timer = "", hint = "";
+            PromptBar.Prompt[] prompts = null;
             bool host = NetBootstrap.I != null && NetBootstrap.I.Net.IsServer;
             int remaining = gm != null ? Mathf.CeilToInt((float)gm.PhaseRemaining) : 0;
             switch (phase)
@@ -407,12 +411,17 @@ namespace PirateBomb
                 case GamePhase.Pick:
                     label = "CHOISIS UN OBJET";
                     timer = remaining.ToString();
-                    hint = "Souris : clic sur un objet   ·   Manette : stick + A";
+                    prompts = new[] { new PromptBar.Prompt("mouse_left", "pad_stick_l pad_a", "Choisir un objet") };
                     break;
                 case GamePhase.Place:
                     label = "POSE TON OBJET";
                     timer = remaining.ToString();
-                    hint = "Clic / A : poser   ·   R / RB : tourner (4 directions)   ·   Les objets restent d'une manche à l'autre (sauf s'ils explosent !)";
+                    prompts = new[]
+                    {
+                        new PromptBar.Prompt("mouse_left", "pad_a", "Poser"),
+                        new PromptBar.Prompt("key_r mouse_right", "pad_rb pad_y", "Tourner"),
+                        new PromptBar.Prompt("", "", "Les objets restent d'une manche à l'autre (sauf s'ils explosent !)"),
+                    };
                     break;
             }
             _phaseLabel.text = label;
@@ -420,6 +429,8 @@ namespace PirateBomb
             if (phase == GamePhase.Pick || phase == GamePhase.Place)
                 _phaseTimer.color = remaining <= 5 ? Color.Lerp(UI.Accent, Color.red, Mathf.PingPong(Time.unscaledTime * 4, 1)) : UI.Accent;
             _hint.text = hint;
+            if (prompts != null) _prompts.Show(prompts);
+            else _prompts.Clear();
 
             bool lobby = phase == GamePhase.Lobby;
             string info = NetBootstrap.I != null ? NetBootstrap.I.JoinInfo : null;
@@ -581,9 +592,11 @@ namespace PirateBomb
             UI.Image(_pause, "dim", Db.white, new Color(0, 0, 0, 0.6f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(4000, 3000));
             var panel = UI.Panel(_pause, "panel", UI.Ink, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(620, 450)).transform;
             UI.Text(panel, "PAUSE", 64, UI.Accent, TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -30), new Vector2(600, 80), true);
-            UI.Button(panel, "Reprendre", () => SetPaused(false), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -140), new Vector2(420, 70));
+            var resume = UI.Button(panel, "Reprendre", () => SetPaused(false), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -140), new Vector2(420, 70));
             UI.Button(panel, "Options", () => OptionsPanel.Open(_pause), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -240), new Vector2(420, 70));
             UI.Button(panel, "Quitter le salon", () => NetBootstrap.I.Leave(), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -340), new Vector2(420, 70), new Color(1f, 0.45f, 0.4f));
+            // B resumes (Escape already toggles the pause)
+            MenuFocus.Push(_pause, () => SetPaused(false), resume, escapeCloses: false);
         }
 
         // ================================================================ Results
@@ -668,7 +681,9 @@ namespace PirateBomb
             }
 
             bool host = NetBootstrap.I != null && NetBootstrap.I.Net.IsServer;
-            UI.Text(_results, host ? "<color=#ffb050>Entrée / Start : revanche (retour au salon)</color>   ·   Échap : menu" : "En attente de l'hôte pour la revanche...   ·   Échap : menu", 28, UI.Paper, TextAnchor.MiddleCenter, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 70), new Vector2(1800, 40), false);
+            var footer = PromptBar.Create(_results, new Vector2(0.5f, 0), new Vector2(0, 70), 28);
+            if (host) footer.Show(new PromptBar.Prompt("key_enter", "pad_start", "<color=#ffb050>Revanche (retour au salon)</color>"), new PromptBar.Prompt("key_esc", "pad_select", "Menu"));
+            else footer.Show(new PromptBar.Prompt("", "", "En attente de l'hôte pour la revanche..."), new PromptBar.Prompt("key_esc", "pad_select", "Menu"));
         }
     }
 }

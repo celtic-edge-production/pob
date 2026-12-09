@@ -1,0 +1,104 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace PirateBomb
+{
+    /// <summary>
+    /// A row of input prompts: icons of the keys or buttons, then what they do ("[A] Poser   [RB] Tourner").
+    /// Shows the keyboard and mouse icons or the gamepad ones, after the device the player uses
+    /// (<see cref="MenuFocus.UsingGamepad"/>), and switches when the player does.
+    /// </summary>
+    public class PromptBar : MonoBehaviour
+    {
+        public struct Prompt
+        {
+            public string[] keyboard, gamepad;
+            public string label;
+
+            /// <param name="keyboard">Icon names for keyboard and mouse, separated by spaces ("mouse_left", "key_r mouse_right").</param>
+            /// <param name="gamepad">Icon names for the gamepad ("pad_a").</param>
+            public Prompt(string keyboard, string gamepad, string label)
+            {
+                this.keyboard = string.IsNullOrEmpty(keyboard) ? new string[0] : keyboard.Split(' ');
+                this.gamepad = string.IsNullOrEmpty(gamepad) ? new string[0] : gamepad.Split(' ');
+                this.label = label;
+            }
+        }
+
+        const float IconHeight = 40f;
+        int _fontSize = 24;
+        Color _color = Color.white;
+        readonly List<Prompt> _prompts = new List<Prompt>();
+        bool _builtForGamepad;
+        string _signature;
+
+        /// <summary>Creates an empty bar centred at <paramref name="pos"/> (anchor and pivot at <paramref name="anchor"/>).</summary>
+        public static PromptBar Create(Transform parent, Vector2 anchor, Vector2 pos, int fontSize = 24, Color? color = null)
+        {
+            var rt = UI.Rect(parent, "prompts", anchor, anchor, pos, new Vector2(10, IconHeight));
+            var row = rt.gameObject.AddComponent<HorizontalLayoutGroup>();
+            row.spacing = 8f;
+            row.childAlignment = TextAnchor.MiddleCenter;
+            row.childControlWidth = true;
+            row.childControlHeight = true;
+            row.childForceExpandWidth = false;
+            row.childForceExpandHeight = false;
+            var fit = rt.gameObject.AddComponent<ContentSizeFitter>();
+            fit.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
+            var bar = rt.gameObject.AddComponent<PromptBar>();
+            bar._fontSize = fontSize;
+            bar._color = color ?? UI.Paper;
+            return bar;
+        }
+
+        /// <summary>Shows these prompts (rebuilt only when they change).</summary>
+        public void Show(params Prompt[] prompts)
+        {
+            var sig = new System.Text.StringBuilder();
+            foreach (var p in prompts) sig.Append(string.Join(" ", p.keyboard)).Append('|').Append(string.Join(" ", p.gamepad)).Append('|').Append(p.label).Append('#');
+            if (sig.ToString() == _signature && _builtForGamepad == MenuFocus.UsingGamepad) return;
+            _signature = sig.ToString();
+            _prompts.Clear();
+            _prompts.AddRange(prompts);
+            Rebuild();
+        }
+
+        public void Clear() => Show();
+
+        void OnEnable() => MenuFocus.DeviceChanged += Rebuild;
+        void OnDisable() => MenuFocus.DeviceChanged -= Rebuild;
+
+        void Rebuild()
+        {
+            for (int i = transform.childCount - 1; i >= 0; i--) Destroy(transform.GetChild(i).gameObject);
+            _builtForGamepad = MenuFocus.UsingGamepad;
+            var db = GameDatabase.I;
+            bool any = false;
+            foreach (var p in _prompts)
+            {
+                var icons = _builtForGamepad ? p.gamepad : p.keyboard;
+                var others = _builtForGamepad ? p.keyboard : p.gamepad;
+                if (icons.Length == 0 && others.Length > 0) continue; // only meant for the other device
+                if (any) Label("    ");
+                any = true;
+                foreach (var name in icons)
+                {
+                    var sprite = db.Prompt(name);
+                    if (sprite == null) { Label("[" + name + "]"); continue; } // icon missing: its name, rather than nothing
+                    var img = UI.Image(transform, name, sprite, Color.white, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
+                    var le = img.gameObject.AddComponent<LayoutElement>();
+                    le.preferredHeight = IconHeight;
+                    le.preferredWidth = IconHeight * sprite.rect.width / Mathf.Max(1f, sprite.rect.height);
+                }
+                if (!string.IsNullOrEmpty(p.label)) Label(p.label);
+            }
+        }
+
+        void Label(string text)
+        {
+            var t = UI.Text(transform, text, _fontSize, _color, TextAnchor.MiddleLeft, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(10, IconHeight));
+            t.horizontalOverflow = HorizontalWrapMode.Overflow;
+        }
+    }
+}

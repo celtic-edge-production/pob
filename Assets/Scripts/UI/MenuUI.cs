@@ -32,6 +32,7 @@ namespace PirateBomb
             canvas.transform.SetParent(transform, false);
             _root = (RectTransform)canvas.transform;
             Build();
+            MenuFocus.Push(_root, null, _onlineHost != null && _onlineHost.interactable ? _onlineHost : null);
             AudioFx.Music(Db.sfx.music);
 
             var b = NetBootstrap.I;

@@ -519,6 +519,8 @@ namespace PirateBomb.EditorTools
             sfx.gulp = Fill(sfx.gulp, () => Clip("gulp")); sfx.spit = Fill(sfx.spit, () => Clip("spit")); sfx.wallJump = Fill(sfx.wallJump, () => Clip("walljump")); sfx.charge = Fill(sfx.charge, () => Clip("charge"));
             db.sfx = sfx;
 
+            db.inputPrompts = Fill(db.inputPrompts, () => AssetDatabase.FindAssets("t:Sprite", new[] { Pack + "/Input Prompts" })
+                .Select(g => AssetDatabase.LoadAssetAtPath<Sprite>(AssetDatabase.GUIDToAssetPath(g))).Where(sp => sp != null).OrderBy(sp => sp.name).ToArray());
             db.skins = BuildSkins(db.skins);
             // Chromas: reference colour per clothing slot (main, secondary, accessory)
             db.variants = Fill(db.variants, () => new[]

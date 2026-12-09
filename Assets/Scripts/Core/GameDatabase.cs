@@ -43,6 +43,22 @@ namespace PirateBomb
         public SfxLibrary sfx = new SfxLibrary();
         public Sprite white, circle, ring, glow, dot, vignette, cursor, indicator, panel, panelOutline, lockIcon, crown;
         public Sprite heart, heartEmpty;
+        [Tooltip("Icônes de touches et de boutons (Kenney Input Prompts Pixel, CC0), retrouvées par leur nom : pad_a, key_r, mouse_left...")]
+        public Sprite[] inputPrompts;
+
+        System.Collections.Generic.Dictionary<string, Sprite> _prompts;
+
+        /// <summary>Input prompt icon by name (null if missing).</summary>
+        public Sprite Prompt(string name)
+        {
+            if (_prompts == null)
+            {
+                _prompts = new System.Collections.Generic.Dictionary<string, Sprite>();
+                if (inputPrompts != null)
+                    foreach (var s in inputPrompts) if (s != null) _prompts[s.name] = s;
+            }
+            return _prompts.TryGetValue(name, out var sprite) ? sprite : null;
+        }
 
         public Color PlayerColor(int slot) => playerColors[Mathf.Abs(slot) % playerColors.Length];
         public SkinData Skin(int i) => skins[Mathf.Clamp(i, 0, skins.Length - 1)];

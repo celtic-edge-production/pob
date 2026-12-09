@@ -1,0 +1,111 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+
+namespace PirateBomb
+{
+    /// <summary>
+    /// Menus with a gamepad. Knows which device the player uses last (gamepad, or keyboard and mouse), keeps a
+    /// stack of open menus, makes sure a button of the top one is selected while a gamepad is in use (Unity
+    /// only navigates from a selected button), and closes the top one on B / Escape when it allows it.
+    /// Lives on the EventSystem (<see cref="UI.EnsureEventSystem"/>).
+    /// </summary>
+    public class MenuFocus : MonoBehaviour
+    {
+        /// <summary>The player's last input came from a gamepad.</summary>
+        public static bool UsingGamepad { get; private set; }
+
+        /// <summary>Raised when the player switches between gamepad and keyboard / mouse.</summary>
+        public static event Action DeviceChanged;
+
+        class Entry
+        {
+            public RectTransform root;
+            public Action onCancel;
+            public bool escapeCloses;
+            public Selectable preferred;
+            public GameObject last;
+        }
+
+        static readonly List<Entry> _stack = new List<Entry>();
+
+        /// <summary>
+        /// A menu opens: its buttons get the focus. <paramref name="onCancel"/>: what B (and Escape, if
+        /// <paramref name="escapeCloses"/>) does; null: nothing. The menu leaves the stack by itself when it is destroyed.
+        /// </summary>
+        public static void Push(RectTransform root, Action onCancel = null, Selectable preferred = null, bool escapeCloses = true)
+        {
+            Pop(root);
+            _stack.Add(new Entry { root = root, onCancel = onCancel, preferred = preferred, escapeCloses = escapeCloses });
+            if (UsingGamepad) Select(_stack[_stack.Count - 1]);
+        }
+
+        public static void Pop(RectTransform root) => _stack.RemoveAll(e => e.root == root);
+
+        void Update()
+        {
+            DetectDevice();
+            _stack.RemoveAll(e => e.root == null || !e.root.gameObject.activeInHierarchy);
+            if (_stack.Count == 0) return;
+            var top = _stack[_stack.Count - 1];
+            var es = EventSystem.current;
+            var current = es != null ? es.currentSelectedGameObject : null;
+            bool inTop = current != null && current.activeInHierarchy && current.transform.IsChildOf(top.root);
+            if (inTop) top.last = current;
+            else if (UsingGamepad) Select(top);
+
+            if (top.onCancel != null && CancelPressed(top.escapeCloses)) top.onCancel();
+        }
+
+        static bool CancelPressed(bool escape)
+        {
+            var g = Gamepad.current;
+            if (g != null && g.buttonEast.wasPressedThisFrame) return true;
+            var k = Keyboard.current;
+            return escape && k != null && k.escapeKey.wasPressedThisFrame;
+        }
+
+        /// <summary>Selects the menu's last selected button, else its preferred one, else its first usable one.</summary>
+        static void Select(Entry e)
+        {
+            var es = EventSystem.current;
+            if (es == null || e.root == null) return;
+            GameObject target = null;
+            if (e.last != null && e.last.activeInHierarchy && Usable(e.last.GetComponent<Selectable>())) target = e.last;
+            else if (e.preferred != null && Usable(e.preferred)) target = e.preferred.gameObject;
+            else
+                foreach (var s in e.root.GetComponentsInChildren<Selectable>())
+                    if (Usable(s)) { target = s.gameObject; break; }
+            if (target != null) es.SetSelectedGameObject(target);
+        }
+
+        static bool Usable(Selectable s) => s != null && s.IsActive() && s.IsInteractable();
+
+        static void DetectDevice()
+        {
+            bool gamepad = UsingGamepad;
+            var g = Gamepad.current;
+            if (g != null && (g.leftStick.ReadValue().sqrMagnitude > 0.25f || g.rightStick.ReadValue().sqrMagnitude > 0.25f
+                              || g.dpad.ReadValue().sqrMagnitude > 0.25f || AnyButton(g)))
+                gamepad = true;
+            var m = Mouse.current;
+            if (m != null && (m.delta.ReadValue().sqrMagnitude > 9f || m.leftButton.wasPressedThisFrame || m.rightButton.wasPressedThisFrame))
+                gamepad = false;
+            var k = Keyboard.current;
+            if (k != null && k.anyKey.wasPressedThisFrame) gamepad = false;
+            if (gamepad == UsingGamepad) return;
+            UsingGamepad = gamepad;
+            // back to the mouse: no button stays highlighted as if it were selected
+            if (!gamepad && EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+            DeviceChanged?.Invoke();
+        }
+
+        static bool AnyButton(Gamepad g) =>
+            g.buttonSouth.wasPressedThisFrame || g.buttonEast.wasPressedThisFrame || g.buttonWest.wasPressedThisFrame || g.buttonNorth.wasPressedThisFrame
+            || g.startButton.wasPressedThisFrame || g.selectButton.wasPressedThisFrame
+            || g.leftShoulder.wasPressedThisFrame || g.rightShoulder.wasPressedThisFrame;
+    }
+}

@@ -29,12 +29,14 @@ namespace PirateBomb
             UI.Text(panel, "OPTIONS", 56, UI.Accent, TextAnchor.MiddleCenter, top, top, new Vector2(0, -30), new Vector2(700, 70), true);
 
             var rows = new List<Action>();
+            Button first = null;
             float y = -130f;
             void Row(Func<string> label, Action less, Action more, string lessText = "-", string moreText = "+")
             {
                 var text = UI.Text(panel, "", 28, UI.Paper, TextAnchor.MiddleCenter, top, top, new Vector2(0, y), new Vector2(460, 50));
                 Action refresh = () => text.text = label();
-                UI.Button(panel, lessText, () => { less(); Changed(); }, top, top, new Vector2(-300, y), new Vector2(70, 52), null, 28);
+                var lessButton = UI.Button(panel, lessText, () => { less(); Changed(); }, top, top, new Vector2(-300, y), new Vector2(70, 52), null, 28);
+                if (first == null) first = lessButton;
                 UI.Button(panel, moreText, () => { more(); Changed(); }, top, top, new Vector2(300, y), new Vector2(70, 52), null, 28);
                 rows.Add(refresh);
                 y -= 80f;
@@ -59,11 +61,17 @@ namespace PirateBomb
             Row(() => "Résolution : " + ResolutionLabel(), () => StepResolution(-1), () => StepResolution(1), "<", ">");
             foreach (var r in rows) r();
 
-            UI.Button(panel, "Retour", () =>
+            void Close()
             {
+                if (root == null) return;
+                MenuFocus.Pop(root);
                 UnityEngine.Object.Destroy(root.gameObject);
                 onClose?.Invoke();
-            }, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 30), new Vector2(320, 64));
+            }
+            UI.Button(panel, "Retour", Close, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 30), new Vector2(320, 64));
+            PromptBar.Create(root, new Vector2(0.5f, 0), new Vector2(0, 40), 24).Show(
+                new PromptBar.Prompt("", "pad_dpad", "Choisir"), new PromptBar.Prompt("mouse_left", "pad_a", "Valider"), new PromptBar.Prompt("key_esc", "pad_b", "Retour"));
+            MenuFocus.Push(root, Close, first);
             return root;
         }
 

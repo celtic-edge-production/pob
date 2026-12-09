@@ -35,7 +35,7 @@ namespace PirateBomb
         public static void EnsureEventSystem()
         {
             if (EventSystem.current != null || UnityEngine.Object.FindAnyObjectByType<EventSystem>() != null) return;
-            var go = new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
+            var go = new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule), typeof(MenuFocus));
             // default UI actions (click, navigation): needed when the module is created in code
             go.GetComponent<InputSystemUIInputModule>().AssignDefaultActions();
             UnityEngine.Object.DontDestroyOnLoad(go);

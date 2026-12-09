@@ -130,8 +130,8 @@ namespace PirateBomb
             foreach (var c in AllCoins)
             {
                 if (c == null || c.CoinNow != CoinState.Carried) continue;
-                bool ok = PlayerState.ById.TryGetValue(c.CarrierId.Value, out var p) && p != null && !p.Dead.Value
-                          && !(gm != null && gm.IsInfection && p.Infected.Value);
+                bool ok = PlayerState.ById.TryGetValue(c.CarrierId.Value, out var p) && p != null
+                          && CoinRules.CashesIn(!p.Dead.Value, gm != null && gm.IsInfection, p.Infected.Value);
                 if (!ok) { c.State.Value = (byte)CoinState.Home; c.CarrierId.Value = ulong.MaxValue; continue; }
                 gains.TryGetValue(p.PlayerId, out int n);
                 gains[p.PlayerId] = n + 1;
@@ -141,8 +141,9 @@ namespace PirateBomb
             foreach (var kv in gains)
                 if (PlayerState.ById.TryGetValue(kv.Key, out var p) && p != null)
                 {
-                    p.ServerAddScore(kv.Value * C.coinReward);
-                    if (gm != null) gm.AnnounceRpc($"{p.Name} encaisse {kv.Value} pièce{(kv.Value > 1 ? "s" : "")} d'or (+{kv.Value * C.coinReward})");
+                    int payout = CoinRules.Payout(kv.Value, C.coinReward);
+                    p.ServerAddScore(payout);
+                    if (gm != null) gm.AnnounceRpc($"{p.Name} encaisse {kv.Value} pièce{(kv.Value > 1 ? "s" : "")} d'or (+{payout})");
                 }
             // pièces tombées que personne n'a récupérées : retour à leur place
             foreach (var c in AllCoins)

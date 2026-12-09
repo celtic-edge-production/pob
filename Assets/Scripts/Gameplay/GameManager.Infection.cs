@@ -1,0 +1,182 @@
+using System.Collections.Generic;
+using System.Linq;
+using Unity.Netcode;
+using UnityEngine;
+
+namespace PirateBomb
+{
+    /// <summary>Infection mode: every survivor touched by a bomb becomes one; the survivors win if they last until the fuse is out.</summary>
+    public partial class GameManager
+    {
+        /// <summary>A bomb touches a survivor: he becomes a bomb in turn, the fuse gets longer.</summary>
+        [Rpc(SendTo.Server)]
+        public void InfectRpc(ulong actor, ulong targetId, RpcParams rpcParams = default)
+        {
+            if (!PlayerState.TryGetControlled(actor, rpcParams.Receive.SenderClientId, out var from)) return;
+            if (!IsInfection || Phase.Value != GamePhase.Playing) return;
+            if (!PlayerState.ById.TryGetValue(targetId, out var to) || to == null || to == from) return;
+            if (!from.Infected.Value || from.Dead.Value || from.IsStunned) return;
+            if (to.Infected.Value || to.Dead.Value || to.IsImmune) return;
+            if (!Bomb.ServerContactCounts(from, to, rpcParams.Receive.SenderClientId)) return;
+
+            to.Infected.Value = true;
+            Coin.ServerDropFrom(to, to.BodyCenter); // infected: his coins drop
+            from.Stats.passes++;
+            from.ServerAddScore(C.infectionReward);
+            InfectionEnd.Value += C.infectionTimeBonus;
+            int left = SurvivorCount;
+            InfectFxRpc(actor, targetId, left);
+            if (left == 0) ServerInfectionOver(to);
+        }
+
+        /// <summary>A survivor killed by a trap (last heart) becomes a bomb in turn.</summary>
+        public void ServerInfectByTrap(PlayerState victim)
+        {
+            if (!IsServer || !IsInfection || Phase.Value != GamePhase.Playing || victim == null || victim.Infected.Value) return;
+            victim.Infected.Value = true;
+            InfectionEnd.Value += C.infectionTimeBonus;
+            int left = SurvivorCount;
+            InfectFxRpc(ulong.MaxValue, victim.PlayerId, left);
+            if (left == 0) ServerInfectionOver(victim);
+        }
+
+        void ServerUpdateInfection()
+        {
+            var players = Players.ToList();
+            if (players.Count == 0) return;
+            // patient zero left: draw another one
+            if (!players.Any(p => p.Infected.Value))
+            {
+                var pool = players.Where(p => !p.Dead.Value).ToList();
+                if (pool.Count > 0) pool[UnityEngine.Random.Range(0, pool.Count)].Infected.Value = true;
+                return;
+            }
+            if (SurvivorCount == 0) { ServerInfectionOver(null); return; }
+            if (InfectionEnd.Value > 0 && Now >= InfectionEnd.Value) ServerInfectionBoom();
+        }
+
+        /// <summary>The fuse is out: every bomb explodes, the survivors win the round.</summary>
+        void ServerInfectionBoom()
+        {
+            var bombers = Players.Where(p => p.Infected.Value && !p.Dead.Value).ToList();
+            var survivors = Players.Where(p => !p.Infected.Value && !p.Dead.Value).ToList();
+            SetPhase(GamePhase.Explosion, C.explosionCinematic);
+            var positions = bombers.Select(b => b.BodyCenter).ToArray();
+            var ids = bombers.Select(b => b.PlayerId).ToArray();
+            // the more survivors left, the more each bomb loses
+            int penalty = InfectionRules.BomberPenalty(C.infectionBomberPenaltyPerSurvivor, survivors.Count);
+            foreach (var b in bombers)
+            {
+                b.Dead.Value = true;
+                b.Stats.bombDeaths++;
+                b.ServerAddScore(-penalty);
+            }
+            // lone survivor: rewarded
+            int bonus = InfectionRules.LoneSurvivorBonus(survivors.Count, C.infectionLoneSurvivorReward);
+            if (bonus > 0)
+            {
+                survivors[0].ServerAddScore(bonus);
+                AnnounceRpc($"{survivors[0].Name} est le SEUL SURVIVANT ! (+{bonus})");
+            }
+            // survivors who stayed next to a bomb get the blast
+            var splashed = new List<string>();
+            foreach (var s in survivors)
+                if (positions.Any(pos => BlastRules.Splashed(Vector2.Distance(s.BodyCenter, pos), C.explosionRadius, C.explosionSplashPenalty)))
+                {
+                    s.ServerAddScore(-C.explosionSplashPenalty);
+                    splashed.Add(s.Name);
+                }
+            Coin.ServerRoundEnd();
+            InfectionEndRpc(positions, ids, false, survivors.Count);
+            if (bombers.Count > 0) AnnounceRpc($"Chaque bombe perd {penalty} points ({survivors.Count} survivant{(survivors.Count > 1 ? "s" : "")}).");
+            if (splashed.Count > 0) AnnounceRpc($"Pris dans le souffle (-{C.explosionSplashPenalty}) : {string.Join(", ", splashed)}");
+        }
+
+        /// <summary>No survivor left: the bombs win, the last one caught explodes.</summary>
+        void ServerInfectionOver(PlayerState lastCaught)
+        {
+            SetPhase(GamePhase.Explosion, C.explosionCinematic);
+            var positions = new Vector2[0];
+            var ids = new ulong[0];
+            if (lastCaught != null)
+            {
+                _lastVictim = lastCaught.PlayerId;
+                lastCaught.Dead.Value = true;
+                lastCaught.Stats.bombDeaths++;
+                lastCaught.ServerAddScore(-C.infectionLastSurvivorPenalty);
+                positions = new[] { lastCaught.BodyCenter };
+                ids = new[] { lastCaught.PlayerId };
+            }
+            Coin.ServerRoundEnd();
+            InfectionEndRpc(positions, ids, true, 0);
+        }
+
+        [Rpc(SendTo.ClientsAndHost)]
+        void InfectFxRpc(ulong from, ulong to, int survivorsLeft)
+        {
+            PlayerState.ById.TryGetValue(from, out var a);
+            PlayerState.ById.TryGetValue(to, out var b);
+            if (b == null) return;
+            var db = GameDatabase.I;
+            bool involved = b.IsMe || (a != null && a.IsMe);
+            AudioFx.Play(db.sfx.pass, involved ? 1f : 0.6f);
+            AudioFx.Play(db.sfx.tickHot, 0.7f, 0f, 1.2f);
+            b.Visual.Squash(1.4f, 0.65f);
+            b.Visual.ShowBubble(true);
+            Fx.Burst(b.BodyCenter, new Color(1f, 0.45f, 0.2f), 16, 7f);
+            HudUI.FloatingText(b.BodyCenter + Vector2.up * 1.1f, $"CONTAMINÉ ! +{C.infectionTimeBonus:0} s", new Color(1f, 0.5f, 0.25f), 1.1f);
+            if (b.IsMe)
+            {
+                HudUI.Banner("TU ES UNE BOMBE !", new Color(1f, 0.4f, 0.25f), 1.2f, 1f);
+                HudUI.Feed("Touche les survivants avant l'explosion !", b.Color);
+            }
+            else HudUI.Feed(a != null ? $"{a.Name} a contaminé {b.Name} ! ({survivorsLeft} survivant{(survivorsLeft > 1 ? "s" : "")})" : $"{b.Name} s'est fait avoir par un piège : contaminé ! ({survivorsLeft} survivant{(survivorsLeft > 1 ? "s" : "")})", b.Color);
+            if (involved) { TimeFx.Hitstop(0.06f); CameraRig.Shake(0.3f); CameraRig.Punch(0.35f); }
+        }
+
+        [Rpc(SendTo.ClientsAndHost)]
+        void InfectionEndRpc(Vector2[] positions, ulong[] ids, bool bombsWon, int survivors)
+        {
+            var db = GameDatabase.I;
+            Vector2 center = Vector2.zero;
+            foreach (var pos in positions)
+            {
+                Fx.Play(db.fx.explosion, pos, 1.9f, false, 60);
+                Fx.Burst(pos, new Color(1f, 0.8f, 0.4f), 20, 10f, 0.1f, 0.8f);
+                Fx.Burst(pos, new Color(0.25f, 0.22f, 0.3f), 10, 6f, 0.14f, 1.1f);
+                Prop.Blast(pos, C.explosionRadius * 2.2f, 22f);
+                center += pos;
+            }
+            if (positions.Length > 0)
+            {
+                center /= positions.Length;
+                AudioFx.Play(db.sfx.explosion, 1f, 0.02f);
+                AudioFx.Duck(0.25f);
+                CameraRig.Shake(1f);
+                CameraRig.Punch(1.2f);
+                CameraRig.Focus(center, 1f);
+                TimeFx.SlowMo(0.25f, 0.8f);
+                HudUI.ScreenFlash(new Color(1f, 0.95f, 0.8f, 0.85f));
+            }
+            AudioFx.MusicPitch(1f);
+            HudUI.Banner(bombsWon ? "LES BOMBES GAGNENT !" : (survivors > 0 ? $"{survivors} SURVIVANT{(survivors > 1 ? "S" : "")} !" : "BOUM !"),
+                bombsWon ? new Color(1f, 0.45f, 0.25f) : new Color(0.5f, 1f, 0.6f), 1.4f, 1.2f);
+
+            // knockback for the players simulated here (mine, and the bots on the host)
+            foreach (var local in PlayerState.Simulated)
+            {
+                if (local == null) continue;
+                bool exploded = System.Array.IndexOf(ids, local.PlayerId) >= 0;
+                if (exploded) { local.Controller.ApplyKnockback(new Vector2(UnityEngine.Random.Range(-6f, 6f), 16f), 3f); continue; }
+                foreach (var pos in positions)
+                {
+                    Vector2 d = local.BodyCenter - pos;
+                    if (d.magnitude >= C.explosionRadius * 1.6f) continue;
+                    float k = 1f - d.magnitude / (C.explosionRadius * 1.6f);
+                    local.Controller.ApplyKnockback((d.normalized + Vector2.up * 0.5f).normalized * C.explosionKnockback * k, 0.35f * k);
+                    break;
+                }
+            }
+        }
+    }
+}

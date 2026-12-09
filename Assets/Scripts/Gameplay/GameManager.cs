@@ -8,7 +8,7 @@ namespace PirateBomb
 {
     public enum GamePhase : byte { Lobby, Countdown, Playing, Explosion, Pick, Place, Results }
 
-    /// <summary>Titres de fin de partie (bitmask dans ResultEntry.awards).</summary>
+    /// <summary>End of game titles (bitmask in ResultEntry.awards).</summary>
     public enum Award { HotPotato, Sniper, Architect, Kamikaze, Untouchable, Collector }
 
     public struct ResultEntry : INetworkSerializable
@@ -30,21 +30,26 @@ namespace PirateBomb
     }
 
     /// <summary>
-    /// Machine à états de la partie (serveur) : Lobby → Compte à rebours → Jeu → Explosion →
-    /// Choix dans la caisse → Placement → manche suivante… jusqu'à ce qu'un joueur tombe à 0 point.
+    /// The game's state machine (server): Lobby → Countdown → Playing → Explosion → Pick from the crate →
+    /// Place → next round… until a player drops to 0 points. Split in three files:
+    /// <list type="bullet">
+    /// <item>GameManager.cs: phases, players and bots joining and leaving, rounds, the classic bomb's explosion.</item>
+    /// <item>GameManager.Infection.cs: the Infection mode (contacts, fuse, end of round, effects).</item>
+    /// <item>GameManager.Results.cs: end of game results, ranks and titles.</item>
+    /// </list>
     /// </summary>
-    public class GameManager : NetworkBehaviour
+    public partial class GameManager : NetworkBehaviour
     {
         public static GameManager Instance { get; private set; }
 
         public readonly NetworkVariable<GamePhase> Phase = new NetworkVariable<GamePhase>(GamePhase.Lobby);
         public readonly NetworkVariable<double> PhaseEnd = new NetworkVariable<double>(0);
         public readonly NetworkVariable<int> Round = new NetworkVariable<int>(0);
-        /// <summary>Niveau des bots ajoutés (0 facile, 1 normal, 2 difficile), réglé par l'hôte.</summary>
+        /// <summary>Level of the bots added (0 easy, 1 normal, 2 hard), set by the host.</summary>
         public readonly NetworkVariable<byte> BotLevel = new NetworkVariable<byte>(1);
-        /// <summary>Mode de jeu choisi par l'hôte dans le salon.</summary>
+        /// <summary>Game mode chosen by the host in the lobby.</summary>
         public readonly NetworkVariable<GameMode> Mode = new NetworkVariable<GameMode>(GameMode.Classic);
-        /// <summary>Mode Infection : instant où toutes les bombes explosent (0 = mèche pas encore allumée).</summary>
+        /// <summary>Infection mode: when every bomb explodes (0 = fuse not lit yet).</summary>
         public readonly NetworkVariable<double> InfectionEnd = new NetworkVariable<double>(0);
 
         public bool IsInfection => Mode.Value == GameMode.Infection;
@@ -107,7 +112,7 @@ namespace PirateBomb
 
         void OnPhaseValueChanged(GamePhase previous, GamePhase current) => PhaseChanged?.Invoke(previous, current);
 
-        // ================================================================ Joueurs
+        // ================================================================ Players
 
         void ServerSpawnPlayer(ulong clientId)
         {
@@ -118,7 +123,7 @@ namespace PirateBomb
             var go = Instantiate(GameDatabase.I.playerPrefab, pos, Quaternion.identity);
             var state = go.GetComponent<PlayerState>();
             go.GetComponent<NetworkObject>().SpawnAsPlayerObject(clientId, true);
-            // NetworkVariables écrites une fois l'objet spawné (sinon avertissement Netcode)
+            // NetworkVariables written once the object is spawned (otherwise Netcode warns)
             state.Slot.Value = slot;
             state.Score.Value = C.startScore;
             state.Hearts.Value = C.startHearts;
@@ -170,7 +175,7 @@ namespace PirateBomb
             bot.NetworkObject.Despawn(true);
         }
 
-        /// <summary>Change le niveau des bots (appliqué aussi à ceux déjà présents).</summary>
+        /// <summary>Next bot level (applied to the bots already there too).</summary>
         public void ServerCycleBotLevel()
         {
             if (!IsServer) return;
@@ -189,7 +194,7 @@ namespace PirateBomb
             if (!IsServer) return;
             Bomb.Instance?.ServerOnPlayerLeft(clientId);
             _build?.ServerOnPlayerLeft(clientId);
-            // l'objet joueur est détruit par NGO ; on vérifie s'il reste assez de monde (bots compris)
+            // NGO destroys the player object; check there are still enough players (bots included)
             int remaining = Players.Count(p => p.PlayerId != clientId);
             if (Phase.Value != GamePhase.Lobby && Phase.Value != GamePhase.Results && remaining < Mathf.Max(1, C.minPlayersToStart))
             {
@@ -264,16 +269,16 @@ namespace PirateBomb
             }
             _build.ServerResetRoundState();
 
-            // tirage du porteur : aléatoire, en évitant la dernière victime si possible
+            // first holder: at random, avoiding the last victim if possible
             var pool = ContactRules.HolderCandidates(players.Select(p => p.PlayerId).ToList(), _lastVictim, C.excludeLastVictim);
             var holder = PlayerState.ById[pool[UnityEngine.Random.Range(0, pool.Count)]];
             if (IsInfection)
             {
                 Bomb.Instance.ServerHide();
-                holder.Infected.Value = true; // patient zéro
+                holder.Infected.Value = true; // patient zero
             }
             else Bomb.Instance.ServerPrepare(holder.PlayerId);
-            // départ groupé (même point d'apparition) : les autres ont le temps de s'éparpiller
+            // grouped start (same spawn point): the others get time to scatter
             float grace = ArenaMap.Instance != null ? ArenaMap.Instance.startGrace : 0f;
             if (grace > 0f)
                 foreach (var p in players)
@@ -286,7 +291,7 @@ namespace PirateBomb
         {
             if (!IsServer || Phase.Value != GamePhase.Playing) return;
             _lastVictim = victim;
-            // la phase passe d'abord en Explosion : un score à 0 attend la fin de la cinématique
+            // Explosion phase first: a score at 0 waits for the end of the cinematic
             SetPhase(GamePhase.Explosion, C.explosionCinematic);
             if (PlayerState.ById.TryGetValue(victim, out var v) && v != null)
             {
@@ -295,23 +300,23 @@ namespace PirateBomb
                 v.ServerAddScore(-C.bombDeathPenalty);
                 Coin.ServerDropFrom(v, pos);
             }
-            // souffle : ceux qui traînaient à côté du porteur trinquent aussi
+            // blast: whoever stood next to the holder pays too
             if (C.explosionSplashPenalty > 0)
             {
                 var hit = new List<string>();
                 foreach (var p in Players.ToList())
                 {
                     if (p.PlayerId == victim || p.Dead.Value) continue;
-                    if (Vector2.Distance(p.BodyCenter, pos) > C.explosionRadius) continue;
+                    if (!BlastRules.Splashed(Vector2.Distance(p.BodyCenter, pos), C.explosionRadius, C.explosionSplashPenalty)) continue;
                     p.ServerAddScore(-C.explosionSplashPenalty);
                     hit.Add(p.Name);
                 }
                 if (hit.Count > 0) AnnounceRpc($"Pris dans le souffle (-{C.explosionSplashPenalty}) : {string.Join(", ", hit)}");
             }
-            Coin.ServerRoundEnd(); // les survivants encaissent leurs pièces
+            Coin.ServerRoundEnd(); // survivors cash in their coins
         }
 
-        /// <summary>Appelé à chaque changement de score : fin de partie dès qu'un joueur atteint 0.</summary>
+        /// <summary>Called on every score change: the game ends as soon as a player reaches 0.</summary>
         public void ServerOnScoreChanged(PlayerState p)
         {
             if (!IsServer || p.Score.Value > 0) return;
@@ -375,249 +380,7 @@ namespace PirateBomb
             }
         }
 
-        // ================================================================ Mode Infection (serveur)
-
-        /// <summary>Contact d'une bombe sur un survivant : il devient bombe à son tour, la mèche s'allonge.</summary>
-        [Rpc(SendTo.Server)]
-        public void InfectRpc(ulong actor, ulong targetId, RpcParams rpcParams = default)
-        {
-            if (!PlayerState.TryGetControlled(actor, rpcParams.Receive.SenderClientId, out var from)) return;
-            if (!IsInfection || Phase.Value != GamePhase.Playing) return;
-            if (!PlayerState.ById.TryGetValue(targetId, out var to) || to == null || to == from) return;
-            if (!from.Infected.Value || from.Dead.Value || from.IsStunned) return;
-            if (to.Infected.Value || to.Dead.Value || to.IsImmune) return;
-            if (!Bomb.ServerContactCounts(from, to, rpcParams.Receive.SenderClientId)) return;
-
-            to.Infected.Value = true;
-            Coin.ServerDropFrom(to, to.BodyCenter); // contaminé : ses pièces tombent
-            from.Stats.passes++;
-            from.ServerAddScore(C.infectionReward);
-            InfectionEnd.Value += C.infectionTimeBonus;
-            int left = SurvivorCount;
-            InfectFxRpc(actor, targetId, left);
-            if (left == 0) ServerInfectionOver(to);
-        }
-
-        /// <summary>Un survivant tué par un piège (dernier cœur) devient une bombe à son tour.</summary>
-        public void ServerInfectByTrap(PlayerState victim)
-        {
-            if (!IsServer || !IsInfection || Phase.Value != GamePhase.Playing || victim == null || victim.Infected.Value) return;
-            victim.Infected.Value = true;
-            InfectionEnd.Value += C.infectionTimeBonus;
-            int left = SurvivorCount;
-            InfectFxRpc(ulong.MaxValue, victim.PlayerId, left);
-            if (left == 0) ServerInfectionOver(victim);
-        }
-
-        void ServerUpdateInfection()
-        {
-            var players = Players.ToList();
-            if (players.Count == 0) return;
-            // patient zéro parti : on en tire un autre
-            if (!players.Any(p => p.Infected.Value))
-            {
-                var pool = players.Where(p => !p.Dead.Value).ToList();
-                if (pool.Count > 0) pool[UnityEngine.Random.Range(0, pool.Count)].Infected.Value = true;
-                return;
-            }
-            if (SurvivorCount == 0) { ServerInfectionOver(null); return; }
-            if (InfectionEnd.Value > 0 && Now >= InfectionEnd.Value) ServerInfectionBoom();
-        }
-
-        /// <summary>La mèche est à zéro : toutes les bombes explosent, les survivants gagnent la manche.</summary>
-        void ServerInfectionBoom()
-        {
-            var bombers = Players.Where(p => p.Infected.Value && !p.Dead.Value).ToList();
-            var survivors = Players.Where(p => !p.Infected.Value && !p.Dead.Value).ToList();
-            SetPhase(GamePhase.Explosion, C.explosionCinematic);
-            var positions = bombers.Select(b => b.BodyCenter).ToArray();
-            var ids = bombers.Select(b => b.PlayerId).ToArray();
-            // plus il reste de survivants, plus chaque bombe perd gros
-            int penalty = C.infectionBomberPenaltyPerSurvivor * Mathf.Max(1, survivors.Count);
-            foreach (var b in bombers)
-            {
-                b.Dead.Value = true;
-                b.Stats.bombDeaths++;
-                b.ServerAddScore(-penalty);
-            }
-            // seul rescapé : il est récompensé
-            if (survivors.Count == 1 && C.infectionLoneSurvivorReward > 0)
-            {
-                survivors[0].ServerAddScore(C.infectionLoneSurvivorReward);
-                AnnounceRpc($"{survivors[0].Name} est le SEUL SURVIVANT ! (+{C.infectionLoneSurvivorReward})");
-            }
-            // les survivants restés collés à une bombe prennent le souffle
-            var splashed = new List<string>();
-            foreach (var s in survivors)
-                if (C.explosionSplashPenalty > 0 && positions.Any(pos => Vector2.Distance(s.BodyCenter, pos) <= C.explosionRadius))
-                {
-                    s.ServerAddScore(-C.explosionSplashPenalty);
-                    splashed.Add(s.Name);
-                }
-            Coin.ServerRoundEnd();
-            InfectionEndRpc(positions, ids, false, survivors.Count);
-            if (bombers.Count > 0) AnnounceRpc($"Chaque bombe perd {penalty} points ({survivors.Count} survivant{(survivors.Count > 1 ? "s" : "")}).");
-            if (splashed.Count > 0) AnnounceRpc($"Pris dans le souffle (-{C.explosionSplashPenalty}) : {string.Join(", ", splashed)}");
-        }
-
-        /// <summary>Plus aucun survivant : les bombes gagnent, le dernier attrapé explose.</summary>
-        void ServerInfectionOver(PlayerState lastCaught)
-        {
-            SetPhase(GamePhase.Explosion, C.explosionCinematic);
-            var positions = new Vector2[0];
-            var ids = new ulong[0];
-            if (lastCaught != null)
-            {
-                _lastVictim = lastCaught.PlayerId;
-                lastCaught.Dead.Value = true;
-                lastCaught.Stats.bombDeaths++;
-                lastCaught.ServerAddScore(-C.infectionLastSurvivorPenalty);
-                positions = new[] { lastCaught.BodyCenter };
-                ids = new[] { lastCaught.PlayerId };
-            }
-            Coin.ServerRoundEnd();
-            InfectionEndRpc(positions, ids, true, 0);
-        }
-
-        [Rpc(SendTo.ClientsAndHost)]
-        void InfectFxRpc(ulong from, ulong to, int survivorsLeft)
-        {
-            PlayerState.ById.TryGetValue(from, out var a);
-            PlayerState.ById.TryGetValue(to, out var b);
-            if (b == null) return;
-            var db = GameDatabase.I;
-            bool involved = b.IsMe || (a != null && a.IsMe);
-            AudioFx.Play(db.sfx.pass, involved ? 1f : 0.6f);
-            AudioFx.Play(db.sfx.tickHot, 0.7f, 0f, 1.2f);
-            b.Visual.Squash(1.4f, 0.65f);
-            b.Visual.ShowBubble(true);
-            Fx.Burst(b.BodyCenter, new Color(1f, 0.45f, 0.2f), 16, 7f);
-            HudUI.FloatingText(b.BodyCenter + Vector2.up * 1.1f, $"CONTAMINÉ ! +{C.infectionTimeBonus:0} s", new Color(1f, 0.5f, 0.25f), 1.1f);
-            if (b.IsMe)
-            {
-                HudUI.Banner("TU ES UNE BOMBE !", new Color(1f, 0.4f, 0.25f), 1.2f, 1f);
-                HudUI.Feed("Touche les survivants avant l'explosion !", b.Color);
-            }
-            else HudUI.Feed(a != null ? $"{a.Name} a contaminé {b.Name} ! ({survivorsLeft} survivant{(survivorsLeft > 1 ? "s" : "")})" : $"{b.Name} s'est fait avoir par un piège : contaminé ! ({survivorsLeft} survivant{(survivorsLeft > 1 ? "s" : "")})", b.Color);
-            if (involved) { TimeFx.Hitstop(0.06f); CameraRig.Shake(0.3f); CameraRig.Punch(0.35f); }
-        }
-
-        [Rpc(SendTo.ClientsAndHost)]
-        void InfectionEndRpc(Vector2[] positions, ulong[] ids, bool bombsWon, int survivors)
-        {
-            var db = GameDatabase.I;
-            Vector2 center = Vector2.zero;
-            foreach (var pos in positions)
-            {
-                Fx.Play(db.fx.explosion, pos, 1.9f, false, 60);
-                Fx.Burst(pos, new Color(1f, 0.8f, 0.4f), 20, 10f, 0.1f, 0.8f);
-                Fx.Burst(pos, new Color(0.25f, 0.22f, 0.3f), 10, 6f, 0.14f, 1.1f);
-                Prop.Blast(pos, C.explosionRadius * 2.2f, 22f);
-                center += pos;
-            }
-            if (positions.Length > 0)
-            {
-                center /= positions.Length;
-                AudioFx.Play(db.sfx.explosion, 1f, 0.02f);
-                AudioFx.Duck(0.25f);
-                CameraRig.Shake(1f);
-                CameraRig.Punch(1.2f);
-                CameraRig.Focus(center, 1f);
-                TimeFx.SlowMo(0.25f, 0.8f);
-                HudUI.ScreenFlash(new Color(1f, 0.95f, 0.8f, 0.85f));
-            }
-            AudioFx.MusicPitch(1f);
-            HudUI.Banner(bombsWon ? "LES BOMBES GAGNENT !" : (survivors > 0 ? $"{survivors} SURVIVANT{(survivors > 1 ? "S" : "")} !" : "BOUM !"),
-                bombsWon ? new Color(1f, 0.45f, 0.25f) : new Color(0.5f, 1f, 0.6f), 1.4f, 1.2f);
-
-            // recul pour les joueurs simulés ici (moi, et les bots chez l'hôte)
-            foreach (var local in PlayerState.Simulated)
-            {
-                if (local == null) continue;
-                bool exploded = System.Array.IndexOf(ids, local.PlayerId) >= 0;
-                if (exploded) { local.Controller.ApplyKnockback(new Vector2(UnityEngine.Random.Range(-6f, 6f), 16f), 3f); continue; }
-                foreach (var pos in positions)
-                {
-                    Vector2 d = local.BodyCenter - pos;
-                    if (d.magnitude >= C.explosionRadius * 1.6f) continue;
-                    float k = 1f - d.magnitude / (C.explosionRadius * 1.6f);
-                    local.Controller.ApplyKnockback((d.normalized + Vector2.up * 0.5f).normalized * C.explosionKnockback * k, 0.35f * k);
-                    break;
-                }
-            }
-        }
-
-        // ================================================================ Résultats
-
-        ResultEntry[] BuildResults()
-        {
-            var ps = Players.OrderByDescending(p => p.Score.Value).ToList();
-            var entries = new ResultEntry[ps.Count];
-            var ranks = ScoreRules.CompetitionRanks(ps.Select(p => p.Score.Value).ToList());
-            for (int i = 0; i < ps.Count; i++)
-            {
-                int rank = ranks[i];
-                var s = ps[i].Stats;
-                entries[i] = new ResultEntry
-                {
-                    clientId = ps[i].PlayerId,
-                    score = ps[i].Score.Value,
-                    rank = rank,
-                    passes = s.passes,
-                    throwHits = s.throwHits,
-                    trapKills = s.trapKills,
-                    bombDeaths = s.bombDeaths
-                };
-            }
-            if (ps.Count > 1)
-            {
-                GiveAward(entries, ps, Award.HotPotato, p => p.Stats.passes);
-                GiveAward(entries, ps, Award.Sniper, p => p.Stats.throwHits);
-                GiveAward(entries, ps, Award.Architect, p => p.Stats.trapKills);
-                GiveAward(entries, ps, Award.Kamikaze, p => p.Stats.bombDeaths);
-                GiveAward(entries, ps, Award.Collector, p => p.Stats.potions);
-                GiveAward(entries, ps, Award.Untouchable, p => -p.Stats.heartsLost, allowZero: true);
-            }
-            return entries;
-        }
-
-        // entries and ps are in the same order (BuildResults).
-        static void GiveAward(ResultEntry[] entries, List<PlayerState> ps, Award award, Func<PlayerState, int> metric, bool allowZero = false)
-        {
-            var winners = ScoreRules.TitleWinners(ps.Select(metric).ToList(), allowZero);
-            for (int i = 0; i < entries.Length; i++)
-                if (winners[i]) entries[i].awards |= 1 << (int)award;
-        }
-
-        public static string AwardName(Award a)
-        {
-            switch (a)
-            {
-                case Award.HotPotato: return "Patate chaude";
-                case Award.Sniper: return "Tireur d'élite";
-                case Award.Architect: return "Architecte du chaos";
-                case Award.Kamikaze: return "Kamikaze";
-                case Award.Untouchable: return "Intouchable";
-                case Award.Collector: return "Alchimiste";
-                default: return a.ToString();
-            }
-        }
-
-        public static string AwardDescription(Award a)
-        {
-            switch (a)
-            {
-                case Award.HotPotato: return "le plus de passes";
-                case Award.Sniper: return "le plus de lancers réussis";
-                case Award.Architect: return "le plus d'éliminations par piège";
-                case Award.Kamikaze: return "a explosé le plus souvent";
-                case Award.Untouchable: return "le moins de cœurs perdus";
-                case Award.Collector: return "le plus de potions bues";
-                default: return "";
-            }
-        }
-
-        // ================================================================ RPC
+        // ================================================================ Effects (every peer)
 
         [Rpc(SendTo.ClientsAndHost)]
         void RoundStartRpc(ulong holder, int round)
@@ -631,13 +394,6 @@ namespace PirateBomb
                 else HudUI.Feed(h.IsMe ? "C'est TOI qui as la bombe !" : $"{h.Name} a la bombe !", h.Color);
             }
             AudioFx.Play(GameDatabase.I.sfx.whoosh, 0.8f);
-        }
-
-        [Rpc(SendTo.ClientsAndHost)]
-        void ResultsRpc(ResultEntry[] results)
-        {
-            LastResults = results;
-            ResultsReceived?.Invoke(results);
         }
 
         [Rpc(SendTo.ClientsAndHost)]

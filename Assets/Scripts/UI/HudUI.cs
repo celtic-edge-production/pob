@@ -140,9 +140,9 @@ namespace PirateBomb
             _banner.GetComponent<Outline>().effectDistance = new Vector2(5, -5);
             _big = UI.Text(_root, "", 220, Color.white, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 40), new Vector2(800, 300), true);
             _big.GetComponent<Outline>().effectDistance = new Vector2(8, -8);
-            _hint = UI.Text(_root, "", 24, UI.Muted, TextAnchor.MiddleCenter, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 18), new Vector2(1800, 34), false);
-            // build phase: keys and buttons as icons, for the device in use
-            _prompts = PromptBar.Create(_root, new Vector2(0.5f, 0), new Vector2(0, 38), 24, UI.Muted);
+            // bottom line: the keys as icons, for the device in use; the hint text (messages) just above
+            _hint = UI.Text(_root, "", 24, UI.Muted, TextAnchor.MiddleCenter, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 64), new Vector2(1800, 34), false);
+            _prompts = PromptBar.Create(_root, new Vector2(0.5f, 0), new Vector2(0, 16), 24, UI.Muted);
             _lobbyInfo = UI.Text(_root, "", 30, UI.Paper, TextAnchor.LowerLeft, new Vector2(0, 0), new Vector2(0, 0), new Vector2(28, 60), new Vector2(900, 120), true);
             _copyBtn = UI.Button(_root, "Copier", CopyJoinInfo, new Vector2(0, 0), new Vector2(0, 0), new Vector2(28, 186), new Vector2(150, 48), null, 24);
             // bots (host, lobby)
@@ -367,8 +367,7 @@ namespace PirateBomb
             {
                 case GamePhase.Lobby:
                     label = "SALON";
-                    hint = (host ? "<color=#ffb050>Entrée / Start : lancer la partie   ·   + / - (ou Page haut / bas) : ajouter / retirer un bot</color>   ·   " : "En attente de l'hôte...   ·   ")
-                           + $"C / LB : personnage   ·   V / LT : chroma   ·   {K("taunt")} : provoquer   ·   {K("punch")} : frapper   ·   Maintenir {K("throw")} : lancer";
+                    prompts = LobbyPrompts(host);
                     break;
                 case GamePhase.Countdown:
                     label = "PRÊTS ?";
@@ -378,11 +377,11 @@ namespace PirateBomb
                         ShowBig(remaining.ToString(), Color.white);
                         AudioFx.Play(Db.sfx.countdown, 0.9f, 0f);
                     }
-                    hint = Controls();
+                    prompts = PlayPrompts();
                     break;
                 case GamePhase.Playing:
                     label = gm != null ? $"MANCHE {gm.Round.Value}" : "";
-                    hint = Controls();
+                    prompts = PlayPrompts();
                     if (gm != null && gm.IsInfection)
                     {
                         int survivors = gm.SurvivorCount;
@@ -451,25 +450,36 @@ namespace PirateBomb
             }
         }
 
-        /// <summary>Keys of an action for the device in use, as set in Options > Touches.</summary>
-        static string K(string id) => InputBindings.Keys(id);
+        /// <summary>Icon of the player's key for an action on keyboard / mouse (Options > Touches).</summary>
+        static string KeyIcon(string id) => InputBindings.Icon(InputBindings.Current(InputBindings.Find(id), InputBindings.Device.Keyboard));
 
-        static string Controls()
+        /// <summary>Lobby: starting and bots (host), character and chroma (fixed keys), then a taunt to try.</summary>
+        static PromptBar.Prompt[] LobbyPrompts(bool host)
         {
-            bool pad = MenuFocus.UsingGamepad;
-            string move, down;
-            if (pad) { move = "Stick / croix"; down = "Bas"; }
-            else
+            var list = new System.Collections.Generic.List<PromptBar.Prompt>();
+            if (host)
             {
-                string[] parts = { K("up"), K("left"), K("down"), K("right") };
-                bool letters = System.Array.TrueForAll(parts, p => p.Length == 1);
-                move = letters ? string.Concat(parts) : string.Join(" ", parts);
-                down = K("down") + " / flèche bas";
+                list.Add(new PromptBar.Prompt("key_enter", "pad_start", "<color=#ffb050>Lancer la partie</color>"));
+                list.Add(new PromptBar.Prompt("#+ #-", "", "Bots")); // keyboard only; with a gamepad, the buttons on screen
             }
-            return $"{move} : bouger   ·   {down} : traverser une plateforme   ·   {K("spotlight")} : me repérer (on/off)   ·   {K("dance")} : danser   ·   "
-                 + $"{K("jump")} : sauter (x2, wall-jump contre un mur)   ·   {K("dash")} : dash   ·   {K("punch")} : frapper   ·   Maintenir {K("throw")} : charger le lancer   ·   "
-                 + "Touche un joueur pour lui passer la bombe";
+            else list.Add(new PromptBar.Prompt("", "", "En attente de l'hôte..."));
+            list.Add(new PromptBar.Prompt(InputBindings.Icon("<Keyboard>/c"), "pad_lb", "Personnage"));
+            list.Add(new PromptBar.Prompt(InputBindings.Icon("<Keyboard>/v"), "pad_lt", "Chroma"));
+            list.Add(InputBindings.Prompt("taunt", "Provoquer"));
+            return list.ToArray();
         }
+
+        /// <summary>Countdown and rounds: the moves, with the player's keys.</summary>
+        static PromptBar.Prompt[] PlayPrompts() => new[]
+        {
+            new PromptBar.Prompt($"{KeyIcon("up")} {KeyIcon("left")} {KeyIcon("down")} {KeyIcon("right")}", "pad_stick_l", "Bouger"),
+            InputBindings.Prompt("jump", "Sauter"),
+            InputBindings.Prompt("dash", "Dash"),
+            InputBindings.Prompt("throw", "Lancer (maintenir)"),
+            InputBindings.Prompt("punch", "Frapper"),
+            InputBindings.Prompt("spotlight", "Me repérer"),
+            InputBindings.Prompt("dance", "Danser"),
+        };
 
         void UpdateWorld(GamePhase phase)
         {

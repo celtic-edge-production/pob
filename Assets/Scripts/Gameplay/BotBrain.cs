@@ -233,6 +233,8 @@ namespace PirateBomb
             _startNode = myNode;
             _path = goal >= 0 && !float.IsInfinity(distMe[goal]) ? BotNav.PathTo(goal, prev, kinds) : new List<BotNav.Step>();
             _pathIdx = 0;
+            if (prevMode != _mode) Note($"{prevMode} → {_mode}");
+            if (goal >= 0 && _path.Count == 0 && goal != myNode) Note($"aucun chemin vers {Cell(goal)}");
 
             DecideActions(bomb, lobby);
         }

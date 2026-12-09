@@ -85,6 +85,7 @@ namespace PirateBomb
                 if (cur != _lastNode) { _lastNode = cur; _nodeSince = Time.time; }
                 else if (Time.time - _nodeSince > 3.5f && _curTo >= 0 && _curTo != cur)
                 {
+                    Note($"bloqué 3,5 s sur le même nœud : arête {Cell(_curFrom)}→{Cell(_curTo)} pénalisée");
                     BotNav.Penalize(_curFrom, _curTo, 12f);
                     _nodeSince = Time.time;
                     _nextDecision = 0f;
@@ -95,7 +96,7 @@ namespace PirateBomb
                     int found = -1;
                     for (int k = 0; k < _path.Count; k++) if (_path[k].node == cur) { found = k; break; }
                     if (found >= 0) { _pathIdx = found + 1; _inJump = false; }
-                    else if (!_inJump || vy <= 0.1f) _nextDecision = 0f; // off the path: plan again
+                    else if (!_inJump || vy <= 0.1f) { Note($"hors du chemin en {Cell(cur)} : nouveau plan"); _nextDecision = 0f; } // off the path: plan again
                 }
             }
 
@@ -251,8 +252,10 @@ namespace PirateBomb
                 if (oneWay && _stuckCount % 2 == 1) PressDown(ref it);
                 else { it.jumpPressed = true; it.jumpHeld = true; }
                 // stuck twice on the same edge: an obstacle the graph ignores, so avoid it and look for a detour
+                Note(oneWay && _stuckCount % 2 == 1 ? "coincé : passe sous la plateforme" : "coincé : saute");
                 if (_stuckCount >= 1 && _curFrom >= 0 && _curTo >= 0)
                 {
+                    Note($"coincé deux fois : arête {Cell(_curFrom)}→{Cell(_curTo)} pénalisée");
                     BotNav.Penalize(_curFrom, _curTo, 12f);
                     _nextDecision = 0f;
                 }
@@ -260,6 +263,7 @@ namespace PirateBomb
                 {
                     _stuckCount = 0;
                     _randomUntil = Time.time + Random.Range(0.6f, 1.2f);
+                    Note("coincé trois fois : errance au hasard");
                     _randomDir = Random.value < 0.5f ? -1f : 1f;
                     _nextDecision = _randomUntil;
                 }

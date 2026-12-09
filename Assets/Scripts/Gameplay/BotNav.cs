@@ -173,6 +173,10 @@ namespace PirateBomb
             _cache.Clear();
         }
 
+        /// <summary>Debug view: is this edge currently penalized (read only, unlike <see cref="Penalty"/>)?</summary>
+        public static bool IsPenalized(int from, int to) =>
+            _penalties.TryGetValue((long)from << 32 | (uint)to, out float until) && until > Time.time;
+
         static float Penalty(int from, int to)
         {
             if (_penalties.Count == 0) return 0f;

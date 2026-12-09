@@ -21,6 +21,8 @@ namespace PirateBomb
         public int totalBombDeaths;
         public float musicVolume = 0.6f;
         public float sfxVolume = 0.9f;
+        /// <summary>Screen shake and zoom punches, as a fraction of the normal (options: 1, 0.5, 0.25, 0).</summary>
+        public float screenShake = 1f;
         public string lastJoinCode = "";
         public string lastIp = "127.0.0.1";
         public int map;

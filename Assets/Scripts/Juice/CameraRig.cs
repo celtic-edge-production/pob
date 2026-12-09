@@ -87,13 +87,13 @@ namespace PirateBomb
 
         public static void Shake(float trauma)
         {
-            if (_instance != null) _instance._trauma = Mathf.Clamp01(_instance._trauma + trauma);
+            if (_instance != null) _instance._trauma = Mathf.Clamp01(_instance._trauma + trauma * Profile.Data.screenShake);
         }
 
-        /// <summary>Zoom bref (valeur positive = zoom avant).</summary>
+        /// <summary>Short zoom (positive = zoom in), scaled by the screen shake option.</summary>
         public static void Punch(float amount)
         {
-            if (_instance != null) _instance._punchVel += amount * 6f;
+            if (_instance != null) _instance._punchVel += amount * 6f * Profile.Data.screenShake;
         }
 
         /// <summary>Slightly recentres the camera on a point (explosion, victory).</summary>

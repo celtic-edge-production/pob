@@ -588,7 +588,7 @@ PlayerSettings:
   webWasm2023: 0
   webEnableSubmoduleStrippingCompatibility: 0
   scriptingDefineSymbols:
-    Standalone: STEAMWORKS_NET
+    Standalone: STEAMWORKS_NET;PB_RELAY_IN_BUILD
   additionalCompilerArguments: {}
   platformArchitecture: {}
   scriptingBackend:

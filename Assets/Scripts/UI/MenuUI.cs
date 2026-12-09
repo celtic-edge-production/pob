@@ -140,7 +140,8 @@ namespace PirateBomb
             _buttons.Add(UI.Button(card, "<", () => { NetBootstrap.SelectedMap--; ShowMap(); AudioFx.Play(Db.sfx.uiClick, 0.7f); }, top, top, new Vector2(-300, -405), new Vector2(50, 44), UI.Muted));
             _buttons.Add(UI.Button(card, ">", () => { NetBootstrap.SelectedMap++; ShowMap(); AudioFx.Play(Db.sfx.uiClick, 0.7f); }, top, top, new Vector2(300, -405), new Vector2(50, 44), UI.Muted));
 
-            _buttons.Add(UI.Button(card, "Quitter", Quit, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 30), new Vector2(300, 60), new Color(1f, 0.45f, 0.4f)));
+            _buttons.Add(UI.Button(card, "Options", () => OptionsPanel.Open(_root), new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(-170, 30), new Vector2(300, 60), UI.Muted));
+            _buttons.Add(UI.Button(card, "Quitter", Quit, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(170, 30), new Vector2(300, 60), new Color(1f, 0.45f, 0.4f)));
 
             RefreshOnline();
         }

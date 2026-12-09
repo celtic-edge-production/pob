@@ -579,23 +579,11 @@ namespace PirateBomb
             if (!paused) return;
             _pause = UI.Stretch(_root, "pause");
             UI.Image(_pause, "dim", Db.white, new Color(0, 0, 0, 0.6f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(4000, 3000));
-            var panel = UI.Panel(_pause, "panel", UI.Ink, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(620, 560)).transform;
+            var panel = UI.Panel(_pause, "panel", UI.Ink, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(620, 450)).transform;
             UI.Text(panel, "PAUSE", 64, UI.Accent, TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -30), new Vector2(600, 80), true);
             UI.Button(panel, "Reprendre", () => SetPaused(false), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -140), new Vector2(420, 70));
-            var music = UI.Text(panel, "", 28, UI.Paper, TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -250), new Vector2(300, 50));
-            var sfx = UI.Text(panel, "", 28, UI.Paper, TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -320), new Vector2(300, 50));
-            System.Action refresh = () =>
-            {
-                music.text = $"Musique : {Mathf.RoundToInt(Profile.Data.musicVolume * 100)} %";
-                sfx.text = $"Effets : {Mathf.RoundToInt(Profile.Data.sfxVolume * 100)} %";
-                Profile.Save();
-            };
-            UI.Button(panel, "-", () => { Profile.Data.musicVolume = Mathf.Clamp01(Profile.Data.musicVolume - 0.1f); refresh(); }, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(-220, -250), new Vector2(60, 50));
-            UI.Button(panel, "+", () => { Profile.Data.musicVolume = Mathf.Clamp01(Profile.Data.musicVolume + 0.1f); refresh(); }, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(220, -250), new Vector2(60, 50));
-            UI.Button(panel, "-", () => { Profile.Data.sfxVolume = Mathf.Clamp01(Profile.Data.sfxVolume - 0.1f); refresh(); }, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(-220, -320), new Vector2(60, 50));
-            UI.Button(panel, "+", () => { Profile.Data.sfxVolume = Mathf.Clamp01(Profile.Data.sfxVolume + 0.1f); refresh(); }, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(220, -320), new Vector2(60, 50));
-            refresh();
-            UI.Button(panel, "Quitter le salon", () => NetBootstrap.I.Leave(), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -440), new Vector2(420, 70), new Color(1f, 0.45f, 0.4f));
+            UI.Button(panel, "Options", () => OptionsPanel.Open(_pause), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -240), new Vector2(420, 70));
+            UI.Button(panel, "Quitter le salon", () => NetBootstrap.I.Leave(), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -340), new Vector2(420, 70), new Color(1f, 0.45f, 0.4f));
         }
 
         // ================================================================ Results

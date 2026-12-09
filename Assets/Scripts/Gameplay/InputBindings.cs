@@ -17,10 +17,8 @@ namespace PirateBomb
 
     /// <summary>
     /// The keys the player can change (Options > Touches): one main key on the keyboard or mouse and one main button
-    /// on the gamepad per action. The defaults live here, and <see cref="GameInput"/> builds its actions from them.
-    /// Some actions also have extra default keys (J and F also throw): once the player changes that action's key,
-    /// only the chosen key remains, so what the Options show is exactly what works.
-    /// Custom keys are saved in the profile. Keyboard keys are physical (the W key is Z on AZERTY); the names and
+    /// on the gamepad per action, and nothing else: what the Options show is exactly what works. The defaults live
+    /// here, and <see cref="GameInput"/> builds its actions from them. Custom keys are saved in the profile. Keyboard keys are physical (the W key is Z on AZERTY); the names and
     /// icons shown follow the player's keyboard layout.
     /// </summary>
     public static class InputBindings
@@ -33,7 +31,6 @@ namespace PirateBomb
             /// <summary>Part of the movement composite (Up, Down, Left, Right), keyboard only; null for a button.</summary>
             public string part;
             public string keyboard, gamepad;
-            public string[] keyboardExtras = new string[0], gamepadExtras = new string[0];
             /// <summary>Actions of the same group are used at the same moment, so they cannot share a key.</summary>
             public int group;
         }
@@ -47,13 +44,13 @@ namespace PirateBomb
             new Entry { id = "up", label = "Haut (viser)", action = "Move", part = "Up", keyboard = "<Keyboard>/w" },
             new Entry { id = "down", label = "Bas (traverser)", action = "Move", part = "Down", keyboard = "<Keyboard>/s" },
             new Entry { id = "jump", label = "Sauter", action = "Jump", keyboard = "<Keyboard>/space", gamepad = "<Gamepad>/buttonSouth" },
-            new Entry { id = "dash", label = "Dash", action = "Dash", keyboard = "<Keyboard>/leftShift", gamepad = "<Gamepad>/buttonEast", gamepadExtras = new[] { "<Gamepad>/rightShoulder" } },
-            new Entry { id = "throw", label = "Lancer (maintenir)", action = "Throw", keyboard = "<Mouse>/leftButton", keyboardExtras = new[] { "<Keyboard>/j", "<Keyboard>/f" }, gamepad = "<Gamepad>/rightTrigger" },
-            new Entry { id = "punch", label = "Frapper", action = "Punch", keyboard = "<Mouse>/rightButton", keyboardExtras = new[] { "<Keyboard>/k", "<Keyboard>/e" }, gamepad = "<Gamepad>/buttonWest" },
+            new Entry { id = "dash", label = "Dash", action = "Dash", keyboard = "<Keyboard>/leftShift", gamepad = "<Gamepad>/buttonEast" },
+            new Entry { id = "throw", label = "Lancer (maintenir)", action = "Throw", keyboard = "<Mouse>/leftButton", gamepad = "<Gamepad>/rightTrigger" },
+            new Entry { id = "punch", label = "Frapper", action = "Punch", keyboard = "<Mouse>/rightButton", gamepad = "<Gamepad>/buttonWest" },
             new Entry { id = "taunt", label = "Provoquer", action = "Taunt", keyboard = "<Keyboard>/t", gamepad = "<Gamepad>/buttonNorth" },
             new Entry { id = "dance", label = "Danser", action = "Dance", keyboard = "<Keyboard>/b", gamepad = "<Gamepad>/rightStickPress" },
             new Entry { id = "spotlight", label = "Me repérer", action = "Spotlight", keyboard = "<Keyboard>/tab", gamepad = "<Gamepad>/leftStickPress" },
-            new Entry { id = "rotate", label = "Tourner un objet", action = "Rotate", group = Build, keyboard = "<Keyboard>/r", keyboardExtras = new[] { "<Mouse>/rightButton" }, gamepad = "<Gamepad>/rightShoulder", gamepadExtras = new[] { "<Gamepad>/buttonNorth" } },
+            new Entry { id = "rotate", label = "Tourner un objet", action = "Rotate", group = Build, keyboard = "<Keyboard>/r", gamepad = "<Gamepad>/rightShoulder" },
         };
 
         /// <summary>
@@ -101,20 +98,10 @@ namespace PirateBomb
         }
 
         public static string Default(Entry e, Device d) => d == Device.Keyboard ? e.keyboard : e.gamepad;
-        public static string[] DefaultExtras(Entry e, Device d) => d == Device.Keyboard ? e.keyboardExtras : e.gamepadExtras;
 
         /// <summary>Main key in use (custom or default); null if the action has none on this device.</summary>
         public static string Current(Entry e, Device d) => Custom(e, d) ?? Default(e, d);
 
-        /// <summary>Every key that triggers the action on this device: the main one, plus the extras while it is not changed.</summary>
-        public static List<string> Active(Entry e, Device d)
-        {
-            var list = new List<string>();
-            string main = Current(e, d);
-            if (main != null) list.Add(main);
-            if (Custom(e, d) == null) list.AddRange(DefaultExtras(e, d));
-            return list;
-        }
 
         /// <summary>
         /// Gives <paramref name="path"/> to the action. An action of the same group that used it gets this action's
@@ -135,8 +122,6 @@ namespace PirateBomb
                     if (previous == null) return "« " + Name(path) + " » sert déjà à « " + other.label + " »";
                     Set(other, d, previous); // swap
                 }
-                else if (Custom(other, d) == null && Array.IndexOf(DefaultExtras(other, d), path) >= 0)
-                    Set(other, d, Current(other, d)); // keep its main key, drop its extra keys
             }
             Set(e, d, path);
             Done();
@@ -241,32 +226,22 @@ namespace PirateBomb
             return "#" + Name(path).Replace(' ', '\u00A0'); // no plain space: prompts split their icon names on spaces
         }
 
-        /// <summary>The keys of an action as a prompt, for each device (all the keys that work).</summary>
+        /// <summary>The key of an action as a prompt, for each device.</summary>
         public static PromptBar.Prompt Prompt(string id, string label)
         {
             var e = Find(id);
             if (e == null) return new PromptBar.Prompt("", "", label);
-            return new PromptBar.Prompt(Icons(e, Device.Keyboard), Icons(e, Device.Gamepad), label);
+            string kb = Current(e, Device.Keyboard), pad = Current(e, Device.Gamepad);
+            return new PromptBar.Prompt(kb != null ? Icon(kb) : "", pad != null ? Icon(pad) : "", label);
         }
 
-        static string Icons(Entry e, Device d)
-        {
-            var names = new List<string>();
-            foreach (var k in Active(e, d)) names.Add(Icon(k));
-            return string.Join(" ", names);
-        }
-
-        /// <summary>Key names of an action for the device in use ("Espace", "A"), for the help texts.</summary>
+        /// <summary>Key name of an action for the device in use ("Espace", "A"), for the help texts.</summary>
         public static string Keys(string id)
         {
             var e = Find(id);
             if (e == null) return "?";
-            var d = MenuFocus.UsingGamepad ? Device.Gamepad : Device.Keyboard;
-            var keys = Active(e, d);
-            if (keys.Count == 0) return "?";
-            var names = new List<string>();
-            foreach (var k in keys) names.Add(Name(k));
-            return string.Join(" / ", names);
+            string key = Current(e, MenuFocus.UsingGamepad ? Device.Gamepad : Device.Keyboard);
+            return key != null ? Name(key) : "?";
         }
 
         // ------------------------------------------------------------------ capture

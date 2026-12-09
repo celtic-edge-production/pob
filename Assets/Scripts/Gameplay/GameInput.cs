@@ -60,15 +60,13 @@ namespace PirateBomb
 
         static string Def(string id) => InputBindings.Find(id).keyboard;
 
-        /// <summary>Action built from a changeable entry: keyboard key and its extras first, then the gamepad ones.</summary>
+        /// <summary>Action built from a changeable entry: its keyboard / mouse key, then its gamepad button.</summary>
         static InputAction Changeable(string name, string id)
         {
             var e = InputBindings.Find(id);
             var paths = new List<string>();
             if (e.keyboard != null) paths.Add(e.keyboard);
-            paths.AddRange(e.keyboardExtras);
             if (e.gamepad != null) paths.Add(e.gamepad);
-            paths.AddRange(e.gamepadExtras);
             return Button(name, paths.ToArray());
         }
 
@@ -78,10 +76,7 @@ namespace PirateBomb
             return null;
         }
 
-        /// <summary>
-        /// Applies the player's keys: the main binding of the device takes his key, the other bindings of that
-        /// device on the action are switched off (empty override path).
-        /// </summary>
+        /// <summary>Applies the player's keys: the action's binding for that device takes his key.</summary>
         void ApplyCustomKeys()
         {
             foreach (var a in _all) a.RemoveAllBindingOverrides();
@@ -105,13 +100,12 @@ namespace PirateBomb
                             }
                         continue;
                     }
-                    bool main = true;
                     for (int i = 0; i < bindings.Count; i++)
                     {
                         var b = bindings[i];
                         if (b.isComposite || b.isPartOfComposite || InputBindings.DeviceOf(b.path) != d) continue;
-                        action.ApplyBindingOverride(i, main ? custom : "");
-                        main = false;
+                        action.ApplyBindingOverride(i, custom);
+                        break;
                     }
                 }
             }

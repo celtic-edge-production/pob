@@ -148,6 +148,12 @@ namespace PirateBomb
             f.characterLimit = limit;
             f.upperCase = upperCase;
             f.text = value;
+            // reachable with a gamepad like a button; A edits (the mouse keeps using the field's own click)
+            var sel = bg.gameObject.AddComponent<Button>();
+            sel.transition = Selectable.Transition.None;
+            sel.targetGraphic = bg;
+            sel.onClick.AddListener(() => { if (MenuFocus.UsingGamepad) f.FocusFromGamepad(); });
+            bg.gameObject.AddComponent<UIHoverPop>().target = bg.rectTransform;
             return f;
         }
     }

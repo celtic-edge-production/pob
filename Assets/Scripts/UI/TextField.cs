@@ -3,12 +3,17 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+#if PB_STEAM
+using Steamworks;
+#endif
 
 namespace PirateBomb
 {
     /// <summary>
     /// Minimal text field driven by the Input System (the legacy InputField depends on the old
     /// input manager). Click to edit, Enter/Escape to confirm, Ctrl+V to paste.
+    /// With a gamepad: reached like a button (<see cref="UI.Input"/> gives it a Selectable), A to edit; under
+    /// Steam, A opens Steam's on-screen keyboard (Steam Deck) and its text fills the field.
     /// </summary>
     public class TextField : MonoBehaviour, IPointerClickHandler
     {
@@ -23,6 +28,9 @@ namespace PirateBomb
         string _text = "";
         float _blink;
         Keyboard _kb;
+        int _focusFrame;
+        float _blurTime = -1f;
+        bool _steamOpen;
 
         public string text
         {
@@ -42,6 +50,7 @@ namespace PirateBomb
             if (_focused == this) return;
             if (_focused != null) _focused.Blur();
             _focused = this;
+            _focusFrame = Time.frameCount;
             _kb = Keyboard.current;
             if (_kb != null) _kb.onTextInput += OnChar;
             AudioFx.Play(GameDatabase.I.sfx.uiClick, 0.5f);
@@ -51,6 +60,7 @@ namespace PirateBomb
         {
             if (_focused != this) return;
             _focused = null;
+            _blurTime = Time.unscaledTime;
             if (_kb != null) _kb.onTextInput -= OnChar;
             _kb = null;
             Refresh();
@@ -58,6 +68,59 @@ namespace PirateBomb
         }
 
         void OnDisable() => Blur();
+
+        /// <summary>A pressed on the field: edit it, with Steam's keyboard when there is one.</summary>
+        public void FocusFromGamepad()
+        {
+            // the A that just closed the edit (or Steam's keyboard) must not reopen it
+            if (Focused || Time.unscaledTime - _blurTime < 0.25f) return;
+            Focus();
+            _steamOpen = OpenSteamKeyboard();
+        }
+
+        /// <summary>Replaces the text with what an on-screen keyboard returned, within the field's rules.</summary>
+        void SetTyped(string s)
+        {
+            var sb = new System.Text.StringBuilder();
+            foreach (char c in s ?? "")
+                if (!char.IsControl(c) && sb.Length < characterLimit) sb.Append(upperCase ? char.ToUpperInvariant(c) : c);
+            _text = sb.ToString().Trim();
+        }
+
+#if PB_STEAM
+        static Callback<GamepadTextInputDismissed_t> _steamDismissed; // kept alive here, or Steam's callback is collected
+        static TextField _steamTarget;
+
+        bool OpenSteamKeyboard()
+        {
+            if (!SteamBootstrap.Initialized) return false;
+            if (_steamDismissed == null) _steamDismissed = Callback<GamepadTextInputDismissed_t>.Create(OnSteamDismissed);
+            string title = placeholder != null ? placeholder.text : "";
+            _steamTarget = this;
+            // false when Steam can't show it (e.g. not in Big Picture / on the Deck): the physical keyboard still works
+            if (SteamUtils.ShowGamepadTextInput(EGamepadTextInputMode.k_EGamepadTextInputModeNormal,
+                    EGamepadTextInputLineMode.k_EGamepadTextInputLineModeSingleLine, title, (uint)characterLimit, _text))
+                return true;
+            _steamTarget = null;
+            return false;
+        }
+
+        static void OnSteamDismissed(GamepadTextInputDismissed_t e)
+        {
+            var field = _steamTarget;
+            _steamTarget = null;
+            if (field == null) return; // destroyed meanwhile
+            field._steamOpen = false;
+            if (e.m_bSubmitted)
+            {
+                uint length = SteamUtils.GetEnteredGamepadTextLength();
+                if (SteamUtils.GetEnteredGamepadTextInput(out string typed, length + 1)) field.SetTyped(typed);
+            }
+            field.Blur();
+        }
+#else
+        bool OpenSteamKeyboard() => false;
+#endif
 
         void OnChar(char c)
         {
@@ -70,8 +133,11 @@ namespace PirateBomb
         void Update()
         {
             if (_focused != this) return;
+            if (_steamOpen) return; // Steam's keyboard has the player; its callback ends the edit
+            var pad = Gamepad.current;
+            if (pad != null && Time.frameCount != _focusFrame && (pad.buttonSouth.wasPressedThisFrame || pad.buttonEast.wasPressedThisFrame)) { Blur(); return; }
             var kb = Keyboard.current;
-            if (kb == null) return;
+            if (kb == null) { _blink += Time.unscaledDeltaTime; Refresh(); return; }
             if (kb.backspaceKey.wasPressedThisFrame && _text.Length > 0) _text = _text.Substring(0, _text.Length - 1);
             if ((kb.leftCtrlKey.isPressed || kb.rightCtrlKey.isPressed) && kb.vKey.wasPressedThisFrame)
             {

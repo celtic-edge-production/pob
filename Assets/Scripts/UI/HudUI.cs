@@ -25,6 +25,8 @@ namespace PirateBomb
         RectTransform _results, _pause;
         PromptBar _prompts;
         bool _paused;
+        // labels of the pause menu that follow the game (lobby settings), refreshed while it is open
+        readonly System.Collections.Generic.List<System.Action> _pauseRefresh = new System.Collections.Generic.List<System.Action>();
 
         class Card
         {
@@ -460,7 +462,8 @@ namespace PirateBomb
             if (host)
             {
                 list.Add(new PromptBar.Prompt("key_enter", "pad_start", "<color=#ffb050>Lancer la partie</color>"));
-                list.Add(new PromptBar.Prompt("#+ #-", "", "Bots")); // keyboard only; with a gamepad, the buttons on screen
+                list.Add(new PromptBar.Prompt("#+ #-", "", "Bots")); // keyboard only; with a gamepad, in the pause menu
+                list.Add(new PromptBar.Prompt("", "pad_select", "Réglages du salon"));
             }
             else list.Add(new PromptBar.Prompt("", "", "En attente de l'hôte..."));
             list.Add(new PromptBar.Prompt(InputBindings.Icon("<Keyboard>/c"), "pad_lb", "Personnage"));
@@ -610,6 +613,7 @@ namespace PirateBomb
             bool overPause = _paused && _pause != null && (MenuFocus.HandledThisFrame || !MenuFocus.IsTop(_pause));
             if (input != null && input.Pause.WasPressedThisFrame() && !overPause) SetPaused(!_paused);
             PlayerController.UiBlocksInput = _paused;
+            if (_pause != null) foreach (var r in _pauseRefresh) r();
         }
 
         void SetPaused(bool paused)
@@ -619,11 +623,49 @@ namespace PirateBomb
             if (!paused) return;
             _pause = UI.Stretch(_root, "pause");
             UI.Image(_pause, "dim", Db.white, new Color(0, 0, 0, 0.6f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(4000, 3000));
-            var panel = UI.Panel(_pause, "panel", UI.Ink, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(620, 450)).transform;
-            UI.Text(panel, "PAUSE", 64, UI.Accent, TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -30), new Vector2(600, 80), true);
-            var resume = UI.Button(panel, "Reprendre", () => SetPaused(false), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -140), new Vector2(420, 70));
-            UI.Button(panel, "Options", () => OptionsPanel.Open(_pause), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -240), new Vector2(420, 70));
-            UI.Button(panel, "Quitter le salon", () => NetBootstrap.I.Leave(), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -340), new Vector2(420, 70), new Color(1f, 0.45f, 0.4f));
+            _pauseRefresh.Clear();
+            var panelImage = UI.Panel(_pause, "panel", UI.Ink, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(620, 450));
+            var panel = panelImage.transform;
+            var top = new Vector2(0.5f, 1);
+            UI.Text(panel, "PAUSE", 64, UI.Accent, TextAnchor.MiddleCenter, top, top, new Vector2(0, -30), new Vector2(600, 80), true);
+            float y = -140f;
+            Button Row(string label, System.Action onClick, Color? color = null)
+            {
+                var b = UI.Button(panel, label, onClick, top, top, new Vector2(0, y), new Vector2(420, 64), color);
+                y -= 84f;
+                return b;
+            }
+            var resume = Row("Reprendre", () => SetPaused(false));
+
+            // lobby: the settings of the buttons on screen, reachable with a gamepad (the stick moves the pirate there)
+            var gm = GameManager.Instance;
+            bool lobby = gm != null && gm.Phase.Value == GamePhase.Lobby;
+            bool host = NetBootstrap.I != null && NetBootstrap.I.Net.IsServer;
+            if (lobby && host)
+            {
+                var mode = Row("", () => GameManager.Instance?.ServerCycleMode(), new Color(1f, 0.6f, 0.3f));
+                var modeText = mode.GetComponentInChildren<Text>();
+                _pauseRefresh.Add(() => { if (GameManager.Instance != null) modeText.text = "Mode : " + GameManager.ModeName(GameManager.Instance.Mode.Value); });
+
+                var less = UI.Button(panel, "- Bot", () => GameManager.Instance?.ServerRemoveBot(), top, top, new Vector2(-108, y), new Vector2(204, 64), UI.Muted);
+                UI.Button(panel, "+ Bot", () => GameManager.Instance?.ServerAddBot(), top, top, new Vector2(108, y), new Vector2(204, 64));
+                y -= 84f;
+                _pauseRefresh.Add(() => less.interactable = GameManager.Instance != null && GameManager.Instance.BotCount > 0);
+
+                var level = Row("", () => GameManager.Instance?.ServerCycleBotLevel(), UI.Muted);
+                var levelText = level.GetComponentInChildren<Text>();
+                _pauseRefresh.Add(() =>
+                {
+                    if (GameManager.Instance == null) return;
+                    levelText.text = "Bots : " + BotBrain.LevelNames[Mathf.Clamp(GameManager.Instance.BotLevel.Value, 0, BotBrain.LevelNames.Length - 1)];
+                });
+            }
+            if (lobby && NetBootstrap.I != null && !string.IsNullOrEmpty(NetBootstrap.I.JoinInfo)) Row("Copier le code", CopyJoinInfo, UI.Muted);
+
+            Row("Options", () => OptionsPanel.Open(_pause));
+            Row("Quitter le salon", () => NetBootstrap.I.Leave(), new Color(1f, 0.45f, 0.4f));
+            panelImage.rectTransform.sizeDelta = new Vector2(620, -y + 10f);
+            foreach (var r in _pauseRefresh) r();
             // B resumes (Escape already toggles the pause)
             MenuFocus.Push(_pause, () => SetPaused(false), resume, escapeCloses: false);
         }

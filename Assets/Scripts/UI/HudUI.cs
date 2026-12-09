@@ -6,8 +6,8 @@ using UnityEngine.UI;
 namespace PirateBomb
 {
     /// <summary>
-    /// HUD de la scène de jeu : cartes joueurs, phases, bannières, textes flottants, étiquettes monde,
-    /// vignette de danger, écran de résultats (XP, titres, déblocages) et menu pause.
+    /// HUD of the game scene: player cards, phases, banners, floating texts, world labels,
+    /// danger vignette, results screen (XP, titles, unlocks) and pause menu.
     /// </summary>
     public class HudUI : MonoBehaviour
     {
@@ -53,7 +53,7 @@ namespace PirateBomb
         static GameDatabase Db => GameDatabase.I;
         static GameConfig C => GameDatabase.Config;
 
-        // ================================================================ API statique
+        // ================================================================ Static API
 
         public static void FloatingText(Vector2 world, string text, Color color, float scale = 1f)
         {
@@ -97,7 +97,7 @@ namespace PirateBomb
             if (c != null) c.heartPunch = 1f;
         }
 
-        /// <summary>Étiquette en mode immédiat : à rappeler chaque frame, masquée sinon.</summary>
+        /// <summary>Immediate mode label: call again every frame, hidden otherwise.</summary>
         public static void WorldLabel(object key, Vector2 world, string text, Color color, float size = 1f)
         {
             if (_i == null) return;
@@ -114,7 +114,7 @@ namespace PirateBomb
             l.t.rectTransform.localPosition = _i.WorldToCanvas(world);
         }
 
-        // ================================================================ Construction
+        // ================================================================ Build phase
 
         void Awake()
         {
@@ -141,7 +141,7 @@ namespace PirateBomb
             _hint = UI.Text(_root, "", 24, UI.Muted, TextAnchor.MiddleCenter, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 18), new Vector2(1800, 34), false);
             _lobbyInfo = UI.Text(_root, "", 30, UI.Paper, TextAnchor.LowerLeft, new Vector2(0, 0), new Vector2(0, 0), new Vector2(28, 60), new Vector2(900, 120), true);
             _copyBtn = UI.Button(_root, "Copier", CopyJoinInfo, new Vector2(0, 0), new Vector2(0, 0), new Vector2(28, 186), new Vector2(150, 48), null, 24);
-            // bots (hôte, salon)
+            // bots (host, lobby)
             _botAdd = UI.Button(_root, "+ Bot", () => GameManager.Instance?.ServerAddBot(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-28, 172), new Vector2(230, 48), null, 24);
             _botRemove = UI.Button(_root, "- Bot", () => GameManager.Instance?.ServerRemoveBot(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-28, 116), new Vector2(230, 48), UI.Muted, 24);
             _botLevel = UI.Button(_root, "Bots : Normal", () => GameManager.Instance?.ServerCycleBotLevel(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-28, 60), new Vector2(230, 48), UI.Muted, 24);
@@ -185,7 +185,7 @@ namespace PirateBomb
             return local;
         }
 
-        // ================================================================ Cartes joueurs
+        // ================================================================ Player cards
 
         void OnPlayerAdded(PlayerState p)
         {
@@ -264,7 +264,7 @@ namespace PirateBomb
             }
         }
 
-        // ================================================================ Boucle
+        // ================================================================ Loop
 
         void Update()
         {
@@ -280,7 +280,7 @@ namespace PirateBomb
 
             foreach (var l in _labels.Values) l.used = false;
 
-            // repérage : Tab / Select bascule l'effet (une pression l'allume, une autre l'éteint)
+            // spotlight: Tab / Select toggles the effect (one press turns it on, another turns it off)
             var meSpot = PlayerState.Local;
             bool spotPhase = phase == GamePhase.Playing || phase == GamePhase.Lobby || phase == GamePhase.Countdown;
             var spotInput = meSpot != null && meSpot.Controller != null ? meSpot.Controller.Input : null;
@@ -356,7 +356,7 @@ namespace PirateBomb
                         {
                             timer = Mathf.CeilToInt(rem).ToString();
                             _phaseTimer.color = rem < 5f ? Color.Lerp(UI.Accent, Color.red, Mathf.PingPong(Time.unscaledTime * 6, 1)) : UI.Accent;
-                            // tic-tac commun, de plus en plus pressant
+                            // common ticking, more and more urgent
                             if (Time.unscaledTime >= _nextInfectionTick)
                             {
                                 _nextInfectionTick = Time.unscaledTime + Mathf.Clamp(rem / 12f, 0.09f, 0.9f);
@@ -414,7 +414,7 @@ namespace PirateBomb
         void UpdateWorld(GamePhase phase)
         {
             bool build = phase == GamePhase.Pick || phase == GamePhase.Place;
-            // étiquettes de nom
+            // name labels
             if (!build)
             {
                 foreach (var p in PlayerState.ById.Values)
@@ -425,7 +425,7 @@ namespace PirateBomb
                 }
             }
 
-            // grande carte : la bombe hors écran est signalée sur le bord
+            // big map: an off-screen bomb is marked on the edge
             var bombOff = Bomb.Instance;
             var cam = CameraRig.Cam;
             if (CameraRig.IsFollowing && cam != null && bombOff != null && (phase == GamePhase.Playing || phase == GamePhase.Lobby)
@@ -444,7 +444,7 @@ namespace PirateBomb
                 }
             }
 
-            // compte à rebours au-dessus de la bombe en surtemps + vignette du porteur
+            // countdown above the bomb in overtime + holder vignette
             var bomb = Bomb.Instance;
             float vig = 0f;
             if (bomb != null && bomb.Armed.Value && phase == GamePhase.Playing)
@@ -462,7 +462,7 @@ namespace PirateBomb
                     vig = 0.25f + 0.45f * danger * Mathf.Abs(Mathf.Sin(Time.unscaledTime * Mathf.Lerp(2f, 9f, danger)));
                 }
             }
-            // mode Infection : vignette pour les bombes
+            // Infection mode: vignette for the bombs
             if (GameManager.Instance != null && GameManager.Instance.IsInfection && phase == GamePhase.Playing)
             {
                 var me = PlayerState.Local;
@@ -481,7 +481,7 @@ namespace PirateBomb
         void UpdateTransient()
         {
             float now = Time.unscaledTime;
-            // bannière
+            // banner
             float bt = (now - _bannerStart);
             bool bannerOn = now < _bannerUntil + 0.25f;
             _banner.gameObject.SetActive(bannerOn);
@@ -493,7 +493,7 @@ namespace PirateBomb
                 _banner.rectTransform.localScale = Vector3.one * s;
                 var c = _banner.color; c.a = fade; _banner.color = c;
             }
-            // grand texte (compte à rebours)
+            // big text (countdown)
             bool bigOn = now < _bigUntil;
             _big.gameObject.SetActive(bigOn);
             if (bigOn)
@@ -502,7 +502,7 @@ namespace PirateBomb
                 _big.rectTransform.localScale = Vector3.one * Mathf.Lerp(1.6f, 0.9f, Mathf.Sqrt(t));
                 var c = _big.color; c.a = 1f - t * t; _big.color = c;
             }
-            // flash plein écran
+            // full screen flash
             var fc = _flash.color;
             fc.a = Mathf.MoveTowards(fc.a, 0, Time.unscaledDeltaTime * 3f);
             _flash.color = fc;
@@ -518,7 +518,7 @@ namespace PirateBomb
                 f.t.rectTransform.localScale = Vector3.one * f.scale * pop;
                 var c = f.t.color; c.a = Mathf.Clamp01(f.life / 0.4f); f.t.color = c;
             }
-            // fil d'actualité
+            // news feed
             for (int i = 0; i < _feed.Count; i++)
             {
                 var l = _feed[i];
@@ -566,7 +566,7 @@ namespace PirateBomb
             UI.Button(panel, "Quitter le salon", () => NetBootstrap.I.Leave(), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -440), new Vector2(420, 70), new Color(1f, 0.45f, 0.4f));
         }
 
-        // ================================================================ Résultats
+        // ================================================================ Results
 
         void ShowResults(ResultEntry[] results)
         {

@@ -5,8 +5,8 @@ using UnityEngine;
 namespace PirateBomb
 {
     /// <summary>
-    /// Objet posé pendant la phase d'édition (obstacle de base). Statique, autorité serveur.
-    /// Les pièges/bonus en dérivent et réagissent au contact du joueur local.
+    /// Item placed during the build phase (basic obstacle). Static, server authority.
+    /// Traps and bonuses derive from it and react when the local player touches them.
     /// </summary>
     public class Placeable : NetworkBehaviour
     {
@@ -28,22 +28,22 @@ namespace PirateBomb
         float _spawnTime;
         Vector3 _placedPos;
 
-        /// <summary>Plateforme mobile qui transporte cet objet (null : fixe). Voir <see cref="Attachments"/>.</summary>
+        /// <summary>Moving platform carrying this item (null: fixed). See <see cref="Attachments"/>.</summary>
         [System.NonSerialized] public MovingPlatform Carrier;
-        /// <summary>Position de pose (avant tout déplacement par une plateforme).</summary>
+        /// <summary>Placed position (before any move by a platform).</summary>
         public Vector2 PlacedPosition => _placedPos;
 
         public ItemData Item => Db.Item(ItemIndex.Value);
-        /// <summary>Échelle monde de l'objet (0,5 petit objet, 1 objet à l'échelle d'une tuile) : les distances internes en tiennent compte.</summary>
+        /// <summary>World scale of the item (0.5 small item, 1 tile-sized item): internal distances take it into account.</summary>
         public float Scale => Item != null ? Item.scale : 1f;
         public Vector2Int Cell => new Vector2Int(CellX.Value, CellY.Value);
         public Vector2 Center => transform.position;
-        /// <summary>Direction « haut » de l'objet selon sa rotation (0 haut, 1 gauche, 2 bas, 3 droite).</summary>
+        /// <summary>"Up" direction of the item for its rotation (0 up, 1 left, 2 down, 3 right).</summary>
         public Vector2 Up => ItemData.Up(Rot.Value);
-        /// <summary>Graine déterministe identique sur tous les pairs (mouvements synchronisés sur l'horloge serveur).</summary>
+        /// <summary>Deterministic seed, the same on every peer (movements synced on the server clock).</summary>
         protected float Seed => CellX.Value * 0.73f + CellY.Value * 1.37f;
 
-        /// <summary>+1 : orienté vers la droite, -1 : vers la gauche (mode Flip).</summary>
+        /// <summary>+1: facing right, -1: facing left (Flip mode).</summary>
         public int FlipSign => Rot.Value == 2 ? -1 : 1;
 
         /// <summary>
@@ -113,27 +113,27 @@ namespace PirateBomb
         protected virtual void OnPlacedDespawn() { }
 
         float FlipScale => (Item != null && Item.rotation == RotationMode.Flip) ? FlipSign : 1f;
-        /// <summary>Objet orienté de côté tourné à 180° : on le retourne verticalement pour qu'il reste à l'endroit.</summary>
+        /// <summary>Sideways item turned 180°: flip it vertically so that it stays upright.</summary>
         public static bool UpsideDownFix(ItemData item, int rot)
         {
             if (item == null || !item.facesSideways || !item.RotatesTransform) return false;
             float a = Mathf.Repeat(item.Angle(rot), 360f);
-            return a > 90.5f && a < 269.5f; // tourné vers la droite (le sprite regarde à gauche) : on le retourne
+            return a > 90.5f && a < 269.5f; // facing right (the sprite faces left): flip it
         }
         float FlipY => UpsideDownFix(Item, Rot.Value) ? -1f : 1f;
 
-        /// <summary>Applique la rotation (chaque pair au spawn).</summary>
+        /// <summary>Applies the rotation (every peer on spawn).</summary>
         public void ApplyRotation()
         {
             var item = Item;
             if (item == null) return;
             if (item.RotatesTransform) transform.rotation = Quaternion.Euler(0, 0, item.Angle(Rot.Value));
             else transform.rotation = Quaternion.identity;
-            transform.localScale = Vector3.one * item.scale; // prefab dessiné à 1 u par case d'objet
+            transform.localScale = Vector3.one * item.scale; // prefab drawn at 1 u per item cell
             if (visualRoot != null) visualRoot.localScale = new Vector3(FlipScale, FlipY, 1f);
         }
 
-        /// <summary>Suit la plateforme mobile qui le porte (même calcul sur tous les pairs).</summary>
+        /// <summary>Follows the moving platform carrying it (same computation on every peer).</summary>
         protected virtual void LateUpdate()
         {
             Attachments.Refresh();
@@ -142,12 +142,12 @@ namespace PirateBomb
             else if ((transform.position - _placedPos).sqrMagnitude > 1e-6f && !MovesItself) transform.position = _placedPos;
         }
 
-        /// <summary>Objet qui gère lui-même sa position (pièce portée ou tombée) : la plateforme ne le replace pas.</summary>
+        /// <summary>Item handling its own position (carried or dropped coin): the platform does not move it.</summary>
         protected virtual bool MovesItself => false;
 
         protected virtual void Update()
         {
-            // apparition « pop » avec rebond
+            // "pop" appearance with a bounce
             if (visualRoot == null) return;
             float t = (Time.time - _spawnTime) / 0.35f;
             if (t <= 1.2f)
@@ -171,10 +171,10 @@ namespace PirateBomb
 
         protected virtual void OnPlacedSpawn() { }
 
-        /// <summary>Réinitialisation de début de manche (serveur) : tonneaux réarmés, potions remises...</summary>
+        /// <summary>Start of round reset (server): kegs re-armed, potions put back...</summary>
         public virtual void ServerResetForRound() { }
 
-        /// <summary>Contact avec le joueur local (appelé uniquement chez le propriétaire du joueur).</summary>
+        /// <summary>Contact with the local player (called only on the player's owner).</summary>
         public virtual void OnLocalPlayerTouch(PlayerState player, Collider2D collider) { }
 
         protected static bool Playing => GameManager.Instance != null && GameManager.Instance.Phase.Value == GamePhase.Playing;

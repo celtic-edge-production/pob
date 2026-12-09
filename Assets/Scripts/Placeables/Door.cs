@@ -5,16 +5,16 @@ using UnityEngine;
 namespace PirateBomb
 {
     /// <summary>
-    /// Porte magique : deux portes posées se relient (dans l'ordre de pose) et s'ouvrent / se ferment
-    /// en rythme, en même temps. Porte ouverte = on entre, on ressort par l'autre avec son élan.
-    /// Fermée (ou seule) : elle ne fait rien. Seuls les joueurs se téléportent (pas la bombe ni les boulets).
-    /// L'ouverture est calculée depuis l'horloge serveur : identique sur toutes les machines.
+    /// Magic door: two placed doors link up (in placing order) and open / close
+    /// in rhythm, together. Open door = walk in, come out of the other one with your momentum.
+    /// Closed (or alone): it does nothing. Only players teleport (not the bomb or cannon balls).
+    /// The opening follows the server clock: the same on every machine.
     /// </summary>
     public class Door : Placeable
     {
         public static readonly List<Door> AllDoors = new List<Door>();
 
-        /// <summary>NetworkObjectId de la porte reliée (0 = pas encore de partenaire).</summary>
+        /// <summary>NetworkObjectId of the linked door (0 = no partner yet).</summary>
         public readonly NetworkVariable<ulong> Partner = new NetworkVariable<ulong>(0);
 
         public SpriteRenderer sprite;
@@ -22,7 +22,7 @@ namespace PirateBomb
         public SpriteRenderer glow;
 
         bool _wasOpen;
-        // joueur qui vient d'arriver par cette porte : pas de retour immédiat tant qu'il reste dedans
+        // player who just came through this door: no going straight back while he stays in it
         static readonly Dictionary<PlayerState, (Door door, float until)> Arrivals = new Dictionary<PlayerState, (Door, float)>();
 
         public Door PartnerDoor
@@ -37,9 +37,9 @@ namespace PirateBomb
             }
         }
 
-        /// <summary>Bas de la porte (l'objet occupe 1 x 2 cases, centré).</summary>
+        /// <summary>Bottom of the door (the item takes 1 x 2 cells, centred).</summary>
         public Vector2 Bottom => (Vector2)transform.position + Vector2.down;
-        /// <summary>Hauteur du corps d'un joueur debout dans la porte.</summary>
+        /// <summary>Height of a player's body standing in the door.</summary>
         public Vector2 Middle => Bottom + new Vector2(0f, 0.45f);
 
         ulong PairKey => Partner.Value == 0 ? NetworkObjectId : System.Math.Min(NetworkObjectId, Partner.Value);
@@ -67,7 +67,7 @@ namespace PirateBomb
         {
             AllDoors.Remove(this);
             if (!IsServer) return;
-            // la partenaire redevient libre et se relie à la prochaine porte disponible
+            // the partner is free again and links to the next door available
             var other = PartnerDoor;
             if (other != null && other.IsSpawned)
             {
@@ -76,7 +76,7 @@ namespace PirateBomb
             }
         }
 
-        /// <summary>Relie une porte fraîchement posée à la plus ancienne porte encore seule.</summary>
+        /// <summary>Links a freshly placed door to the oldest door still alone.</summary>
         public static void ServerPair(Door door)
         {
             if (door == null || door.Partner.Value != 0) return;
@@ -92,7 +92,7 @@ namespace PirateBomb
         public override void OnLocalPlayerTouch(PlayerState player, Collider2D collider)
         {
             if (!Playing) return;
-            // vient d'arriver par ici : on attend qu'il sorte de la porte
+            // just came through here: wait until he leaves the door
             if (Arrivals.TryGetValue(player, out var a) && a.door == this && Time.time < a.until)
             {
                 Arrivals[player] = (this, Time.time + 0.25f);
@@ -109,7 +109,7 @@ namespace PirateBomb
             TeleportFxRpc(Middle, other.Middle);
         }
 
-        /// <summary>Un point traverse-t-il une porte ouverte ? Renvoie la position de sortie (outil, plus utilisé par la bombe ni les boulets).</summary>
+        /// <summary>Does a point go through an open door? Returns the exit position (tool, no longer used by the bomb or cannon balls).</summary>
         public static bool TryPass(Vector2 pos, float radius, out Vector2 exit, out Door from, out Door to)
         {
             exit = pos;

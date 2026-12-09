@@ -10,8 +10,8 @@ using Unity.Services.Multiplayer;
 namespace PirateBomb
 {
     /// <summary>
-    /// Salon en ligne via Unity Multiplayer Services (Relay + code de session).
-    /// Nécessite de lier le projet à un projet Unity Cloud (Edit > Project Settings > Services).
+    /// Online lobby through Unity Multiplayer Services (Relay + session code).
+    /// Needs the project linked to a Unity Cloud project (Edit > Project Settings > Services).
     /// Fallback when Steam is not running, in the editor and in builds for now.
     /// TODO(release): editor only (#if PB_UGS && UNITY_EDITOR, and a "réservé à l'éditeur" reason in
     /// builds): the released game goes online through Steam, and Relay costs beyond its free tier.
@@ -31,7 +31,7 @@ namespace PirateBomb
         {
             if (UnityServices.State != ServicesInitializationState.Initialized)
             {
-                // Profil unique par instance : indispensable pour tester plusieurs joueurs sur un même PC
+                // One profile per instance: needed to test several players on the same PC
                 var options = new InitializationOptions();
                 options.SetProfile("p" + UnityEngine.Random.Range(0, 99999999));
                 await UnityServices.InitializeAsync(options);
@@ -52,7 +52,7 @@ namespace PirateBomb
             }.WithRelayNetwork();
             _session = await MultiplayerService.Instance.CreateSessionAsync(options);
             JoinInfo = _session.Code;
-            // Le package démarre normalement l'hôte lui-même ; filet de sécurité sinon.
+            // The package normally starts the host itself; safety net otherwise.
             if (!b.Net.IsListening && !b.Net.StartHost()) throw new Exception("Impossible de démarrer l'hôte Relay.");
         }
 

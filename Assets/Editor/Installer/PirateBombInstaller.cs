@@ -8,8 +8,8 @@ using UnityEngine;
 namespace PirateBomb.EditorTools
 {
     /// <summary>
-    /// Installe automatiquement les packages requis à l'ouverture du projet (assembly sans dépendance,
-    /// donc compilée même quand le code du jeu attend encore Netcode).
+    /// Installs the required packages automatically when the project opens (assembly without dependencies,
+    /// so it compiles even while the game code still waits for Netcode).
     /// </summary>
     [InitializeOnLoad]
     public static class PirateBombInstaller
@@ -62,8 +62,8 @@ namespace PirateBomb.EditorTools
             {
                 if (_add.Status == StatusCode.Success)
                 {
-                    // Les nouveaux packages font souvent monter Burst de version : son compilateur natif,
-                    // déjà chargé par l'éditeur, ne peut pas être remplacé à chaud.
+                    // New packages often bump the Burst version: its native compiler,
+                    // already loaded by the editor, cannot be replaced while running.
                     Debug.LogWarning("[PirateBomb] Packages installés. REDÉMARRE UNITY, puis lance « Pirate Bomb > Setup complet du projet ».");
                     EditorUtility.DisplayDialog("Pirate Bomb Party",
                         "Packages installés.\n\nRedémarre Unity maintenant : Burst a pu être mis à jour et son compilateur ne se recharge qu'au redémarrage (sinon le réseau ne démarre pas).\n\nEnsuite : Pirate Bomb > Setup complet du projet.", "OK");

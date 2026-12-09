@@ -2,7 +2,7 @@ using Unity.Netcode.Components;
 
 namespace PirateBomb
 {
-    /// <summary>NetworkTransform dont l'autorité est le propriétaire (mouvement réactif côté joueur).</summary>
+    /// <summary>NetworkTransform with owner authority (responsive movement on the player's side).</summary>
     public class OwnerNetworkTransform : NetworkTransform
     {
         protected override bool OnIsServerAuthoritative() => false;

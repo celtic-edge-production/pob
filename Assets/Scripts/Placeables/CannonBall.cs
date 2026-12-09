@@ -4,9 +4,9 @@ using UnityEngine;
 namespace PirateBomb
 {
     /// <summary>
-    /// Boulet local (simulé sur chaque machine, trajectoire identique car les pièges sont fixes) :
-    /// dévié par le vent des ventilateurs, renvoyé par les bouliers, aspiré, avalé puis recraché par les baleines,
-    /// s'arrête sur les murs, blesse le joueur local, renvoie la bombe (côté serveur).
+    /// Local cannon ball (simulated on every machine, same path since traps do not move):
+    /// pushed by the fans' wind, bounced by pendulums, sucked in, swallowed then spat out by whales,
+    /// stops on walls, hurts the local player, knocks the bomb away (server side).
     /// </summary>
     public class CannonBall : MonoBehaviour
     {
@@ -33,7 +33,7 @@ namespace PirateBomb
             _sr = GetComponent<SpriteRenderer>();
         }
 
-        /// <summary>Accélération subie par un boulet (vent + aspiration), partagée avec l'aperçu de construction.</summary>
+        /// <summary>Acceleration of a cannon ball (wind + suction), shared with the build preview.</summary>
         static Vector2 Accel(Vector2 p, Whale ignore, bool anyPhase) =>
             Fan.ForceAt(p, anyPhase) * WindFactor + Whale.SuctionAt(p, ignore, anyPhase);
 
@@ -46,7 +46,7 @@ namespace PirateBomb
             bool alive = gm != null && gm.Phase.Value == GamePhase.Playing;
             if (!alive) { Pop(transform.position); return; }
 
-            // dans le ventre de la baleine
+            // in the whale's belly
             if (_inside != null)
             {
                 transform.position = _inside.MouthPosition;
@@ -72,7 +72,7 @@ namespace PirateBomb
             Vector2 next = p + _vel * dt;
             var hit = Physics2D.Linecast(p, next, Layers.WallMask);
             _life -= dt;
-            // carte des îles : plouf
+            // islands map: splash
             var arena = ArenaMap.Instance;
             if (arena != null && arena.IsUnderWater(next))
             {
@@ -92,7 +92,7 @@ namespace PirateBomb
             transform.position = next;
             transform.Rotate(0, 0, -_vel.x * 90f * dt);
 
-            // boulier : le boulet ricoche sur la boule
+            // pendulum: the ball bounces off its weight
             if ((_doorCooldown -= dt) <= 0f && Pendulum.BallAt(next, 0.2f, out var penPos) is Pendulum pen)
             {
                 _doorCooldown = 0.15f;
@@ -119,7 +119,7 @@ namespace PirateBomb
                 return;
             }
 
-            // le boulet renvoie la bombe (logique serveur, sur l'hôte qui simule aussi les boulets)
+            // the ball knocks the bomb away (server logic, on the host which also simulates the balls)
             var bomb = Bomb.Instance;
             var nm = Unity.Netcode.NetworkManager.Singleton;
             if (bomb != null && nm != null && nm.IsServer && Vector2.Distance(bomb.body.position, next) < 0.55f)
@@ -148,8 +148,8 @@ namespace PirateBomb
         }
 
         /// <summary>
-        /// Trajectoire prévue (aperçu de construction) : même intégration que le boulet réel.
-        /// Les passages dans une baleine coupent le tracé (nouvelle liste à chaque recrachat).
+        /// Planned path (build preview): same integration as the real ball.
+        /// Going through a whale cuts the path (a new list at each spit).
         /// </summary>
         public static List<List<Vector2>> Simulate(Vector2 p, Vector2 v, float maxTime = 4f)
         {

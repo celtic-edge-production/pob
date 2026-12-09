@@ -4,10 +4,10 @@ using UnityEngine;
 namespace PirateBomb
 {
     /// <summary>
-    /// Décor physique local (non réseau) : tonneaux, bouteilles, crânes, chaises, tables.
-    /// Il réagit uniquement aux pièges (boulets, vent, scie, pendule, ressorts, tonneaux) et aux explosions :
-    /// les joueurs le traversent sans le bousculer (couche Props ignorée par les joueurs et la bombe).
-    /// Chaque pair simule le sien : purement cosmétique. Remis en place à chaque manche.
+    /// Local physical props (not networked): barrels, bottles, skulls, chairs, tables.
+    /// They react only to traps (cannon balls, wind, saw, pendulum, springs, kegs) and explosions:
+    /// players go through them without pushing them (Props layer ignored by players and the bomb).
+    /// Every peer simulates its own: purely cosmetic. Put back in place every round.
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D))]
     public class Prop : MonoBehaviour
@@ -41,7 +41,7 @@ namespace PirateBomb
         void OnEnable() => All.Add(this);
         void OnDisable() => All.Remove(this);
 
-        /// <summary>Souffle radial : explosions et impacts de pièges.</summary>
+        /// <summary>Radial blast: explosions and trap impacts.</summary>
         public static void Blast(Vector2 pos, float radius, float force)
         {
             for (int i = All.Count - 1; i >= 0; i--)
@@ -95,7 +95,7 @@ namespace PirateBomb
             _soundCooldown -= Time.fixedDeltaTime;
             Vector2 pos = _rb.position;
 
-            // vent des ventilateurs
+            // fans' wind
             Vector2 wind = Fan.ForceAt(pos);
             if (wind.sqrMagnitude > 0.01f) _rb.AddForce(wind * 0.35f * _rb.mass);
         }

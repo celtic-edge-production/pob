@@ -3,8 +3,8 @@ using UnityEngine;
 namespace PirateBomb
 {
     /// <summary>
-    /// Caméra cadrant l'arène, avec tremblement (trauma) et zoom « punch ».
-    /// Sur une grande carte, elle suit le joueur local (ou son curseur pendant l'édition), bornée aux murs.
+    /// Camera framing the arena, with shake (trauma) and "punch" zoom.
+    /// On a big map it follows the local player (or his cursor while building), kept inside the walls.
     /// </summary>
     [RequireComponent(typeof(Camera))]
     public class CameraRig : MonoBehaviour
@@ -22,14 +22,14 @@ namespace PirateBomb
         public Vector2 framePadding = new Vector2(4f, 3f);
         [Tooltip("Vitesse de lissage du zoom et du déplacement.")]
         public float zoomSmoothing = 2.5f, moveSmoothing = 4f;
-        // conservés pour les scènes existantes (anciens réglages du mode suivi)
+        // kept for existing scenes (old follow mode settings)
         [HideInInspector] public float followAboveHeight = 22f;
         [HideInInspector] public float followViewHeight = 19f;
 
         Vector2 _follow;
         bool _followInit;
         float _size;
-        /// <summary>Vrai quand la caméra ne montre pas toute la carte (marqueur de bombe hors écran utile).</summary>
+        /// <summary>True when the camera does not show the whole map (off-screen bomb marker useful).</summary>
         public static bool IsFollowing => _instance != null && _instance._partial;
         bool _partial;
 
@@ -51,8 +51,8 @@ namespace PirateBomb
         void OnDestroy() { if (_instance == this) _instance = null; }
 
         /// <summary>
-        /// Rectangle à cadrer : tous les joueurs en vie (et la bombe en vol ou au sol) ; pendant la pose,
-        /// le curseur du joueur local ; pendant le choix et le salon de fin, toute la carte.
+        /// Rectangle to frame: every living player (and the bomb flying or on the ground); while placing,
+        /// the local player's cursor; while picking and on the results, the whole map.
         /// </summary>
         bool FrameTargets(out Vector2 min, out Vector2 max)
         {
@@ -96,7 +96,7 @@ namespace PirateBomb
             if (_instance != null) _instance._punchVel += amount * 6f;
         }
 
-        /// <summary>Recentre légèrement la caméra sur un point (explosion, victoire).</summary>
+        /// <summary>Slightly recentres the camera on a point (explosion, victory).</summary>
         public static void Focus(Vector2 point, float weight)
         {
             if (_instance == null) return;
@@ -107,7 +107,7 @@ namespace PirateBomb
         void LateUpdate()
         {
             float aspect = Mathf.Max(0.5f, _cam.aspect);
-            // le plus grand cadrage possible sans sortir de la carte
+            // the widest framing possible without leaving the map
             float maxSize = Mathf.Min(arenaSize.y * 0.5f, arenaSize.x * 0.5f / aspect);
             float minSize = Mathf.Min(minViewHeight * 0.5f, maxSize);
             Vector2 amin = arenaCenter - arenaSize * 0.5f, amax = arenaCenter + arenaSize * 0.5f;
@@ -133,7 +133,7 @@ namespace PirateBomb
             _size = Mathf.Lerp(_size, wantSize, 1f - Mathf.Exp(-zoomSmoothing * dtl));
             _follow = Vector2.Lerp(_follow, wantCenter, 1f - Mathf.Exp(-moveSmoothing * dtl));
             _baseSize = _size;
-            // bornes : on ne montre jamais l'extérieur de la carte
+            // bounds: never show outside the map
             float hh = _baseSize, hw = _baseSize * aspect;
             _follow.x = hw * 2f >= arenaSize.x ? arenaCenter.x : Mathf.Clamp(_follow.x, amin.x + hw, amax.x - hw);
             _follow.y = hh * 2f >= arenaSize.y ? arenaCenter.y : Mathf.Clamp(_follow.y, amin.y + hh, amax.y - hh);
@@ -142,7 +142,7 @@ namespace PirateBomb
             bool follow = true;
 
             float dt = Time.unscaledDeltaTime;
-            // ressort du zoom
+            // zoom spring
             _punchVel += (-_punch * 220f - _punchVel * 18f) * dt;
             _punch += _punchVel * dt;
 
@@ -159,7 +159,7 @@ namespace PirateBomb
             Vector2 center = Vector2.Lerp(baseCenter, _focus, _focusWeight * (follow ? 0.6f : 0.35f)) + off;
             float size = Mathf.Min(_baseSize * (1f - _punch * 0.08f - _focusWeight * 0.12f), maxSize);
             _cam.orthographicSize = size;
-            // dernier recadrage (focus, tremblement) : toujours dans la carte
+            // last reframing (focus, shake): always inside the map
             float fh = size, fw = size * aspect;
             center.x = fw * 2f >= arenaSize.x ? arenaCenter.x : Mathf.Clamp(center.x, amin.x + fw, amax.x - fw);
             center.y = fh * 2f >= arenaSize.y ? arenaCenter.y : Mathf.Clamp(center.y, amin.y + fh, amax.y - fh);

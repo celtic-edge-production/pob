@@ -3,8 +3,8 @@ using UnityEngine;
 namespace PirateBomb
 {
     /// <summary>
-    /// Rendu d'un joueur sur tous les pairs : animations depuis l'état réseau, squash &amp; stretch,
-    /// poussières, clignotement d'invulnérabilité, bouclier d'immunité, bulles, indicateur de couleur.
+    /// Draws a player on every peer: animations from the network state, squash &amp; stretch,
+    /// dust, invulnerability blink, immunity shield, bubbles, colour marker.
     /// </summary>
     public class PlayerVisual : MonoBehaviour
     {
@@ -18,7 +18,7 @@ namespace PirateBomb
 
         public bool FacingRight { get; private set; } = true;
         public AnimKey Key { get; private set; }
-        /// <summary>Vitesse estimée (tous pairs) : sert au décor physique.</summary>
+        /// <summary>Estimated speed (every peer): used by the physical props.</summary>
         public Vector2 Velocity { get; private set; }
 
         PlayerState _state;
@@ -86,7 +86,7 @@ namespace PirateBomb
         float _bubbleUntil;
 
         SpriteRenderer _handBomb, _ownerBomb;
-        /// <summary>Bombe en main du mode Infection (pour le repérage).</summary>
+        /// <summary>Bomb in hand in Infection mode (for the spotlight).</summary>
         public SpriteRenderer HandBomb => _handBomb;
         SpriteAnimator _handBombAnim;
 
@@ -108,7 +108,7 @@ namespace PirateBomb
             _handBomb.sortingOrder = body.sortingOrder + 1;
         }
 
-        // ================================================================ Danses : petites notes colorées en rythme
+        // ================================================================ Dances: small coloured notes in rhythm
 
         bool _wasDancing;
         float _nextNote;
@@ -147,13 +147,13 @@ namespace PirateBomb
                 _stars[i].sprite = Db.fx.star;
                 _stars[i].enabled = false;
             }
-            // mode classique : petite bombe au-dessus de la tête du propriétaire d'une bombe lancée
+            // classic mode: small bomb above the head of a thrown bomb's owner
             var ob = new GameObject("owner-bomb");
             ob.transform.SetParent(transform, false);
             _ownerBomb = ob.AddComponent<SpriteRenderer>();
             _ownerBomb.sprite = Db.fx.bombOn != null && Db.fx.bombOn.IsValid ? Db.fx.bombOn.frames[0] : null;
             _ownerBomb.enabled = false;
-            // mode Infection : chaque bombe vivante a sa propre bombe allumée en main
+            // Infection mode: every living bomb has its own lit bomb in hand
             var hb = new GameObject("infection-bomb");
             hb.transform.SetParent(transform, false);
             _handBomb = hb.AddComponent<SpriteRenderer>();
@@ -174,7 +174,7 @@ namespace PirateBomb
             Fx.Burst(new Vector2(transform.position.x + x, b.center.y), new Color(0.85f, 0.8f, 0.75f), 5, 2.5f, 0.06f, 0.3f);
         }
 
-        /// <summary>Arc blanc de frappe devant le personnage.</summary>
+        /// <summary>White punch arc in front of the character.</summary>
         void SwingFx()
         {
             float dir = FacingRight ? 1f : -1f;
@@ -231,7 +231,7 @@ namespace PirateBomb
                 _lastKey = (AnimKey)255;
             }
 
-            // Animation (victime de la bombe : chute puis au sol)
+            // Animation (the bomb's victim: falls, then lies on the ground)
             SpriteAnim anim;
             if (key == AnimKey.DeadHit)
             {
@@ -248,7 +248,7 @@ namespace PirateBomb
             if (anim != null) animator.Play(anim);
             body.flipX = FacingRight != skin.facesRight;
 
-            // Réactions aux transitions pour les joueurs distants (le local passe par les événements)
+            // Reactions to transitions for remote players (the local one goes through events)
             if (key != _lastKey)
             {
                 if (!_ctrl.IsOwner)
@@ -269,7 +269,7 @@ namespace PirateBomb
                 _lastKey = key;
             }
 
-            // Poussière de course et images rémanentes
+            // Running dust and afterimages
             Vector2 vel = (transform.position - _lastPos) / Mathf.Max(Time.deltaTime, 0.0001f);
             Velocity = Vector2.Lerp(Velocity, vel, 0.5f);
             float speed = vel.magnitude;
@@ -289,7 +289,7 @@ namespace PirateBomb
             if (key == AnimKey.WallSlide && (_slideDust -= Time.deltaTime) <= 0f) { _slideDust = 0.07f; WallDust(1f); }
 
             float head = body.sprite != null ? body.sprite.bounds.max.y : 1f;
-            // étoiles qui tournent autour de la tête pendant l'étourdissement
+            // stars spinning around the head while stunned
             bool stunned = _state.IsStunned && !_state.Dead.Value;
             for (int i = 0; i < _stars.Length; i++)
             {
@@ -303,7 +303,7 @@ namespace PirateBomb
             if (stunned) squashRoot.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(Time.time * 18f) * 6f);
             else squashRoot.localRotation = Quaternion.identity;
 
-            // jauge de charge du lancer (barre du pack)
+            // throw charge gauge (the pack's bar)
             int charge = _state.Charge.Value;
             _chargeBar.enabled = charge > 0;
             if (charge > 0)
@@ -319,7 +319,7 @@ namespace PirateBomb
                 _chargeBar.transform.localPosition = new Vector3(0, head + 0.55f, 0);
                 _chargeBar.transform.localScale = Vector3.one * (full ? 1.25f + 0.08f * Mathf.Sin(Time.time * 30f) : 1.15f);
                 _chargeBar.sortingOrder = body.sortingOrder + 4;
-                // tremblement qui monte avec la charge
+                // shaking that grows with the charge
                 squashRoot.localPosition = new Vector3(Random.Range(-1f, 1f) * charge * 0.0015f, 0, 0);
             }
             else squashRoot.localPosition = Vector3.zero;
@@ -330,7 +330,7 @@ namespace PirateBomb
             _scale += _scaleVel * Time.deltaTime;
             squashRoot.localScale = new Vector3(_scale.x, _scale.y, 1f);
 
-            // Couleur : teinte de variante, flash, clignotement d'invulnérabilité, boost
+            // Colour: variant tint, flash, invulnerability blink, boost
             Color c = Db.Variant(_state.Variant.Value).tint;
             if (_state.HasBoost) c = Color.Lerp(c, new Color(0.55f, 0.8f, 1f), 0.35f + 0.25f * Mathf.Sin(Time.time * 18f));
             if (Time.time < _flashUntil) c = _flashColor;
@@ -339,8 +339,8 @@ namespace PirateBomb
 
             UpdateHandBomb();
 
-            // Indicateur au-dessus de la tête
-            // porteur, ou propriétaire d'une bombe lancée / tombée (elle reste la sienne)
+            // Marker above the head
+            // holder, or owner of a thrown / dropped bomb (it is still his)
             bool owner = _state.IsBombOwner;
             bool holder = _state.IsHolder || owner;
             float bob = Mathf.Sin(Time.time * (holder ? 10f : 3f)) * (holder ? 0.08f : 0.04f);
@@ -365,7 +365,7 @@ namespace PirateBomb
                 if (bubble.gameObject.activeSelf && Time.time > _bubbleUntil && !_state.IsStunned) bubble.gameObject.SetActive(false);
             }
 
-            // Bouclier d'immunité (vient de passer la bombe)
+            // Immunity shield (just passed the bomb on)
             bool immune = _state.IsImmune;
             shield.enabled = immune;
             if (immune)
@@ -376,7 +376,7 @@ namespace PirateBomb
                 shield.color = sc;
             }
 
-            // Ordre de rendu : le joueur local au-dessus
+            // Sorting order: the local player on top
             int order = 10 + _state.Slot.Value * 3 + (_state.IsMe ? 40 : 0);
             body.sortingOrder = order;
             indicator.sortingOrder = order + 1;

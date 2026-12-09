@@ -3,17 +3,17 @@ using UnityEngine;
 namespace PirateBomb
 {
     /// <summary>
-    /// Boulier : poutre fine (traversable par en dessous, on tient dessus) avec un boulet sur chaîne qui se balance en dessous
-    /// (horloge serveur). Le boulet blesse, renvoie la bombe et fait ricocher les boulets de canon.
+    /// Pendulum: thin beam (passable from below, you can stand on it) with a ball on a chain swinging below
+    /// (server clock). The ball hurts, knocks the bomb away and bounces cannon balls.
     /// </summary>
     public class Pendulum : Placeable
     {
         public static readonly System.Collections.Generic.List<Pendulum> AllPendulums = new System.Collections.Generic.List<Pendulum>();
         public Transform ball;
-        /// <summary>Rayon du boulet en cases d'objet (multiplié par l'échelle).</summary>
+        /// <summary>Ball radius in item cells (times the scale).</summary>
         public const float BallRadius = 0.42f;
         float Radius => BallRadius * Scale;
-        /// <summary>Longueur de la chaîne (monde), proportionnelle à la taille de l'objet.</summary>
+        /// <summary>Chain length (world), proportional to the item's size.</summary>
         public static float LengthFor(float scale) => C.pendulumChain * scale;
         float Length => LengthFor(Scale);
         SpriteRenderer[] _links;
@@ -21,21 +21,21 @@ namespace PirateBomb
 
         protected override void OnPlacedDespawn() => AllPendulums.Remove(this);
 
-        /// <summary>Point d'accroche de la chaîne (anneau sous la poutre, en haut de la case) pour une case centrée en <paramref name="center"/>.</summary>
+        /// <summary>Chain anchor (ring under the beam, at the top of the cell) for a cell centred on <paramref name="center"/>.</summary>
         public static Vector2 AnchorOf(Vector2 center, float scale) => center + Vector2.up * 0.15f * scale;
 
         Vector2 Anchor => AnchorOf(transform.position, Scale);
 
         float Angle(double t) => C.pendulumAngle * Mathf.Sin((float)t * C.pendulumSpeed + Seed);
 
-        /// <summary>Position du boulet à un instant (horloge serveur) : identique sur tous les pairs.</summary>
+        /// <summary>Ball position at a time (server clock): the same on every peer.</summary>
         public Vector2 BallPosition(double t)
         {
             Vector2 dir = Quaternion.Euler(0, 0, Angle(t)) * Vector2.down;
             return Anchor + dir * Length;
         }
 
-        /// <summary>Vitesse du boulet (dérivée de l'angle), pour renvoyer la bombe et les boulets.</summary>
+        /// <summary>Ball velocity (derived from the angle), to knock the bomb and cannon balls away.</summary>
         public Vector2 BallVelocity(double t)
         {
             float w = C.pendulumAngle * Mathf.Deg2Rad * C.pendulumSpeed * Mathf.Cos((float)t * C.pendulumSpeed + Seed);
@@ -44,7 +44,7 @@ namespace PirateBomb
             return tangent * w * Length;
         }
 
-        /// <summary>Boulier dont le boulet touche ce point (rayon en plus de celui du boulet).</summary>
+        /// <summary>Pendulum whose ball touches this point (radius added to the ball's).</summary>
         public static Pendulum BallAt(Vector2 p, float radius, out Vector2 ballPos)
         {
             ballPos = default;

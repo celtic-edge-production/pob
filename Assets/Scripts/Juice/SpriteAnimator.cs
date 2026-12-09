@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace PirateBomb
 {
-    /// <summary>Lecteur d'animations image par image pour SpriteRenderer ou Image UI.</summary>
+    /// <summary>Frame by frame animation player for a SpriteRenderer or a UI Image.</summary>
     public class SpriteAnimator : MonoBehaviour
     {
         public SpriteRenderer spriteRenderer;

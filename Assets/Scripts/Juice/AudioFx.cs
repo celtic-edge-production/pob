@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace PirateBomb
 {
-    /// <summary>Sons 2D poolés + musique (persistant entre scènes).</summary>
+    /// <summary>Pooled 2D sounds + music (kept between scenes).</summary>
     public class AudioFx : MonoBehaviour
     {
         static AudioFx _instance;

@@ -5,8 +5,8 @@ using UnityEngine;
 namespace PirateBomb
 {
     /// <summary>
-    /// Réglages réseau communs : 60 ticks/s, interpolation courte et linéaire (moins de retard visuel
-    /// sur les autres joueurs et la bombe), deltas non fiables (un paquet perdu ne bloque pas les suivants).
+    /// Common network settings: 60 ticks/s, short linear interpolation (less visual delay
+    /// on the other players and the bomb), unreliable deltas (a lost packet does not hold up the next ones).
     /// </summary>
     public static class NetTuning
     {
@@ -24,7 +24,7 @@ namespace PirateBomb
             nt.UseUnreliableDeltas = true;
         }
 
-        /// <summary>Aller-retour (s) vers un client, mesuré par le transport (0 pour l'hôte et les bots).</summary>
+        /// <summary>Round trip (s) to a client, measured by the transport (0 for the host and the bots).</summary>
         public static float RttSeconds(ulong clientId)
         {
             var nm = NetworkManager.Singleton;
@@ -48,7 +48,7 @@ namespace PirateBomb
         /// <summary>Server: logs each judged contact (development builds), to tune the ranges with real latency.</summary>
         public static bool LogContacts => Debug.isDebugBuild;
 
-        /// <summary>Retard d'affichage estimé, côté client, des objets simulés par le serveur.</summary>
+        /// <summary>Estimated display delay, on a client, of the objects the server simulates.</summary>
         public static float ClientViewLag()
         {
             var nm = NetworkManager.Singleton;

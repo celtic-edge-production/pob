@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace PirateBomb
 {
-    /// <summary>Fabrique d'UI uGUI en code (aucun prefab d'interface à maintenir).</summary>
+    /// <summary>uGUI factory in code (no interface prefab to maintain).</summary>
     public static class UI
     {
         public static readonly Color Ink = new Color(0.08f, 0.07f, 0.11f, 0.92f);
@@ -36,7 +36,7 @@ namespace PirateBomb
         {
             if (EventSystem.current != null || UnityEngine.Object.FindAnyObjectByType<EventSystem>() != null) return;
             var go = new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
-            // actions UI par défaut (clic, navigation) : indispensable quand le module est créé en code
+            // default UI actions (click, navigation): needed when the module is created in code
             go.GetComponent<InputSystemUIInputModule>().AssignDefaultActions();
             UnityEngine.Object.DontDestroyOnLoad(go);
         }

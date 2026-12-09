@@ -19,12 +19,12 @@ using Object = UnityEngine.Object;
 namespace PirateBomb.EditorTools
 {
     /// <summary>
-    /// Génère tout le contenu du jeu à partir des sprites : données, skins, objets, prefabs réseau,
-    /// tuiles, scènes et réglages du projet. Ré-exécutable sans risque (les GUID sont conservés).
+    /// Generates all the game content from the sprites: data, skins, items, network prefabs,
+    /// tiles, scenes and project settings. Safe to run again (GUIDs are kept).
     /// </summary>
     public static class PirateBombSetup
     {
-        // Racine détectée automatiquement : le dossier peut être copié n'importe où sous Assets/
+        // Root found automatically: the folder can be copied anywhere under Assets/
         static readonly string Root = FindRoot();
         static readonly string Art = Root + "/Art";
         static readonly string Pack = Art + "/Pack";
@@ -50,8 +50,8 @@ namespace PirateBomb.EditorTools
         }
 
         /// <summary>
-        /// '~' vide (fond marine), '#' mur, '.' salle, '=' étagère traversable, 'S' spawn, 'B' bombe d'entraînement,
-        /// 'w' hublot, 'k' chaîne, 'c' bougie ; décor physique : 'b' tonneau, 'p' bouteille, 'x' crâne, 'h' chaise, 't' table.
+        /// '~' empty (navy background), '#' wall, '.' room, '=' pass-through shelf, 'S' spawn, 'B' practice bomb,
+        /// 'w' porthole, 'k' chain, 'c' candle; physical props: 'b' barrel, 'p' bottle, 'x' skull, 'h' chair, 't' table.
         /// </summary>
         public static readonly string[] Layout =
         {
@@ -77,8 +77,8 @@ namespace PirateBomb.EditorTools
         };
 
         /// <summary>
-        /// La Forteresse : grande carte, départ commun dans le hall central. Salles fermées
-        /// (potions 'H' / 'V' à l'intérieur) à ouvrir avec la bombe de démolition ; trappe vers la cale.
+        /// The Fortress: big map, common start in the central hall. Closed rooms
+        /// (potions 'H' / 'V' inside) to open with the demolition bomb; trapdoor to the hold.
         /// </summary>
         public static readonly string[] LayoutFort =
         {
@@ -121,11 +121,11 @@ namespace PirateBomb.EditorTools
         };
 
         /// <summary>
-        /// L'Archipel (décor Treasure Hunters, inspiré de « Islands » d'Ultimate Chicken Horse) : deux hautes îles creusées
-        /// de grottes, un grand vide entre les deux et deux bateaux qui flottent sur l'eau. La marée change à chaque manche
-        /// (basse, haute, basse...) : l'eau tue, la bombe qui y tombe revient à son propriétaire.
-        /// '|' murs invisibles collés au flanc extérieur des îles (pas de wall-jump), 'T' palmier-plateforme traversable,
-        /// 'K'/'k' bateau tourné vers la droite / la gauche, 'P' palmier de décor, 'F' drapeau, 'H' potion, 'V' pièce.
+        /// The Archipelago (Treasure Hunters scenery, inspired by Ultimate Chicken Horse's "Islands"): two tall islands dug
+        /// with caves, a big gap between them and two boats floating on the water. The tide changes every round
+        /// (low, high, low...): the water kills, a bomb that falls in goes back to its owner.
+        /// '|' invisible walls along the islands' outer sides (no wall-jump), 'T' pass-through palm platform,
+        /// 'K'/'k' boat facing right / left, 'P' decorative palm, 'F' flag, 'H' potion, 'V' coin.
         /// </summary>
         public static readonly string[] LayoutIsles =
         {
@@ -217,7 +217,7 @@ namespace PirateBomb.EditorTools
 
         static void Step(string msg, float p) => EditorUtility.DisplayProgressBar("Pirate Bomb Party", msg, p);
 
-        // ================================================================ Projet
+        // ================================================================ Project
 
         static void EnsureLayers()
         {
@@ -302,7 +302,7 @@ namespace PirateBomb.EditorTools
             };
         }
 
-        // ================================================================ Utilitaires d'assets
+        // ================================================================ Asset helpers
 
         static T LoadOrCreate<T>(string path) where T : ScriptableObject
         {
@@ -341,7 +341,7 @@ namespace PirateBomb.EditorTools
             return c;
         }
 
-        // ================================================================ Données
+        // ================================================================ Data
 
         static GameDatabase BuildDatabase()
         {
@@ -367,7 +367,7 @@ namespace PirateBomb.EditorTools
             db.heart = S(Pack + "/7-Objects/11-Health Bar/Heart.png");
             db.heartEmpty = db.heart;
 
-            // Effets & décor
+            // Effects & scenery
             string o = Pack + "/7-Objects";
             var fx = db.fx ?? new FxLibrary();
             fx.runDust = Anim(o + "/13-Run Particles", 18, false);
@@ -434,7 +434,7 @@ namespace PirateBomb.EditorTools
             db.sfx = sfx;
 
             db.skins = BuildSkins();
-            // Chromas : couleur de référence par emplacement de vêtement (principal, secondaire, accessoire)
+            // Chromas: reference colour per clothing slot (main, secondary, accessory)
             db.variants = new[]
             {
                 new SkinVariant { name = "Classique", unlockLevel = 1 },
@@ -483,7 +483,7 @@ namespace PirateBomb.EditorTools
                     if (!TryMapAnim(n, out var key, out float fps, out bool loop)) continue;
                     skin.anims[(int)key] = Anim(sub, fps, loop);
                 }
-                // danses (émotes) générées à partir des poses du pack
+                // dances (emotes) generated from the pack's poses
                 string dances = Gen + "/Dances/" + d.folder;
                 if (Directory.Exists(dances))
                     foreach (var sub in Directory.GetDirectories(dances).Select(x => x.Replace('\\', '/')))
@@ -515,7 +515,7 @@ namespace PirateBomb.EditorTools
             return new PaletteSlot { colors = r };
         }
 
-        /// <summary>Couleurs exactes des vêtements (relevées dans le pack) : principal, secondaire, accessoire.</summary>
+        /// <summary>Exact clothing colours (taken from the pack): main, secondary, accessory.</summary>
         static PaletteSlot[] Palette(string folder)
         {
             switch (folder)
@@ -563,9 +563,9 @@ namespace PirateBomb.EditorTools
             public bool tool;
             public bool fixedVisual;
             public bool sideways;
-            public bool surface;   // on peut y coller pics / miel
-            public float scale;    // taille monde d'une case d'objet (0 = 1 tuile)
-            public bool overlay;   // n'occupe aucune case (miel)
+            public bool surface;   // spikes / honey can stick to it
+            public float scale;    // world size of one item cell (0 = 1 tile)
+            public bool overlay;   // takes no cell (honey)
         }
 
         static readonly ItemDef[] ItemDefs =
@@ -644,7 +644,7 @@ namespace PirateBomb.EditorTools
         {
             var prefab = PrefabUtility.SaveAsPrefabAsset(go, path);
             Object.DestroyImmediate(go);
-            // force la génération du GlobalObjectIdHash de Netcode sur l'asset
+            // forces Netcode to generate the GlobalObjectIdHash on the asset
             var no = prefab.GetComponent<NetworkObject>();
             if (no != null)
             {
@@ -834,7 +834,7 @@ namespace PirateBomb.EditorTools
                     var c = visual.AddComponent<BoxCollider2D>();
                     c.isTrigger = true;
                     c.size = new Vector2(0.84f, 0.3f);
-                    c.offset = new Vector2(0f, -0.35f); // pics bas : la hitbox colle à la surface
+                    c.offset = new Vector2(0f, -0.35f); // low spikes: the hitbox sticks to the surface
                     break;
                 }
                 case "cannon":
@@ -924,17 +924,17 @@ namespace PirateBomb.EditorTools
                 {
                     var saw = root.AddComponent<Saw>();
                     pl = saw;
-                    // barre basse (demi-case, en bas de la rangée) sur laquelle on marche
+                    // low bar (half a cell, at the bottom of the row) to walk on
                     var barGo = NewGO("Bar", visual.transform, LGround);
                     barGo.transform.localPosition = new Vector3(0f, -0.5f + 15f / 64f, 0f);
                     AddSprite(barGo, db.fx.sawBar != null ? db.fx.sawBar : db.white, 5);
                     var c = barGo.AddComponent<BoxCollider2D>();
                     c.size = new Vector2(3f, 30f / 64f);
-                    // lame montée dans la fente (rangée du haut)
+                    // blade set in the slot (top row)
                     var blade = NewGO("Blade", visual.transform);
                     blade.transform.localPosition = new Vector3(0f, Saw.BladeLocalY, 0f);
                     AddSprite(blade, db.fx.saw, 4);
-                    blade.transform.localScale = Vector3.one * 1.15f; // Ø 1 case : moitié au-dessus de la barre
+                    blade.transform.localScale = Vector3.one * 1.15f; // 1 cell wide: half above the bar
                     saw.blade = blade.transform;
                     break;
                 }
@@ -942,7 +942,7 @@ namespace PirateBomb.EditorTools
                 {
                     var pen = root.AddComponent<Pendulum>();
                     pl = pen;
-                    // poutre fine en haut de la case : plateforme traversable par en dessous
+                    // thin beam at the top of the cell: platform passable from below
                     AddSprite(visual, db.fx.pendulumBlock != null ? db.fx.pendulumBlock : db.fx.pendulumAnchor, 6);
                     visual.layer = LOneWay;
                     var c = visual.AddComponent<BoxCollider2D>();
@@ -962,7 +962,7 @@ namespace PirateBomb.EditorTools
                 case "puddle":
                 {
                     pl = root.AddComponent<RumPuddle>();
-                    AddSprite(visual, item.icon, 8); // par-dessus le bloc enduit
+                    AddSprite(visual, item.icon, 8); // over the coated block
                     break;
                 }
                 case "coin":
@@ -1002,7 +1002,7 @@ namespace PirateBomb.EditorTools
                     glowGo.transform.localScale = new Vector3(1.6f, 2.2f, 1f);
                     door.glow = AddSprite(glowGo, db.glow, 3);
                     var sprGo = NewGO("Sprite", visual.transform);
-                    sprGo.transform.localPosition = new Vector3(0f, -1f, 0f); // pivot de la porte en bas
+                    sprGo.transform.localPosition = new Vector3(0f, -1f, 0f); // door pivot at the bottom
                     door.sprite = AddSprite(sprGo, db.fx.doorOpening.IsValid ? db.fx.doorOpening.frames[0] : item.icon, 4);
                     door.animator = sprGo.AddComponent<SpriteAnimator>();
                     door.animator.spriteRenderer = door.sprite;
@@ -1035,7 +1035,7 @@ namespace PirateBomb.EditorTools
             return SavePrefab(root, PrefabDir + "/Item_" + item.id + ".prefab");
         }
 
-        // ================================================================ Scènes
+        // ================================================================ Scenes
 
         static void BuildScenes(GameDatabase db)
         {
@@ -1099,7 +1099,7 @@ namespace PirateBomb.EditorTools
             int h = Layout.Length, w = Layout[0].Length;
             char At(int x, int y) => (x < 0 || y < 0 || x >= w || y >= h) ? '~' : Layout[h - 1 - y][x];
             bool Solid(int x, int y) => At(x, y) == '#';
-            // ce que voit chaque bord d'un mur : s = mur, i = intérieur de salle, v = vide
+            // what each side of a wall sees: s = wall, i = inside a room, v = void
             char Kind(int x, int y) { char c = At(x, y); return c == '#' ? 's' : c == '~' ? 'v' : 'i'; }
 
             var cam = MakeCamera(isles ? IslesSky : Navy);
@@ -1116,7 +1116,7 @@ namespace PirateBomb.EditorTools
             ApplyToAllSortingLayers(gl);
 #endif
 
-            // Arène logique
+            // Logical arena
             var arenaGo = new GameObject("Arena");
             var arena = arenaGo.AddComponent<ArenaMap>();
             arena.layout = string.Join("\n", Layout);
@@ -1143,10 +1143,10 @@ namespace PirateBomb.EditorTools
             groundGo.transform.SetParent(grid.transform, false);
             var ground = groundGo.AddComponent<Tilemap>();
             groundGo.AddComponent<TilemapRenderer>().sortingOrder = 0;
-            // collisions : générées au lancement par ArenaMap à partir du layout
+            // collisions: generated at start by ArenaMap from the layout
 
-            // mur du fond uniquement dans les salles ; le vide reste marine (couleur de fond caméra)
-            // (îles : pas de mur du fond, c'est le ciel et la mer)
+            // back wall only in rooms; the void stays navy (camera background colour)
+            // (islands: no back wall, it is sky and sea)
             char IsleKind(int x, int y) => Solid(x, y) ? 's' : 'a';
             if (!isles)
                 for (int x = 0; x < w; x++)
@@ -1193,7 +1193,7 @@ namespace PirateBomb.EditorTools
                         else if (c == 'K' || c == 'k') BuildBoat(boats.transform, x, c == 'k');
                         else if (Solid(x, y) && !Solid(x, y + 1) && At(x, y + 1) == '.' && (x * 7 + y * 3) % 5 == 0)
                         {
-                            // touffes d'herbe sur le dessus des îles
+                            // grass tufts on top of the islands
                             var grass = NewGO("Grass", palms.transform);
                             grass.transform.position = new Vector3(x + 0.5f, y + 1.5f, 0);
                             AddSprite(grass, S(Gen + "/Isles/grass_" + ((x + y) % 2) + ".png"), -7);
@@ -1201,15 +1201,15 @@ namespace PirateBomb.EditorTools
                     }
             }
 
-            // Décor
+            // Scenery
             var decor = new GameObject("Decor");
             for (int y = 0; y < h; y++)
                 for (int x = 0; x < w; x++)
                 {
                     char c = At(x, y);
-                    // départ commun (plusieurs 'S' côte à côte) : une porte de décor sur deux
+                    // common start (several 'S' side by side): a decorative door every other one
                     if (c == 'S') { int k = 0; while (At(x - 1 - k, y) == 'S') k++; if (k % 2 == 1) c = '.'; }
-                    if (isles && c == 'S') continue; // pas de porte de cale sur une île
+                    if (isles && c == 'S') continue; // no hold door on an island
                     BuildDecor(decor.transform, db, c, x, y);
                 }
 
@@ -1251,7 +1251,7 @@ namespace PirateBomb.EditorTools
             public TileBase bg;
             readonly Dictionary<string, TileBase> _cache = new Dictionary<string, TileBase>();
 
-            /// <summary>Tuile composée des vrais pixels du tileset pour une configuration haut/droite/bas/gauche.</summary>
+            /// <summary>Tile made of the tileset's real pixels for an up/right/down/left configuration.</summary>
             public TileBase Get(string key)
             {
                 if (_cache.TryGetValue(key, out var t)) return t;
@@ -1266,7 +1266,7 @@ namespace PirateBomb.EditorTools
 
         static readonly Dictionary<string, TileBase> _isleTiles = new Dictionary<string, TileBase>();
 
-        /// <summary>Tuile d'île (pack Treasure Hunters) pour une configuration haut/droite/bas/gauche (s = bloc, a = air).</summary>
+        /// <summary>Island tile (Treasure Hunters pack) for an up/right/down/left configuration (s = block, a = air).</summary>
         static TileBase IsleTile(string key)
         {
             if (_isleTiles.TryGetValue(key, out var t) && t != null) return t;
@@ -1278,7 +1278,7 @@ namespace PirateBomb.EditorTools
             return tile;
         }
 
-        /// <summary>Sprite répété (mode Tiled) couvrant un rectangle monde, centré.</summary>
+        /// <summary>Repeated sprite (Tiled mode) covering a world rectangle, centred.</summary>
         static SpriteRenderer TiledSprite(Transform parent, string name, Sprite s, Vector2 center, Vector2 size, int order)
         {
             var go = NewGO(name, parent);
@@ -1290,7 +1290,7 @@ namespace PirateBomb.EditorTools
             return sr;
         }
 
-        /// <summary>Aplat de couleur (sprite 8 px étiré) couvrant un rectangle monde.</summary>
+        /// <summary>Flat colour (stretched 8 px sprite) covering a world rectangle.</summary>
         static void FillRect(Transform parent, string name, Sprite s, Vector2 min, Vector2 max, int order)
         {
             var go = NewGO(name, parent);
@@ -1301,13 +1301,13 @@ namespace PirateBomb.EditorTools
         }
 
         /// <summary>
-        /// L'Archipel : ciel du soir, nuages, horizon et mer au loin, puis l'eau mortelle au premier plan
-        /// (vagues animées, semi-transparente pour laisser voir le pied des îles).
+        /// The Archipelago: evening sky, clouds, horizon and distant sea, then the deadly water in the foreground
+        /// (animated waves, semi-transparent to show the foot of the islands).
         /// </summary>
         static void BuildIslesBackdrop(GameDatabase db, string[] layout)
         {
             int h = layout.Length, w = layout[0].Length;
-            float surface = IslesWaterHigh;     // l'horizon se cale sur la marée haute
+            float surface = IslesWaterHigh;     // the horizon lines up with the high tide
             const float margin = 8f;
             float x0 = -margin, x1 = w + margin, width = x1 - x0, cx = (x0 + x1) * 0.5f;
             string I = Gen + "/Isles/";
@@ -1324,7 +1324,7 @@ namespace PirateBomb.EditorTools
             TiledSprite(root, "Far Sea", sea, new Vector2(cx, horizon - seaH * 0.5f), new Vector2(width, seaH), -190);
             FillRect(root, "Sea", S(I + "sea_fill.png"), new Vector2(x0, -margin), new Vector2(x1, horizon - seaH + 0.05f), -190);
 
-            // petits nuages qui dérivent
+            // small drifting clouds
             float[] cy = { h - 4f, h - 2f, h - 6.5f, h - 3f, h - 8f };
             for (int i = 0; i < cy.Length; i++)
             {
@@ -1337,7 +1337,7 @@ namespace PirateBomb.EditorTools
                 d.maxX = x1;
             }
 
-            // eau du premier plan (mortelle) : suit la marée (WaterRig), le haut des vagues 0,2 au-dessus de la surface logique
+            // foreground water (deadly): follows the tide (WaterRig), wave tops 0.2 above the logical surface
             var water = NewGO("Water", root);
             water.transform.position = new Vector3(0, IslesWaterLow + 0.2f, 0);
             water.AddComponent<WaterRig>().surfaceOffset = 0.2f;
@@ -1348,11 +1348,11 @@ namespace PirateBomb.EditorTools
             anim.spriteRenderer = top;
             anim.randomStart = false;
             anim.autoPlay = Anim("Water", tops, 7f, true);
-            float depth = h + margin * 2f;      // assez profond pour la marée haute comme basse
+            float depth = h + margin * 2f;      // deep enough for both high and low tide
             TiledSprite(water.transform, "Water Body", S(I + "water_body.png"), new Vector2(cx, IslesWaterLow + 0.2f - 1f - depth * 0.5f), new Vector2(width, depth), 60);
         }
 
-        /// <summary>Palmier-plateforme : feuillage traversable (comme une planche), tronc décoratif jusqu'au sol.</summary>
+        /// <summary>Palm platform: pass-through foliage (like a plank), decorative trunk down to the ground.</summary>
         static void BuildPalmPlatform(Transform parent, int x, int y, int groundTop)
         {
             var go = NewGO("Palm Platform", parent, LOneWay);
@@ -1380,7 +1380,7 @@ namespace PirateBomb.EditorTools
             eff.useSideFriction = false;
         }
 
-        /// <summary>Bateau de l'Archipel : plateforme pleine qui flotte (monte et descend avec la marée).</summary>
+        /// <summary>Archipelago boat: solid floating platform (rises and falls with the tide).</summary>
         static void BuildBoat(Transform parent, int x, bool faceLeft)
         {
             var go = NewGO("Boat", parent, LGround);
@@ -1452,7 +1452,7 @@ namespace PirateBomb.EditorTools
             {
                 case 'P':
                 {
-                    // palmier animé (pack Treasure Hunters), derrière les joueurs
+                    // animated palm (Treasure Hunters pack), behind the players
                     var go = NewGO("Palm", parent);
                     go.transform.position = bottom;
                     var frames = new Sprite[4];
@@ -1527,7 +1527,7 @@ namespace PirateBomb.EditorTools
                 }
                 case 't':
                     PhysicsProp(parent, "Table", fx.table, bottom, 2.5f, false, Color.white);
-                    // deux bouteilles posées sur la table
+                    // two bottles on the table
                     for (int i = 0; i < 2; i++)
                     {
                         var bs = fx.bottles[(x + i) % fx.bottles.Length];
@@ -1562,12 +1562,12 @@ namespace PirateBomb.EditorTools
             return new Color(1f, 0.45f, 0.45f);
         }
 
-        /// <summary>Objet de décor physique (couche Props : ne gêne ni les joueurs ni la bombe).</summary>
+        /// <summary>Physical prop (Props layer: blocks neither the players nor the bomb).</summary>
         static void PhysicsProp(Transform parent, string name, Sprite sprite, Vector3 bottom, float mass, bool breakable, Color shards)
         {
             if (sprite == null) return;
             var go = NewGO(name, parent, LProps);
-            // pivot centré : on pose l'objet sur la surface
+            // centred pivot: the prop sits on the surface
             go.transform.position = bottom + new Vector3(0, sprite.bounds.extents.y + 0.01f, 0);
             AddSprite(go, sprite, 3);
             var rb = go.AddComponent<Rigidbody2D>();

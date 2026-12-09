@@ -5,8 +5,8 @@ using UnityEngine.InputSystem;
 namespace PirateBomb
 {
     /// <summary>
-    /// Actions d'entrée créées en code (pas d'asset à configurer).
-    /// Les touches clavier sont physiques : ZQSD sur AZERTY = WASD sur QWERTY.
+    /// Input actions created in code (no asset to set up).
+    /// Keyboard keys are physical: ZQSD on AZERTY = WASD on QWERTY.
     /// </summary>
     public sealed class GameInput : IDisposable
     {
@@ -30,7 +30,7 @@ namespace PirateBomb
 
             Jump = Button("Jump", "<Keyboard>/space", "<Gamepad>/buttonSouth");
             Dash = Button("Dash", "<Keyboard>/leftShift", "<Gamepad>/buttonEast", "<Gamepad>/rightShoulder");
-            // lancer : maintenir pour charger, relâcher pour lancer
+            // throw: hold to charge, release to throw
             Throw = Button("Throw", "<Mouse>/leftButton", "<Keyboard>/j", "<Keyboard>/f", "<Gamepad>/rightTrigger");
             Punch = Button("Punch", "<Mouse>/rightButton", "<Keyboard>/k", "<Keyboard>/e", "<Gamepad>/buttonWest");
             Taunt = Button("Taunt", "<Keyboard>/t", "<Gamepad>/buttonNorth");
@@ -39,7 +39,7 @@ namespace PirateBomb
             NextSkin = Button("NextSkin", "<Keyboard>/c", "<Gamepad>/leftShoulder");
             NextVariant = Button("NextVariant", "<Keyboard>/v", "<Gamepad>/leftTrigger");
             StartGame = Button("StartGame", "<Keyboard>/enter", "<Keyboard>/numpadEnter", "<Gamepad>/start");
-            // bots : + / - (pavé numérique) ou Page haut / Page bas — B sert aux danses
+            // bots: + / - (numeric keypad) or Page Up / Page Down; B is for dances
             AddBot = Button("AddBot", "<Keyboard>/numpadPlus", "<Keyboard>/pageUp");
             RemoveBot = Button("RemoveBot", "<Keyboard>/numpadMinus", "<Keyboard>/pageDown");
             Spotlight = Button("Spotlight", "<Keyboard>/tab", "<Gamepad>/leftStickPress");
@@ -60,7 +60,7 @@ namespace PirateBomb
             return a;
         }
 
-        /// <summary>À appeler une fois par frame : détecte si la souris est l'appareil de visée actif.</summary>
+        /// <summary>Call once per frame: detects whether the mouse is the active aiming device.</summary>
         public void Tick()
         {
             var m = Mouse.current;

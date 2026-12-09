@@ -7,8 +7,8 @@ using UnityEngine.UI;
 namespace PirateBomb
 {
     /// <summary>
-    /// Champ de texte minimal piloté par l'Input System (l'InputField legacy dépend de l'ancien
-    /// gestionnaire d'entrées). Clic pour éditer, Entrée/Échap pour valider, Ctrl+V pour coller.
+    /// Minimal text field driven by the Input System (the legacy InputField depends on the old
+    /// input manager). Click to edit, Enter/Escape to confirm, Ctrl+V to paste.
     /// </summary>
     public class TextField : MonoBehaviour, IPointerClickHandler
     {

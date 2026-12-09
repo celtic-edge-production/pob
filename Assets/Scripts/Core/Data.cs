@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace PirateBomb
 {
-    /// <summary>Animation image par image (pas de Mecanim : plus simple à synchroniser).</summary>
+    /// <summary>Frame by frame animation (no Mecanim: simpler to sync).</summary>
     [Serializable]
     public class SpriteAnim
     {
@@ -22,7 +22,7 @@ namespace PirateBomb
         Dance1, Dance2, Dance3, Dance4
     }
 
-    /// <summary>Couleurs sources d'un emplacement de vêtement (palette exacte du pack).</summary>
+    /// <summary>Source colours of a clothing slot (the pack's exact palette).</summary>
     [Serializable]
     public class PaletteSlot
     {
@@ -30,8 +30,8 @@ namespace PirateBomb
     }
 
     /// <summary>
-    /// Chroma : nouvelle couleur de référence par emplacement de vêtement (remplacement de palette,
-    /// ombres conservées). Sans cibles = couleurs d'origine. La teinte reste disponible pour les effets (fantôme).
+    /// Chroma: new reference colour per clothing slot (palette swap,
+    /// shadows kept). No targets = original colours. The tint stays available for effects (ghost).
     /// </summary>
     [Serializable]
     public class SkinVariant
@@ -44,7 +44,7 @@ namespace PirateBomb
 
 
 
-    /// <summary>Classique : une bombe qu'on se refile. Infection : chaque contact transforme un survivant en bombe.</summary>
+    /// <summary>Classic: one bomb passed around. Infection: every contact turns a survivor into a bomb.</summary>
     public enum GameMode : byte { Classic, Infection }
 
     public enum ItemCategory : byte { Obstacle, Trap, Bonus, Tool }
@@ -52,7 +52,7 @@ namespace PirateBomb
     /// <summary>None : fixe · Flip : gauche/droite · Four : 4 directions (90°) · Eight : 8 directions (45°, canon, baleine).</summary>
     public enum RotationMode : byte { None, Flip, Four, Eight }
 
-    /// <summary>Effets visuels et décors réutilisables.</summary>
+    /// <summary>Reusable visual effects and scenery.</summary>
     [Serializable]
     public class FxLibrary
     {

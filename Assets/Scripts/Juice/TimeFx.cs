@@ -4,7 +4,7 @@ using UnityEngine;
 namespace PirateBomb
 {
     /// <summary>
-    /// Hitstop et ralenti, purement locaux (le temps réseau n'est pas affecté).
+    /// Hitstop and slow motion, purely local (network time is not affected).
     /// Time.timeScale slows the whole machine: on a host, that is the simulation everyone plays on
     /// (bomb physics, bots, server checks). So a host with remote players never freezes time for a
     /// hitstop, which happens mid-round; the camera shake and punch called alongside still play.

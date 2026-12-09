@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace PirateBomb
 {
-    /// <summary>Toutes les règles et constantes de tuning du jeu, modifiables dans l'inspecteur.</summary>
+    /// <summary>All the game's rules and tuning constants, editable in the inspector.</summary>
     [CreateAssetMenu(menuName = "Pirate Bomb/Game Config", fileName = "GameConfig")]
     public class GameConfig : ScriptableObject
     {

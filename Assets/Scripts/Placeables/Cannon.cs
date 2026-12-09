@@ -4,8 +4,8 @@ using UnityEngine;
 namespace PirateBomb
 {
     /// <summary>
-    /// Canon : tire périodiquement (horloge serveur). Les boulets sont simulés localement sur chaque pair
-    /// (aucun objet réseau) et seul le joueur local teste sa collision.
+    /// Cannon: fires periodically (server clock). Cannon balls are simulated locally on every peer
+    /// (no network object) and only the local player tests his collision.
     /// </summary>
     public class Cannon : Placeable
     {
@@ -37,7 +37,7 @@ namespace PirateBomb
             }
         }
 
-        /// <summary>Le sprite regarde à gauche à rotation 0 ; la rotation (4 directions) tourne tout l'objet.</summary>
+        /// <summary>The sprite faces left at rotation 0; the rotation (4 directions) turns the whole item.</summary>
         Vector2 Direction => (Vector2)(transform.rotation * Vector3.left);
 
         [Rpc(SendTo.ClientsAndHost)]
@@ -50,7 +50,7 @@ namespace PirateBomb
             var sr = go.AddComponent<SpriteRenderer>();
             sr.sprite = Db.fx.cannonBall;
             sr.sortingOrder = 30;
-            go.transform.localScale = Vector3.one * Mathf.Clamp(Scale + 0.25f, 0.7f, 1f); // boulet à l'échelle du canon
+            go.transform.localScale = Vector3.one * Mathf.Clamp(Scale + 0.25f, 0.7f, 1f); // ball scaled like the cannon
             var ball = go.AddComponent<CannonBall>();
             ball.Init(Direction * C.cannonBallSpeed, this);
             Fx.Burst(muzzle, new Color(0.9f, 0.85f, 0.75f), 6, 3f, 0.08f, 0.4f);

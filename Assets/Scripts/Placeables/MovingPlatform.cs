@@ -4,9 +4,9 @@ using UnityEngine;
 namespace PirateBomb
 {
     /// <summary>
-    /// Plateforme mobile (traversable par en dessous) : aller-retour horizontal (rotation 0/2) ou vertical (1/3),
-    /// calée sur l'horloge serveur donc identique chez tout le monde. Les joueurs posés dessus sont entraînés,
-    /// et les objets collés dessus (pics, tonneau, porte...) ou collés au miel qui la couvre suivent son mouvement.
+    /// Moving platform (passable from below): back and forth horizontally (rotation 0/2) or vertically (1/3),
+    /// set on the server clock so the same for everyone. Players standing on it are carried,
+    /// and items stuck on it (spikes, keg, door...) or stuck to the honey covering it follow its movement.
     /// </summary>
     public class MovingPlatform : Placeable
     {
@@ -14,7 +14,7 @@ namespace PirateBomb
 
         public Rigidbody2D mover;
         public Vector2 Velocity { get; private set; }
-        /// <summary>Décalage actuel de la plateforme par rapport à sa position de pose.</summary>
+        /// <summary>Current offset of the platform from where it was placed.</summary>
         public Vector2 Offset => mover != null ? (Vector2)mover.transform.position - (Vector2)transform.position : Vector2.zero;
 
         Vector2 _last;
@@ -42,7 +42,7 @@ namespace PirateBomb
             _last = target;
         }
 
-        /// <summary>Cette plateforme occupe-t-elle (à sa position de pose) la case donnée ?</summary>
+        /// <summary>Does this platform take (where it was placed) the given cell?</summary>
         public bool Covers(Vector2Int c)
         {
             var item = Item;
@@ -53,9 +53,9 @@ namespace PirateBomb
     }
 
     /// <summary>
-    /// Qui est porté par quelle plateforme mobile. Calculé à l'identique chez tous les pairs à partir des cases :
-    /// un objet suit une plateforme si son support (dos des pics, sol d'un tonneau...) est sur la plateforme,
-    /// sur un objet qui la suit déjà, ou s'il est collé au miel posé sur un bloc porté (sauf fioles et pièces).
+    /// Who is carried by which moving platform. Computed the same way on every peer from the cells:
+    /// an item follows a platform if its support (spikes' back, a keg's floor...) is on the platform,
+    /// on an item already following it, or if it is stuck to honey on a carried block (except flasks and coins).
     /// </summary>
     public static class Attachments
     {
@@ -79,12 +79,12 @@ namespace PirateBomb
             return c.x >= p.CellX.Value && c.x < p.CellX.Value + fp.x && c.y >= p.CellY.Value && c.y < p.CellY.Value + fp.y;
         }
 
-        /// <summary>Case(s) qui tiennent l'objet en place.</summary>
+        /// <summary>Cell(s) holding the item in place.</summary>
         static IEnumerable<Vector2Int> Supports(Placeable p)
         {
             var item = p.Item;
             if (item == null) yield break;
-            if (item.overlay) { yield return p.Cell; yield break; }   // le miel est dans le bloc qui le porte
+            if (item.overlay) { yield return p.Cell; yield break; }   // the honey is inside the block carrying it
             Vector2 up = ItemData.Up(p.Rot.Value);
             var fp = item.Footprint(p.Rot.Value);
             switch (item.id)
@@ -94,7 +94,7 @@ namespace PirateBomb
                     break;
                 case "keg":
                 case "door":
-                    // posés dessus : ils suivent (les fioles et pièces, elles, restent sur place)
+                    // standing on it: they follow (flasks and coins stay where they are)
                     for (int x = 0; x < fp.x; x++) yield return new Vector2Int(p.CellX.Value + x, p.CellY.Value - 1);
                     break;
             }
@@ -120,7 +120,7 @@ namespace PirateBomb
                     if (p == null || p.Carrier != null || p is MovingPlatform || p.Item == null) continue;
                     MovingPlatform carrier = null;
                     foreach (var s in Supports(p)) { carrier = CarrierAt(s); if (carrier != null) break; }
-                    // collé au miel d'un bloc porté (les bonus ne collent pas)
+                    // stuck to the honey of a carried block (bonuses do not stick)
                     if (carrier == null && p.Item.category != ItemCategory.Bonus && !p.Item.overlay)
                         foreach (var h in honey)
                         {

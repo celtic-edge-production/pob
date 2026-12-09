@@ -4,9 +4,9 @@ using UnityEngine;
 namespace PirateBomb
 {
     /// <summary>
-    /// Chromas : remplacement exact de la palette des vêtements (le pack n'utilise qu'une dizaine de couleurs),
-    /// ombres et reflets conservés. Les sprites recolorés sont générés à la demande puis mis en cache.
-    /// Nécessite des textures lisibles (Read/Write activé par l'import automatique sur les personnages).
+    /// Chromas: exact swap of the clothing palette (the pack uses only about ten colours),
+    /// shadows and highlights kept. Recoloured sprites are generated on demand, then cached.
+    /// Needs readable textures (Read/Write turned on by the automatic import for characters).
     /// </summary>
     public static class SkinPalette
     {
@@ -54,7 +54,7 @@ namespace PirateBomb
             {
                 var src = sd.palette[s].colors;
                 if (src == null || src.Length == 0) continue;
-                // référence = couleur la plus claire de l'emplacement
+                // reference = lightest colour of the slot
                 Color32 refC = src[0];
                 float refV = 0f;
                 foreach (var c in src)

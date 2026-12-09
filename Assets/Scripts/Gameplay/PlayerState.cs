@@ -6,43 +6,43 @@ using UnityEngine;
 
 namespace PirateBomb
 {
-    /// <summary>Statistiques de partie (serveur uniquement), utilisées pour les titres de fin.</summary>
+    /// <summary>Game statistics (server only), used for the end of game titles.</summary>
     public struct PlayerStats
     {
         public int passes, throwHits, trapKills, trapDeaths, bombDeaths, heartsLost, potions, placed;
     }
 
     /// <summary>
-    /// État réseau d'un joueur : identité, score, cœurs, statuts temporisés, données de construction.
-    /// Le serveur fait autorité sur le score/les cœurs ; le propriétaire sur son apparence et son curseur.
-    /// Les bots sont des joueurs possédés par le serveur, identifiés par un <see cref="PlayerId"/> synthétique.
+    /// A player's network state: identity, score, hearts, timed statuses, build data.
+    /// The server has authority over score and hearts; the owner over his looks and his cursor.
+    /// Bots are players owned by the server, identified by a synthetic <see cref="PlayerId"/>.
     /// </summary>
     public class PlayerState : NetworkBehaviour
     {
-        /// <summary>Joueurs par identifiant de jeu (= client réseau pour un humain, identifiant synthétique pour un bot).</summary>
+        /// <summary>Players by game id (= network client for a human, synthetic id for a bot).</summary>
         public static readonly Dictionary<ulong, PlayerState> ById = new Dictionary<ulong, PlayerState>();
-        /// <summary>Joueurs simulés sur cette machine (le joueur local, plus les bots chez l'hôte) : ce sont eux qui détectent les pièges.</summary>
+        /// <summary>Players simulated on this machine (the local player, plus the bots on the host): they are the ones that detect traps.</summary>
         public static readonly List<PlayerState> Simulated = new List<PlayerState>();
         public static PlayerState Local { get; private set; }
         public static event Action<PlayerState> Added, Removed;
 
-        /// <summary>Premier identifiant de bot (très loin des identifiants de clients NGO).</summary>
+        /// <summary>First bot id (very far from NGO client ids).</summary>
         public const ulong BotIdBase = 1UL << 40;
-        /// <summary>Renseigné par le serveur juste avant le Spawn d'un bot (OnNetworkSpawn s'exécute pendant Spawn).</summary>
+        /// <summary>Set by the server right before a bot's Spawn (OnNetworkSpawn runs during Spawn).</summary>
         internal static ulong PendingBotId;
         internal static string PendingBotName;
 
         const NetworkVariableReadPermission R = NetworkVariableReadPermission.Everyone;
         const NetworkVariableWritePermission Owner = NetworkVariableWritePermission.Owner;
 
-        // Propriétaire
+        // Owner
         public readonly NetworkVariable<FixedString32Bytes> PlayerName = new NetworkVariable<FixedString32Bytes>(default, R, Owner);
         public readonly NetworkVariable<int> Skin = new NetworkVariable<int>(0, R, Owner);
         public readonly NetworkVariable<int> Variant = new NetworkVariable<int>(0, R, Owner);
         public readonly NetworkVariable<byte> Anim = new NetworkVariable<byte>(0, R, Owner);
         public readonly NetworkVariable<Vector2> Cursor = new NetworkVariable<Vector2>(default, R, Owner);
         public readonly NetworkVariable<byte> CursorRot = new NetworkVariable<byte>(0, R, Owner);
-        /// <summary>Charge du lancer (0-20), visible par tous pour la jauge au-dessus de la tête.</summary>
+        /// <summary>Throw charge (0-20), visible to all for the gauge above the head.</summary>
         public readonly NetworkVariable<byte> Charge = new NetworkVariable<byte>(0, R, Owner);
 
         // Serveur
@@ -56,10 +56,10 @@ namespace PirateBomb
         public readonly NetworkVariable<bool> Dead = new NetworkVariable<bool>(false);
         public readonly NetworkVariable<int> HeldItem = new NetworkVariable<int>(-1);
         public readonly NetworkVariable<bool> HasPlaced = new NetworkVariable<bool>(false);
-        /// <summary>0 pour un humain, sinon identifiant du bot.</summary>
+        /// <summary>0 for a human, otherwise the bot's id.</summary>
         public readonly NetworkVariable<ulong> BotId = new NetworkVariable<ulong>(0);
         public readonly NetworkVariable<byte> BotLevel = new NetworkVariable<byte>(0);
-        /// <summary>Mode Infection : ce joueur est devenu une bombe.</summary>
+        /// <summary>Infection mode: this player has become a bomb.</summary>
         public readonly NetworkVariable<bool> Infected = new NetworkVariable<bool>(false);
 
         public PlayerStats Stats;
@@ -82,8 +82,8 @@ namespace PirateBomb
         public bool IsHolder => Infected.Value || (Bomb.Instance != null && Bomb.Instance.IsHeldBy(PlayerId));
         public bool IsBot => BotId.Value != 0;
         /// <summary>
-        /// Mode classique : la bombe est en l'air ou au sol (pas en main) mais c'est toujours la sienne :
-        /// si personne ne la ramasse, c'est lui qui explose.
+        /// Classic mode: the bomb is in the air or on the ground (not in hand) but it is still his:
+        /// if nobody picks it up, he is the one who explodes.
         /// </summary>
         public bool IsBombOwner
         {
@@ -95,12 +95,12 @@ namespace PirateBomb
                 return (st == BombState.Thrown || st == BombState.Loose || st == BombState.Swallowed) && b.LastHolder.Value == PlayerId;
             }
         }
-        /// <summary>Identifiant de jeu : client réseau pour un humain, identifiant synthétique pour un bot.</summary>
+        /// <summary>Game id: network client for a human, synthetic id for a bot.</summary>
         public ulong PlayerId => BotId.Value != 0 ? BotId.Value : OwnerClientId;
-        /// <summary>C'est le joueur humain de cette machine (retours caméra, sons au premier plan, « TOI »...).</summary>
+        /// <summary>The human player of this machine (camera feedback, sounds in front, "TOI"...).</summary>
         public bool IsMe => IsOwner && BotId.Value == 0;
 
-        /// <summary>Le joueur <paramref name="id"/> peut-il être piloté par l'expéditeur d'un RPC ? (les bots : seulement par l'hôte)</summary>
+        /// <summary>May the sender of an RPC drive player <paramref name="id"/>? (bots: only the host)</summary>
         public static bool TryGetControlled(ulong id, ulong sender, out PlayerState p)
         {
             return ById.TryGetValue(id, out p) && p != null && p.OwnerClientId == sender;
@@ -124,7 +124,7 @@ namespace PirateBomb
                 PendingBotId = 0;
             }
             ById[PlayerId] = this;
-            // sécurité : si l'identifiant de bot arrive après le spawn chez un client, on réindexe
+            // safety: if the bot id reaches a client after the spawn, index again
             BotId.OnValueChanged += (oldId, newId) =>
             {
                 ulong oldKey = oldId != 0 ? oldId : OwnerClientId;
@@ -175,9 +175,9 @@ namespace PirateBomb
             if (IsServer && IsSpawned) History.Record(Now, BodyCenter);
         }
 
-        // ================================================================ Propriétaire
+        // ================================================================ Owner
 
-        /// <summary>Changement de skin (lobby uniquement), sauvegardé dans le profil.</summary>
+        /// <summary>Skin change (lobby only), saved in the profile.</summary>
         public void CycleSkin(int dir)
         {
             if (!IsMe) return;
@@ -209,7 +209,7 @@ namespace PirateBomb
         }
 
         /// <summary>
-        /// Le joueur local touche un danger : recul immédiat (prédiction), dégâts confirmés par le serveur.
+        /// The local player touches a danger: immediate knockback (prediction), damage confirmed by the server.
         /// <paramref name="source"/> is the trap that hit (for a cannonball, its cannon): the server reads
         /// the trap's owner itself, a client can no longer credit whoever it wants.
         /// </summary>
@@ -236,7 +236,7 @@ namespace PirateBomb
             ServerDamage(source.Owner.Value, from);
         }
 
-        // ================================================================ Serveur
+        // ================================================================ Server
 
         public void ServerResetForGame()
         {
@@ -272,7 +272,7 @@ namespace PirateBomb
             TeleportRpc(pos);
         }
 
-        /// <summary>Dégât de piège : -1 cœur, étourdissement ; au dernier cœur, retour au spawn et transfert de points.</summary>
+        /// <summary>Trap damage: -1 heart, stun; on the last heart, back to spawn and points transferred.</summary>
         public void ServerDamage(ulong attacker, Vector2 from)
         {
             if (!IsServer || Dead.Value || IsInvulnerable) return;
@@ -290,15 +290,15 @@ namespace PirateBomb
         }
 
         /// <summary>
-        /// Mort par piège ou noyade : points au poseur (sauf suicide), pièces lâchées, retour au spawn,
-        /// pénalité, et contamination en mode Infection.
+        /// Death by trap or drowning: points to the placer (unless his own), coins dropped, back to spawn,
+        /// penalty, and infection in Infection mode.
         /// </summary>
         void ServerLastHeart(ulong attacker, bool drowned)
         {
             var gm = GameManager.Instance;
             Stats.trapDeaths++;
             ulong killer = attacker;
-            // mode Infection : le poseur n'est récompensé que si la victime était encore un survivant
+            // Infection mode: the placer is only rewarded if the victim was still a survivor
             bool infection = gm.IsInfection && gm.Phase.Value == GamePhase.Playing;
             bool wasSurvivor = !Infected.Value;
             if (killer != PlayerId && (!infection || wasSurvivor) && ById.TryGetValue(killer, out var k) && k != null)
@@ -311,16 +311,16 @@ namespace PirateBomb
             InvulnUntil.Value = Now + 2f;
             if (drowned) DrownFxRpc(FeetPosition);
             else TrapDeathFxRpc(BodyCenter, killer);
-            Coin.ServerDropFrom(this, BodyCenter); // ses pièces tombent sur place (ou retournent à leur place si c'est dans l'eau)
+            Coin.ServerDropFrom(this, BodyCenter); // his coins drop on the spot (or go back to their place if it is in the water)
             ServerTeleportToSpawn();
             ServerAddScore(-C.trapDeathPenalty);
-            // mode Infection : mort par piège = contaminé
+            // Infection mode: death by trap = infected
             if (infection && wasSurvivor) gm.ServerInfectByTrap(this);
         }
 
         float _drownGuard;
 
-        /// <summary>Le joueur local est tombé dans l'eau (carte des îles) : le serveur le tue.</summary>
+        /// <summary>The local player fell in the water (islands map): the server kills him.</summary>
         public void LocalDrown()
         {
             if (!IsOwner || Time.time < _drownGuard) return;
@@ -331,7 +331,7 @@ namespace PirateBomb
         [Rpc(SendTo.Server)]
         void DrownRpc() => ServerDrown();
 
-        /// <summary>Noyade : la mort d'un dernier cœur, quels que soient les cœurs et l'invulnérabilité ; hors manche, simple retour au spawn.</summary>
+        /// <summary>Drowning: a last heart death, whatever the hearts and invulnerability; outside a round, simply back to spawn.</summary>
         public void ServerDrown()
         {
             if (!IsServer) return;
@@ -372,7 +372,7 @@ namespace PirateBomb
             Stats.potions++;
         }
 
-        // ================================================================ Coup de poing
+        // ================================================================ Punch
 
         static bool PunchAllowed()
         {
@@ -382,14 +382,14 @@ namespace PirateBomb
             return p == GamePhase.Lobby || p == GamePhase.Playing;
         }
 
-        /// <summary>Frappe d'un autre joueur : recul + étourdissement, aucun cœur perdu.</summary>
+        /// <summary>Punched by another player: knockback + stun, no heart lost.</summary>
         [Rpc(SendTo.Server)]
         public void PunchRpc(ulong targetId, Vector2 dir)
         {
             if (!PunchAllowed() || Dead.Value || IsStunned) return;
             if (Now - _lastPunchAt < C.punchCooldown * 0.8f) return;
             if (!ById.TryGetValue(targetId, out var target) || target == null || target == this || target.Dead.Value) return;
-            // tolérance de latence : les deux joueurs ont pu bouger pendant le trajet du message
+            // lag tolerance: both players may have moved while the message travelled
             float lag = Mathf.Clamp(NetTuning.RttSeconds(OwnerClientId) + NetTuning.RttSeconds(target.OwnerClientId) * 0.5f, 0f, 0.4f);
             if (Vector2.Distance(BodyCenter, target.BodyCenter) > C.punchServerRange + C.moveSpeed * lag) return;
             _lastPunchAt = Now;
@@ -443,7 +443,7 @@ namespace PirateBomb
             else CameraRig.Shake(0.12f);
         }
 
-        // ================================================================ RPC visuels
+        // ================================================================ Visual RPCs
 
         [Rpc(SendTo.Owner)]
         public void TeleportRpc(Vector2 pos)

@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace PirateBomb
 {
-    /// <summary>Décor qui dérive lentement (nuages) et revient de l'autre côté une fois sorti de la carte.</summary>
+    /// <summary>Scenery drifting slowly (clouds), coming back from the other side once off the map.</summary>
     public class Drift : MonoBehaviour
     {
         public float speed = 0.3f;

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace PirateBomb
 {
-    /// <summary>Ventilateur : souffle joueurs, bombe et décor dans sa direction sur quelques cases (les murs coupent le vent).</summary>
+    /// <summary>Fan: blows players, the bomb and props in its direction over a few cells (walls cut the wind).</summary>
     public class Fan : Placeable
     {
         public static readonly List<Fan> AllFans = new List<Fan>();
@@ -18,12 +18,12 @@ namespace PirateBomb
 
         protected override void OnPlacedDespawn() => AllFans.Remove(this);
 
-        /// <summary>Demi-largeur du couloir de vent en cases d'objet (ventilateur d'une case), multipliée par l'échelle.</summary>
+        /// <summary>Half width of the wind corridor in item cells (one-cell fan), times the scale.</summary>
         public const float HalfWidth = 0.6f;
         Vector2 Origin => (Vector2)transform.position + Up * 0.3f * Scale;
 
-        /// <summary>Force de vent cumulée à une position (accélération, unités/s²).</summary>
-        /// <param name="anyPhase">Vrai pour les aperçus de construction (le vent est coupé hors manche).</param>
+        /// <summary>Total wind force at a position (acceleration, units/s²).</summary>
+        /// <param name="anyPhase">True for build previews (the wind is off outside rounds).</param>
         public static Vector2 ForceAt(Vector2 p, bool anyPhase = false)
         {
             Vector2 total = Vector2.zero;
@@ -49,7 +49,7 @@ namespace PirateBomb
         protected override void Update()
         {
             base.Update();
-            // traînées de vent
+            // wind streaks
             if ((_streak -= Time.deltaTime) > 0f) return;
             _streak = 0.04f;
             Vector2 up = Up;

@@ -5,8 +5,8 @@ using UnityEngine;
 namespace PirateBomb
 {
     /// <summary>
-    /// Ressort : socle plein (on peut s'y appuyer), plateau qui propulse joueurs et bombe dans sa direction
-    /// (4 orientations). Les boulets de canon ne rebondissent pas dessus.
+    /// Spring: solid base (you can lean on it), a pad that launches players and the bomb in its direction
+    /// (4 orientations). Cannon balls do not bounce on it.
     /// </summary>
     public class Spring : Placeable
     {
@@ -22,7 +22,7 @@ namespace PirateBomb
 
         protected override void OnPlacedDespawn() => AllSprings.Remove(this);
 
-        /// <summary>Ressort le plus proche d'une position (serveur, pour la bombe).</summary>
+        /// <summary>Spring closest to a position (server, for the bomb).</summary>
         public static Spring At(Vector2 pos, float radius)
         {
             Spring best = null;
@@ -30,9 +30,9 @@ namespace PirateBomb
             foreach (var s in AllSprings)
             {
                 if (s == null) continue;
-                // seulement côté plateau, pas en touchant le socle
+                // only on the pad side, not when touching the base
                 if (Vector2.Dot(pos - (Vector2)s.transform.position, s.Up) < 0f) continue;
-                float d = Vector2.Distance((Vector2)s.transform.position + s.Up * 0.25f * s.Scale, pos) + (1f - s.Scale) * 0.3f; // petit ressort : zone plus courte
+                float d = Vector2.Distance((Vector2)s.transform.position + s.Up * 0.25f * s.Scale, pos) + (1f - s.Scale) * 0.3f; // small spring: shorter zone
                 if (d < bd) { bd = d; best = s; }
             }
             return best;
@@ -44,7 +44,7 @@ namespace PirateBomb
             _cooldown = Time.time + 0.25f;
             Vector2 up = Up;
             Vector2 v = up * C.springSpeed;
-            if (Mathf.Abs(up.x) > 0.5f) v += Vector2.up * C.springSpeed * 0.35f; // ressort latéral : un peu de hauteur
+            if (Mathf.Abs(up.x) > 0.5f) v += Vector2.up * C.springSpeed * 0.35f; // sideways spring: a bit of height
             player.Controller.Launch(v);
             PlayBounce(player.IsMe);
             RemoteBounceRpc();

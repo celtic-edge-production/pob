@@ -5,7 +5,7 @@ using UnityEngine.Rendering.Universal;
 
 namespace PirateBomb
 {
-    /// <summary>Scintillement d'une lumière 2D (bougies) et d'un halo optionnel.</summary>
+    /// <summary>Flicker of a 2D light (candles) and an optional halo.</summary>
     public class LightFlicker : MonoBehaviour
     {
         public float amount = 0.18f;

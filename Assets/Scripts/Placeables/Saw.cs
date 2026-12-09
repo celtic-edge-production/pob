@@ -3,22 +3,22 @@ using UnityEngine;
 namespace PirateBomb
 {
     /// <summary>
-    /// Scie sur rail : une barre basse de 3 cases (demi-hauteur) sur laquelle on peut marcher, avec une lame
-    /// à moitié cachée dans la fente qui fait des allers-retours d'un bout à l'autre. Synchronisée sur l'horloge serveur.
-    /// 4 orientations : la lame est toujours du côté « haut » de la barre.
+    /// Saw on a rail: a low 3-cell bar (half height) you can walk on, with a blade
+    /// half hidden in the slot running back and forth from end to end. Synced on the server clock.
+    /// 4 orientations: the blade is always on the bar's "up" side.
     /// </summary>
     public class Saw : Placeable
     {
         public Transform blade;
-        /// <summary>Hauteur du centre de la lame au-dessus du centre de l'objet (repère local).</summary>
-        public const float BladeLocalY = -0.06f; // centre de la lame juste sous le dessus de la barre (moitié cachée)
-        /// <summary>Rayon de la lame en cases d'objet (multiplié par l'échelle de l'objet).</summary>
+        /// <summary>Height of the blade's centre above the item's centre (local space).</summary>
+        public const float BladeLocalY = -0.06f; // blade centre just under the top of the bar (half hidden)
+        /// <summary>Blade radius in item cells (times the item's scale).</summary>
         public const float BladeRadius = 0.5f;
         float _sparks;
 
         static float Travel => C.sawTrackTravel;
 
-        /// <summary>Position locale (le long de la barre) de la lame à un instant donné.</summary>
+        /// <summary>Local position (along the bar) of the blade at a given time.</summary>
         public float Offset(double t) => Mathf.Sin((float)t * C.sawSpeed + Seed) * Travel;
 
         public Vector2 BladePosition => blade != null ? (Vector2)blade.position : (Vector2)transform.position;
@@ -42,7 +42,7 @@ namespace PirateBomb
             {
                 _sparks = 0.1f;
                 Prop.Blast(bp, 0.75f * Scale, 3f);
-                // étincelles là où la lame frotte la fente
+                // sparks where the blade rubs the slot
                 Vector2 slot = bp - Up * 0.1f * Scale;
                 Fx.Burst(slot + (Vector2)(transform.right * Random.Range(-0.2f, 0.2f) * Scale), new Color(1f, 0.8f, 0.35f), 2, 3.5f, 0.04f, 0.25f);
             }

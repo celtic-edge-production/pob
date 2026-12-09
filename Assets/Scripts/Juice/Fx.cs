@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace PirateBomb
 {
-    /// <summary>Effets visuels locaux (non réseau) poolés : animations one-shot, fantômes, débris.</summary>
+    /// <summary>Pooled local visual effects (not networked): one-shot animations, ghosts, debris.</summary>
     public class Fx : MonoBehaviour
     {
         static Fx _instance;
@@ -31,7 +31,7 @@ namespace PirateBomb
 
         void OnDestroy() { if (_instance == this) _instance = null; }
 
-        /// <summary>Joue une animation one-shot à une position du monde.</summary>
+        /// <summary>Plays a one-shot animation at a world position.</summary>
         public static SpriteAnimator Play(SpriteAnim anim, Vector3 pos, float scale = 1f, bool flipX = false, int order = 40, Color? tint = null, float speed = 1f)
         {
             if (anim == null || !anim.IsValid) return null;
@@ -61,7 +61,7 @@ namespace PirateBomb
             return a;
         }
 
-        /// <summary>Image rémanente (dash, boost de vitesse).</summary>
+        /// <summary>Afterimage (dash, speed boost).</summary>
         public static void Afterimage(SpriteRenderer source, Color color, float life = 0.25f)
         {
             if (source == null || source.sprite == null) return;
@@ -77,7 +77,7 @@ namespace PirateBomb
             Instance._ghosts.Add(new Ghost { sr = sr, life = life, max = life, color = color });
         }
 
-        /// <summary>Sprite qui jaillit (grossit vite) puis s'efface : impacts, arcs de frappe.</summary>
+        /// <summary>Sprite that pops out (grows fast) then fades: impacts, punch arcs.</summary>
         public static void Pop(Sprite sprite, Vector2 pos, float scale, float angle, float life, Color color, bool flipX = false, int order = 75)
         {
             if (sprite == null) return;
@@ -93,7 +93,7 @@ namespace PirateBomb
             Instance._pops.Add(new Popper { sr = sr, life = life, max = life, scale = scale, color = color });
         }
 
-        /// <summary>Traînée qui glisse puis s'efface (vent, vitesse).</summary>
+        /// <summary>Streak that slides then fades (wind, speed).</summary>
         public static void Streak(Vector2 pos, Vector2 vel, float life, Color color)
         {
             var db = GameDatabase.I;
@@ -108,7 +108,7 @@ namespace PirateBomb
             Instance._debris.Add(new Debris { sr = sr, vel = vel, life = life, max = life, spin = 0f, noGravity = true });
         }
 
-        /// <summary>Petites particules carrées (éclats, étincelles).</summary>
+        /// <summary>Small square particles (chips, sparks).</summary>
         public static void Burst(Vector2 pos, Color color, int count = 10, float speed = 6f, float size = 0.08f, float life = 0.5f)
         {
             var db = GameDatabase.I;

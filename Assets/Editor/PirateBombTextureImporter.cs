@@ -4,13 +4,13 @@ using UnityEngine;
 
 namespace PirateBomb.EditorTools
 {
-    /// <summary>Réglages d'import automatiques des sprites du jeu : pixel art, 64 PPU, pivots adaptés.</summary>
+    /// <summary>Automatic import settings for the game's sprites: pixel art, 64 PPU, suitable pivots.</summary>
     public class PirateBombTextureImporter : AssetPostprocessor
     {
-        /// <summary>Sprites du jeu : tout ce qui est sous un dossier Art/Pack ou Art/Generated.</summary>
+        /// <summary>Game sprites: everything under an Art/Pack or Art/Generated folder.</summary>
         public static bool IsGameArt(string path) => path.Contains("/Art/Pack/") || path.Contains("/Art/Generated/");
 
-        // centre horizontal du corps (px) / largeur de l'image, pieds en bas de l'image
+        // horizontal centre of the body (px) / image width, feet at the bottom of the image
         static readonly Dictionary<string, Vector2> CharacterPivots = new Dictionary<string, Vector2>
         {
             { "1-Player-Bomb Guy", new Vector2(27f / 58f, 0f) },
@@ -33,7 +33,7 @@ namespace PirateBomb.EditorTools
             ti.mipmapEnabled = false;
             ti.alphaIsTransparency = true;
             ti.wrapMode = TextureWrapMode.Clamp;
-            // personnages lisibles : chromas (recoloration) et repérage de la tête pour les chapeaux
+            // readable characters: chromas (recolouring) and head position for hats
             ti.isReadable = IsCharacter(assetPath);
 
             var s = new TextureImporterSettings();
@@ -55,7 +55,7 @@ namespace PirateBomb.EditorTools
 
         public static Vector2 PivotFor(string path)
         {
-            // danses générées : corps centré, pieds en bas (avant les pivots des personnages, même nom de dossier)
+            // generated dances: body centred, feet at the bottom (before the character pivots, same folder name)
             if (path.Contains("/Generated/Dances/")) return new Vector2(0.5f, 0f);
             foreach (var kv in CharacterPivots)
                 if (path.Contains("/" + kv.Key + "/")) return kv.Value;
@@ -63,7 +63,7 @@ namespace PirateBomb.EditorTools
             if (path.Contains("Particles/") || path.Contains("Dialog/") || path.Contains("/2-Door/") || path.Contains("/6-Candle/"))
                 return new Vector2(0.5f, 0f);
             if (path.Contains("Chain/")) return new Vector2(0.5f, 1f);
-            // L'Archipel : palmiers, drapeaux et éclaboussures posés par le bas
+            // The Archipelago: palms, flags and splashes pivoted at the bottom
             if (path.Contains("/Generated/Isles/palm_") || path.Contains("/Generated/Isles/flag_") || path.Contains("/Generated/Isles/splash_"))
                 return new Vector2(0.5f, 0f);
             if (path.Contains("/8-Window Light/")) return new Vector2(0f, 1f);

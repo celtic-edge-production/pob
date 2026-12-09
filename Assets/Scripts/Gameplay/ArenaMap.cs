@@ -4,17 +4,17 @@ using UnityEngine;
 namespace PirateBomb
 {
     /// <summary>
-    /// Grille logique de l'arène (identique sur tous les pairs, sérialisée dans la scène).
-    /// Légende : '#' bloc plein, '~' vide (hors salle), '=' plateforme traversable, 'S' spawn, 'B' bombe d'entraînement,
-    /// 'c' bougie, 'w' hublot, 't' table, 'h' chaise, 'k' chaîne, 'x' crâne, '.' vide,
-    /// 'W' eau mortelle (niveau fixe), '|' mur invisible sans wall-jump, 'P' palmier de décor, 'F' drapeau,
-    /// 'T' palmier-plateforme (feuillage traversable), 'K'/'k' bateau flottant (tourné vers la droite / la gauche).
+    /// Logical grid of the arena (same on every peer, serialized in the scene).
+    /// Legend: '#' solid block, '~' void (outside rooms), '=' pass-through platform, 'S' spawn, 'B' practice bomb,
+    /// 'c' candle, 'w' porthole, 't' table, 'h' chair, 'k' chain, 'x' skull, '.' empty,
+    /// 'W' deadly water (fixed level), '|' invisible wall without wall-jump, 'P' decorative palm, 'F' flag,
+    /// 'T' palm platform (pass-through foliage), 'K'/'k' floating boat (facing right / left).
     /// </summary>
     public class ArenaMap : MonoBehaviour
     {
         public static ArenaMap Instance { get; private set; }
 
-        /// <summary>Habillage des blocs : cale du navire (pack Pirate Bomb) ou îles (pack Treasure Hunters).</summary>
+        /// <summary>Block skin: ship's hold (Pirate Bomb pack) or islands (Treasure Hunters pack).</summary>
         public enum TileStyle { Ship, Island }
         public TileStyle tileStyle = TileStyle.Ship;
 
@@ -52,17 +52,17 @@ namespace PirateBomb
         [Tooltip("Durée de la montée ou de la descente (s).")]
         public float waterChangeTime = 3f;
 
-        /// <summary>La carte a de l'eau en bas : la toucher tue, la bombe qui y tombe revient à son propriétaire.</summary>
+        /// <summary>The map has water at the bottom: touching it kills, a bomb that falls in goes back to its owner.</summary>
         public bool HasWater { get; private set; }
-        /// <summary>Hauteur (monde) de la surface de l'eau (variable sur l'Archipel : marée d'une manche à l'autre).</summary>
+        /// <summary>World height of the water surface (changes on the Archipelago: tide from one round to the next).</summary>
         public float WaterSurface { get; private set; } = float.NegativeInfinity;
-        /// <summary>L'eau est-elle en train de monter ou de descendre ?</summary>
+        /// <summary>Is the water rising or falling?</summary>
         public bool WaterMoving { get; private set; }
         bool _waterInit;
 
         /// <summary>
-        /// Niveau visé : celui de la manche en cours, ou de la prochaine pendant le choix et la pose des objets
-        /// (on construit en voyant l'eau de la manche à venir). Manche 1 basse, 2 haute, 3 basse...
+        /// Target level: the current round's, or the next one's while picking and placing items
+        /// (you build seeing the coming round's water). Round 1 low, 2 high, 3 low...
         /// </summary>
         public float WaterTarget()
         {
@@ -84,7 +84,7 @@ namespace PirateBomb
             WaterMoving = !Mathf.Approximately(WaterSurface, target);
             WaterSurface = Mathf.MoveTowards(WaterSurface, target, speed * Time.deltaTime);
         }
-        /// <summary>Le point est-il sous la surface (avec une marge de <paramref name="depth"/>) ?</summary>
+        /// <summary>Is the point under the surface (with a margin of <paramref name="depth"/>)?</summary>
         public bool IsUnderWater(Vector2 p, float depth = 0f) => HasWater && p.y < WaterSurface - depth;
 
         public int Width { get; private set; }
@@ -93,7 +93,7 @@ namespace PirateBomb
         public Vector2 Center => origin + Size * 0.5f;
         public IReadOnlyList<Vector2Int> SpawnCells => _spawns;
         public Vector2 PracticeBombSpot { get; private set; }
-        /// <summary>Objets posés d'office au lancement de la partie ('H' potion de vie, 'V' potion de vitesse).</summary>
+        /// <summary>Items placed by the map when the game starts ('H' health potion, 'V' gold coin).</summary>
         public IReadOnlyList<(char kind, Vector2Int cell)> ItemSpawns => _itemSpawns;
         readonly List<(char, Vector2Int)> _itemSpawns = new List<(char, Vector2Int)>();
 
@@ -109,9 +109,9 @@ namespace PirateBomb
         }
 
         /// <summary>
-        /// Collisions du décor construites à partir du layout (identiques sur tous les pairs) :
-        /// les blocs '#' sont fusionnés en grands rectangles (moins de jointures, pas d'accroche).
-        /// Les colliders de tilemap éventuels sont désactivés : leur génération différée est peu fiable.
+        /// Scenery collisions built from the layout (same on every peer):
+        /// '#' blocks are merged into big rectangles (fewer seams, nothing to catch on).
+        /// Any tilemap colliders are disabled: their deferred generation is unreliable.
         /// </summary>
         void BuildColliders()
         {
@@ -119,7 +119,7 @@ namespace PirateBomb
             foreach (var c in FindObjectsByType<UnityEngine.Tilemaps.TilemapCollider2D>(FindObjectsSortMode.None)) c.enabled = false;
 
             if (_colliders != null) Destroy(_colliders);
-            // murs invisibles : calque à part, hors du masque des murs (pas de wall-jump ni de glissade dessus)
+            // invisible walls: their own layer, outside the wall mask (no wall-jump or wall-slide on them)
             var barrier = new GameObject("ArenaBarriers") { layer = Layers.Barrier };
             barrier.transform.SetParent(transform, false);
             barrier.transform.position = origin;
@@ -132,7 +132,7 @@ namespace PirateBomb
                     int y0 = y;
                     while (y < Height && _cells[x, y] == '|') y++;
                     var b = barrier.AddComponent<BoxCollider2D>();
-                    b.size = new Vector2(1f, y - y0 + 40f); // dépasse en haut : on ne passe pas par-dessus
+                    b.size = new Vector2(1f, y - y0 + 40f); // sticks out at the top: no way over it
                     b.offset = new Vector2(x + 0.5f, y0 + (y - y0 + 40f) * 0.5f);
                 }
             }
@@ -148,10 +148,10 @@ namespace PirateBomb
                 for (int x = 0; x < Width; x++)
                 {
                     if (covered[x, y] || _cells[x, y] != '#') continue;
-                    // étend horizontalement
+                    // extend horizontally
                     int w = 1;
                     while (x + w < Width && _cells[x + w, y] == '#' && !covered[x + w, y]) w++;
-                    // étend verticalement tant que la rangée entière est pleine
+                    // extend vertically while the whole row is solid
                     int h = 1;
                     while (y + h < Height)
                     {
@@ -172,15 +172,15 @@ namespace PirateBomb
             Debug.Log($"[PirateBomb] Arène : {boxes} colliders générés.");
         }
 
-        // ================================================================ Décor destructible
+        // ================================================================ Destructible scenery
 
         /// <summary>
-        /// Bloc destructible par la bombe de démolition : pas la coque (aucun voisin vide ni bord de carte)
-        /// et pas le sol directement sous un spawn.
+        /// Block the demolition bomb can destroy: not the hull (no empty neighbour or map edge)
+        /// and not the floor right under a spawn.
         /// </summary>
         public bool IsDestructible(Vector2Int c)
         {
-            if (At(c) != '#') return false; // les murs invisibles ne cassent pas
+            if (At(c) != '#') return false; // invisible walls do not break
             if (c.x <= 0 || c.y <= 0 || c.x >= Width - 1 || c.y >= Height - 1) return false;
             for (int dx = -1; dx <= 1; dx++)
                 for (int dy = -1; dy <= 1; dy++)
@@ -193,7 +193,7 @@ namespace PirateBomb
         public int CellIndex(Vector2Int c) => c.y * Width + c.x;
         public Vector2Int IndexCell(int i) => new Vector2Int(i % Width, i / Width);
 
-        /// <summary>Repart du layout d'origine, retire les blocs détruits, puis reconstruit collisions et tuiles.</summary>
+        /// <summary>Starts again from the original layout, removes the destroyed blocks, then rebuilds collisions and tiles.</summary>
         public void ApplyDestroyed(IEnumerable<int> destroyed)
         {
             Parse();
@@ -214,7 +214,7 @@ namespace PirateBomb
             return c == '#' ? 's' : (c == '~' || c == '|') ? 'v' : 'i';
         }
 
-        /// <summary>Clé d'une tuile d'île : s = bloc, a = air (eau, ciel, murs invisibles compris).</summary>
+        /// <summary>Island tile key: s = block, a = air (water, sky and invisible walls included).</summary>
         char IsleKind(int x, int y) => At(new Vector2Int(x, y)) == '#' ? 's' : 'a';
 
         void Retile()
@@ -273,10 +273,10 @@ namespace PirateBomb
                 }
             }
             HasWater = waterTop >= 0 || tidalWater;
-            // la crête des vagues est un peu sous le haut de la rangée d'eau
+            // the wave crest is a bit below the top of the water row
             if (tidalWater) { WaterSurface = waterLow; _waterInit = false; }
             else WaterSurface = waterTop >= 0 ? origin.y + waterTop + 1f - 0.2f : float.NegativeInfinity;
-            // ordre des spawns : alternance gauche/droite pour bien répartir les joueurs
+            // spawn order: alternate left/right to spread the players
             _spawns.Sort((a, b) => a.x.CompareTo(b.x));
             var ordered = new List<Vector2Int>();
             for (int i = 0, j = _spawns.Count - 1; i <= j; i++, j--)
@@ -300,13 +300,13 @@ namespace PirateBomb
         public bool IsOneWay(Vector2Int c) => At(c) == '=' || At(c) == 'T';
         public bool IsVoid(Vector2Int c) => At(c) == '~';
 
-        /// <summary>Cellule libre pour poser un objet (hors bordure, hors décor solide, hors zone de spawn).</summary>
+        /// <summary>Free cell to place an item (off the border, off solid scenery, off the spawn area).</summary>
         public bool IsBuildable(Vector2Int c)
         {
             if (c.x <= 0 || c.y <= 0 || c.x >= Width - 1 || c.y >= Height - 1) return false;
             if (IsSolid(c) || IsOneWay(c) || IsVoid(c) || IsWater(c)) return false;
-            if (HasWater && CellCenter(c).y < WaterSurface + 0.3f) return false; // rien sous l'eau
-            // la colonne au-dessus des bateaux reste libre (ils montent et descendent avec la marée)
+            if (HasWater && CellCenter(c).y < WaterSurface + 0.3f) return false; // nothing under water
+            // the column above the boats stays free (they rise and fall with the tide)
             foreach (var boat in FloatingBoat.All)
                 if (boat != null && Mathf.Abs(CellCenter(c).x - boat.X) < 1.9f && CellCenter(c).y < Mathf.Max(waterHigh, WaterSurface) + 3f) return false;
             return !_protected.Contains(c);
@@ -321,13 +321,13 @@ namespace PirateBomb
             return new Vector2Int(Mathf.FloorToInt(l.x), Mathf.FloorToInt(l.y));
         }
 
-        /// <summary>Position des pieds pour un emplacement de spawn.</summary>
+        /// <summary>Feet position for a spawn slot.</summary>
         public Vector2 SpawnPosition(int slot)
         {
             if (_spawns.Count == 0) return Center;
             int n = _spawns.Count, i = Mathf.Abs(slot);
             var c = _spawns[i % n];
-            // plusieurs joueurs sur le même point de départ (carte à 2 spawns) : on les écarte un peu
+            // several players on the same start point (map with 2 spawns): spread them a little
             int k = i / n;
             float dx = k == 0 ? 0f : (k % 2 == 1 ? -1f : 1f) * ((k + 1) / 2) * 0.8f;
             return CellCorner(c) + new Vector2(0.5f + dx, 0.02f);

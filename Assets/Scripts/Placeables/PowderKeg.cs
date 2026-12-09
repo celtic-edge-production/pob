@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace PirateBomb
 {
-    /// <summary>Tonneau de poudre : on peut monter dessus... mais il explose peu après le premier contact, puis disparaît pour de bon.</summary>
+    /// <summary>Powder keg: you can stand on it... but it explodes soon after the first touch, then is gone for good.</summary>
     public class PowderKeg : Placeable
     {
         public readonly NetworkVariable<bool> Armed = new NetworkVariable<bool>(true);
@@ -61,7 +61,7 @@ namespace PirateBomb
             if (_blastAt < 0 || Now < _blastAt) return;
             _blastAt = -1;
             Armed.Value = false;
-            _despawnAt = Now + 0.25; // le temps que l'explosion parte chez tout le monde
+            _despawnAt = Now + 0.25; // time for the explosion to reach everyone
             BlastRpc(transform.position);
         }
 

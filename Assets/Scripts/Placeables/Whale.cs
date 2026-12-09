@@ -5,9 +5,9 @@ using UnityEngine;
 namespace PirateBomb
 {
     /// <summary>
-    /// Baleine affamée, façon trou noir : aspire la bombe et les boulets de canon qui passent à portée,
-    /// les avale puis les recrache dans sa direction. La bombe reste à son dernier porteur
-    /// (la mèche continue de brûler dans le ventre !), le boulet garde son tireur.
+    /// Hungry whale, like a black hole: sucks in the bomb and cannon balls passing in range,
+    /// swallows them, then spits them out in its direction. The bomb stays its last holder's
+    /// (the fuse keeps burning in the belly!), the ball keeps its shooter.
     /// </summary>
     public class Whale : Placeable
     {
@@ -23,21 +23,21 @@ namespace PirateBomb
 
         protected override void OnPlacedDespawn() { AllWhales.Remove(this); BallsInside = 0; }
 
-        /// <summary>Le sprite regarde à gauche à rotation 0.</summary>
+        /// <summary>The sprite faces left at rotation 0.</summary>
         public Vector2 SpitDirection => (Vector2)(transform.rotation * Vector3.left);
         public Vector2 MouthPosition => (Vector2)transform.position + SpitDirection * 0.35f - (Vector2)(transform.rotation * Vector3.up) * (UpsideDownFix(Item, Rot.Value) ? -0.15f : 0.15f);
 
-        /// <summary>Prête à avaler la bombe (délai après un recrachat).</summary>
+        /// <summary>Ready to swallow the bomb (delay after a spit).</summary>
         public bool Ready => Now >= _readyAt;
-        /// <summary>Boulets actuellement dans le ventre (simulation locale des boulets).</summary>
+        /// <summary>Cannon balls in the belly right now (local simulation of the balls).</summary>
         [System.NonSerialized] public int BallsInside;
         public bool HasBomb => Bomb.Instance != null && Bomb.Instance.State.Value == BombState.Swallowed && Bomb.Instance.SwallowedBy.Value == NetworkObjectId;
-        /// <summary>Bouche pleine : n'aspire ni n'avale rien tant qu'elle n'a pas recraché.</summary>
+        /// <summary>Mouth full: sucks in and swallows nothing until it has spat out.</summary>
         public bool Busy => BallsInside > 0 || HasBomb;
 
         /// <summary>
-        /// Aspiration cumulée à une position (accélération vers la gueule, plus forte de près).
-        /// <paramref name="ignore"/> : baleine qui vient de recracher l'objet.
+        /// Total suction at a position (acceleration toward the mouth, stronger up close).
+        /// <paramref name="ignore"/>: whale that just spat the object out.
         /// </summary>
         public static Vector2 SuctionAt(Vector2 p, Whale ignore = null, bool anyPhase = false)
         {
@@ -57,7 +57,7 @@ namespace PirateBomb
             return total;
         }
 
-        /// <summary>Baleine dont la gueule est à portée, sans délai (boulets).</summary>
+        /// <summary>Whale whose mouth is in range, no delay (cannon balls).</summary>
         public static Whale MouthAt(Vector2 pos, float radius, Whale ignore = null)
         {
             foreach (var w in AllWhales)
@@ -84,7 +84,7 @@ namespace PirateBomb
         [Rpc(SendTo.ClientsAndHost)]
         void SpitFxRpc() => SpitFx(true);
 
-        /// <summary>Effets locaux (les boulets sont simulés sur chaque machine, pas besoin de RPC).</summary>
+        /// <summary>Local effects (cannon balls are simulated on every machine, no RPC needed).</summary>
         public void SwallowFx(bool big)
         {
             if (animator != null) animator.Play(Db.fx.whaleSwallow, true);
@@ -107,7 +107,7 @@ namespace PirateBomb
         {
             base.Update();
             if (animator != null && animator.IsDone) animator.Play(Db.fx.whaleIdle, true);
-            // filets d'aspiration vers la gueule (lisibilité du "trou noir")
+            // suction streaks toward the mouth (to read the "black hole")
             if (!Playing || (_suckFx -= Time.deltaTime) > 0f) return;
             _suckFx = 0.09f;
             float a = Random.Range(0f, Mathf.PI * 2f);

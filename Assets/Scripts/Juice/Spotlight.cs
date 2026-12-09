@@ -4,9 +4,9 @@ using UnityEngine;
 namespace PirateBomb
 {
     /// <summary>
-    /// Repérage (touche maintenue, Tab / Select) : la scène s'assombrit, on brille en blanc, ainsi que notre bombe ;
-    /// une bombe tenue par un autre (et son porteur) brille en rouge. La caméra se recentre sur nous.
-    /// Silhouettes pleines via le shader « GUI/Text Shader » (couleur unie qui respecte la transparence du sprite).
+    /// Spotlight (held key, Tab / Select): the scene darkens, we glow white, and so does our bomb;
+    /// a bomb held by someone else (and its holder) glows red. The camera recentres on us.
+    /// Solid silhouettes with the "GUI/Text Shader" shader (flat colour that keeps the sprite's transparency).
     /// </summary>
     public class Spotlight : MonoBehaviour
     {
@@ -24,7 +24,7 @@ namespace PirateBomb
 
         public static bool Active => _instance != null && _instance._amount > 0.01f;
 
-        /// <summary>Appelé chaque image par le HUD : crée le gestionnaire au besoin.</summary>
+        /// <summary>Called every frame by the HUD: creates the manager if needed.</summary>
         public static void Tick(bool held)
         {
             if (_instance == null)
@@ -61,7 +61,7 @@ namespace PirateBomb
             _used.Clear();
             if (_amount > 0.01f && cam != null)
             {
-                // voile sombre qui couvre toute la vue
+                // dark veil covering the whole view
                 float h = cam.orthographicSize * 2.2f, w = h * cam.aspect;
                 Vector2 c = cam.transform.position;
                 _overlay.transform.position = new Vector3(c.x, c.y, 0f);
@@ -75,7 +75,7 @@ namespace PirateBomb
             }
             else _overlay.enabled = false;
 
-            // silhouettes inutilisées : masquées
+            // unused silhouettes: hidden
             foreach (var kv in _sils)
                 if (!_used.Contains(kv.Key))
                 {
@@ -102,7 +102,7 @@ namespace PirateBomb
                 if (infection && p.Visual.HandBomb != null && p.Visual.HandBomb.enabled) Show(p.Visual.HandBomb, col, p.Visual.HandBomb.transform.position, 0.9f);
             }
 
-            // la bombe partagée (mode classique) : blanche si c'est la mienne, rouge sinon
+            // the shared bomb (classic mode): white if it is mine, red otherwise
             if (bomb != null && bomb.sprite != null && bomb.sprite.enabled && bomb.visualRoot.gameObject.activeInHierarchy && !infection)
             {
                 bool mine = me != null && (me.IsHolder || me.IsBombOwner);

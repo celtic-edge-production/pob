@@ -7,13 +7,13 @@ using UnityEngine;
 
 namespace PirateBomb
 {
-    /// <summary>Abstraction d'un moyen de connexion (IP directe, Unity Relay, Steam...).</summary>
+    /// <summary>A way to connect (direct IP, Unity Relay, Steam...).</summary>
     public interface IOnlineService
     {
         string DisplayName { get; }
         bool IsAvailable { get; }
         string UnavailableReason { get; }
-        /// <summary>Code / adresse à communiquer aux autres joueurs.</summary>
+        /// <summary>Code / address to give to the other players.</summary>
         string JoinInfo { get; }
         Task HostAsync();
         Task JoinAsync(string target);
@@ -63,7 +63,7 @@ namespace PirateBomb
                 foreach (var a in Dns.GetHostEntry(Dns.GetHostName()).AddressList)
                     if (a.AddressFamily == AddressFamily.InterNetwork && !IPAddress.IsLoopback(a)) return a.ToString();
             }
-            catch (Exception) { /* pas de réseau : on retombe sur localhost */ }
+            catch (Exception) { /* no network: fall back to localhost */ }
             return "127.0.0.1";
         }
     }

@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace PirateBomb
 {
-    /// <summary>Menu principal : profil (pseudo, personnage, couleur, niveau) et connexion (Steam avec code de salon, Relay si Steam n'est pas lancé, LAN).</summary>
+    /// <summary>Main menu: profile (name, character, colour, level) and connection (Steam with a room code, Relay if Steam is not running, LAN).</summary>
     public class MenuUI : MonoBehaviour
     {
         RectTransform _root;
@@ -111,8 +111,8 @@ namespace PirateBomb
             var card = UI.Panel(_root, "play", UI.Ink, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(380, -110), new Vector2(760, 640)).transform;
             UI.Text(card, "JOUER", 40, UI.Accent, TextAnchor.MiddleCenter, top, top, new Vector2(0, -24), new Vector2(700, 50), true);
 
-            // En ligne, par code de salon : Steam ou Unity Relay. Le choix sert aux tests : un testeur sans Steam
-            // passe par Relay, l'hôte aussi. TODO(release) : Relay réservé à l'éditeur, le choix disparaît.
+            // Online, by room code: Steam or Unity Relay. The choice is for testing: a tester without Steam
+            // goes through Relay, and so does the host. TODO(release): Relay editor only, the choice goes away.
             _onlineLabel = UI.Text(card, "", 24, UI.Muted, TextAnchor.MiddleLeft, top, top, new Vector2(-130, -90), new Vector2(460, 30), false);
             _steamTab = UI.Button(card, "Steam", () => ChooseOnline(b.Steam), top, top, new Vector2(200, -90), new Vector2(110, 40), null, 22);
             _relayTab = UI.Button(card, "Relay", () => ChooseOnline(b.Relay), top, top, new Vector2(315, -90), new Vector2(110, 40), null, 22);
@@ -128,7 +128,7 @@ namespace PirateBomb
             _ip = UI.Input(card, "127.0.0.1", Profile.Data.lastIp, 40, top, top, new Vector2(90, -300), new Vector2(190, 64));
             _buttons.Add(UI.Button(card, "Rejoindre", () => { Profile.Data.lastIp = _ip.text.Trim(); Profile.Save(); Run(() => b.Join(b.Direct, _ip.text), "Connexion..."); }, top, top, new Vector2(275, -300), new Vector2(160, 64)));
 
-            // carte (choisie par celui qui héberge)
+            // map (chosen by whoever hosts)
             var mapName = UI.Text(card, "", 26, UI.Paper, TextAnchor.MiddleCenter, top, top, new Vector2(0, -408), new Vector2(520, 40), false);
             var mapDesc = UI.Text(card, "", 20, UI.Muted, TextAnchor.UpperCenter, top, top, new Vector2(0, -448), new Vector2(660, 56), false);
             void ShowMap()
@@ -191,7 +191,7 @@ namespace PirateBomb
             string error = null;
             try { error = await action(); }
             catch (System.Exception e) { error = e.Message; }
-            if (this == null) return; // scène changée
+            if (this == null) return; // scene changed
             _busy = false;
             foreach (var btn in _buttons) btn.interactable = !_unavailable.Contains(btn);
             if (error != null) SetStatus(error, new Color(1f, 0.55f, 0.45f));
@@ -231,7 +231,7 @@ namespace PirateBomb
             var skin = Db.Skin(_skin);
             var variant = Db.Variant(_variant);
             bool skinOk = Profile.IsSkinUnlocked(_skin), varOk = Profile.IsVariantUnlocked(_variant);
-            // le chroma est toujours prévisualisé en couleur, même verrouillé (seul le personnage verrouillé reste en silhouette)
+            // the chroma is always previewed in colour, even locked (only the locked character stays a silhouette)
             _previewAnim.Play(skinOk ? SkinPalette.Get(_skin, _variant, AnimKey.Idle) : skin.Get(AnimKey.Idle), true);
             _preview.transform.localScale = new Vector3(skin.facesRight ? 1 : -1, 1, 1);
             _preview.color = skinOk ? (varOk ? variant.tint : variant.tint * new Color(0.75f, 0.75f, 0.75f, 0.85f)) : new Color(0.1f, 0.1f, 0.12f);

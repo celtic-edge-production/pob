@@ -7,10 +7,10 @@ namespace PirateBomb
     public enum CoinState : byte { Home, Carried, Dropped, Won }
 
     /// <summary>
-    /// Pièce d'or (bonus 1x1). On la ramasse en la touchant et elle tourne au-dessus de la tête du porteur.
-    /// Finir la manche vivant avec : +10 points par pièce, et la pièce est consommée (elle disparaît de la carte).
-    /// Si le porteur meurt (explosion, dernier cœur perdu sur un piège, contaminé en Infection), ses pièces tombent
-    /// sur place et n'importe qui peut les ramasser. Les pièces que personne n'a gagnées retournent à leur place.
+    /// Gold coin (1x1 bonus). Picked up by touching it, it spins above the carrier's head.
+    /// End the round alive with it: +10 points per coin, and the coin is used up (it leaves the map).
+    /// If the carrier dies (explosion, last heart lost on a trap, infected in Infection mode), his coins drop
+    /// on the spot and anyone can pick them up. Coins nobody won go back to their place.
     /// </summary>
     public class Coin : Placeable
     {
@@ -29,7 +29,7 @@ namespace PirateBomb
         bool _shownInit;
 
         public CoinState CoinNow => (CoinState)State.Value;
-        protected override bool MovesItself => true; // la pièce gère sa position (porteur, chute, plateforme)
+        protected override bool MovesItself => true; // the coin handles its own position (carrier, fall, platform)
 
         protected override void OnPlacedSpawn()
         {
@@ -39,7 +39,7 @@ namespace PirateBomb
 
         protected override void OnPlacedDespawn() => AllCoins.Remove(this);
 
-        /// <summary>Nombre de pièces portées par un joueur.</summary>
+        /// <summary>Number of coins a player carries.</summary>
         public static int CarriedBy(ulong playerId)
         {
             int n = 0;
@@ -47,14 +47,14 @@ namespace PirateBomb
             return n;
         }
 
-        // ================================================================ Ramassage
+        // ================================================================ Pick up
 
         public override void OnLocalPlayerTouch(PlayerState player, Collider2D collider)
         {
             if (!Playing || _requested || player == null || player.Dead.Value) return;
             var st = CoinNow;
             if (st != CoinState.Home && st != CoinState.Dropped) return;
-            if (GameManager.Instance != null && GameManager.Instance.IsInfection && player.Infected.Value) return; // les bombes ne ramassent rien
+            if (GameManager.Instance != null && GameManager.Instance.IsInfection && player.Infected.Value) return; // bombs pick up nothing
             _requested = true;
             PickRpc(player.PlayerId);
         }
@@ -86,16 +86,16 @@ namespace PirateBomb
             if (p != null) HudUI.FloatingText(p.BodyCenter + Vector2.up, $"+{C.coinReward} si tu survis !", new Color(1f, 0.85f, 0.3f), 0.8f);
         }
 
-        // ================================================================ Serveur
+        // ================================================================ Server
 
-        /// <summary>Le porteur meurt : ses pièces tombent là où il est (au sol, à la verticale).</summary>
+        /// <summary>The carrier dies: his coins drop where he is (on the ground, straight down).</summary>
         public static void ServerDropFrom(PlayerState player, Vector2 at)
         {
             if (player == null) return;
             var nm = NetworkManager.Singleton;
             if (nm == null || !nm.IsServer) return;
             var arena = ArenaMap.Instance;
-            bool wet = arena != null && arena.IsUnderWater(at, -0.6f); // noyé (ou juste au-dessus de l'eau) : les pièces rentrent à leur place
+            bool wet = arena != null && arena.IsUnderWater(at, -0.6f); // drowned (or just above the water): the coins go back to their place
             int i = 0;
             foreach (var c in AllCoins)
             {
@@ -120,7 +120,7 @@ namespace PirateBomb
             Fx.Burst(from, new Color(1f, 0.85f, 0.25f), 8, 4f, 0.05f, 0.3f);
         }
 
-        /// <summary>Fin de manche : chaque pièce portée par un joueur vivant (et non contaminé) rapporte et est consommée.</summary>
+        /// <summary>End of round: every coin carried by a living (and not infected) player pays and is used up.</summary>
         public static void ServerRoundEnd()
         {
             var nm = NetworkManager.Singleton;
@@ -145,7 +145,7 @@ namespace PirateBomb
                     p.ServerAddScore(payout);
                     if (gm != null) gm.AnnounceRpc($"{p.Name} encaisse {kv.Value} pièce{(kv.Value > 1 ? "s" : "")} d'or (+{payout})");
                 }
-            // pièces tombées que personne n'a récupérées : retour à leur place
+            // dropped coins nobody picked up: back to their place
             foreach (var c in AllCoins)
                 if (c != null && c.CoinNow == CoinState.Dropped) { c.State.Value = (byte)CoinState.Home; c.CarrierId.Value = ulong.MaxValue; }
         }
@@ -165,7 +165,7 @@ namespace PirateBomb
             CarrierId.Value = ulong.MaxValue;
         }
 
-        // ================================================================ Affichage
+        // ================================================================ Display
 
         protected override void Update()
         {
@@ -179,7 +179,7 @@ namespace PirateBomb
                 case CoinState.Carried:
                     if (PlayerState.ById.TryGetValue(CarrierId.Value, out var p) && p != null)
                     {
-                        // les pièces tournent en couronne au-dessus de la tête du porteur
+                        // coins spin in a crown above the carrier's head
                         int idx = 0, count = 0;
                         foreach (var c in AllCoins)
                         {

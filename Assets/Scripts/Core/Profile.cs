@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace PirateBomb
 {
-    /// <summary>Profil local persistant : pseudo, skin, XP, déblocages, stats de carrière.</summary>
+    /// <summary>Persistent local profile: name, skin, XP, unlocks, career stats.</summary>
     [Serializable]
     public class ProfileData
     {
@@ -50,7 +50,7 @@ namespace PirateBomb
             }
         }
 
-        /// <summary>Distingue les joueurs virtuels de Multiplayer Play Mode (sinon même fichier).</summary>
+        /// <summary>Tells Multiplayer Play Mode's virtual players apart (otherwise same file).</summary>
         static string EditorInstanceTag()
         {
             string[] args = Environment.GetCommandLineArgs();

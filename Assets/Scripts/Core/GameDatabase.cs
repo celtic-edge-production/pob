@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace PirateBomb
 {
-    /// <summary>Point d'accès unique aux données (chargé depuis Resources/PirateBombDatabase).</summary>
+    /// <summary>Single access point to the data (loaded from Resources/PirateBombDatabase).</summary>
     [CreateAssetMenu(menuName = "Pirate Bomb/Database", fileName = "PirateBombDatabase")]
     public class GameDatabase : ScriptableObject
     {

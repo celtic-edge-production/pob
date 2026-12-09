@@ -3,7 +3,7 @@ using UnityEngine.EventSystems;
 
 namespace PirateBomb
 {
-    /// <summary>Petit grossissement au survol des boutons.</summary>
+    /// <summary>Small grow on hover for buttons.</summary>
     public class UIHoverPop : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         public RectTransform target;

@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 namespace PirateBomb
 {
-    /// <summary>Anime la barre d'XP de l'écran de résultats, avec passages de niveau.</summary>
+    /// <summary>Animates the results screen's XP bar, with level ups.</summary>
     public class XpBarAnimator : MonoBehaviour
     {
         RectTransform _fill;

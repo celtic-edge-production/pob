@@ -4,11 +4,11 @@ using UnityEngine;
 namespace PirateBomb
 {
     /// <summary>
-    /// Graphe de navigation des bots, construit sur la grille de l'arène (1 case = 1 unité) :
-    /// nœuds = cases où l'on peut se tenir debout, arêtes = marcher, se laisser tomber, traverser
-    /// une plateforme vers le bas, sauter (simple ou double), escalader un mur trop haut en wall-jump.
-    /// Le coût des cases proches des pièges
-    /// est majoré pour que les bots les contournent. Reconstruit dès que la carte change.
+    /// Navigation graph of the bots, built on the arena's grid (1 cell = 1 unit):
+    /// nodes = cells where you can stand, edges = walk, fall, drop through
+    /// a platform, jump (single or double), climb a wall too high with wall-jumps.
+    /// Cells near traps cost more
+    /// so that bots go around them. Rebuilt as soon as the map changes.
     /// </summary>
     public static class BotNav
     {
@@ -26,13 +26,13 @@ namespace PirateBomb
         static int _w, _h, _signature = int.MinValue, _pendingSig = int.MinValue;
         static float _builtAt = -100f, _pendingAt;
         static bool[] _solid, _platform, _standable, _noSupport, _blockUp;
-        // arêtes où un bot s'est retrouvé coincé (obstacle mal modélisé) : très chères pendant quelques secondes
+        // edges where a bot got stuck (obstacle badly modelled): very expensive for a few seconds
         static readonly Dictionary<long, float> _penalties = new Dictionary<long, float>();
         static float[] _danger;
         static List<Edge>[] _edges;
         static readonly List<int> _nodes = new List<int>();
 
-        // cache des Dijkstra (plusieurs bots partagent souvent le même point de départ)
+        // Dijkstra cache (several bots often share the same start)
         class Result { public int start; public float time; public float[] dist; public int[] prev; public Move[] prevKind; }
         static readonly Dictionary<int, Result> _cache = new Dictionary<int, Result>();
 
@@ -53,9 +53,9 @@ namespace PirateBomb
             return a.CellCorner(c) + new Vector2(0.5f, 0.02f);
         }
 
-        // ================================================================ Construction
+        // ================================================================ Build phase
 
-        /// <summary>Signature de la carte : objets posés et blocs détruits.</summary>
+        /// <summary>Map signature: placed items and destroyed blocks.</summary>
         static int Signature()
         {
             int s = 17;
@@ -63,13 +63,13 @@ namespace PirateBomb
                 if (p != null) s = s * 31 + p.CellX.Value * 97 + p.CellY.Value * 13 + p.ItemIndex.Value + p.Rot.Value * 7;
             var bm = BuildManager.Instance;
             if (bm != null && bm.DestroyedCells != null) s = s * 31 + bm.DestroyedCells.Count;
-            // marée : on reconstruit quand l'eau s'est posée à un autre niveau (les bateaux ont bougé)
+            // tide: rebuild when the water settled at another level (the boats moved)
             var arena = ArenaMap.Instance;
             if (arena != null && arena.HasWater) s = s * 31 + Mathf.RoundToInt(arena.WaterSurface * 2f) + (arena.WaterMoving ? 7919 : 0);
             return s;
         }
 
-        /// <summary>Reconstruit si la carte a changé (ou toutes les 6 s par sécurité).</summary>
+        /// <summary>Rebuilds if the map changed (or every 6 s to be safe).</summary>
         public static void EnsureFresh()
         {
             var arena = ArenaMap.Instance;
@@ -79,7 +79,7 @@ namespace PirateBomb
             if (_edges != null && sameSize)
             {
                 if (sig == _signature && Time.time - _builtAt < 6f) return;
-                // la carte vient de changer : on laisse les colliders s'installer (destructions différées à la fin d'image)
+                // the map just changed: let the colliders settle (destructions are applied at the end of the frame)
                 if (sig != _signature)
                 {
                     if (sig != _pendingSig) { _pendingSig = sig; _pendingAt = Time.time + 0.25f; }
@@ -123,7 +123,7 @@ namespace PirateBomb
                     if (_solid[i] || _platform[i]) continue;
                     if (!((_solid[below] && !_noSupport[below]) || _platform[below])) continue;
                     if (arena.IsVoid(new Vector2Int(x, y))) continue;
-                    if (arena.IsUnderWater(arena.CellCorner(new Vector2Int(x, y)) + new Vector2(0.5f, 0.05f))) continue; // noyé
+                    if (arena.IsUnderWater(arena.CellCorner(new Vector2Int(x, y)) + new Vector2(0.5f, 0.05f))) continue; // drowned
                     _standable[i] = true;
                     _nodes.Add(i);
                 }
@@ -133,9 +133,9 @@ namespace PirateBomb
         }
 
         /// <summary>
-        /// Plateformes à sens unique selon l'orientation de leur effecteur (planches tournées par les joueurs) :
-        /// vers le haut = sol traversable, vers le bas = plafond qu'on ne traverse pas en sautant,
-        /// sur le côté = mur (on ne compte pas dessus pour passer). Les plateformes mobiles sont ignorées.
+        /// One-way platforms by the orientation of their effector (planks turned by the players):
+        /// facing up = a floor you pass from below, facing down = a ceiling you cannot jump through,
+        /// sideways = a wall (not counted on to pass). Moving platforms are ignored.
         /// </summary>
         static void ClassifyOneWays(ArenaMap arena)
         {
@@ -165,7 +165,7 @@ namespace PirateBomb
 
         static bool BlockUp(int x, int y) => x >= 0 && y >= 0 && x < _w && y < _h && _blockUp[y * _w + x];
 
-        /// <summary>Un bot s'est coincé sur cette arête : on la rend très chère quelques secondes pour qu'il cherche un autre chemin.</summary>
+        /// <summary>A bot got stuck on this edge: make it very expensive for a few seconds so that it looks for another way.</summary>
         public static void Penalize(int from, int to, float seconds)
         {
             if (from < 0 || to < 0) return;
@@ -187,7 +187,7 @@ namespace PirateBomb
         static bool Plat(int x, int y) => x >= 0 && y >= 0 && x < _w && y < _h && _platform[y * _w + x];
         static bool Stand(int x, int y) => x >= 0 && y >= 0 && x < _w && y < _h && _standable[y * _w + x];
 
-        /// <summary>Première case où l'on atterrit en tombant dans la colonne x à partir de y (inclus).</summary>
+        /// <summary>First cell you land on falling down column x from y (included).</summary>
         static int LandBelow(int x, int y)
         {
             for (int k = y; k >= 1; k--)
@@ -212,7 +212,7 @@ namespace PirateBomb
                 int land = LandBelow(nx, y);
                 if (land >= 0) Add(list, nx, land, Move.Fall, 1f + (y - land) * 0.35f);
             }
-            // traverser la plateforme vers le bas
+            // drop through the platform
             if (Plat(x, y - 1))
             {
                 int land = LandBelow(x, y - 2);
@@ -226,17 +226,17 @@ namespace PirateBomb
                     if (dy == 0 && Mathf.Abs(dx) == 1) continue;
                     int tx = x + dx, ty = y + dy;
                     if (!Stand(tx, ty)) continue;
-                    if (dy < 0 && Mathf.Abs(dx) < 2) continue; // une chute suffit
+                    if (dy < 0 && Mathf.Abs(dx) < 2) continue; // a fall is enough
                     if (dy <= 0 && Mathf.Abs(dx) > MaxJumpDx) continue;
                     bool dbl = dy >= 3 || (Mathf.Abs(dx) >= 4 && dy >= 1) || (Mathf.Abs(dx) >= 5 && dy >= 0);
                     if (!JumpClear(x, y, tx, ty)) continue;
                     Add(list, tx, ty, dbl ? Move.DoubleJump : Move.Jump, 2f + Mathf.Abs(dx) * 0.9f + Mathf.Max(0, dy) * 1.2f + Mathf.Max(0, -dy) * 0.3f + (dbl ? 1.5f : 0f));
                 }
-            // escalade en wall-jump : mur collé, trop haut pour un saut, avec une case libre au sommet
+            // wall-jump climb: wall right next to us, too high for a jump, with a free cell on top
             for (int s = -1; s <= 1; s += 2)
             {
                 int wx = x + s;
-                if (Free(wx, y)) continue; // pas de mur à côté
+                if (Free(wx, y)) continue; // no wall next to us
                 int top = y;
                 while (top < _h && !Free(wx, top)) top++;
                 int dy = top - y;
@@ -245,14 +245,14 @@ namespace PirateBomb
                 for (int k = y; k <= top + 1 && ok; k++)
                 {
                     if (!Free(x, k) || (k > y && BlockUp(x, k))) ok = false;
-                    else if (k > y && k < top && Plat(x, k)) ok = false; // une plateforme nous arrêterait en route
+                    else if (k > y && k < top && Plat(x, k)) ok = false; // a platform would stop us on the way
                 }
                 if (ok) Add(list, wx, top, Move.WallClimb, 6f + dy * 1.6f);
             }
             return list;
         }
 
-        /// <summary>Couloir en L : montée dans la colonne de départ, traversée à l'apex, descente dans la colonne d'arrivée.</summary>
+        /// <summary>L-shaped corridor: up in the start column, across at the apex, down in the landing column.</summary>
         static bool JumpClear(int x, int y, int tx, int ty)
         {
             int apex = Mathf.Max(y, ty) + 1;
@@ -263,13 +263,13 @@ namespace PirateBomb
                 for (int k = x; k != tx + step; k += step)
                 {
                     if (!Free(k, apex)) return false;
-                    // sous l'apex on doit pouvoir passer aussi (le corps fait presque une case)
+                    // below the apex it must be free too (the body is almost one cell tall)
                     if (k != x && k != tx && !Free(k, apex - 1) && apex - 1 > Mathf.Min(y, ty)) return false;
                 }
             for (int k = apex; k > ty; k--)
             {
                 if (!Free(tx, k)) return false;
-                if (k - 1 > ty && Plat(tx, k - 1)) return false; // on atterrirait trop tôt
+                if (k - 1 > ty && Plat(tx, k - 1)) return false; // we would land too early
             }
             return true;
         }
@@ -302,7 +302,7 @@ namespace PirateBomb
                     case "puddle": Stamp(arena, c + pl.Up * 0.6f * pl.Scale, 0.7f, 1f); break;
                     case "saw":
                     {
-                        // la lame parcourt la rangée du haut de la barre
+                        // the blade runs along the top row of the bar
                         Vector2 axis = pl.transform.rotation * Vector3.right;
                         Vector2 rail = c + pl.Up * Saw.BladeLocalY * pl.Scale;
                         float travel = C.sawTrackTravel * pl.Scale;
@@ -342,7 +342,7 @@ namespace PirateBomb
                 {
                     var c = new Vector2Int(c0.x + dx, c0.y + dy);
                     if (!arena.InBounds(c)) continue;
-                    // la case où se tiennent les pieds : on mesure au niveau du corps
+                    // the cell the feet stand in: measured at body level
                     float d = Vector2.Distance(arena.CellCenter(c), pos);
                     if (d > radius + 0.5f) continue;
                     int i = Index(c);
@@ -350,9 +350,9 @@ namespace PirateBomb
                 }
         }
 
-        // ================================================================ Requêtes
+        // ================================================================ Queries
 
-        /// <summary>Nœud debout le plus proche d'une position (en dessous de préférence : un joueur en l'air retombe).</summary>
+        /// <summary>Standing node closest to a position (below preferably: a player in the air comes down).</summary>
         public static int NearestNode(Vector2 feet)
         {
             var arena = ArenaMap.Instance;
@@ -375,13 +375,13 @@ namespace PirateBomb
             {
                 var cc = CellOf(i);
                 float d = (new Vector2(cc.x + 0.5f, cc.y) + arena.origin - feet).sqrMagnitude;
-                if (cc.y > c.y + 1) d += 4f; // éviter de choisir une case au-dessus
+                if (cc.y > c.y + 1) d += 4f; // avoid picking a cell above
                 if (d < bd) { bd = d; best = i; }
             }
             return best;
         }
 
-        /// <summary>Dijkstra depuis <paramref name="start"/> (mis en cache ~0,15 s).</summary>
+        /// <summary>Dijkstra from <paramref name="start"/> (cached ~0.15 s).</summary>
         public static float[] DistancesFrom(int start, float dangerWeight, out int[] prev, out Move[] prevKind)
         {
             prev = null;
@@ -430,7 +430,7 @@ namespace PirateBomb
             public Move kind;
         }
 
-        /// <summary>Chemin (nœud de départ exclu) reconstruit à partir d'un Dijkstra.</summary>
+        /// <summary>Path (start node excluded) rebuilt from a Dijkstra.</summary>
         public static List<Step> PathTo(int goal, int[] prev, Move[] prevKind)
         {
             var path = new List<Step>();
@@ -445,7 +445,7 @@ namespace PirateBomb
             return path;
         }
 
-        /// <summary>Tas binaire minimal (indices de nœuds triés par coût).</summary>
+        /// <summary>Binary min-heap (node indices sorted by cost).</summary>
         class MinHeap
         {
             int[] _ids;

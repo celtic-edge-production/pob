@@ -2,11 +2,11 @@ using UnityEngine;
 
 namespace PirateBomb
 {
-    /// <summary>Couches physiques (créées par le setup) et matrice de collision appliquée au lancement.</summary>
+    /// <summary>Physics layers (created by the setup) and collision matrix applied at start.</summary>
     public static class Layers
     {
         public const string GroundName = "Ground", OneWayName = "OneWay", PlayerName = "Player", BombName = "Bomb", HazardName = "Hazard", PropsName = "Props", BarrierName = "Barrier";
-        /// <summary>Barrier : murs invisibles (bloquent joueurs et bombe, mais ni wall-jump ni glissade).</summary>
+        /// <summary>Barrier: invisible walls (block players and the bomb, but no wall-jump or wall-slide).</summary>
         public static int Ground = 8, OneWay = 9, Player = 10, Bomb = 11, Hazard = 12, Props = 13, Barrier = 14;
 
         public static int SolidMask => (1 << Ground) | (1 << OneWay);
@@ -33,7 +33,7 @@ namespace PirateBomb
             Physics2D.IgnoreLayerCollision(Hazard, Hazard, true);
             Physics2D.IgnoreLayerCollision(Hazard, Ground, true);
             Physics2D.IgnoreLayerCollision(Hazard, OneWay, true);
-            // décor physique : réagit au monde sans jamais gêner joueurs ni bombe
+            // physical props: react to the world without ever blocking players or the bomb
             Physics2D.IgnoreLayerCollision(Props, Player, true);
             Physics2D.IgnoreLayerCollision(Props, Bomb, true);
             Physics2D.IgnoreLayerCollision(Props, Hazard, true);

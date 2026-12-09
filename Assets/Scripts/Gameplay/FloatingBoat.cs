@@ -3,8 +3,8 @@ using UnityEngine;
 namespace PirateBomb
 {
     /// <summary>
-    /// Bateau posé sur l'eau de l'Archipel : plateforme fixe en x qui monte et descend avec la marée
-    /// (et tangue un peu). Calculé localement sur chaque pair à partir du niveau d'eau, comme les autres décors mobiles.
+    /// Boat on the Archipelago's water: a platform fixed in x that rises and falls with the tide
+    /// (and rocks a little). Computed locally on every peer from the water level, like the other moving scenery.
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D))]
     public class FloatingBoat : MonoBehaviour

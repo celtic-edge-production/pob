@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace PirateBomb
 {
-    /// <summary>Objet de la caisse (obstacle, piège, bonus ou outil).</summary>
+    /// <summary>Crate item (obstacle, trap, bonus or tool).</summary>
     [CreateAssetMenu(menuName = "Pirate Bomb/Item", fileName = "Item")]
     public class ItemData : ScriptableObject
     {
@@ -31,16 +31,16 @@ namespace PirateBomb
         [Tooltip("Bloc sur lequel on peut coller pics, miel... (caisse, mur, planche, plateforme, socle de scie, de pendule, de ressort...).")]
         public bool isSurface;
 
-        /// <summary>Nombre d'orientations proposées par R.</summary>
+        /// <summary>Number of orientations offered by R.</summary>
         public int RotationCount => rotation == RotationMode.Eight ? 8 : rotation == RotationMode.Four ? 4 : rotation == RotationMode.Flip ? 2 : 1;
 
-        /// <summary>Angle (degrés) de l'orientation <paramref name="rot"/>.</summary>
+        /// <summary>Angle (degrees) of orientation <paramref name="rot"/>.</summary>
         public float Angle(int rot) => rotation == RotationMode.Eight ? 45f * (rot & 7) : rotation == RotationMode.Four ? 90f * (rot & 3) : 0f;
 
-        /// <summary>L'orientation tourne-t-elle le sprite et les colliders ?</summary>
+        /// <summary>Does the orientation turn the sprite and the colliders?</summary>
         public bool RotatesTransform => (rotation == RotationMode.Four || rotation == RotationMode.Eight) && rotateVisual;
 
-        /// <summary>Direction « avant » (haut de l'objet) selon la rotation : 0 haut, 1 gauche, 2 bas, 3 droite.</summary>
+        /// <summary>"Forward" direction (top of the item) for the rotation: 0 up, 1 left, 2 down, 3 right.</summary>
         public static Vector2 Up(int rot)
         {
             switch (rot & 3)
@@ -52,13 +52,13 @@ namespace PirateBomb
             }
         }
 
-        /// <summary>Cases de pose par case d'objet (1 pour un petit objet, 2 pour un objet à l'échelle d'une tuile).</summary>
+        /// <summary>Build cells per item cell (1 for a small item, 2 for a tile-sized item).</summary>
         public int CellsPerUnit => Mathf.Max(1, Mathf.RoundToInt(scale * BuildGrid.Sub));
 
-        /// <summary>Empreinte en cases de pose (voir <see cref="BuildGrid"/>).</summary>
+        /// <summary>Footprint in build cells (see <see cref="BuildGrid"/>).</summary>
         public Vector2Int Footprint(int rot)
         {
-            if (isTool) return Vector2Int.one; // la taille d'un outil = sa zone d'effet, pas une empreinte
+            if (isTool) return Vector2Int.one; // a tool's size is its area of effect, not a footprint
             var s = size * CellsPerUnit;
             return (rotation == RotationMode.Four && (rot & 1) == 1) ? new Vector2Int(s.y, s.x) : s;
         }

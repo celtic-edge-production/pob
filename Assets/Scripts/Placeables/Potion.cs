@@ -5,7 +5,7 @@ namespace PirateBomb
 {
     public enum PotionKind : byte { Heal, Speed, Poison }
 
-    /// <summary>Potion de vie à ramasser : +1 cœur. Réapparaît après un délai. (Vitesse et poison ont été retirés du jeu.)</summary>
+    /// <summary>Health potion to pick up: +1 heart. Comes back after a delay. (Speed and poison were removed from the game.)</summary>
     public class Potion : Placeable
     {
         public PotionKind kind;
@@ -40,7 +40,7 @@ namespace PirateBomb
             {
                 case PotionKind.Heal: p.ServerHeal(); break;
                 case PotionKind.Speed: p.ServerBoost(); break;
-                case PotionKind.Poison: p.Stats.potions++; break; // les dégâts passent par LocalHit (crédit au poseur)
+                case PotionKind.Poison: p.Stats.potions++; break; // damage goes through LocalHit (credit to the placer)
             }
             ConsumeFxRpc(sender);
         }

@@ -7,8 +7,8 @@ using UnityEngine.UI;
 namespace PirateBomb
 {
     /// <summary>
-    /// Options window, opened from the main menu and the pause menu: volumes, screen shake, display mode and
-    /// resolution. Volumes and shake are saved in the profile; Unity itself remembers the display mode and
+    /// Options window, opened from the main menu and the pause menu: volumes, screen shake, display mode,
+    /// resolution, and the keys (<see cref="ControlsPanel"/>). Volumes and shake are saved in the profile; Unity itself remembers the display mode and
     /// resolution between sessions.
     /// </summary>
     public static class OptionsPanel
@@ -25,7 +25,7 @@ namespace PirateBomb
             var dim = UI.Image(root, "dim", Db.white, new Color(0, 0, 0, 0.7f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(4000, 3000));
             dim.raycastTarget = true; // the buttons behind cannot be clicked
             var top = new Vector2(0.5f, 1);
-            var panel = UI.Panel(root, "panel", UI.Ink, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(760, 640)).transform;
+            var panel = UI.Panel(root, "panel", UI.Ink, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(760, 720)).transform;
             UI.Text(panel, "OPTIONS", 56, UI.Accent, TextAnchor.MiddleCenter, top, top, new Vector2(0, -30), new Vector2(700, 70), true);
 
             var rows = new List<Action>();
@@ -60,6 +60,19 @@ namespace PirateBomb
                 ToggleFullScreen, ToggleFullScreen, "<", ">");
             Row(() => "Résolution : " + ResolutionLabel(), () => StepResolution(-1), () => StepResolution(1), "<", ">");
             foreach (var r in rows) r();
+            PromptBar prompts = null;
+            // the Touches window replaces this one on screen (two windows stacked are unreadable), then gives it back
+            UI.Button(panel, "Touches...", () =>
+            {
+                panel.gameObject.SetActive(false);
+                prompts.gameObject.SetActive(false);
+                ControlsPanel.Open(root, () =>
+                {
+                    if (panel == null) return;
+                    panel.gameObject.SetActive(true);
+                    prompts.gameObject.SetActive(true);
+                });
+            }, top, top, new Vector2(0, y - 10), new Vector2(360, 60), UI.Muted);
 
             void Close()
             {
@@ -69,7 +82,8 @@ namespace PirateBomb
                 onClose?.Invoke();
             }
             UI.Button(panel, "Retour", Close, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 30), new Vector2(320, 64));
-            PromptBar.Create(root, new Vector2(0.5f, 0), new Vector2(0, 40), 24).Show(
+            prompts = PromptBar.Create(root, new Vector2(0.5f, 0), new Vector2(0, 40), 24);
+            prompts.Show(
                 new PromptBar.Prompt("", "pad_dpad", "Choisir"), new PromptBar.Prompt("mouse_left", "pad_a", "Valider"), new PromptBar.Prompt("key_esc", "pad_b", "Retour"));
             MenuFocus.Push(root, Close, first);
             return root;

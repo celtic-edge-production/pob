@@ -28,6 +28,8 @@ namespace PirateBomb
         public int map;
         /// <summary>Online service of the menu: -1 automatic (Steam if running), 0 Steam, 1 Unity Relay.</summary>
         public int onlineService = -1;
+        /// <summary>Keys changed by the player (Options > Touches); see <see cref="InputBindings"/>.</summary>
+        public List<BindingOverride> bindings = new List<BindingOverride>();
     }
 
     public struct XpResult

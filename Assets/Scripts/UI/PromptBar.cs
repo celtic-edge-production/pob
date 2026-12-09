@@ -84,8 +84,9 @@ namespace PirateBomb
                 any = true;
                 foreach (var name in icons)
                 {
-                    var sprite = db.Prompt(name);
-                    if (sprite == null) { Label("[" + name + "]"); continue; } // icon missing: its name, rather than nothing
+                    var sprite = name.StartsWith("#") ? null : db.Prompt(name);
+                    // no icon: the key's name ("#Name" from InputBindings.Icon), rather than nothing
+                    if (sprite == null) { Label("[" + (name.StartsWith("#") ? name.Substring(1) : name) + "]"); continue; }
                     var img = UI.Image(transform, name, sprite, Color.white, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
                     var le = img.gameObject.AddComponent<LayoutElement>();
                     le.preferredHeight = IconHeight;

@@ -43,7 +43,28 @@ namespace PirateBomb
             if (UsingGamepad) Select(_stack[_stack.Count - 1]);
         }
 
-        public static void Pop(RectTransform root) => _stack.RemoveAll(e => e.root == root);
+        public static void Pop(RectTransform root)
+        {
+            if (_stack.RemoveAll(e => e.root == root) > 0) MarkHandled();
+        }
+
+        /// <summary>Is this menu the one on top (the one the player is using)?</summary>
+        public static bool IsTop(RectTransform root)
+        {
+            for (int i = _stack.Count - 1; i >= 0; i--)
+            {
+                var e = _stack[i];
+                if (e.root == null || !e.root.gameObject.activeInHierarchy) continue;
+                return e.root == root;
+            }
+            return false;
+        }
+
+        static int _handledFrame = -1;
+
+        /// <summary>A menu already used this frame's Escape / B / Select (closing, cancelling): the pause must not react too.</summary>
+        public static bool HandledThisFrame => _handledFrame == Time.frameCount;
+        public static void MarkHandled() => _handledFrame = Time.frameCount;
 
         void Update()
         {
@@ -57,7 +78,7 @@ namespace PirateBomb
             if (inTop) top.last = current;
             else if (UsingGamepad) Select(top);
 
-            if (top.onCancel != null && CancelPressed(top.escapeCloses)) top.onCancel();
+            if (top.onCancel != null && CancelPressed(top.escapeCloses)) { MarkHandled(); top.onCancel(); }
         }
 
         static bool CancelPressed(bool escape)

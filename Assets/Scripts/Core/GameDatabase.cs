@@ -48,6 +48,10 @@ namespace PirateBomb
 
         System.Collections.Generic.Dictionary<string, Sprite> _prompts;
 
+        // the icon list changed (editor, sync on import): rebuild the lookup on next use
+        void OnValidate() => _prompts = null;
+        public void RefreshPrompts() => _prompts = null;
+
         /// <summary>Input prompt icon by name (null if missing).</summary>
         public Sprite Prompt(string name)
         {

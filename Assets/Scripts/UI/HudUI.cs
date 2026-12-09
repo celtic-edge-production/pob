@@ -368,7 +368,7 @@ namespace PirateBomb
                 case GamePhase.Lobby:
                     label = "SALON";
                     hint = (host ? "<color=#ffb050>Entrée / Start : lancer la partie   ·   + / - (ou Page haut / bas) : ajouter / retirer un bot</color>   ·   " : "En attente de l'hôte...   ·   ")
-                           + "C / LB : personnage   ·   V / LT : chroma   ·   T : provoquer   ·   Clic droit / K : frapper   ·   Maintenir clic : lancer";
+                           + $"C / LB : personnage   ·   V / LT : chroma   ·   {K("taunt")} : provoquer   ·   {K("punch")} : frapper   ·   Maintenir {K("throw")} : lancer";
                     break;
                 case GamePhase.Countdown:
                     label = "PRÊTS ?";
@@ -419,7 +419,7 @@ namespace PirateBomb
                     prompts = new[]
                     {
                         new PromptBar.Prompt("mouse_left", "pad_a", "Poser"),
-                        new PromptBar.Prompt("key_r mouse_right", "pad_rb pad_y", "Tourner"),
+                        InputBindings.Prompt("rotate", "Tourner"),
                         new PromptBar.Prompt("", "", "Les objets restent d'une manche à l'autre (sauf s'ils explosent !)"),
                     };
                     break;
@@ -451,8 +451,25 @@ namespace PirateBomb
             }
         }
 
-        static string Controls() =>
-            "ZQSD : bouger   ·   S / flèche bas : traverser une plateforme   ·   Tab : me repérer (on/off)   ·   B : danser   ·   Espace : sauter (x2, wall-jump contre un mur)   ·   Maj : dash   ·   Clic droit / K : frapper   ·   Maintenir clic / J : charger le lancer   ·   Touche un joueur pour lui passer la bombe";
+        /// <summary>Keys of an action for the device in use, as set in Options > Touches.</summary>
+        static string K(string id) => InputBindings.Keys(id);
+
+        static string Controls()
+        {
+            bool pad = MenuFocus.UsingGamepad;
+            string move, down;
+            if (pad) { move = "Stick / croix"; down = "Bas"; }
+            else
+            {
+                string[] parts = { K("up"), K("left"), K("down"), K("right") };
+                bool letters = System.Array.TrueForAll(parts, p => p.Length == 1);
+                move = letters ? string.Concat(parts) : string.Join(" ", parts);
+                down = K("down") + " / flèche bas";
+            }
+            return $"{move} : bouger   ·   {down} : traverser une plateforme   ·   {K("spotlight")} : me repérer (on/off)   ·   {K("dance")} : danser   ·   "
+                 + $"{K("jump")} : sauter (x2, wall-jump contre un mur)   ·   {K("dash")} : dash   ·   {K("punch")} : frapper   ·   Maintenir {K("throw")} : charger le lancer   ·   "
+                 + "Touche un joueur pour lui passer la bombe";
+        }
 
         void UpdateWorld(GamePhase phase)
         {
@@ -579,7 +596,9 @@ namespace PirateBomb
         {
             var local = PlayerState.Local;
             var input = local != null ? local.Controller.Input : null;
-            if (input != null && input.Pause.WasPressedThisFrame()) SetPaused(!_paused);
+            // a window over the pause (Options, Touches) takes Escape / Select for itself
+            bool overPause = _paused && _pause != null && (MenuFocus.HandledThisFrame || !MenuFocus.IsTop(_pause));
+            if (input != null && input.Pause.WasPressedThisFrame() && !overPause) SetPaused(!_paused);
             PlayerController.UiBlocksInput = _paused;
         }
 

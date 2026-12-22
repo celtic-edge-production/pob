@@ -249,18 +249,27 @@ namespace PirateBomb
             var arena = ArenaMap.Instance;
             foreach (var c in PlacementRules.DemolitionCells(cursor, size))
             {
+                // looked for before the block goes: the change of the list is applied at once
+                var palm = arena.PalmOn(c);
                 int idx = arena.CellIndex(c);
                 if (!DestroyedCells.Contains(idx)) DestroyedCells.Add(idx);
-                // a destroyed tile = all its build cells
-                var s0 = BuildGrid.FromTile(c);
-                for (int x = 0; x < BuildGrid.Sub; x++)
-                    for (int y = 0; y < BuildGrid.Sub; y++)
-                        gone.Add(s0 + new Vector2Int(x, y));
+                AddTile(c, gone);
+                // what was put on a palm falls with it
+                if (palm.HasValue) AddTile(palm.Value, gone);
                 RubbleFxRpc(arena.CellCenter(c));
             }
             // spikes, puddles, kegs... stuck to what just blew up
             ServerDestroyDetached(gone);
             ToolFxRpc(arena.CellCenter(arena.WorldToCell(cursor)), size);
+        }
+
+        /// <summary>A destroyed tile = all its build cells.</summary>
+        static void AddTile(Vector2Int tile, HashSet<Vector2Int> cells)
+        {
+            var s0 = BuildGrid.FromTile(tile);
+            for (int x = 0; x < BuildGrid.Sub; x++)
+                for (int y = 0; y < BuildGrid.Sub; y++)
+                    cells.Add(s0 + new Vector2Int(x, y));
         }
 
         /// <summary>Destroys the placed items in the area (tiles); adds the build cells they used to <paramref name="gone"/>.</summary>

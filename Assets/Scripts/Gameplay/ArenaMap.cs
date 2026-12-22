@@ -41,7 +41,10 @@ namespace PirateBomb
             public UnityEngine.Tilemaps.TileBase tile;
         }
 
-        GameObject _colliders;
+        GameObject _colliders, _barriers;
+
+        /// <summary>Blocks were destroyed or put back: what stands on them follows (see <see cref="Rooted"/>).</summary>
+        public static event System.Action SceneryChanged;
         Dictionary<string, UnityEngine.Tilemaps.TileBase> _tileLookup;
 
         [Header("Eau (carte des îles)")]
@@ -119,6 +122,7 @@ namespace PirateBomb
             foreach (var c in FindObjectsByType<UnityEngine.Tilemaps.TilemapCollider2D>(FindObjectsSortMode.None)) c.enabled = false;
 
             if (_colliders != null) Destroy(_colliders);
+            if (_barriers != null) Destroy(_barriers);
             // invisible walls: their own layer, outside the wall mask (no wall-jump or wall-slide on them)
             var barrier = new GameObject("ArenaBarriers") { layer = Layers.Barrier };
             barrier.transform.SetParent(transform, false);
@@ -136,6 +140,16 @@ namespace PirateBomb
                     b.offset = new Vector2(x + 0.5f, y0 + (y - y0 + 40f) * 0.5f);
                 }
             }
+
+            // islands: open sea all around, so the sides are only closed at the edge of the map, out of the camera's sight
+            if (tileStyle == TileStyle.Island)
+                foreach (float x in new[] { -0.5f, Width + 0.5f })
+                {
+                    var b = barrier.AddComponent<BoxCollider2D>();
+                    b.size = new Vector2(1f, Height + 40f);
+                    b.offset = new Vector2(x, (Height + 40f) * 0.5f);
+                }
+            _barriers = barrier;
 
             var go = new GameObject("ArenaColliders") { layer = Layers.Ground };
             _colliders = go;
@@ -198,13 +212,34 @@ namespace PirateBomb
         {
             Parse();
             if (destroyed != null)
+            {
+                // the palms first: each one is looked for from its block, before any is gone
+                var palms = new List<Vector2Int>();
+                foreach (int i in destroyed)
+                    if (PalmOn(IndexCell(i)) is Vector2Int palm) palms.Add(palm);
+                foreach (var p in palms) _cells[p.x, p.y] = '.';
                 foreach (int i in destroyed)
                 {
                     var c = IndexCell(i);
                     if (InBounds(c) && _cells[c.x, c.y] == '#') _cells[c.x, c.y] = '.';
                 }
+            }
             BuildColliders();
             Retile();
+            SceneryChanged?.Invoke();
+        }
+
+        /// <summary>The palm platform whose trunk stands on this block (null: none): it falls with the block.</summary>
+        public Vector2Int? PalmOn(Vector2Int ground)
+        {
+            if (At(ground) != '#') return null;
+            for (int y = ground.y + 1; y < Height; y++)
+            {
+                char c = At(new Vector2Int(ground.x, y));
+                if (c == 'T') return new Vector2Int(ground.x, y);
+                if (c == '#') return null;
+            }
+            return null;
         }
 
         char Kind(int x, int y)

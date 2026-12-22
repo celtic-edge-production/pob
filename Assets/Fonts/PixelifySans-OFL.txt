@@ -1,4 +1,5 @@
 Copyright 2021 The Pixelify Sans Project Authors (https://github.com/eifetx/Pixelify-Sans)
+Modified for Panic on Board (2026): the characters 2, 5, 7, B, C and Z were redrawn to be easier to read.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

@@ -30,6 +30,7 @@ namespace PirateBomb
         static readonly Dictionary<long, float> _penalties = new Dictionary<long, float>();
         static float[] _danger;
         static List<Edge>[] _edges;
+        static ArenaMap _arena;
         static readonly List<int> _nodes = new List<int>();
 
         // Dijkstra cache (several bots often share the same start)
@@ -75,7 +76,7 @@ namespace PirateBomb
             var arena = ArenaMap.Instance;
             if (arena == null) return;
             int sig = Signature();
-            bool sameSize = arena.Width == _w && arena.Height == _h;
+            bool sameSize = arena == _arena && arena.Width == _w && arena.Height == _h; // another map can have the same size
             if (_edges != null && sameSize)
             {
                 if (sig == _signature && Time.time - _builtAt < 6f) return;
@@ -93,6 +94,7 @@ namespace PirateBomb
         static void Build(ArenaMap arena)
         {
             Physics2D.SyncTransforms();
+            _arena = arena;
             _builtAt = Time.time;
             _cache.Clear();
             _w = arena.Width;

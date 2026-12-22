@@ -67,7 +67,7 @@ Scripts/
   Gameplay/   GameManager (machine à états serveur), Bomb, PlayerState/Controller/Visual, BuildManager, ArenaMap
   Placeables/ Placeable (base), Spikes, Cannon(+CannonBall local), PowderKeg, Potion (soin/vitesse/poison)
   Juice/      CameraRig (shake/punch), TimeFx (hitstop/ralenti), Fx (particules), AudioFx, SpriteAnimator
-  UI/         HudUI, MenuUI, MenuVoyage (décor et trajets de caméra du menu), SeaBackdrop (ciel, nuages et mer animés), LoadingCurtain (écran noir vers le lobby), OptionsPage (options du menu), OptionsPanel (options de la pause), UI (fabrique uGUI en code), TextField
+  UI/         HudUI, LobbyPanel (salon : code, carte, mode, bots), MenuUI, MenuVoyage (décor et trajets de caméra du menu), SeaBackdrop (ciel, nuages et mer animés), LoadingCurtain (écran noir vers le lobby), OptionsPage (options du menu), OptionsPanel (options de la pause), UI (fabrique uGUI en code), TextField
 Editor/       PirateBombSetup (génération), import des textures, installeur de packages
 ```
 - Mouvement : autorité **propriétaire** (réactif), score/cœurs/bombe : autorité **serveur**.

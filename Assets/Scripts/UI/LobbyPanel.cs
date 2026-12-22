@@ -1,0 +1,224 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+namespace PirateBomb
+{
+    /// <summary>
+    /// The lobby's interface over the arena: the room code on the left; on the right the host's settings (map, mode, bots, start), or what he
+    /// chose for the others. With a gamepad the stick moves the pirate: the same settings are in the pause menu.
+    /// </summary>
+    public class LobbyPanel : MonoBehaviour
+    {
+        const float Width = 636f, Pad = 33f, Inner = Width - Pad * 2f;
+
+        // kept from one map to the next: a panel folded by the host stays folded
+        static bool _folded;
+
+        static GameManager Gm => GameManager.Instance;
+        static NetBootstrap Net => NetBootstrap.I;
+
+        RectTransform _root, _code, _host, _open, _guest;
+        Text _codeText, _codeLabel, _who, _desc, _bots, _level, _fold, _summary, _guestSummary;
+        Image _guestPicture;
+        Button _start, _less, _more, _copy;
+        readonly List<MenuKit.Card> _maps = new List<MenuKit.Card>(), _modes = new List<MenuKit.Card>();
+        Image _shadow, _line, _fill, _edge;
+        int _shownMap = -1;
+        bool _wasFolded;
+
+        /// <summary>Width taken on the right of the screen (0: nothing), for what the HUD shows there.</summary>
+        public float RightWidth => !gameObject.activeSelf ? 0f : _host.gameObject.activeSelf || _guest.gameObject.activeSelf ? Width + 60f : 0f;
+
+        public static LobbyPanel Create(RectTransform hud, Action copy)
+        {
+            var root = UI.Stretch(hud, "lobby");
+            var p = root.gameObject.AddComponent<LobbyPanel>();
+            p._root = root;
+            p.BuildCode(copy);
+            p.BuildHost();
+            p.BuildGuest();
+            root.gameObject.SetActive(false);
+            return p;
+        }
+
+        /// <summary>A click must not leave the button selected: Enter, which starts the game, would press it again.</summary>
+        static Action Once(Action action) => () =>
+        {
+            action();
+            if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+        };
+
+        // ---------------------------------------------------------------- Room code
+
+        void BuildCode(Action copy)
+        {
+            _code = UI.Rect(_root, "code", new Vector2(0, 1), new Vector2(0, 1), new Vector2(48, -48), new Vector2(660, 144));
+            var frame = MenuKit.Frame(_code, "frame", 0, 0, 660, 144);
+            _codeLabel = MenuKit.Label(frame, "", 26, MenuKit.Brown, TextAnchor.MiddleLeft, 30, 18, 340, 34, false);
+            // an IP address is longer than a room code
+            _codeText = Fit(MenuKit.Label(frame, "", 64, MenuKit.Ink, TextAnchor.MiddleLeft, 30, 50, 348, 74), 26);
+            _copy = MenuKit.Plank(frame, "Copier", Once(copy), 396, 38, 234, 66, 32);
+            var who = UI.Rect(_root, "who", new Vector2(0, 1), new Vector2(0, 1), new Vector2(54, -210), new Vector2(660, 44));
+            _who = MenuKit.Inked(MenuKit.Label(who, "", 32, MenuKit.Cream, TextAnchor.MiddleLeft, 0, 0, 660, 44));
+        }
+
+        static Text Fit(Text t, int min)
+        {
+            t.verticalOverflow = VerticalWrapMode.Truncate;
+            t.resizeTextForBestFit = true;
+            t.resizeTextMaxSize = t.fontSize;
+            t.resizeTextMinSize = min;
+            return t;
+        }
+
+        // ---------------------------------------------------------------- Host
+
+        const float OpenHeight = 716f, FoldedHeight = 272f;
+
+        void BuildHost()
+        {
+            _host = UI.Rect(_root, "host", new Vector2(1, 1), new Vector2(1, 1), new Vector2(-48, -48), new Vector2(Width, OpenHeight));
+            // the frame by hand: its height changes when it is folded
+            _shadow = MenuKit.Block(_host, "shadow", new Color(MenuKit.Ink.r, MenuKit.Ink.g, MenuKit.Ink.b, 0.5f), 0, 12, Width, OpenHeight);
+            _line = MenuKit.Block(_host, "line", MenuKit.Ink, 0, 0, Width, OpenHeight);
+            _line.raycastTarget = true;
+            _fill = MenuKit.Block(_line.transform, "fill", MenuKit.Parchment, 6, 6, Width - 12, OpenHeight - 12);
+            _edge = MenuKit.Block(_line.transform, "edge", MenuKit.Edge, 6, OpenHeight - 15, Width - 12, 9);
+            var t = _line.transform;
+            MenuKit.Label(t, "Réglages du salon", 42, MenuKit.Ink, TextAnchor.MiddleLeft, Pad, 26, 400, 52);
+            var fold = MenuKit.Plank(t, "Réduire", Once(() => { _folded = !_folded; Refresh(); }), Width - Pad - 150, 28, 150, 48, 24);
+            _fold = fold.GetComponentInChildren<Text>();
+
+            _open = MenuKit.Group(t, "open", 0, 0, Width, OpenHeight);
+            MenuKit.Label(_open, "Carte", 30, MenuKit.Ink, TextAnchor.MiddleLeft, Pad, 92, 200, 36);
+            MapCards(_open, _maps, Pad, 134, Inner, 22);
+            _desc = MenuKit.Label(_open, "", 23, MenuKit.Brown, TextAnchor.UpperLeft, Pad, 298, Inner, 90, false);
+
+            MenuKit.Label(_open, "Mode", 30, MenuKit.Ink, TextAnchor.MiddleLeft, Pad, 396, 116, 66);
+            const float x = Pad + 120f, w = Inner - 120f;
+            var modes = new[] { GameMode.Classic, GameMode.Infection };
+            for (int i = 0; i < modes.Length; i++)
+            {
+                var mode = modes[i];
+                var card = MenuKit.MakeCard(_open, "mode-" + mode, Once(() => { if (Gm != null && Gm.Mode.Value != mode) Gm.ServerCycleMode(); }), x + i * (w + 12) * 0.5f, 396, (w - 12) * 0.5f, 66);
+                MenuKit.Label(card.Root, GameManager.ModeName(mode), 28, MenuKit.Ink, TextAnchor.MiddleCenter, 0, 0, (w - 12) * 0.5f, 64);
+                _modes.Add(card);
+            }
+
+            MenuKit.Label(_open, "Bots", 30, MenuKit.Ink, TextAnchor.MiddleLeft, Pad, 480, 116, 66);
+            _less = MenuKit.Knob(_open, "-", Once(() => Gm?.ServerRemoveBot()), x, 480, 66, 66, 40);
+            _bots = MenuKit.Label(_open, "", 38, MenuKit.Ink, TextAnchor.MiddleCenter, x + 66, 480, 66, 66);
+            _more = MenuKit.Knob(_open, "+", Once(() => Gm?.ServerAddBot()), x + 132, 480, 66, 66, 40);
+            var level = MenuKit.Plank(_open, "Niveau", Once(() => Gm?.ServerCycleBotLevel()), x + 210, 480, w - 210, 66, 28);
+            _level = level.GetComponentInChildren<Text>();
+
+            _summary = MenuKit.Label(t, "", 28, MenuKit.Brown, TextAnchor.MiddleLeft, Pad, 88, Inner, 50, false);
+            _start = MenuKit.Plank(t, "Lancer la partie", Once(() => Gm?.ServerTryStartGame()), Pad, 580, Inner, 96, 46, true);
+            Fold();
+        }
+
+        /// <summary>The maps side by side; a click moves the whole room there. Shared with the pause menu.</summary>
+        public static void MapCards(Transform parent, List<MenuKit.Card> cards, float x, float y, float width, int fontSize)
+        {
+            int n = NetBootstrap.Maps.Length;
+            float w = (width - 12f * (n - 1)) / n, picture = (w - 12f) * 168f / 300f, label = fontSize * 1.9f;
+            for (int i = 0; i < n; i++)
+            {
+                int index = i;
+                var card = MenuKit.MakeCard(parent, "map-" + i, Once(() => Net?.ServerChangeMap(index)), x + i * (w + 12), y, w, picture + 12 + label);
+                MenuKit.Picture(card.Root, "picture", MenuKit.Art("map_" + NetBootstrap.Maps[i].scene), 6, 6, w - 12, picture);
+                MenuKit.Label(card.Root, NetBootstrap.Maps[i].name, fontSize, MenuKit.Ink, TextAnchor.MiddleCenter, 6, picture + 6, w - 12, label);
+                cards.Add(card);
+            }
+        }
+
+        // ---------------------------------------------------------------- Guests
+
+        void BuildGuest()
+        {
+            const float w = 510f, inner = w - 60f, picture = inner * 168f / 300f;
+            _guest = UI.Rect(_root, "guest", new Vector2(1, 1), new Vector2(1, 1), new Vector2(-48, -48), new Vector2(w, picture + 196));
+            var frame = MenuKit.Frame(_guest, "frame", 0, 0, w, picture + 196);
+            MenuKit.Label(frame, "En attente de l'hôte", 36, MenuKit.Ink, TextAnchor.MiddleLeft, 30, 22, inner, 46);
+            _guestPicture = MenuKit.Picture(frame, "picture", null, 30, 80, inner, picture);
+            _guestSummary = MenuKit.Label(frame, "", 28, MenuKit.Brown, TextAnchor.MiddleLeft, 30, picture + 90, inner, 80, false);
+        }
+
+        // ---------------------------------------------------------------- Every image
+
+        /// <summary>Shows the lobby as it is now, or hides it.</summary>
+        public void Show(bool lobby)
+        {
+            lobby &= Gm != null && Net != null;
+            if (gameObject.activeSelf != lobby) gameObject.SetActive(lobby);
+            if (lobby) Refresh();
+        }
+
+        void Refresh()
+        {
+            if (Gm == null || Net == null) return;
+            bool host = Net.Net.IsServer;
+            string info = Net.JoinInfo;
+            bool hasCode = !string.IsNullOrEmpty(info);
+            if (_code.gameObject.activeSelf != hasCode) _code.gameObject.SetActive(hasCode);
+            if (hasCode)
+            {
+                Set(_codeText, info);
+                Set(_codeLabel, info.IndexOf(':') >= 0 ? "Adresse du salon" : "Code du salon" + (Net.Active != null ? " · " + Net.Active.DisplayName : ""));
+            }
+            int players = PlayerState.ById.Count, bots = Gm.BotCount, min = GameDatabase.Config.minPlayersToStart;
+            Set(_who, $"{players} joueur{(players > 1 ? "s" : "")} à bord" + (bots > 0 ? $", dont {bots} bot{(bots > 1 ? "s" : "")}" : "")
+                      + (players < min ? $" (il en faut {min})" : ""));
+
+            int map = NetBootstrap.CurrentMap;
+            string mode = GameManager.ModeName(Gm.Mode.Value);
+            if (_host.gameObject.activeSelf != host) _host.gameObject.SetActive(host);
+            if (_guest.gameObject.activeSelf == host) _guest.gameObject.SetActive(!host);
+            if (host)
+            {
+                if (_open.gameObject.activeSelf == _folded || _wasFolded != _folded) Fold();
+                bool busy = Net.ChangingMap;
+                for (int i = 0; i < _maps.Count; i++) { _maps[i].SetOn(i == map); _maps[i].button.interactable = !busy; }
+                Set(_desc, NetBootstrap.Maps[map].desc);
+                _modes[0].SetOn(Gm.Mode.Value == GameMode.Classic);
+                _modes[1].SetOn(Gm.Mode.Value == GameMode.Infection);
+                Set(_bots, bots.ToString());
+                _less.interactable = !busy && bots > 0;
+                _more.interactable = !busy && players < GameDatabase.Config.maxPlayers;
+                Set(_level, BotBrain.LevelNames[Mathf.Clamp(Gm.BotLevel.Value, 0, BotBrain.LevelNames.Length - 1)]);
+                Set(_summary, $"{NetBootstrap.Maps[map].name} · {mode} · {bots} bot{(bots > 1 ? "s" : "")}");
+                _start.interactable = !busy && players >= min;
+            }
+            else
+            {
+                if (_shownMap != map)
+                {
+                    _shownMap = map;
+                    _guestPicture.sprite = MenuKit.Art("map_" + NetBootstrap.Maps[map].scene);
+                    _guestPicture.enabled = _guestPicture.sprite != null;
+                }
+                Set(_guestSummary, $"{NetBootstrap.Maps[map].name}\nMode {mode}");
+            }
+        }
+
+        void Fold()
+        {
+            _wasFolded = _folded;
+            _open.gameObject.SetActive(!_folded);
+            _summary.gameObject.SetActive(_folded);
+            _fold.text = _folded ? "Ouvrir" : "Réduire";
+            float h = _folded ? FoldedHeight : OpenHeight;
+            _shadow.rectTransform.sizeDelta = _line.rectTransform.sizeDelta = new Vector2(Width, h);
+            _fill.rectTransform.sizeDelta = new Vector2(Width - 12, h - 12);
+            _edge.rectTransform.anchoredPosition = new Vector2(6, -(h - 15));
+            // buttons are held by their middle
+            _start.GetComponent<RectTransform>().anchoredPosition = new Vector2(Width * 0.5f, -(h - 136 + 48));
+        }
+
+        /// <summary>Only when it changed: a text redraws the whole canvas.</summary>
+        static void Set(Text t, string s) { if (t.text != s) t.text = s; }
+    }
+}

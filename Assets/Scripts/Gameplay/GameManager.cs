@@ -95,7 +95,14 @@ namespace PirateBomb
             var bomb = Instantiate(GameDatabase.I.bombPrefab, ArenaMap.Instance.PracticeBombSpot, Quaternion.identity);
             bomb.GetComponent<NetworkObject>().Spawn(true);
 
+            if (LobbyMemory.Any)
+            {
+                Mode.Value = LobbyMemory.Mode;
+                BotLevel.Value = LobbyMemory.BotLevel;
+            }
             foreach (var id in NetworkManager.ConnectedClientsIds) ServerSpawnPlayer(id);
+            foreach (var bot in LobbyMemory.Bots) ServerSpawnBot(bot.name, bot.slot, bot.level, bot.skin, bot.variant);
+            LobbyMemory.Clear();
             ServerEnterLobby();
         }
 
@@ -116,9 +123,10 @@ namespace PirateBomb
 
         void ServerSpawnPlayer(ulong clientId)
         {
-            if (!IsServer || PlayerState.ById.ContainsKey(clientId)) return;
+            if (!IsServer || (PlayerState.ById.TryGetValue(clientId, out var known) && known != null)) return;
             if (NetworkManager.ConnectedClients.TryGetValue(clientId, out var cc) && cc.PlayerObject != null) return;
-            int slot = FreeSlot();
+            int slot = LobbyMemory.SlotOf(clientId);
+            if (slot < 0) slot = FreeSlot();
             Vector2 pos = ArenaMap.Instance.SpawnPosition(slot);
             var go = Instantiate(GameDatabase.I.playerPrefab, pos, Quaternion.identity);
             var state = go.GetComponent<PlayerState>();
@@ -144,13 +152,19 @@ namespace PirateBomb
         {
             if (!IsServer || Phase.Value != GamePhase.Lobby) return;
             if (Players.Count() >= C.maxPlayers) { AnnounceRpc("Salon complet."); return; }
-            int slot = FreeSlot();
-            var go = Instantiate(GameDatabase.I.playerPrefab, ArenaMap.Instance.SpawnPosition(slot), Quaternion.identity);
-            var brain = go.AddComponent<BotBrain>();
-            brain.Level = BotLevel.Value;
             var used = new HashSet<string>(Players.Select(p => p.Name));
             var free = BotNames.Where(n => !used.Contains(n + " (bot)")).ToList();
             string name = (free.Count > 0 ? free[UnityEngine.Random.Range(0, free.Count)] : "Matelot") + " (bot)";
+            ServerSpawnBot(name, FreeSlot(), BotLevel.Value);
+            AnnounceRpc($"{name} monte à bord ({BotBrain.LevelNames[BotLevel.Value]}).");
+        }
+
+        /// <param name="skin">-1: at random, like <paramref name="variant"/>.</param>
+        void ServerSpawnBot(string name, int slot, byte level, int skin = -1, int variant = -1)
+        {
+            var go = Instantiate(GameDatabase.I.playerPrefab, ArenaMap.Instance.SpawnPosition(slot), Quaternion.identity);
+            var brain = go.AddComponent<BotBrain>();
+            brain.Level = level;
             PlayerState.PendingBotId = ++_nextBotId;
             PlayerState.PendingBotName = name;
             var state = go.GetComponent<PlayerState>();
@@ -159,8 +173,9 @@ namespace PirateBomb
             state.Slot.Value = slot;
             state.Score.Value = C.startScore;
             state.Hearts.Value = C.startHearts;
-            state.BotLevel.Value = BotLevel.Value;
-            AnnounceRpc($"{name} monte à bord ({BotBrain.LevelNames[BotLevel.Value]}).");
+            state.BotLevel.Value = level;
+            if (skin >= 0) state.Skin.Value = skin;
+            if (variant >= 0) state.Variant.Value = variant;
         }
 
         public void ServerRemoveBot()
@@ -230,7 +245,7 @@ namespace PirateBomb
 
         public void ServerTryStartGame()
         {
-            if (!IsServer || Phase.Value != GamePhase.Lobby) return;
+            if (!IsServer || Phase.Value != GamePhase.Lobby || (NetBootstrap.I != null && NetBootstrap.I.ChangingMap)) return;
             int count = Players.Count();
             if (count < C.minPlayersToStart)
             {
@@ -394,6 +409,20 @@ namespace PirateBomb
                 else HudUI.Feed(h.IsMe ? "C'est TOI qui as la bombe !" : $"{h.Name} a la bombe !", h.Color);
             }
             AudioFx.Play(GameDatabase.I.sfx.whoosh, 0.8f);
+        }
+
+        /// <summary>The room is moving: every screen goes dark until its player is on the new map.</summary>
+        [Rpc(SendTo.ClientsAndHost)]
+        public void MapChangingRpc(byte map)
+        {
+            LoadingCurtain.Close("Cap sur " + NetBootstrap.Maps[Mathf.Min(map, NetBootstrap.Maps.Length - 1)].name, "Tout le salon suit, le code ne change pas");
+        }
+
+        [Rpc(SendTo.ClientsAndHost)]
+        public void MapChangeFailedRpc()
+        {
+            LoadingCurtain.Open();
+            HudUI.Feed("Changement de carte impossible, réessaie.", Color.white);
         }
 
         [Rpc(SendTo.ClientsAndHost)]

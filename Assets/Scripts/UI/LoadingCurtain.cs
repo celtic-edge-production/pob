@@ -8,7 +8,7 @@ namespace PirateBomb
 {
     /// <summary>
     /// The black screen between the menu and a room. It stays while the scene changes, and opens by itself once the local player is in the
-    /// lobby. The menu opens it when the room could not be reached.
+    /// lobby. The menu opens it when the room could not be reached. Also used when the room moves to another map.
     /// </summary>
     public class LoadingCurtain : MonoBehaviour
     {
@@ -26,6 +26,7 @@ namespace PirateBomb
         bool _closed;
         float _wait, _there, _arena;
         string _doing;
+        ArenaMap _left;
         TaskCompletionSource<bool> _covered;
 
         /// <summary>Darkens the screen. The task ends when nothing can be seen behind.</summary>
@@ -36,6 +37,7 @@ namespace PirateBomb
             _i._title.text = title;
             _i._detail.text = _i._doing = detail;
             _i._closed = true;
+            _i._left = ArenaMap.Instance; // moving to another map: the player of the old one does not count
             _i._wait = _i._there = _i._arena = 0f;
             _i._covered?.TrySetResult(false);
             _i._covered = new TaskCompletionSource<bool>();
@@ -81,13 +83,16 @@ namespace PirateBomb
             _covered?.TrySetResult(true);
 
             _wait += dt;
-            if (NetBootstrap.IsGameScene(SceneManager.GetActiveScene().name))
+            var arena = ArenaMap.Instance;
+            if (NetBootstrap.IsGameScene(SceneManager.GetActiveScene().name) && arena != null && arena != _left)
             {
                 _arena += dt;
                 _there = PlayerState.Local != null ? _there + dt : 0f;
                 if (_there > Settle || _arena > GiveUp) Open();
                 return;
             }
+            // the room never moved
+            if (arena != null && _wait > GiveUp * 2f) { Open(); return; }
             // a host that does not answer: the player is not stuck here until the network gives up
             var b = NetBootstrap.I;
             bool stoppable = _wait > CancelAfter && b != null && b.Net.IsListening && !b.Net.IsServer;

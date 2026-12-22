@@ -153,6 +153,16 @@ namespace PirateBomb
             Removed?.Invoke(this);
         }
 
+        /// <summary>Safety: a player destroyed with its scene without being despawned first must not stay in the lists.</summary>
+        public override void OnDestroy()
+        {
+            foreach (var kv in new List<KeyValuePair<ulong, PlayerState>>(ById))
+                if (ReferenceEquals(kv.Value, this)) ById.Remove(kv.Key);
+            Simulated.Remove(this);
+            if (ReferenceEquals(Local, this)) Local = null;
+            base.OnDestroy();
+        }
+
         public Vector2 FeetPosition => transform.position;
         public Vector2 BodyCenter => (Vector2)transform.position + new Vector2(0, 0.42f);
 

@@ -31,6 +31,17 @@ namespace PirateBomb
             set { Profile.Data.map = (value % Maps.Length + Maps.Length) % Maps.Length; Profile.Save(); }
         }
 
+        /// <summary>The map being played, the same on every machine (<see cref="SelectedMap"/> is the host's own choice, kept in his profile).</summary>
+        public static int CurrentMap
+        {
+            get
+            {
+                string scene = SceneManager.GetActiveScene().name;
+                for (int i = 0; i < Maps.Length; i++) if (Maps[i].scene == scene) return i;
+                return SelectedMap;
+            }
+        }
+
         public static bool IsGameScene(string scene)
         {
             foreach (var m in Maps) if (m.scene == scene) return true;
@@ -212,9 +223,47 @@ namespace PirateBomb
             return m.Length > 140 ? m.Substring(0, 140) + "..." : m;
         }
 
+        // ---------------------------------------------------------------- Changing map in the lobby
+
+        /// <summary>Server: the room is moving to another map. Nobody can join meanwhile: a newcomer would miss the loading.</summary>
+        public bool ChangingMap { get; private set; }
+
+        /// <summary>
+        /// Host, in the lobby: the whole room moves to another map. The connection and the code stay; the scene and every network object are
+        /// remade (Netcode removes them with the scene), so what the lobby must find again is kept by <see cref="LobbyMemory"/>.
+        /// Done from here and not from the GameManager, which disappears on the way.
+        /// </summary>
+        public void ServerChangeMap(int map)
+        {
+            var gm = GameManager.Instance;
+            if (!Net.IsServer || ChangingMap || gm == null || gm.Phase.Value != GamePhase.Lobby) return;
+            if (map < 0 || map >= Maps.Length || map == CurrentMap) return;
+            ChangingMap = true;
+            StartCoroutine(MoveRoom(map));
+        }
+
+        System.Collections.IEnumerator MoveRoom(int map)
+        {
+            GameManager.Instance.MapChangingRpc((byte)map);
+            yield return new WaitForSecondsRealtime(0.5f); // everyone's screen goes dark
+            var gm = GameManager.Instance;
+            if (!ChangingMap || gm == null || !Net.IsServer) { ChangingMap = false; yield break; } // left meanwhile
+            int before = SelectedMap;
+            LobbyMemory.Keep(gm);
+            SelectedMap = map;
+            var status = Net.SceneManager.LoadScene(Maps[map].scene, LoadSceneMode.Single);
+            if (status == SceneEventProgressStatus.Started) yield break; // continues in OnLoadEventCompleted
+            Debug.LogWarning("[PirateBomb] Changement de carte refusé : " + status);
+            SelectedMap = before;
+            LobbyMemory.Clear();
+            ChangingMap = false;
+            gm.MapChangeFailedRpc();
+        }
+
         void ShutdownSilently()
         {
             _leaving = true;
+            ForgetRoom();
             Active?.Leave();
             Active = null;
             if (Net.IsListening) Net.Shutdown();
@@ -226,6 +275,7 @@ namespace PirateBomb
         {
             if (_leaving) return;
             _leaving = true;
+            ForgetRoom();
             PendingMessage = message;
             Active?.Leave();
             Active = null;
@@ -234,6 +284,12 @@ namespace PirateBomb
             AudioFx.MusicPitch(1f);
             SceneManager.LoadScene(MenuScene);
             _leaving = false;
+        }
+
+        void ForgetRoom()
+        {
+            ChangingMap = false;
+            LobbyMemory.Clear();
         }
 
         // ---------------------------------------------------------------- Callbacks
@@ -245,7 +301,9 @@ namespace PirateBomb
 
         void OnLoadEventCompleted(string sceneName, LoadSceneMode mode, System.Collections.Generic.List<ulong> completed, System.Collections.Generic.List<ulong> timedOut)
         {
-            if (!Net.IsServer || !IsGameScene(sceneName) || GameManager.Instance != null) return;
+            if (!Net.IsServer || !IsGameScene(sceneName)) return;
+            ChangingMap = false;
+            if (GameManager.Instance != null) return;
             var go = Instantiate(GameDatabase.I.gameManagerPrefab);
             go.GetComponent<NetworkObject>().Spawn(true);
         }
@@ -275,6 +333,12 @@ namespace PirateBomb
             {
                 response.Approved = false;
                 response.Reason = $"Version différente (hôte {Application.version}, toi {version}).";
+                return;
+            }
+            if (ChangingMap)
+            {
+                response.Approved = false;
+                response.Reason = "Le salon change de carte : réessaie dans un instant.";
                 return;
             }
             var gm = GameManager.Instance;

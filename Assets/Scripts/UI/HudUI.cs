@@ -16,10 +16,10 @@ namespace PirateBomb
 
         Canvas _canvas;
         RectTransform _root, _cardsRoot, _worldRoot, _feedRoot;
-        Text _phaseLabel, _phaseTimer, _banner, _hint, _lobbyInfo, _big;
+        Text _phaseLabel, _phaseTimer, _banner, _hint, _big;
         Image _flash, _vignette;
-        Button _copyBtn, _botAdd, _botRemove, _botLevel, _modeBtn;
-        Text _botLevelText, _modeText;
+        LobbyPanel _lobby;
+        GameObject _lobbyBar;
         float _nextInfectionTick;
         bool _spotOn;
         RectTransform _results, _pause;
@@ -80,6 +80,12 @@ namespace PirateBomb
         {
             if (_i == null) return;
             var t = UI.Text(_i._feedRoot, text, 26, color, TextAnchor.MiddleRight, new Vector2(1, 1), new Vector2(1, 1), Vector2.zero, new Vector2(900, 36), false);
+            // one line each, since they are stacked: a long message is written smaller
+            t.rectTransform.sizeDelta = new Vector2(1160, 36);
+            t.verticalOverflow = VerticalWrapMode.Truncate;
+            t.resizeTextForBestFit = true;
+            t.resizeTextMinSize = 16;
+            t.resizeTextMaxSize = 26;
             _i._feed.Insert(0, new FeedLine { t = t, until = Time.unscaledTime + 4.5f });
             while (_i._feed.Count > 6)
             {
@@ -144,16 +150,12 @@ namespace PirateBomb
             _big.GetComponent<Outline>().effectDistance = new Vector2(8, -8);
             // bottom line: the keys as icons, for the device in use; the hint text (messages) just above
             _hint = UI.Text(_root, "", 24, UI.Muted, TextAnchor.MiddleCenter, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 64), new Vector2(1800, 34), false);
-            _prompts = PromptBar.Create(_root, new Vector2(0.5f, 0), new Vector2(0, 16), 24, UI.Muted);
-            _lobbyInfo = UI.Text(_root, "", 30, UI.Paper, TextAnchor.LowerLeft, new Vector2(0, 0), new Vector2(0, 0), new Vector2(28, 60), new Vector2(900, 120), true);
-            _copyBtn = UI.Button(_root, "Copier", CopyJoinInfo, new Vector2(0, 0), new Vector2(0, 0), new Vector2(28, 186), new Vector2(150, 48), null, 24);
-            // bots (host, lobby)
-            _botAdd = UI.Button(_root, "+ Bot", () => GameManager.Instance?.ServerAddBot(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-28, 172), new Vector2(230, 48), null, 24);
-            _botRemove = UI.Button(_root, "- Bot", () => GameManager.Instance?.ServerRemoveBot(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-28, 116), new Vector2(230, 48), UI.Muted, 24);
-            _botLevel = UI.Button(_root, "Bots : Normal", () => GameManager.Instance?.ServerCycleBotLevel(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-28, 60), new Vector2(230, 48), UI.Muted, 24);
-            _botLevelText = _botLevel.GetComponentInChildren<Text>();
-            _modeBtn = UI.Button(_root, "Mode : Classique", () => GameManager.Instance?.ServerCycleMode(), new Vector2(1, 0), new Vector2(1, 0), new Vector2(-28, 228), new Vector2(300, 48), new Color(1f, 0.6f, 0.3f), 24);
-            _modeText = _modeBtn.GetComponentInChildren<Text>();
+            // lobby: the same dark strip as in the menu, behind the prompts
+            var strip = UI.Image(_root, "bar", Db.white, new Color(MenuKit.Ink.r, MenuKit.Ink.g, MenuKit.Ink.b, 0.9f), Vector2.zero, Vector2.zero, Vector2.zero, new Vector2(0, 66));
+            strip.rectTransform.anchorMax = new Vector2(1, 0);
+            _lobbyBar = strip.gameObject;
+            _prompts = PromptBar.Create(_root, new Vector2(0.5f, 0), new Vector2(0, 13), 24, UI.Paper);
+            _lobby = LobbyPanel.Create(_root, CopyJoinInfo);
             _flash = UI.Image(_root, "flash", Db.white, new Color(1, 1, 1, 0), Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero);
             _flash.rectTransform.anchorMin = Vector2.zero;
             _flash.rectTransform.anchorMax = Vector2.one;
@@ -368,7 +370,6 @@ namespace PirateBomb
             switch (phase)
             {
                 case GamePhase.Lobby:
-                    label = "SALON";
                     prompts = LobbyPrompts(host);
                     break;
                 case GamePhase.Countdown:
@@ -434,28 +435,17 @@ namespace PirateBomb
             else _prompts.Clear();
 
             bool lobby = phase == GamePhase.Lobby;
-            string info = NetBootstrap.I != null ? NetBootstrap.I.JoinInfo : null;
-            _lobbyInfo.gameObject.SetActive(lobby);
-            _copyBtn.gameObject.SetActive(lobby && !string.IsNullOrEmpty(info));
-            bool botUi = lobby && host && gm != null;
-            _modeBtn.gameObject.SetActive(botUi);
-            if (botUi && _modeText != null) _modeText.text = "Mode : " + GameManager.ModeName(gm.Mode.Value);
-            _botAdd.gameObject.SetActive(botUi);
-            _botRemove.gameObject.SetActive(botUi && gm.BotCount > 0);
-            _botLevel.gameObject.SetActive(botUi);
-            if (botUi && _botLevelText != null) _botLevelText.text = "Bots : " + BotBrain.LevelNames[Mathf.Clamp(gm.BotLevel.Value, 0, BotBrain.LevelNames.Length - 1)];
-            if (lobby)
-            {
-                int n = PlayerState.ById.Count;
-                string svc = NetBootstrap.I != null && NetBootstrap.I.Active != null ? NetBootstrap.I.Active.DisplayName : "";
-                _lobbyInfo.text = (string.IsNullOrEmpty(info) ? "" : $"<color=#ffb050>{svc}</color>  <size=44>{info}</size>\n") + (gm != null ? $"<color=#ffb050>Mode {GameManager.ModeName(gm.Mode.Value)}</color> · " : "") + $"{n} joueur{(n > 1 ? "s" : "")}{(gm != null && gm.BotCount > 0 ? $" (dont {gm.BotCount} bot{(gm.BotCount > 1 ? "s" : "")})" : "")} · min. {C.minPlayersToStart}";
-            }
+            _lobby.Show(lobby);
+            if (_lobbyBar.activeSelf != lobby) _lobbyBar.SetActive(lobby);
+            // scores mean nothing yet, and the panels take their place: the names are above the heads
+            if (_cardsRoot.gameObject.activeSelf == lobby) _cardsRoot.gameObject.SetActive(!lobby);
+            _feedRoot.anchoredPosition = lobby ? new Vector2(-24 - _lobby.RightWidth, -264) : new Vector2(-24, -190);
         }
 
         /// <summary>Icon of the player's key for an action on keyboard / mouse (Options > Touches).</summary>
         static string KeyIcon(string id) => InputBindings.Icon(InputBindings.Current(InputBindings.Find(id), InputBindings.Device.Keyboard));
 
-        /// <summary>Lobby: starting and bots (host), character and chroma (fixed keys), then a taunt to try.</summary>
+        /// <summary>Lobby: starting and bots (host), character and outfit (fixed keys), then a taunt to try.</summary>
         static PromptBar.Prompt[] LobbyPrompts(bool host)
         {
             var list = new System.Collections.Generic.List<PromptBar.Prompt>();
@@ -467,7 +457,7 @@ namespace PirateBomb
             }
             else list.Add(new PromptBar.Prompt("", "", "En attente de l'hôte..."));
             list.Add(new PromptBar.Prompt(InputBindings.Icon("<Keyboard>/c"), "pad_lb", "Personnage"));
-            list.Add(new PromptBar.Prompt(InputBindings.Icon("<Keyboard>/v"), "pad_lt", "Chroma"));
+            list.Add(new PromptBar.Prompt(InputBindings.Icon("<Keyboard>/v"), "pad_lt", "Tenue"));
             list.Add(InputBindings.Prompt("taunt", "Provoquer"));
             return list.ToArray();
         }
@@ -630,7 +620,7 @@ namespace PirateBomb
             bool hasCode = lobby && NetBootstrap.I != null && !string.IsNullOrEmpty(NetBootstrap.I.JoinInfo);
 
             const float width = 620f, rowWidth = 420f, rowStep = 84f;
-            int rowCount = 3 + (lobby && host ? 3 : 0) + (hasCode ? 1 : 0);
+            int rowCount = 3 + (lobby && host ? 4 : 0) + (hasCode ? 1 : 0);
             float height = 136f + rowStep * rowCount, x = (width - rowWidth) * 0.5f, y = 116f;
             var page = MenuStage.Create(_pause, "page", true);
             var panel = MenuKit.Frame(page, "panel", (MenuStage.Width - width) * 0.5f, (MenuStage.Height - height) * 0.5f, width, height);
@@ -646,6 +636,11 @@ namespace PirateBomb
             // lobby: the settings of the buttons on screen, reachable with a gamepad (the stick moves the pirate there)
             if (lobby && host)
             {
+                Row("Carte : " + NetBootstrap.Maps[NetBootstrap.CurrentMap].name, () =>
+                {
+                    page.gameObject.SetActive(false);
+                    OpenMaps(() => { if (page != null) page.gameObject.SetActive(true); });
+                });
                 var mode = Row("", () => GameManager.Instance?.ServerCycleMode());
                 var modeText = mode.GetComponentInChildren<Text>();
                 _pauseRefresh.Add(() => { if (GameManager.Instance != null) modeText.text = "Mode : " + GameManager.ModeName(GameManager.Instance.Mode.Value); });
@@ -675,6 +670,32 @@ namespace PirateBomb
             foreach (var r in _pauseRefresh) r();
             // B resumes (Escape already toggles the pause)
             MenuFocus.Push(_pause, () => SetPaused(false), resume, escapeCloses: false);
+        }
+
+        /// <summary>Host, from the pause menu (gamepad): the maps, one press away.</summary>
+        void OpenMaps(System.Action onClose)
+        {
+            const float width = 1010f, height = 470f;
+            var root = UI.Stretch(_pause, "maps");
+            var panel = MenuKit.Frame(MenuStage.Create(root, "page", true), "panel", (MenuStage.Width - width) * 0.5f, (MenuStage.Height - height) * 0.5f, width, height);
+            MenuKit.Label(panel, "Changer de carte", 52, MenuKit.Ink, TextAnchor.MiddleCenter, 0, 24, width, 66);
+            var cards = new List<MenuKit.Card>();
+            LobbyPanel.MapCards(panel, cards, 48, 108, width - 96, 30);
+            void Close()
+            {
+                if (root == null) return;
+                MenuFocus.Pop(root);
+                Destroy(root.gameObject);
+                onClose();
+            }
+            for (int i = 0; i < cards.Count; i++)
+            {
+                cards[i].SetOn(i == NetBootstrap.CurrentMap);
+                // the room moves: the pause has no reason to stay
+                if (i != NetBootstrap.CurrentMap) cards[i].button.onClick.AddListener(() => SetPaused(false));
+            }
+            MenuKit.Plank(panel, "Retour", Close, (width - 320) * 0.5f, 374, 320, 64, 30, true);
+            MenuFocus.Push(root, Close, cards[NetBootstrap.CurrentMap].button);
         }
 
         // ================================================================ Results

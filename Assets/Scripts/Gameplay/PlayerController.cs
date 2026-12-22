@@ -122,14 +122,17 @@ namespace PirateBomb
 
         ControlIntent ReadHumanIntent()
         {
+            // a click on the lobby's panels is not a throw
+            var events = UnityEngine.EventSystems.EventSystem.current;
+            bool onPanel = _input.MouseActive && Phase == GamePhase.Lobby && events != null && events.IsPointerOverGameObject();
             return new ControlIntent
             {
                 move = _input.Move.ReadValue<Vector2>(),
                 jumpPressed = _input.Jump.WasPressedThisFrame(),
                 jumpHeld = _input.Jump.IsPressed(),
                 dashPressed = _input.Dash.WasPressedThisFrame(),
-                punchPressed = _input.Punch.WasPressedThisFrame(),
-                throwPressed = _input.Throw.WasPressedThisFrame(),
+                punchPressed = !onPanel && _input.Punch.WasPressedThisFrame(),
+                throwPressed = !onPanel && _input.Throw.WasPressedThisFrame(),
                 throwHeld = _input.Throw.IsPressed(),
                 tauntPressed = _input.Taunt.WasPressedThisFrame(),
                 dancePressed = !UiBlocksInput && _input.Dance.WasPressedThisFrame(),

@@ -7,8 +7,8 @@ namespace PirateBomb.EditorTools
     /// <summary>Automatic import settings for the game's sprites: pixel art, 64 PPU, suitable pivots.</summary>
     public class PirateBombTextureImporter : AssetPostprocessor
     {
-        /// <summary>Game sprites: everything under an Art/Pack or Art/Generated folder.</summary>
-        public static bool IsGameArt(string path) => path.Contains("/Art/Pack/") || path.Contains("/Art/Generated/");
+        /// <summary>Game sprites: everything under an Art/Pack or Art/Generated folder, and the pictures of the main menu.</summary>
+        public static bool IsGameArt(string path) => path.Contains("/Art/Pack/") || path.Contains("/Art/Generated/") || path.Contains("/Resources/Menu/");
 
         // horizontal centre of the body (px) / image width, feet at the bottom of the image
         static readonly Dictionary<string, Vector2> CharacterPivots = new Dictionary<string, Vector2>

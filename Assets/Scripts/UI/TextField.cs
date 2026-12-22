@@ -22,6 +22,7 @@ namespace PirateBomb
         public Image background;
         public int characterLimit = 20;
         public bool upperCase;
+        public Color idleColor = new Color(0.16f, 0.14f, 0.2f), focusColor = new Color(0.24f, 0.2f, 0.3f);
         public event Action<string> EndEdit;
 
         static TextField _focused;
@@ -40,6 +41,10 @@ namespace PirateBomb
 
         public bool Focused => _focused == this;
 
+        /// <summary>A field is being edited, or was until this very frame: Escape and B only leave the field, not the menu.</summary>
+        public static bool Editing => _focused != null || _blurFrame == Time.frameCount;
+        static int _blurFrame = -1;
+
         public void OnPointerClick(PointerEventData e)
         {
             Focus();
@@ -51,6 +56,8 @@ namespace PirateBomb
             if (_focused != null) _focused.Blur();
             _focused = this;
             _focusFrame = Time.frameCount;
+            // typing must not move Unity's selection (W, A, S, D navigate too), nor Enter press the button it moved to
+            if (!MenuFocus.UsingGamepad && EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
             _kb = Keyboard.current;
             if (_kb != null) _kb.onTextInput += OnChar;
             AudioFx.Play(GameDatabase.I.sfx.uiClick, 0.5f);
@@ -61,6 +68,7 @@ namespace PirateBomb
             if (_focused != this) return;
             _focused = null;
             _blurTime = Time.unscaledTime;
+            _blurFrame = Time.frameCount;
             if (_kb != null) _kb.onTextInput -= OnChar;
             _kb = null;
             Refresh();
@@ -164,7 +172,7 @@ namespace PirateBomb
             bool caret = Focused && Mathf.Repeat(_blink, 1f) < 0.55f;
             label.text = _text + (caret ? "_" : "");
             if (placeholder != null) placeholder.enabled = _text.Length == 0 && !Focused;
-            if (background != null) background.color = Focused ? new Color(0.24f, 0.2f, 0.3f) : new Color(0.16f, 0.14f, 0.2f);
+            if (background != null) background.color = Focused ? focusColor : idleColor;
         }
     }
 }

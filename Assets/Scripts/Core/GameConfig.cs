@@ -2,6 +2,9 @@ using UnityEngine;
 
 namespace PirateBomb
 {
+    /// <summary>What is behind the main menu.</summary>
+    public enum MenuDecor { Ile, Cale, SceneMenu }
+
     /// <summary>All the game's rules and tuning constants, editable in the inspector.</summary>
     [CreateAssetMenu(menuName = "Pirate Bomb/Game Config", fileName = "GameConfig")]
     public class GameConfig : ScriptableObject
@@ -160,6 +163,10 @@ namespace PirateBomb
         public float wallJumpY = 15f;
         public float wallJumpLock = 0.16f;
         public float wallCoyote = 0.12f;
+
+        [Header("Menu principal")]
+        [Tooltip("Décor de l'accueil : l'île, la cale, ou ce qui est posé dans la scène Menu (décor à composer soi-même).")]
+        public MenuDecor menuDecor = MenuDecor.Ile;
 
         [Header("Progression")]
         [Tooltip("Test : tous les personnages et chromas disponibles sans condition de niveau. À désactiver pour la version publique.")]

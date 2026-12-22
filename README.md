@@ -1,4 +1,4 @@
-# Pirate Bomb Party
+# Panic on Board!
 
 Party game 2D en réseau (2 à 8 joueurs), 6000.3.9f1, Netcode for GameObjects 2.13.
 Patate chaude explosive + phase de construction façon Ultimate Chicken Horse.
@@ -21,7 +21,7 @@ Pour écraser volontairement, *Pirate Bomb > Régénérer* propose trois menus, 
 
 ### Tester à plusieurs dans l'éditeur
 - **Window > Multiplayer > Multiplayer Play Mode** → active Player 2/3/4.
-- Joueur 1 : *Héberger* (LAN). Les autres : *Rejoindre* avec `127.0.0.1`.
+- Joueur 1 : *Jouer > Réseau local > Héberger*. Les autres : *Jouer > Réseau local > Rejoindre* avec `127.0.0.1`.
 - Pour tester seul : `Data/GameConfig` → `minPlayersToStart = 1`, ou ajouter des bots dans le salon.
 
 ### En ligne

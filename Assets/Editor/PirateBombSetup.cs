@@ -346,7 +346,7 @@ namespace PirateBomb.EditorTools
 
         static void ConfigureProject()
         {
-            PlayerSettings.productName = "Pirate Bomb Party";
+            PlayerSettings.productName = "Panic on Board!";
             if (string.IsNullOrEmpty(PlayerSettings.bundleVersion) || PlayerSettings.bundleVersion == "1.0") PlayerSettings.bundleVersion = "0.1.0";
             PlayerSettings.runInBackground = true;
             PlayerSettings.visibleInBackground = true;

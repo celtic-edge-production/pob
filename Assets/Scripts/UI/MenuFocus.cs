@@ -78,7 +78,7 @@ namespace PirateBomb
             if (inTop) top.last = current;
             else if (UsingGamepad) Select(top);
 
-            if (top.onCancel != null && CancelPressed(top.escapeCloses)) { MarkHandled(); top.onCancel(); }
+            if (top.onCancel != null && !TextField.Editing && CancelPressed(top.escapeCloses)) { MarkHandled(); top.onCancel(); }
         }
 
         static bool CancelPressed(bool escape)

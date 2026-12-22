@@ -3,17 +3,17 @@ using UnityEngine;
 namespace PirateBomb
 {
     /// <summary>
-    /// A 1920 x 1080 page laid on the bottom of its parent and scaled to fit in it, whatever the shape of the screen
+    /// A 1920 x 1080 page laid on the bottom of its parent (or in its middle, for a window) and scaled to fit in it, whatever the shape of the screen
     /// (16:9, 16:10 of the Steam Deck, ultra-wide). The scenery is drawn larger than the page to fill what is left.
     /// </summary>
     public class MenuStage : MonoBehaviour
     {
         public const float Width = 1920f, Height = 1080f;
 
-        public static RectTransform Create(Transform parent, string name)
+        public static RectTransform Create(Transform parent, string name, bool centred = false)
         {
-            var bottom = new Vector2(0.5f, 0f);
-            var rt = UI.Rect(parent, name, bottom, bottom, Vector2.zero, new Vector2(Width, Height));
+            var at = new Vector2(0.5f, centred ? 0.5f : 0f);
+            var rt = UI.Rect(parent, name, at, at, Vector2.zero, new Vector2(Width, Height));
             rt.gameObject.AddComponent<MenuStage>().Fit();
             return rt;
         }

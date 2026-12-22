@@ -13,7 +13,7 @@ namespace PirateBomb
     public static class MenuKit
     {
         public static readonly Color Ink = Hex(0x33313f), Cream = Hex(0xfbedd6), Orange = Hex(0xffa040), Parchment = Hex(0xf3e2bd),
-            Sand = Hex(0xe4cb9c), SandLine = Hex(0xb99a6c), Edge = Hex(0xd9bd8c), Brown = Hex(0x5d4a4a), Field = Hex(0xfff8e6), Focus = Hex(0xfff2a0);
+            Sand = Hex(0xe4cb9c), SandLine = Hex(0xb99a6c), Edge = Hex(0xd9bd8c), Wood = Hex(0xa9674f), WoodLight = Hex(0xc58d71), WoodDark = Hex(0x8a4a47), Alert = Hex(0xb03a24), Brown = Hex(0x5d4a4a), Field = Hex(0xfff8e6), Focus = Hex(0xfff2a0);
 
         /// <summary>One source pixel of the sprites is this many units of the page.</summary>
         public const float Pixel = 3f;
@@ -124,6 +124,10 @@ namespace PirateBomb
         static Button MakeButton(Image img, Action onClick)
         {
             img.raycastTarget = true;
+            // same place, but held by its middle: it grows on every side under the mouse, not from its top left corner
+            var rt = img.rectTransform;
+            rt.anchoredPosition += Vector2.Scale(rt.sizeDelta, new Vector2(0.5f, 0.5f) - rt.pivot);
+            rt.pivot = new Vector2(0.5f, 0.5f);
             var b = img.gameObject.AddComponent<Button>();
             b.targetGraphic = img;
             var cb = b.colors;
@@ -147,6 +151,18 @@ namespace PirateBomb
             var img = Picture(parent, "plank-" + label, Art(primary ? "plank_big_on" : "plank"), x, y, w, h);
             var b = MakeButton(img, onClick);
             Label(img.transform, label, fontSize, primary ? Ink : Cream, TextAnchor.MiddleCenter, 0, 0, w, h - 6);
+            return b;
+        }
+
+        /// <summary>Small square wooden button ("+", "<").</summary>
+        public static Button Knob(Transform parent, string label, Action onClick, float x, float y, float w, float h, int fontSize = 30)
+        {
+            var img = Block(parent, "knob-" + label, Ink, x, y, w, h);
+            var b = MakeButton(img, onClick);
+            Block(img.transform, "wood", Wood, 5, 5, w - 10, h - 10);
+            Block(img.transform, "light", WoodLight, 5, 5, w - 10, 3);
+            Block(img.transform, "shade", WoodDark, 5, h - 10, w - 10, 5);
+            Label(img.transform, label, fontSize, Cream, TextAnchor.MiddleCenter, 0, 0, w, h - 2);
             return b;
         }
 

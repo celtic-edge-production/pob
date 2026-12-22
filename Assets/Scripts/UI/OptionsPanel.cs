@@ -22,24 +22,24 @@ namespace PirateBomb
         public static RectTransform Open(Transform parent, Action onClose = null)
         {
             var root = UI.Stretch(parent, "options");
-            var dim = UI.Image(root, "dim", Db.white, new Color(0, 0, 0, 0.7f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(4000, 3000));
-            dim.raycastTarget = true; // the buttons behind cannot be clicked
-            var top = new Vector2(0.5f, 1);
-            var panel = UI.Panel(root, "panel", UI.Ink, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(760, 720)).transform;
-            UI.Text(panel, "OPTIONS", 56, UI.Accent, TextAnchor.MiddleCenter, top, top, new Vector2(0, -30), new Vector2(700, 70), true);
+            Veil(root, 0.5f);
+            const float width = 760f, height = 736f;
+            var page = MenuStage.Create(root, "page", true);
+            var panel = MenuKit.Frame(page, "panel", (MenuStage.Width - width) * 0.5f, (MenuStage.Height - height) * 0.5f, width, height);
+            MenuKit.Label(panel, "Options", 56, MenuKit.Ink, TextAnchor.MiddleCenter, 0, 26, width, 70);
 
             var rows = new List<Action>();
             Button first = null;
-            float y = -130f;
+            float y = 120f;
             void Row(Func<string> label, Action less, Action more, string lessText = "-", string moreText = "+")
             {
-                var text = UI.Text(panel, "", 28, UI.Paper, TextAnchor.MiddleCenter, top, top, new Vector2(0, y), new Vector2(460, 50));
+                var text = MenuKit.Label(panel, "", 28, MenuKit.Ink, TextAnchor.MiddleCenter, 120, y, width - 240, 80);
                 Action refresh = () => text.text = label();
-                var lessButton = UI.Button(panel, lessText, () => { less(); Changed(); }, top, top, new Vector2(-300, y), new Vector2(70, 52), null, 28);
+                var lessButton = MenuKit.Knob(panel, lessText, () => { less(); Changed(); }, 42, y + 13, 70, 54);
                 if (first == null) first = lessButton;
-                UI.Button(panel, moreText, () => { more(); Changed(); }, top, top, new Vector2(300, y), new Vector2(70, 52), null, 28);
+                MenuKit.Knob(panel, moreText, () => { more(); Changed(); }, width - 112, y + 13, 70, 54);
                 rows.Add(refresh);
-                y -= 80f;
+                y += 80f;
             }
             void Changed()
             {
@@ -62,17 +62,17 @@ namespace PirateBomb
             foreach (var r in rows) r();
             PromptBar prompts = null;
             // the Touches window replaces this one on screen (two windows stacked are unreadable), then gives it back
-            UI.Button(panel, "Touches...", () =>
+            MenuKit.Plank(panel, "Touches...", () =>
             {
-                panel.gameObject.SetActive(false);
+                page.gameObject.SetActive(false);
                 prompts.gameObject.SetActive(false);
                 ControlsPanel.Open(root, () =>
                 {
-                    if (panel == null) return;
-                    panel.gameObject.SetActive(true);
+                    if (page == null) return;
+                    page.gameObject.SetActive(true);
                     prompts.gameObject.SetActive(true);
                 });
-            }, top, top, new Vector2(0, y - 10), new Vector2(360, 60), UI.Muted);
+            }, (width - 360) * 0.5f, y + 14, 360, 60, 30);
 
             void Close()
             {
@@ -81,12 +81,25 @@ namespace PirateBomb
                 UnityEngine.Object.Destroy(root.gameObject);
                 onClose?.Invoke();
             }
-            UI.Button(panel, "Retour", Close, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(0, 30), new Vector2(320, 64));
-            prompts = PromptBar.Create(root, new Vector2(0.5f, 0), new Vector2(0, 40), 24);
-            prompts.Show(
-                new PromptBar.Prompt("", "pad_dpad", "Choisir"), new PromptBar.Prompt("mouse_left", "pad_a", "Valider"), new PromptBar.Prompt("key_esc", "pad_b", "Retour"));
+            MenuKit.Plank(panel, "Retour", Close, (width - 320) * 0.5f, y + 94, 320, 66, 30, true);
+            prompts = Prompts(root);
             MenuFocus.Push(root, Close, first);
             return root;
+        }
+
+        /// <summary>The input prompts under a window: the same ones at the same place in Options and Touches, so that nothing moves from one to the other.</summary>
+        public static PromptBar Prompts(Transform root)
+        {
+            var bar = PromptBar.Create(root, new Vector2(0.5f, 0), new Vector2(0, 40), 24);
+            bar.Show(new PromptBar.Prompt("", "pad_dpad", "Choisir"), new PromptBar.Prompt("mouse_left", "pad_a", "Valider"), new PromptBar.Prompt("key_esc", "pad_b", "Retour"));
+            return bar;
+        }
+
+        /// <summary>Darkens what is behind a window and takes its clicks.</summary>
+        public static void Veil(Transform root, float alpha)
+        {
+            var dim = UI.Image(root, "dim", Db.white, new Color(0.08f, 0.07f, 0.1f, alpha), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(4000, 3000));
+            dim.raycastTarget = true;
         }
 
         static float Step(float v, float d) => Mathf.Clamp01(Mathf.Round((v + d) * 10f) / 10f);

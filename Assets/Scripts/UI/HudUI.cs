@@ -624,35 +624,38 @@ namespace PirateBomb
             _pause = UI.Stretch(_root, "pause");
             UI.Image(_pause, "dim", Db.white, new Color(0, 0, 0, 0.6f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(4000, 3000));
             _pauseRefresh.Clear();
-            var panelImage = UI.Panel(_pause, "panel", UI.Ink, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(620, 450));
-            var panel = panelImage.transform;
-            var top = new Vector2(0.5f, 1);
-            UI.Text(panel, "PAUSE", 64, UI.Accent, TextAnchor.MiddleCenter, top, top, new Vector2(0, -30), new Vector2(600, 80), true);
-            float y = -140f;
-            Button Row(string label, System.Action onClick, Color? color = null)
-            {
-                var b = UI.Button(panel, label, onClick, top, top, new Vector2(0, y), new Vector2(420, 64), color);
-                y -= 84f;
-                return b;
-            }
-            var resume = Row("Reprendre", () => SetPaused(false));
-
-            // lobby: the settings of the buttons on screen, reachable with a gamepad (the stick moves the pirate there)
             var gm = GameManager.Instance;
             bool lobby = gm != null && gm.Phase.Value == GamePhase.Lobby;
             bool host = NetBootstrap.I != null && NetBootstrap.I.Net.IsServer;
+            bool hasCode = lobby && NetBootstrap.I != null && !string.IsNullOrEmpty(NetBootstrap.I.JoinInfo);
+
+            const float width = 620f, rowWidth = 420f, rowStep = 84f;
+            int rowCount = 3 + (lobby && host ? 3 : 0) + (hasCode ? 1 : 0);
+            float height = 136f + rowStep * rowCount, x = (width - rowWidth) * 0.5f, y = 116f;
+            var page = MenuStage.Create(_pause, "page", true);
+            var panel = MenuKit.Frame(page, "panel", (MenuStage.Width - width) * 0.5f, (MenuStage.Height - height) * 0.5f, width, height);
+            MenuKit.Label(panel, "Pause", 60, MenuKit.Ink, TextAnchor.MiddleCenter, 0, 24, width, 76);
+            Button Row(string label, System.Action onClick, bool primary = false)
+            {
+                var b = MenuKit.Plank(panel, label, onClick, x, y, rowWidth, 64, 30, primary);
+                y += rowStep;
+                return b;
+            }
+            var resume = Row("Reprendre", () => SetPaused(false), true);
+
+            // lobby: the settings of the buttons on screen, reachable with a gamepad (the stick moves the pirate there)
             if (lobby && host)
             {
-                var mode = Row("", () => GameManager.Instance?.ServerCycleMode(), new Color(1f, 0.6f, 0.3f));
+                var mode = Row("", () => GameManager.Instance?.ServerCycleMode());
                 var modeText = mode.GetComponentInChildren<Text>();
                 _pauseRefresh.Add(() => { if (GameManager.Instance != null) modeText.text = "Mode : " + GameManager.ModeName(GameManager.Instance.Mode.Value); });
 
-                var less = UI.Button(panel, "- Bot", () => GameManager.Instance?.ServerRemoveBot(), top, top, new Vector2(-108, y), new Vector2(204, 64), UI.Muted);
-                UI.Button(panel, "+ Bot", () => GameManager.Instance?.ServerAddBot(), top, top, new Vector2(108, y), new Vector2(204, 64));
-                y -= 84f;
+                var less = MenuKit.Plank(panel, "- Bot", () => GameManager.Instance?.ServerRemoveBot(), x, y, 204, 64, 30);
+                MenuKit.Plank(panel, "+ Bot", () => GameManager.Instance?.ServerAddBot(), x + rowWidth - 204, y, 204, 64, 30);
+                y += rowStep;
                 _pauseRefresh.Add(() => less.interactable = GameManager.Instance != null && GameManager.Instance.BotCount > 0);
 
-                var level = Row("", () => GameManager.Instance?.ServerCycleBotLevel(), UI.Muted);
+                var level = Row("", () => GameManager.Instance?.ServerCycleBotLevel());
                 var levelText = level.GetComponentInChildren<Text>();
                 _pauseRefresh.Add(() =>
                 {
@@ -660,11 +663,15 @@ namespace PirateBomb
                     levelText.text = "Bots : " + BotBrain.LevelNames[Mathf.Clamp(GameManager.Instance.BotLevel.Value, 0, BotBrain.LevelNames.Length - 1)];
                 });
             }
-            if (lobby && NetBootstrap.I != null && !string.IsNullOrEmpty(NetBootstrap.I.JoinInfo)) Row("Copier le code", CopyJoinInfo, UI.Muted);
+            if (hasCode) Row("Copier le code", CopyJoinInfo);
 
-            Row("Options", () => OptionsPanel.Open(_pause));
-            Row("Quitter le salon", () => NetBootstrap.I.Leave(), new Color(1f, 0.45f, 0.4f));
-            panelImage.rectTransform.sizeDelta = new Vector2(620, -y + 10f);
+            Row("Options", () =>
+            {
+                // one window at a time: the pause comes back when the options close
+                page.gameObject.SetActive(false);
+                OptionsPanel.Open(_pause, () => { if (page != null) page.gameObject.SetActive(true); });
+            });
+            Row("Quitter le salon", () => NetBootstrap.I.Leave());
             foreach (var r in _pauseRefresh) r();
             // B resumes (Escape already toggles the pause)
             MenuFocus.Push(_pause, () => SetPaused(false), resume, escapeCloses: false);

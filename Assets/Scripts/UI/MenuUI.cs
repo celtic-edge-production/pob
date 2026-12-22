@@ -29,7 +29,7 @@ namespace PirateBomb
             public Image padlock;
         }
 
-        RectTransform _root, _home, _play, _pirate, _homeDecor, _pirateDecor, _boat, _toast;
+        RectTransform _root, _home, _homePage, _play, _pirate, _homeDecor, _pirateDecor, _boat, _toast;
         Text _toastText;
 
         // title screen
@@ -128,7 +128,9 @@ namespace PirateBomb
         {
             // no sign stays selected behind the window: Enter would press it again
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
-            OptionsPanel.Open(_root);
+            // the title and the signs make room for the window; the scenery and the pirate stay
+            _homePage.gameObject.SetActive(false);
+            OptionsPanel.Open(_root, () => { if (_homePage != null) _homePage.gameObject.SetActive(true); });
         }
 
         RectTransform NewScreen(string name, bool dim)
@@ -159,8 +161,8 @@ namespace PirateBomb
             }
             var b = MenuKit.Plank(bar, "Retour", Back, 0, 0, 240, 54, 30);
             var rt = (RectTransform)b.transform;
-            rt.anchorMin = rt.anchorMax = rt.pivot = right;
-            rt.anchoredPosition = new Vector2(-48, 0);
+            rt.anchorMin = rt.anchorMax = right;
+            rt.anchoredPosition = new Vector2(-48 - 120, 0); // held by its middle, see MenuKit
         }
 
         // ---------------------------------------------------------------- Scenery
@@ -247,12 +249,14 @@ namespace PirateBomb
         {
             _home = NewScreen("home", false);
             bool hold = Decor == MenuDecor.Cale;
-            var stage = MenuStage.Create(_home, "page");
+            var scene = MenuStage.Create(_home, "scene");
+            _homePage = UI.Stretch(_home, "page");
+            var stage = MenuStage.Create(_homePage, "page");
 
             if (Decor != MenuDecor.SceneMenu)
             {
                 _feet = hold ? 891 : 723;
-                _me = MenuKit.Picture(stage, "me", null, 0, 0, 0, 0);
+                _me = MenuKit.Picture(scene, "me", null, 0, 0, 0, 0);
                 _tag = MenuKit.Group(stage, "tag", (hold ? 465 : 1515) - 300, 0, 600, 90);
                 _tagName = MenuKit.Inked(MenuKit.Label(_tag, "", 38, MenuKit.Cream, TextAnchor.MiddleCenter, 120, 0, 360, 48));
                 // a long name gets smaller instead of running into the palm tree
@@ -265,7 +269,7 @@ namespace PirateBomb
                 MenuKit.Block(_tag, "xp-back", new Color(0.42f, 0.35f, 0.43f), 290, 65, 132, 12);
                 _tagXp = MenuKit.Block(_tag, "xp", new Color(0.61f, 0.88f, 0.44f), 290, 65, 0, 12);
             }
-            Water(stage);
+            Water(scene);
 
             if (hold)
                 foreach (float x in new[] { 759f, 1134f })
@@ -289,7 +293,7 @@ namespace PirateBomb
                 signs.Add(entries[i].label, entries[i].action, hold ? 960 - w * 0.5f : 96, top, w, h, big ? 64 : 42, big, !hold);
                 top += h + (hold ? 21 : 12);
             }
-            Bar(_home, false, new PromptBar.Prompt("key_up key_down", "pad_dpad", "Choisir"), new PromptBar.Prompt("key_enter", "pad_a", "Valider"));
+            Bar(_homePage, false, new PromptBar.Prompt("key_up key_down", "pad_dpad", "Choisir"), new PromptBar.Prompt("key_enter", "pad_a", "Valider"));
         }
 
         void RefreshTag()

@@ -105,7 +105,7 @@ namespace PirateBomb
             Vector2 dest = other.Bottom + new Vector2(Mathf.Clamp(offset.x, -0.3f, 0.3f), Mathf.Clamp(offset.y, 0.02f, 0.9f));
             player.Controller.Teleport(dest, true);
             Arrivals[player] = (other, Time.time + 0.4f);
-            if (player.IsMe) CameraRig.Punch(0.25f);
+            if (player.IsHere) CameraRig.Punch(0.25f);
             TeleportFxRpc(Middle, other.Middle);
         }
 

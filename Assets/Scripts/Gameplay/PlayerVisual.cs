@@ -57,7 +57,7 @@ namespace PirateBomb
             _lastPos = transform.position;
         }
 
-        void Sfx(AudioClip c, float vol = 1f) => AudioFx.Play(c, _state.IsMe ? vol : vol * 0.35f);
+        void Sfx(AudioClip c, float vol = 1f) => AudioFx.Play(c, _state.IsHere ? vol : vol * 0.35f);
 
         public void Squash(float x, float y)
         {
@@ -180,7 +180,7 @@ namespace PirateBomb
             float dir = FacingRight ? 1f : -1f;
             Vector2 pos = (Vector2)transform.position + new Vector2(dir * 0.55f, 0.42f);
             Fx.Pop(Db.fx.swing, pos, 1.1f, 0f, 0.16f, new Color(1f, 1f, 1f, 0.9f), !FacingRight);
-            AudioFx.Play(Db.sfx.swing, _state.IsMe ? 0.8f : 0.4f, 0.1f);
+            AudioFx.Play(Db.sfx.swing, _state.IsHere ? 0.8f : 0.4f, 0.1f);
             Squash(1.3f, 0.8f);
         }
 
@@ -261,7 +261,7 @@ namespace PirateBomb
                 if (key == AnimKey.Taunt)
                 {
                     ShowBubble(Random.value > 0.5f);
-                    AudioFx.Play(Db.sfx.taunt, _state.IsMe ? 1f : 0.6f, 0.15f);
+                    AudioFx.Play(Db.sfx.taunt, _state.IsHere ? 1f : 0.6f, 0.15f);
                     Squash(0.8f, 1.25f);
                 }
                 if (key == AnimKey.Hit) ShowBubble(false);
@@ -377,7 +377,7 @@ namespace PirateBomb
             }
 
             // Sorting order: the local player on top
-            int order = 10 + _state.Slot.Value * 3 + (_state.IsMe ? 40 : 0);
+            int order = 10 + _state.Slot.Value * 3 + (_state.IsHere ? 40 : 0);
             body.sortingOrder = order;
             indicator.sortingOrder = order + 1;
             shield.sortingOrder = order + 2;

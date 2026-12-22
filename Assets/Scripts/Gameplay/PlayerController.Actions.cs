@@ -26,7 +26,7 @@ namespace PirateBomb
 
             _charge = Mathf.Min(1f, _charge + Time.deltaTime / Mathf.Max(0.05f, C.throwChargeTime));
             // small beep rising with the charge
-            if (_charge < 1f && Time.time >= _nextChargeTick && _state.IsMe)
+            if (_charge < 1f && Time.time >= _nextChargeTick && _state.IsHere)
             {
                 _nextChargeTick = Time.time + 0.09f;
                 AudioFx.Play(GameDatabase.I.sfx.charge, 0.35f, 0f, 0.8f + _charge * 1.2f);
@@ -59,7 +59,7 @@ namespace PirateBomb
             bomb.RequestThrowRpc(_state.PlayerId, dir, hand, power);
             _throwAnimUntil = Time.time + 0.3f;
             Thrown?.Invoke();
-            if (power > 0.85f && _state.IsMe) CameraRig.Punch(0.35f);
+            if (power > 0.85f && _state.IsHere) CameraRig.Punch(0.35f);
         }
 
         public static float ThrowSpeed(float power) => Mathf.Lerp(C.throwMinSpeed, C.throwMaxSpeed, Mathf.Pow(Mathf.Clamp01(power), 0.8f));
@@ -98,7 +98,7 @@ namespace PirateBomb
             }
             if (best == null) return;
             _state.PunchRpc(best.PlayerId, dir);
-            if (_state.IsMe) TimeFx.Hitstop(0.07f);
+            if (_state.IsHere) TimeFx.Hitstop(0.07f);
         }
 
         /// <summary>
@@ -115,7 +115,7 @@ namespace PirateBomb
             Vector2 aim = _intent.hasAim ? _intent.aim
                 : _input != null && _input.MouseActive ? (_input.MouseWorld(CameraRig.Cam) - bodyCenter) : dir + Vector2.up * 0.35f;
             _state.PunchBombRpc(aim.normalized, center);
-            if (_state.IsMe) TimeFx.Hitstop(0.05f);
+            if (_state.IsHere) TimeFx.Hitstop(0.05f);
         }
 
         // ================================================================ Pass on contact

@@ -3,7 +3,9 @@ using System.Net;
 using System.Net.Sockets;
 using System.Threading.Tasks;
 using Unity.Netcode;
+using Unity.Netcode.Transports.SinglePlayer;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace PirateBomb
 {
@@ -18,6 +20,32 @@ namespace PirateBomb
         Task HostAsync();
         Task JoinAsync(string target);
         void Leave();
+    }
+
+    /// <summary>
+    /// Local game: everyone in front of this screen (<see cref="Couch"/>). The game still runs on Netcode, with a transport that opens no
+    /// connection at all: no Internet, no port, no firewall question, and nobody can join from elsewhere.
+    /// </summary>
+    public class LocalService : IOnlineService
+    {
+        public string DisplayName => "Partie locale";
+        public bool IsAvailable => true;
+        public string UnavailableReason => "";
+        public string JoinInfo => null;
+
+        public Task HostAsync()
+        {
+            var b = NetBootstrap.I;
+            if (!b.TryGetComponent(out SinglePlayerTransport transport)) transport = b.gameObject.AddComponent<SinglePlayerTransport>();
+            b.UseTransport(transport);
+            Couch.Begin(MenuFocus.UsingGamepad ? Gamepad.current : null);
+            if (!b.Net.StartHost()) throw new Exception("Impossible de démarrer la partie locale : voir la console.");
+            return Task.CompletedTask;
+        }
+
+        public Task JoinAsync(string target) => throw new Exception("Une partie locale ne se rejoint pas.");
+
+        public void Leave() { }
     }
 
     /// <summary>Connexion IP directe (LAN, tests locaux, Multiplayer Play Mode).</summary>

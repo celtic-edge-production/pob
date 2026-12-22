@@ -46,7 +46,7 @@ namespace PirateBomb
             Vector2 v = up * C.springSpeed;
             if (Mathf.Abs(up.x) > 0.5f) v += Vector2.up * C.springSpeed * 0.35f; // sideways spring: a bit of height
             player.Controller.Launch(v);
-            PlayBounce(player.IsMe);
+            PlayBounce(player.IsHere);
             RemoteBounceRpc();
         }
 

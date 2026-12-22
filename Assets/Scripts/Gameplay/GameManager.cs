@@ -102,6 +102,7 @@ namespace PirateBomb
             }
             foreach (var id in NetworkManager.ConnectedClientsIds) ServerSpawnPlayer(id);
             foreach (var bot in LobbyMemory.Bots) ServerSpawnBot(bot.name, bot.slot, bot.level, bot.skin, bot.variant);
+            foreach (var g in LobbyMemory.Guests) ServerSpawnGuest(g.seat, g.slot, g.skin, g.variant);
             LobbyMemory.Clear();
             ServerEnterLobby();
         }
@@ -190,6 +191,48 @@ namespace PirateBomb
             bot.NetworkObject.Despawn(true);
         }
 
+        // ================================================================ Guests of a local game (see Couch)
+
+        /// <summary>Player 2, 3 or 4 sits down (<paramref name="seat"/> 1 to 3). False if there is no room left.</summary>
+        public bool ServerAddGuest(int seat)
+        {
+            if (!IsServer || Phase.Value != GamePhase.Lobby) return false;
+            // people come before bots
+            if (Players.Count() >= C.maxPlayers) ServerRemoveBot();
+            if (Players.Count() >= C.maxPlayers) { AnnounceRpc("Salon complet."); return false; }
+            // a character nobody has yet
+            var used = new HashSet<int>(Players.Where(p => !p.IsBot).Select(p => p.Skin.Value));
+            int count = GameDatabase.I.skins.Length, skin = seat % count;
+            for (int i = 0; i < count && used.Contains(skin); i++) skin = (skin + 1) % count;
+            ServerSpawnGuest(seat, FreeSlot(), skin, 0);
+            return true;
+        }
+
+        void ServerSpawnGuest(int seat, int slot, int skin, int variant)
+        {
+            var go = Instantiate(GameDatabase.I.playerPrefab, ArenaMap.Instance.SpawnPosition(slot), Quaternion.identity);
+            PlayerState.PendingBotId = Couch.GuestId(seat);
+            PlayerState.PendingBotName = "Joueur " + (seat + 1);
+            var state = go.GetComponent<PlayerState>();
+            try { go.GetComponent<NetworkObject>().Spawn(true); }
+            finally { PlayerState.PendingBotId = 0; PlayerState.PendingBotName = null; }
+            state.Slot.Value = slot;
+            state.Score.Value = C.startScore;
+            state.Hearts.Value = C.startHearts;
+            state.Skin.Value = skin;
+            state.Variant.Value = variant;
+        }
+
+        public bool ServerRemoveGuest(int seat)
+        {
+            if (!IsServer || Phase.Value != GamePhase.Lobby || !PlayerState.ById.TryGetValue(Couch.GuestId(seat), out var guest) || guest == null) return false;
+            Bomb.Instance?.ServerOnPlayerLeft(guest.PlayerId);
+            _build?.ServerOnPlayerLeft(guest.PlayerId);
+            AnnounceRpc($"{guest.Name} quitte le navire.");
+            guest.NetworkObject.Despawn(true);
+            return true;
+        }
+
         /// <summary>Next bot level (applied to the bots already there too).</summary>
         public void ServerCycleBotLevel()
         {
@@ -246,6 +289,11 @@ namespace PirateBomb
         public void ServerTryStartGame()
         {
             if (!IsServer || Phase.Value != GamePhase.Lobby || (NetBootstrap.I != null && NetBootstrap.I.ChangingMap)) return;
+            if (Couch.Missing != null)
+            {
+                AnnounceRpc($"{Couch.Missing.Player?.Name ?? "Joueur 1"} doit appuyer sur Espace ou A.");
+                return;
+            }
             int count = Players.Count();
             if (count < C.minPlayersToStart)
             {
@@ -405,8 +453,8 @@ namespace PirateBomb
             Prop.ResetAll();
             if (h != null)
             {
-                if (IsInfection) HudUI.Feed(h.IsMe ? "C'est TOI le patient zéro : contamine tout le monde !" : $"{h.Name} est le patient zéro : fuyez !", h.Color);
-                else HudUI.Feed(h.IsMe ? "C'est TOI qui as la bombe !" : $"{h.Name} a la bombe !", h.Color);
+                if (IsInfection) HudUI.Feed(h.IsYou ? "C'est TOI le patient zéro : contamine tout le monde !" : $"{h.Name} est le patient zéro : fuyez !", h.Color);
+                else HudUI.Feed(h.IsYou ? "C'est TOI qui as la bombe !" : $"{h.Name} a la bombe !", h.Color);
             }
             AudioFx.Play(GameDatabase.I.sfx.whoosh, 0.8f);
         }

@@ -71,7 +71,7 @@ namespace PirateBomb
                 visualRoot.position = Vector3.Lerp(visualRoot.position, holder.Visual.HandPosition, 1f - Mathf.Exp(-40f * Time.deltaTime));
                 visualRoot.rotation = Quaternion.identity;
                 _visualOffset = Vector3.zero;
-                if (holder.IsMe && !hidden) UpdateDots(true, holder);
+                if (holder.IsHere && !hidden) UpdateDots(true, holder);
                 return;
             }
 
@@ -121,7 +121,7 @@ namespace PirateBomb
                 {
                     _nextTick = Time.time + Mathf.Clamp(rem / 12f, 0.09f, 0.9f);
                     var local = PlayerState.Local;
-                    float vol = local != null && local.IsHolder ? 1f : 0.55f;
+                    float vol = Couch.Active || (local != null && local.IsHolder) ? 1f : 0.55f;
                     AudioFx.Play(hot ? Db.sfx.tickHot : Db.sfx.tick, vol, 0.02f);
                 }
                 AudioFx.MusicPitch(hot ? 1.12f : 1f);

@@ -8,7 +8,7 @@ namespace PirateBomb
 {
     /// <summary>
     /// Main menu, three screens over a scenery: the title (<see cref="SignMenu"/>), "Jouer" (create or join a room, by Steam code,
-    /// Relay in the editor, or IP address) and "Mon pirate" (name, character, outfit, level). The scenery is chosen in GameConfig. With
+    /// Relay in the editor, or IP address; or a local game on this screen) and "Mon pirate" (name, character, outfit, level). The scenery is chosen in GameConfig. With
     /// the islands, the camera travels from the title to "Jouer" and to the options (<see cref="MenuVoyage"/>).
     /// </summary>
     public class MenuUI : MonoBehaviour
@@ -379,31 +379,37 @@ namespace PirateBomb
             const float left = 606f, width = 1230f, pad = 42f, inner = width - pad * 2f;
 
             // create a room; it opens on the last map played, and the host changes it in the lobby
-            var make = MenuKit.Frame(stage, "create", left, 150, width, 246);
-            MenuKit.Label(make, "Créer un salon", 48, MenuKit.Ink, TextAnchor.MiddleLeft, pad, 36, 600, 54);
-            _createHint = MenuKit.Label(make, "", 28, MenuKit.Brown, TextAnchor.UpperLeft, pad, 108, 640, 100, false);
-            _create = MenuKit.Plank(make, "Créer le salon", () => Create(b.Online, "Création du salon..."), width - pad - 440, 72, 440, 100, 46, true);
+            var make = MenuKit.Frame(stage, "create", left, 60, width, 200);
+            MenuKit.Label(make, "Créer un salon", 48, MenuKit.Ink, TextAnchor.MiddleLeft, pad, 26, 600, 54);
+            _createHint = MenuKit.Label(make, "", 26, MenuKit.Brown, TextAnchor.UpperLeft, pad, 88, 660, 96, false);
+            _create = MenuKit.Plank(make, "Créer le salon", () => Create(b.Online, "Création du salon..."), width - pad - 440, 50, 440, 100, 46, true);
             _buttons.Add(_create);
 
             // join a room by its code
-            var join = MenuKit.Frame(stage, "join", left, 426, width, 338);
-            MenuKit.Label(join, "Rejoindre un salon", 48, MenuKit.Ink, TextAnchor.MiddleLeft, pad, 36, 500, 54);
+            var join = MenuKit.Frame(stage, "join", left, 284, width, 304);
+            MenuKit.Label(join, "Rejoindre un salon", 48, MenuKit.Ink, TextAnchor.MiddleLeft, pad, 26, 500, 54);
             // in the editor, Unity Relay too, to test without Steam
             _steamTab = Tab(join, "Steam", width - pad - 220, () => ChooseOnline(b.Steam));
             _relayTab = Tab(join, "Relay", width - pad - 106, () => ChooseOnline(b.Relay));
-            _code = MenuKit.Input(join, "CODE", Profile.Data.lastJoinCode, 12, pad, 116, 561, 108, 72, TextAnchor.MiddleCenter, true);
+            _code = MenuKit.Input(join, "CODE", Profile.Data.lastJoinCode, 12, pad, 98, 561, 108, 72, TextAnchor.MiddleCenter, true);
             _join = MenuKit.Plank(join, "Rejoindre le salon", () =>
             {
                 if (_code.text.Trim().Length == 0) { SetStatus("Entre le code donné par ton ami.", true); return; }
                 Profile.Data.lastJoinCode = _code.text.Trim();
                 Profile.Save();
                 Join(b.Online, _code.text, "Connexion au salon...");
-            }, pad + 585, 120, 561, 100, 46, true);
+            }, pad + 585, 102, 561, 100, 46, true);
             _buttons.Add(_join);
-            _joinHint = MenuKit.Label(join, "", 26, MenuKit.Brown, TextAnchor.MiddleLeft, pad, 246, inner, 50, false);
+            _joinHint = MenuKit.Label(join, "", 26, MenuKit.Brown, TextAnchor.MiddleLeft, pad, 222, inner, 50, false);
+
+            // everyone in front of this screen
+            var local = MenuKit.Frame(stage, "local", left, 612, width, 184);
+            MenuKit.Label(local, "Partie locale", 48, MenuKit.Ink, TextAnchor.MiddleLeft, pad, 26, 600, 54);
+            MenuKit.Label(local, "Jusqu'à 4 joueurs sur cet écran, au clavier et à la manette, avec ou sans bots. Sans Internet.", 26, MenuKit.Brown, TextAnchor.UpperLeft, pad, 86, 660, 80, false);
+            _buttons.Add(MenuKit.Plank(local, "Jouer ici", () => Create(b.Local, "Partie locale"), width - pad - 440, 42, 440, 100, 46, true));
 
             // local network / IP address, folded: few players need it
-            var strip = MenuKit.Block(stage, "lan", BarColor, left, 794, width, 88).transform;
+            var strip = MenuKit.Block(stage, "lan", BarColor, left, 820, width, 88).transform;
             _lanToggle = MenuKit.Plank(strip, "Réseau local", ToggleLan, 18, 12, 250, 64, 30);
             _lanToggleText = _lanToggle.GetComponentInChildren<Text>();
             _lanHint = MenuKit.Label(strip, "Pour jouer sur le même réseau ou par adresse IP, sans Steam", 26, UI.Muted, TextAnchor.MiddleLeft, 294, 0, 920, 88, false).gameObject;
@@ -440,7 +446,7 @@ namespace PirateBomb
 
         MenuKit.Card Tab(Transform parent, string label, float x, System.Action onClick)
         {
-            var card = MenuKit.MakeCard(parent, "tab-" + label, onClick, x, 38, 106, 50);
+            var card = MenuKit.MakeCard(parent, "tab-" + label, onClick, x, 28, 106, 50);
             MenuKit.Label(card.Root, label, 24, MenuKit.Ink, TextAnchor.MiddleCenter, 0, 0, 106, 50);
             _buttons.Add(card.button);
             return card;

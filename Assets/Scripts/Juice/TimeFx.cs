@@ -17,6 +17,7 @@ namespace PirateBomb
         float _slowUntil;
         float _slowScale = 1f;
         bool _wasStopping;
+        bool _frozen;
 
         static TimeFx Instance
         {
@@ -46,6 +47,14 @@ namespace PirateBomb
             i._slowUntil = Time.unscaledTime + duration;
         }
 
+        /// <summary>Stops the simulation for the pause of a local game (see <see cref="Couch.Freeze"/>).</summary>
+        public static void Freeze(bool on)
+        {
+            if (!on && _instance == null) return;
+            Instance._frozen = on;
+            if (on) Time.timeScale = 0f;
+        }
+
         /// <summary>This machine is the host and other players' game runs on it.</summary>
         static bool SimulatesForOthers
         {
@@ -61,11 +70,13 @@ namespace PirateBomb
             if (_instance == null) return;
             _instance._stopUntil = 0;
             _instance._slowUntil = 0;
+            _instance._frozen = false;
             Time.timeScale = 1f;
         }
 
         void Update()
         {
+            if (_frozen) { Time.timeScale = 0f; return; }
             float now = Time.unscaledTime;
             float target = 1f;
             if (now < _slowUntil) target = _slowScale;

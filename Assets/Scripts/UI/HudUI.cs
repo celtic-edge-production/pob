@@ -22,9 +22,14 @@ namespace PirateBomb
         GameObject _lobbyBar;
         float _nextInfectionTick;
         bool _spotOn;
+        // local game: whoever asks is shown for a moment (switching it on would darken everyone's screen)
+        const float CouchSpot = 1.6f;
+        PlayerState _spotWho;
+        float _spotUntil;
         RectTransform _results, _pause;
         PromptBar _prompts;
         bool _paused;
+        Couch.Seat _pausedBy; // local game: the player whose menu it is (null: everyone's)
         // labels of the pause menu that follow the game (lobby settings), refreshed while it is open
         readonly System.Collections.Generic.List<System.Action> _pauseRefresh = new System.Collections.Generic.List<System.Action>();
 
@@ -154,7 +159,7 @@ namespace PirateBomb
             var strip = UI.Image(_root, "bar", Db.white, new Color(MenuKit.Ink.r, MenuKit.Ink.g, MenuKit.Ink.b, 0.9f), Vector2.zero, Vector2.zero, Vector2.zero, new Vector2(0, 66));
             strip.rectTransform.anchorMax = new Vector2(1, 0);
             _lobbyBar = strip.gameObject;
-            _prompts = PromptBar.Create(_root, new Vector2(0.5f, 0), new Vector2(0, 13), 24, UI.Paper);
+            _prompts = PromptBar.Create(_root, new Vector2(0.5f, 0), new Vector2(0, 13), Couch.Active ? 22 : 24, UI.Paper);
             _lobby = LobbyPanel.Create(_root, CopyJoinInfo);
             _flash = UI.Image(_root, "flash", Db.white, new Color(1, 1, 1, 0), Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero);
             _flash.rectTransform.anchorMin = Vector2.zero;
@@ -204,6 +209,7 @@ namespace PirateBomb
             PlayerState.Removed -= OnPlayerRemoved;
             if (_boundGm != null) _boundGm.ResultsReceived -= ShowResults;
             PlayerController.UiBlocksInput = false;
+            if (_paused) { MenuFocus.OnlyFor(null); Couch.Freeze(false); }
             if (_i == this) _i = null;
         }
 
@@ -299,7 +305,7 @@ namespace PirateBomb
                 c.bomb.color = owner ? new Color(1f, 1f, 1f, 0.45f + 0.55f * Mathf.PingPong(Time.unscaledTime * 3f, 1f)) : Color.white;
                 if (holder) c.bomb.rectTransform.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(Time.unscaledTime * 12f) * 10f);
                 c.crown.enabled = anyBelow && score == best;
-                c.bg.color = p.IsMe ? new Color(0.16f, 0.12f, 0.2f, 0.95f) : UI.Ink;
+                c.bg.color = p.IsYou ? new Color(0.16f, 0.12f, 0.2f, 0.95f) : UI.Ink;
             }
         }
 
@@ -320,12 +326,18 @@ namespace PirateBomb
             foreach (var l in _labels.Values) l.used = false;
 
             // spotlight: Tab / Select toggles the effect (one press turns it on, another turns it off)
-            var meSpot = PlayerState.Local;
             bool spotPhase = phase == GamePhase.Playing || phase == GamePhase.Lobby || phase == GamePhase.Countdown;
-            var spotInput = meSpot != null && meSpot.Controller != null ? meSpot.Controller.Input : null;
-            if (spotInput != null && !PlayerController.UiBlocksInput && spotInput.Spotlight.WasPressedThisFrame()) _spotOn = !_spotOn;
-            if (meSpot == null) _spotOn = false;
-            Spotlight.Tick(_spotOn && spotPhase);
+            if (!PlayerController.UiBlocksInput)
+                foreach (var p in PlayerState.Simulated)
+                {
+                    if (p == null || !p.IsHere || p.Controller.Input == null || !p.Controller.Input.Spotlight.WasPressedThisFrame()) continue;
+                    _spotWho = p;
+                    _spotOn = !_spotOn;
+                    _spotUntil = Time.unscaledTime + CouchSpot;
+                }
+            if (_spotWho == null) _spotOn = false;
+            bool spot = Couch.Active ? Time.unscaledTime < _spotUntil && _spotWho != null : _spotOn;
+            Spotlight.Tick(spot && spotPhase, _spotWho);
 
             UpdateCards(phase == GamePhase.Lobby);
             UpdatePhaseTexts(gm, phase);
@@ -341,6 +353,7 @@ namespace PirateBomb
         {
             _lastPhase = to;
             _lastCount = -1;
+            LayoutCards(); // a player gets his place just after he appears
             if (to == GamePhase.Playing && from == GamePhase.Countdown)
             {
                 ShowBig("GO !", new Color(1f, 0.85f, 0.3f));
@@ -399,12 +412,13 @@ namespace PirateBomb
                             {
                                 _nextInfectionTick = Time.unscaledTime + Mathf.Clamp(rem / 12f, 0.09f, 0.9f);
                                 var me = PlayerState.Local;
-                                AudioFx.Play(rem < C.finalPhaseThreshold ? Db.sfx.tickHot : Db.sfx.tick, me != null && me.Infected.Value ? 1f : 0.55f, 0.02f);
+                                AudioFx.Play(rem < C.finalPhaseThreshold ? Db.sfx.tickHot : Db.sfx.tick, Couch.Active || me != null && me.Infected.Value ? 1f : 0.55f, 0.02f);
                             }
                             AudioFx.MusicPitch(rem < C.finalPhaseThreshold ? 1.12f : 1f);
                         }
                         var meInf = PlayerState.Local;
-                        hint = meInf != null && meInf.Infected.Value ? "<color=#ff8050>TU ES UNE BOMBE : touche les survivants avant l'explosion !</color>" : "<color=#80ff90>SURVIVANT : ne te fais pas toucher, tiens jusqu'à l'explosion !</color>";
+                        hint = Couch.Active ? "<color=#ff8050>BOMBES : touchez les survivants !</color>   <color=#80ff90>SURVIVANTS : tenez jusqu'à l'explosion !</color>"
+                            : meInf != null && meInf.Infected.Value ? "<color=#ff8050>TU ES UNE BOMBE : touche les survivants avant l'explosion !</color>" : "<color=#80ff90>SURVIVANT : ne te fais pas toucher, tiens jusqu'à l'explosion !</color>";
                     }
                     break;
                 case GamePhase.Explosion:
@@ -431,6 +445,7 @@ namespace PirateBomb
             if (phase == GamePhase.Pick || phase == GamePhase.Place)
                 _phaseTimer.color = remaining <= 5 ? Color.Lerp(UI.Accent, Color.red, Mathf.PingPong(Time.unscaledTime * 4, 1)) : UI.Accent;
             _hint.text = hint;
+            _prompts.Shown = Couch.Active ? Couch.Icons : PromptBar.Icons.InUse;
             if (prompts != null) _prompts.Show(prompts);
             else _prompts.Clear();
 
@@ -452,8 +467,12 @@ namespace PirateBomb
             if (host)
             {
                 list.Add(new PromptBar.Prompt("key_enter", "pad_start", "<color=#ffb050>Lancer la partie</color>"));
-                list.Add(new PromptBar.Prompt("#+ #-", "", "Bots")); // keyboard only; with a gamepad, in the pause menu
-                list.Add(new PromptBar.Prompt("", "pad_select", "Réglages du salon"));
+                if (Couch.Active) list.Add(new PromptBar.Prompt("key_esc", "pad_select", "Réglages et manettes"));
+                else
+                {
+                    list.Add(new PromptBar.Prompt("#+ #-", "", "Bots")); // keyboard only; with a gamepad, in the pause menu
+                    list.Add(new PromptBar.Prompt("", "pad_select", "Réglages du salon"));
+                }
             }
             else list.Add(new PromptBar.Prompt("", "", "En attente de l'hôte..."));
             list.Add(new PromptBar.Prompt(InputBindings.Icon("<Keyboard>/c"), "pad_lb", "Personnage"));
@@ -463,7 +482,15 @@ namespace PirateBomb
         }
 
         /// <summary>Countdown and rounds: the moves, with the player's keys.</summary>
-        static PromptBar.Prompt[] PlayPrompts() => new[]
+        static PromptBar.Prompt[] PlayPrompts() => Couch.Active && Couch.Icons == PromptBar.Icons.Both ? new[]
+        {
+            // twice the icons: only the main moves fit
+            new PromptBar.Prompt($"{KeyIcon("up")} {KeyIcon("left")} {KeyIcon("down")} {KeyIcon("right")}", "pad_stick_l", "Bouger"),
+            InputBindings.Prompt("jump", "Sauter"),
+            InputBindings.Prompt("dash", "Dash"),
+            InputBindings.Prompt("throw", "Lancer"),
+            InputBindings.Prompt("punch", "Frapper"),
+        } : new[]
         {
             new PromptBar.Prompt($"{KeyIcon("up")} {KeyIcon("left")} {KeyIcon("down")} {KeyIcon("right")}", "pad_stick_l", "Bouger"),
             InputBindings.Prompt("jump", "Sauter"),
@@ -484,7 +511,9 @@ namespace PirateBomb
                 {
                     if (p == null || !p.IsSpawned) continue;
                     float head = p.Visual != null && p.Visual.body != null && p.Visual.body.sprite != null ? p.Visual.body.sprite.bounds.max.y : 1f;
-                    WorldLabel(("name", p.PlayerId), (Vector2)p.transform.position + new Vector2(0, head + 0.75f), p.IsMe ? "TOI" : p.Name, p.Color, p.IsMe ? 0.6f : 0.55f);
+                    var seat = Couch.Active ? Couch.SeatOf(p) : null;
+                    string shown = p.IsYou ? "TOI" : seat != null && !seat.Ready ? "Espace ou A" : p.Name;
+                    WorldLabel(("name", p.PlayerId), (Vector2)p.transform.position + new Vector2(0, head + 0.75f), shown, p.Color, p.IsHere ? 0.6f : 0.55f);
                 }
             }
 
@@ -500,7 +529,7 @@ namespace PirateBomb
                     float x = Mathf.Clamp(vp.x, 0.06f, 0.94f), y = Mathf.Clamp(vp.y, 0.08f, 0.9f);
                     string arrow = vp.x < 0f ? "< " : vp.x > 1f ? "" : vp.y > 1f ? "^ " : "v ";
                     string tail = vp.x > 1f ? " >" : "";
-                    string who = bombOff.State.Value == BombState.Held && PlayerState.ById.TryGetValue(bombOff.Holder.Value, out var bh) && bh != null ? $" ({(bh.IsMe ? "TOI" : bh.Name)})" : "";
+                    string who = bombOff.State.Value == BombState.Held && PlayerState.ById.TryGetValue(bombOff.Holder.Value, out var bh) && bh != null ? $" ({(bh.IsYou ? "TOI" : bh.Name)})" : "";
                     Vector2 w = cam.ViewportToWorldPoint(new Vector3(x, y, 10f));
                     float pulse = 1f + 0.12f * Mathf.Abs(Mathf.Sin(Time.unscaledTime * 6f));
                     WorldLabel("bomb-offscreen", w, arrow + "BOMBE" + who + tail, new Color(1f, 0.55f, 0.3f), 0.7f * pulse);
@@ -519,7 +548,8 @@ namespace PirateBomb
                     WorldLabel("bomb-count", bomb.VisualPosition + new Vector2(0, 0.9f), Mathf.CeilToInt(rem).ToString(), Color.Lerp(new Color(1f, 0.85f, 0.3f), Color.red, 1f - rem / C.finalPhaseThreshold), 1.6f * pulse);
                 }
                 var local = PlayerState.Local;
-                if (local != null && local.IsHolder)
+                // a red screen is a message to one player: not on a shared screen
+                if (local != null && local.IsHolder && !Couch.Active)
                 {
                     float danger = 1f - Mathf.Clamp01(rem / 15f);
                     vig = 0.25f + 0.45f * danger * Mathf.Abs(Mathf.Sin(Time.unscaledTime * Mathf.Lerp(2f, 9f, danger)));
@@ -530,7 +560,7 @@ namespace PirateBomb
             {
                 var me = PlayerState.Local;
                 float rem = (float)GameManager.Instance.InfectionRemaining;
-                if (me != null && me.Infected.Value && !float.IsInfinity(rem))
+                if (me != null && me.Infected.Value && !Couch.Active && !float.IsInfinity(rem))
                 {
                     float danger = 1f - Mathf.Clamp01(rem / 15f);
                     vig = 0.2f + 0.45f * danger * Mathf.Abs(Mathf.Sin(Time.unscaledTime * Mathf.Lerp(2f, 9f, danger)));
@@ -597,18 +627,42 @@ namespace PirateBomb
 
         void UpdatePause()
         {
-            var local = PlayerState.Local;
-            var input = local != null ? local.Controller.Input : null;
             // a window over the pause (Options, Touches) takes Escape / Select for itself
             bool overPause = _paused && _pause != null && (MenuFocus.HandledThisFrame || !MenuFocus.IsTop(_pause));
-            if (input != null && input.Pause.WasPressedThisFrame() && !overPause) SetPaused(!_paused);
+            PlayerState asking = null;
+            foreach (var p in PlayerState.Simulated)
+                if (p != null && p.IsHere && p.Controller.Input != null && p.Controller.Input.Pause.WasPressedThisFrame()) asking = p;
+            if (Couch.Active) UpdateCouchPause(asking, overPause);
+            else if (asking != null && !overPause) SetPaused(!_paused);
             PlayerController.UiBlocksInput = _paused;
             if (_pause != null) foreach (var r in _pauseRefresh) r();
         }
 
+        /// <summary>Local game: the menu belongs to the player who opened it, the game really stops, and it stops by itself when a gamepad is unplugged.</summary>
+        void UpdateCouchPause(PlayerState asking, bool overPause)
+        {
+            var phase = GameManager.Instance != null ? GameManager.Instance.Phase.Value : GamePhase.Lobby;
+            bool lost = Couch.Missing != null && phase != GamePhase.Lobby;
+            var seat = Couch.SeatOf(asking);
+            // Escape always works, even if nobody plays on the keyboard
+            var k = UnityEngine.InputSystem.Keyboard.current;
+            bool escape = k != null && k.escapeKey.wasPressedThisFrame && !Couch.KeyboardTaken;
+            if (_paused && _pausedBy != null && !_pausedBy.Ready) { _pausedBy = null; MenuFocus.OnlyFor(null); } // his gamepad is gone: the menu is everyone's
+            if (!_paused)
+            {
+                if (seat != null || escape || lost) { _pausedBy = lost ? null : seat; SetPaused(true); }
+            }
+            else if (!overPause && (escape || (seat != null && (_pausedBy == null || seat == _pausedBy)))) SetPaused(false);
+            // nothing to stop in the lobby, and the map can change there
+            Couch.Freeze(_paused && phase != GamePhase.Lobby && phase != GamePhase.Results);
+        }
+
         void SetPaused(bool paused)
         {
+            // nobody plays without his gamepad
+            if (!paused && Couch.Missing != null && GameManager.Instance != null && GameManager.Instance.Phase.Value != GamePhase.Lobby) return;
             _paused = paused;
+            if (Couch.Active) MenuFocus.OnlyFor(paused && _pausedBy != null ? _pausedBy.device : null);
             if (_pause != null) { Destroy(_pause.gameObject); _pause = null; }
             if (!paused) return;
             _pause = UI.Stretch(_root, "pause");
@@ -620,11 +674,18 @@ namespace PirateBomb
             bool hasCode = lobby && NetBootstrap.I != null && !string.IsNullOrEmpty(NetBootstrap.I.JoinInfo);
 
             const float width = 620f, rowWidth = 420f, rowStep = 84f;
-            int rowCount = 3 + (lobby && host ? 4 : 0) + (hasCode ? 1 : 0);
-            float height = 136f + rowStep * rowCount, x = (width - rowWidth) * 0.5f, y = 116f;
+            var seat = lobby ? _pausedBy : null; // local game, in the lobby: his own device and seat
+            int rowCount = 3 + (lobby && host ? 4 : 0) + (hasCode ? 1 : 0) + (seat != null ? seat.index > 0 ? 2 : 1 : 0);
+            bool warning = Couch.Active && !lobby;
+            float height = 136f + rowStep * rowCount + (warning ? 116f : 0f), x = (width - rowWidth) * 0.5f, y = 116f + (warning ? 116f : 0f);
             var page = MenuStage.Create(_pause, "page", true);
             var panel = MenuKit.Frame(page, "panel", (MenuStage.Width - width) * 0.5f, (MenuStage.Height - height) * 0.5f, width, height);
-            MenuKit.Label(panel, "Pause", 60, MenuKit.Ink, TextAnchor.MiddleCenter, 0, 24, width, 76);
+            string title = seat != null && seat.Player != null ? seat.Player.Name : "Pause";
+            var titleText = MenuKit.Label(panel, title, 60, MenuKit.Ink, TextAnchor.MiddleCenter, 30, 24, width - 60, 76);
+            titleText.verticalOverflow = VerticalWrapMode.Truncate;
+            titleText.resizeTextForBestFit = true;
+            titleText.resizeTextMinSize = 30;
+            titleText.resizeTextMaxSize = 60;
             Button Row(string label, System.Action onClick, bool primary = false)
             {
                 var b = MenuKit.Plank(panel, label, onClick, x, y, rowWidth, 64, 30, primary);
@@ -632,6 +693,23 @@ namespace PirateBomb
                 return b;
             }
             var resume = Row("Reprendre", () => SetPaused(false), true);
+            if (warning)
+            {
+                var state = MenuKit.Label(panel, "", 28, MenuKit.Brown, TextAnchor.MiddleCenter, 40, 104, width - 80, 104, false);
+                _pauseRefresh.Add(() =>
+                {
+                    var missing = Couch.Missing;
+                    resume.interactable = missing == null;
+                    state.text = missing != null
+                        ? $"{(missing.Player != null ? missing.Player.Name : "Un joueur")} n'a plus sa manette : rebranche-la, ou appuie sur A (Espace au clavier) pour en prendre une libre."
+                        : "Tout est arrêté, même la mèche.";
+                });
+            }
+            if (seat != null)
+            {
+                Row("Changer clavier / manette", () => { Couch.Release(seat); SetPaused(false); });
+                if (seat.index > 0) Row("Rendre ma place", () => { SetPaused(false); Couch.Leave(seat); });
+            }
 
             // lobby: the settings of the buttons on screen, reachable with a gamepad (the stick moves the pirate there)
             if (lobby && host)
@@ -666,7 +744,7 @@ namespace PirateBomb
                 page.gameObject.SetActive(false);
                 OptionsPanel.Open(_pause, () => { if (page != null) page.gameObject.SetActive(true); });
             });
-            Row("Quitter le salon", () => NetBootstrap.I.Leave());
+            Row(Couch.Active ? "Quitter la partie" : "Quitter le salon", () => NetBootstrap.I.Leave());
             foreach (var r in _pauseRefresh) r();
             // B resumes (Escape already toggles the pause)
             MenuFocus.Push(_pause, () => SetPaused(false), resume, escapeCloses: false);
@@ -708,7 +786,9 @@ namespace PirateBomb
 
             var winners = results.Where(r => r.rank == 1).ToList();
             var local = PlayerState.Local;
-            bool localWon = local != null && winners.Any(w => w.clientId == local.PlayerId);
+            // on a shared screen, somebody here has always won: say who
+            bool localWon = !Couch.Active && local != null && winners.Any(w => w.clientId == local.PlayerId);
+            bool party = localWon || (Couch.Active && winners.Any(w => PlayerState.ById.TryGetValue(w.clientId, out var h) && !h.IsBot));
             string title;
             Color titleColor = UI.Accent;
             if (winners.Count == 1 && PlayerState.ById.TryGetValue(winners[0].clientId, out var wp))
@@ -719,8 +799,8 @@ namespace PirateBomb
             else title = localWon ? "ÉGALITÉ EN TÊTE !" : "ÉGALITÉ !";
             var t = UI.Text(_results, title, 88, titleColor, TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -60), new Vector2(1800, 120), true);
             t.GetComponent<Outline>().effectDistance = new Vector2(5, -5);
-            AudioFx.Play(localWon ? Db.sfx.win : Db.sfx.scoreDown, 1f, 0f);
-            if (localWon) { CameraRig.Punch(1f); for (int i = 0; i < 4; i++) Fx.Burst(CameraRig.Cam.transform.position + new Vector3(Random.Range(-8f, 8f), Random.Range(-3f, 4f)), Color.HSVToRGB(Random.value, 0.6f, 1f), 20, 9f); }
+            AudioFx.Play(party ? Db.sfx.win : Db.sfx.scoreDown, 1f, 0f);
+            if (party) { CameraRig.Punch(1f); for (int i = 0; i < 4; i++) Fx.Burst(CameraRig.Cam.transform.position + new Vector3(Random.Range(-8f, 8f), Random.Range(-3f, 4f)), Color.HSVToRGB(Random.value, 0.6f, 1f), 20, 9f); }
 
             // ranking
             for (int i = 0; i < results.Length; i++)
@@ -728,7 +808,7 @@ namespace PirateBomb
                 var r = results[i];
                 PlayerState.ById.TryGetValue(r.clientId, out var p);
                 float y = -200 - i * 84;
-                var row = UI.Panel(_results, "row", p != null && p.IsMe ? new Color(0.2f, 0.15f, 0.25f, 0.95f) : UI.Ink, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(-260, y), new Vector2(1000, 76)).transform;
+                var row = UI.Panel(_results, "row", p != null && p.IsYou ? new Color(0.2f, 0.15f, 0.25f, 0.95f) : UI.Ink, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(-260, y), new Vector2(1000, 76)).transform;
                 Color medal = r.rank == 1 ? new Color(1f, 0.82f, 0.3f) : r.rank == 2 ? new Color(0.8f, 0.85f, 0.9f) : r.rank == 3 ? new Color(0.85f, 0.55f, 0.3f) : UI.Muted;
                 UI.Text(row, "#" + r.rank, 40, medal, TextAnchor.MiddleCenter, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(10, 0), new Vector2(80, 70), true);
                 if (p != null) UI.Image(row, "portrait", SkinPalette.Portrait(p.Skin.Value, p.Variant.Value), Db.Variant(p.Variant.Value).tint, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(96, 0), new Vector2(64, 64));
@@ -756,7 +836,8 @@ namespace PirateBomb
                 d.totalBombDeaths += mine.bombDeaths;
                 var res = Profile.AddXp(xp);
                 var panel = UI.Panel(_results, "xp", UI.Ink, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(560, -200), new Vector2(440, 400)).transform;
-                UI.Text(panel, $"+{xp} XP", 56, new Color(0.6f, 1f, 0.5f), TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -20), new Vector2(420, 70), true);
+                // local game: only player 1 has a profile here
+                UI.Text(panel, Couch.Active ? $"{local.Name} : +{xp} XP" : $"+{xp} XP", Couch.Active ? 30 : 56, new Color(0.6f, 1f, 0.5f), TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -20), new Vector2(420, 70), true);
                 var lvl = UI.Text(panel, $"Niveau {res.oldLevel}", 34, UI.Paper, TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -100), new Vector2(420, 50), true);
                 UI.Panel(panel, "bar-bg", new Color(0.25f, 0.22f, 0.3f), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -160), new Vector2(380, 26));
                 var fill = UI.Panel(panel, "bar", new Color(0.6f, 1f, 0.5f), new Vector2(0.5f, 1), new Vector2(0, 1), new Vector2(-190, -160), new Vector2(380 * before, 26));
@@ -781,6 +862,7 @@ namespace PirateBomb
 
             bool host = NetBootstrap.I != null && NetBootstrap.I.Net.IsServer;
             var footer = PromptBar.Create(_results, new Vector2(0.5f, 0), new Vector2(0, 70), 28);
+            if (Couch.Active) footer.Shown = Couch.Icons;
             if (host) footer.Show(new PromptBar.Prompt("key_enter", "pad_start", "<color=#ffb050>Revanche (retour au salon)</color>"), new PromptBar.Prompt("key_esc", "pad_select", "Menu"));
             else footer.Show(new PromptBar.Prompt("", "", "En attente de l'hôte pour la revanche..."), new PromptBar.Prompt("key_esc", "pad_select", "Menu"));
         }

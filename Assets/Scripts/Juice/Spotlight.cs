@@ -19,19 +19,22 @@ namespace PirateBomb
         SpriteRenderer _overlay;
         Material _flat;
         float _amount;
+        PlayerState _who;
         readonly Dictionary<SpriteRenderer, (SpriteRenderer sil, SpriteRenderer glow)> _sils = new Dictionary<SpriteRenderer, (SpriteRenderer, SpriteRenderer)>();
         readonly HashSet<SpriteRenderer> _used = new HashSet<SpriteRenderer>();
 
         public static bool Active => _instance != null && _instance._amount > 0.01f;
 
         /// <summary>Called every frame by the HUD: creates the manager if needed.</summary>
-        public static void Tick(bool held)
+        /// <param name="who">The player to show (null: the one shown until now, while the effect goes away).</param>
+        public static void Tick(bool held, PlayerState who)
         {
             if (_instance == null)
             {
                 if (!held) return;
                 _instance = new GameObject("Spotlight").AddComponent<Spotlight>();
             }
+            if (who != null) _instance._who = who;
             _instance.UpdateSpot(held);
         }
 
@@ -70,8 +73,9 @@ namespace PirateBomb
                 _overlay.color = new Color(0.02f, 0.02f, 0.05f, 0.78f * _amount);
                 _overlay.enabled = true;
                 Highlight();
-                var me = PlayerState.Local;
-                if (held && me != null) CameraRig.Focus(me.BodyCenter, 1f);
+                var me = _who;
+                // a shared screen does not leave the others out
+                if (held && me != null && !Couch.Active) CameraRig.Focus(me.BodyCenter, 1f);
             }
             else _overlay.enabled = false;
 
@@ -86,7 +90,7 @@ namespace PirateBomb
 
         void Highlight()
         {
-            var me = PlayerState.Local;
+            var me = _who;
             var gm = GameManager.Instance;
             bool infection = gm != null && gm.IsInfection;
             var bomb = Bomb.Instance;

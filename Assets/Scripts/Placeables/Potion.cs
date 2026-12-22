@@ -53,7 +53,7 @@ namespace PirateBomb
         {
             _requested = false;
             PlayerState.ById.TryGetValue(who, out var p);
-            bool mine = p != null && p.IsMe;
+            bool mine = p != null && p.IsHere;
             Vector2 pos = transform.position;
             switch (kind)
             {

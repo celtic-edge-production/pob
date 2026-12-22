@@ -54,7 +54,11 @@ namespace PirateBomb
             var ball = go.AddComponent<CannonBall>();
             ball.Init(Direction * C.cannonBallSpeed, this);
             Fx.Burst(muzzle, new Color(0.9f, 0.85f, 0.75f), 6, 3f, 0.08f, 0.4f);
-            float d = PlayerState.Local != null ? Vector2.Distance(PlayerState.Local.transform.position, transform.position) : 10f;
+            // as loud as it is close to the nearest player of this screen
+            float d = float.MaxValue;
+            foreach (var p in PlayerState.Simulated)
+                if (p != null && p.IsHere) d = Mathf.Min(d, Vector2.Distance(p.transform.position, transform.position));
+            if (d == float.MaxValue) d = 10f;
             AudioFx.Play(Db.sfx.cannon, Mathf.Clamp01(1.2f - d / 18f), 0.08f);
         }
 

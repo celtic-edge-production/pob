@@ -32,6 +32,8 @@ namespace PirateBomb
         int _focusFrame;
         float _blurTime = -1f;
         bool _steamOpen;
+        Image _caret;
+        string _measured;
 
         public string text
         {
@@ -56,6 +58,7 @@ namespace PirateBomb
             if (_focused != null) _focused.Blur();
             _focused = this;
             _focusFrame = Time.frameCount;
+            _blink = 0f;
             // typing must not move Unity's selection (W, A, S, D navigate too), nor Enter press the button it moved to
             if (!MenuFocus.UsingGamepad && EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
             _kb = Keyboard.current;
@@ -169,10 +172,51 @@ namespace PirateBomb
         void Refresh()
         {
             if (label == null) return;
-            bool caret = Focused && Mathf.Repeat(_blink, 1f) < 0.55f;
-            label.text = _text + (caret ? "_" : "");
+            if (label.text != _text) { label.text = _text; _blink = 0f; } // always visible while typing
+            PlaceCaret();
             if (placeholder != null) placeholder.enabled = _text.Length == 0 && !Focused;
             if (background != null) background.color = Focused ? focusColor : idleColor;
+        }
+
+        /// <summary>The caret is a bar of its own, after the last letter: as a character of the text, it would move the text by blinking.</summary>
+        void PlaceCaret()
+        {
+            if (_caret == null)
+            {
+                if (!Focused) return;
+                var pivot = label.rectTransform.pivot;
+                _caret = UI.Image(label.transform, "caret", GameDatabase.I.white, label.color, pivot, new Vector2(0f, 0.5f), Vector2.zero, Vector2.zero);
+                _caret.raycastTarget = false;
+                _caret.preserveAspect = false;
+                _measured = null;
+            }
+            bool shown = Focused && Mathf.Repeat(_blink, 1f) < 0.55f;
+            if (_caret.enabled != shown) _caret.enabled = shown;
+            if (!Focused || _measured == _text) return;
+            _measured = _text;
+
+            var rect = label.rectTransform.rect;
+            float size = label.fontSize, x, y = rect.center.y;
+            if (_text.Length == 0)
+            {
+                int side = (int)label.alignment % 3; // left, centre, right
+                x = side == 0 ? rect.xMin : side == 1 ? rect.center.x : rect.xMax;
+            }
+            else
+            {
+                // where Unity puts the end of the text, with the size it chose for it to fit
+                var gen = label.cachedTextGenerator;
+                gen.PopulateWithErrors(_text, label.GetGenerationSettings(rect.size), label.gameObject);
+                float ppu = Mathf.Max(0.01f, label.pixelsPerUnit);
+                var chars = gen.characters;
+                if (chars.Count == 0) { _measured = null; return; }
+                var last = chars[Mathf.Min(_text.Length, chars.Count - 1)];
+                x = (last.cursorPos.x + (chars.Count > _text.Length ? 0f : last.charWidth)) / ppu;
+                if (gen.lines.Count > 0) y = (gen.lines[0].topY - gen.lines[0].height * 0.5f) / ppu;
+                if (label.resizeTextForBestFit) size = gen.fontSizeUsedForBestFit / ppu;
+            }
+            _caret.rectTransform.sizeDelta = new Vector2(Mathf.Max(3f, Mathf.Round(size * 0.07f)), size * 0.9f);
+            _caret.rectTransform.anchoredPosition = new Vector2(x + size * 0.06f, y);
         }
     }
 }

@@ -73,7 +73,8 @@ namespace PirateBomb
             }
             catch (Exception e) { Debug.LogWarning("[PirateBomb] Profil illisible, réinitialisé : " + e.Message); }
             if (_data == null) _data = new ProfileData();
-            if (string.IsNullOrWhiteSpace(_data.playerName)) _data.playerName = RandomName();
+            _data.playerName = NameRules.Clean(_data.playerName);
+            if (_data.playerName.Length == 0) _data.playerName = RandomName();
             _data.level = LevelForXp(_data.xp);
         }
 
@@ -85,7 +86,13 @@ namespace PirateBomb
 
         static readonly string[] Adjectives = { "Capitaine", "Moussaillon", "Corsaire", "Flibustier", "Boucanier", "Matelot" };
         static readonly string[] Nouns = { "Mèche", "Poudre", "Boulet", "Tonneau", "Perroquet", "Sabre", "Rhum", "Ancre" };
-        public static string RandomName() => Adjectives[UnityEngine.Random.Range(0, Adjectives.Length)] + " " + Nouns[UnityEngine.Random.Range(0, Nouns.Length)];
+        public static string RandomName()
+        {
+            string first = Adjectives[UnityEngine.Random.Range(0, Adjectives.Length)];
+            // only the ends that fit: "Moussaillon Perroquet" is too long
+            var ends = Array.FindAll(Nouns, n => first.Length + 1 + n.Length <= NameRules.MaxLength);
+            return first + " " + ends[UnityEngine.Random.Range(0, ends.Length)];
+        }
 
         // The level curve lives in ProgressionRules (tested in EditMode).
         public static int XpForLevel(int level) => ProgressionRules.XpForLevel(level);

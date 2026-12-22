@@ -16,21 +16,7 @@ namespace PirateBomb
         const float BarHeight = 66f;
         static readonly Color BarColor = new Color(MenuKit.Ink.r, MenuKit.Ink.g, MenuKit.Ink.b, 0.9f);
 
-        class CharacterCard
-        {
-            public MenuKit.Card card;
-            public Image portrait;
-            public GameObject badge;
-        }
-
-        class OutfitCard
-        {
-            public MenuKit.Card card;
-            public Image[] stripes;
-            public Image padlock;
-        }
-
-        RectTransform _root, _home, _homePage, _play, _pirate, _homeDecor, _pirateDecor, _toast, _homeFocus, _playPage;
+        RectTransform _root, _home, _homePage, _play, _pirate, _homeDecor, _toast, _homeFocus, _playPage;
         MenuVoyage _voyage;
         RectTransform _options; // only with the islands: elsewhere, the options are a window
         OptionsPage _optionsPage;
@@ -55,14 +41,7 @@ namespace PirateBomb
         GameObject _lan, _lanHint;
         bool _busy, _refused;
 
-        // "Mon pirate"
-        readonly List<CharacterCard> _characters = new List<CharacterCard>();
-        readonly List<OutfitCard> _outfits = new List<OutfitCard>();
-        Image _hero;
-        Text _heroLock, _outfitName, _level, _stats;
-        Image _xp;
-        TextField _name;
-        int _skin, _variant;
+        PiratePage _piratePage;
 
         static GameDatabase Db => GameDatabase.I;
         static MenuDecor Decor => GameDatabase.Config.menuDecor;
@@ -75,8 +54,6 @@ namespace PirateBomb
             var canvas = UI.Canvas("Menu", 0);
             canvas.transform.SetParent(transform, false);
             _root = (RectTransform)canvas.transform;
-            _skin = Profile.IsSkinUnlocked(Profile.Data.skin) ? Profile.Data.skin : 0;
-            _variant = Profile.IsVariantUnlocked(Profile.Data.variant) ? Profile.Data.variant : 0;
             BuildDecor();
             BuildHome();
             BuildPlay();
@@ -114,7 +91,6 @@ namespace PirateBomb
             }
             _pirate.gameObject.SetActive(screen == _pirate);
             _homeDecor.gameObject.SetActive(screen != _pirate);
-            _pirateDecor.gameObject.SetActive(screen == _pirate);
             foreach (var bar in new[] { _homeBar, _playBar, _optionsBar }) if (bar != null) bar.SetActive(true);
             if (screen == _home)
             {
@@ -129,18 +105,47 @@ namespace PirateBomb
                 if (!_create.interactable && !_lan.activeSelf) ToggleLan();
                 MenuFocus.Push(_play, Back, _create.interactable ? _create : _lanToggle);
             }
-            else
-            {
-                RefreshPirate();
-                MenuFocus.Push(_pirate, Back, _characters.Count > 0 ? _characters[_skin].card.button : null);
-            }
+            else MenuFocus.Push(_pirate, Back, _piratePage.Current);
         }
 
         void Back()
         {
             if (_busy) return;
-            if (_voyage != null && !_pirate.gameObject.activeSelf) Travel(_home, MenuVoyage.Stop.Home);
+            if (_pirate.gameObject.activeSelf) ClosePirate();
+            else if (_voyage != null) Travel(_home, MenuVoyage.Stop.Home);
             else Show(_home);
+        }
+
+        /// <summary>The wall of the hold comes down over the title, then the posters are nailed to it.</summary>
+        void OpenPirate()
+        {
+            CommitName();
+            SetStatus(null);
+            if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+            _homeBar.SetActive(false); // the pirate's bar takes its place
+            _pirate.gameObject.SetActive(true);
+            _piratePage.Open();
+            _piratePage.Enter(() => ShowHome(false), () => Show(_pirate));
+            MenuFocus.Push(_piratePage.Blocker, _piratePage.Skip);
+        }
+
+        /// <summary>The posters fall, and the wall goes back up.</summary>
+        void ClosePirate()
+        {
+            CommitName();
+            if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+            _homeBar.SetActive(false);
+            RefreshTag(); // the pirate behind the wall already wears his new clothes
+            _piratePage.Leave(() => ShowHome(true), () => Show(_home));
+            MenuFocus.Push(_piratePage.Blocker, _piratePage.Skip);
+        }
+
+        /// <summary>The title behind the wall: only there while some of it can be seen.</summary>
+        void ShowHome(bool there)
+        {
+            _home.gameObject.SetActive(there);
+            _homeDecor.gameObject.SetActive(there);
+            if (_voyage != null) _voyage.HomeLand.gameObject.SetActive(there);
         }
 
         void OpenPlay()
@@ -228,17 +233,9 @@ namespace PirateBomb
                 _homeDecor = (RectTransform)_voyage.transform;
             }
             else _homeDecor = MenuStage.Create(all, "home");
-            _pirateDecor = MenuStage.Create(all, "pirate");
-            if (Decor == MenuDecor.Ile)
+            if (Decor == MenuDecor.Cale)
             {
-                SeaBackdrop.Create(_pirateDecor);
-                // the same islands, moved so that the big one is under the pirate
-                MenuKit.Picture(_pirateDecor, "isles", MenuKit.Art("isle_front"), -1104, 0, 1920, 1080);
-                MenuKit.Animated(_pirateDecor, MenuKit.Sheet("palm", 4, 6f), 516, 204);
-            }
-            else if (Decor == MenuDecor.Cale)
-            {
-                foreach (var stage in new[] { _homeDecor, _pirateDecor }) Wide(stage, "hold");
+                Wide(_homeDecor, "hold");
                 MenuKit.Animated(_homeDecor, MenuKit.Sheet("light", 5, 6f), 87, 480);
                 MenuKit.Animated(_homeDecor, MenuKit.Sheet("candle", 8, 10f), 156, 543);
                 // some of the crew
@@ -253,13 +250,6 @@ namespace PirateBomb
         /// <summary>Background three screens wide or so: the page is its centre, the rest is for other screen shapes.</summary>
         static void Wide(Transform stage, string art) => MenuKit.Picture(stage, art, MenuKit.Art(art), -960, -300, 3840, 1380);
 
-        /// <summary>The sea in front of the islands (and of the pirate).</summary>
-        static void Water(Transform stage)
-        {
-            if (Decor != MenuDecor.Ile) return;
-            for (int i = -2; i < 5; i++) MenuKit.Animated(stage, MenuKit.Sheet("water", 4, 5f), i * 576, 954);
-        }
-
         /// <summary>A character standing with its feet at (x, y), looking right.</summary>
         static Image Stand(Transform parent, string name, int skin, int variant, float x, float y, float scale)
         {
@@ -269,7 +259,7 @@ namespace PirateBomb
         }
 
         /// <summary>Gives a standing character this skin and outfit. Returns its height.</summary>
-        static float Dress(Image img, int skin, int variant, float x, float y, float scale)
+        internal static float Dress(Image img, int skin, int variant, float x, float y, float scale)
         {
             var data = Db.Skin(skin);
             var anim = SkinPalette.Get(skin, variant, AnimKey.Idle);
@@ -331,7 +321,7 @@ namespace PirateBomb
             _signs = SignMenu.Create(_homeFocus, isle ? _voyage.HomeLand : stage);
             var entries = new (string label, System.Action action)[]
             {
-                ("Jouer", OpenPlay), ("Mon pirate", () => Show(_pirate)), ("Options", OpenOptions), ("Quitter", Quit),
+                ("Jouer", OpenPlay), ("Mon pirate", OpenPirate), ("Options", OpenOptions), ("Quitter", Quit),
             };
             float top = 384;
             for (int i = 0; i < entries.Length; i++)
@@ -593,156 +583,31 @@ namespace PirateBomb
 
         void BuildPirate()
         {
-            var p = Profile.Data;
             _pirate = NewScreen("pirate", false);
-            var stage = MenuStage.Create(_pirate, "page");
-            MenuKit.Inked(MenuKit.Label(stage, "Mon pirate", 104, MenuKit.Cream, TextAnchor.MiddleLeft, 84, 44, 740, 104));
-            _hero = MenuKit.Picture(stage, "hero", null, 0, 0, 0, 0);
-            _heroLock = MenuKit.Inked(MenuKit.Label(stage, "", 38, new Color(1f, 0.81f, 0.44f), TextAnchor.MiddleCenter, 40, 180, 640, 50));
-            Water(stage);
-
-            // name, level, career
-            var card = MenuKit.Frame(stage, "profile", 60, 762, 690, 216);
-            MenuKit.Label(card, "Pseudo", 28, MenuKit.Ink, TextAnchor.MiddleLeft, 36, 28, 130, 66, false);
-            _name = MenuKit.Input(card, "Ton pseudo", p.playerName, 20, 166, 28, 488, 66, 36);
-            _name.EndEdit += v => CommitName();
-            _level = MenuKit.Label(card, "", 32, MenuKit.Ink, TextAnchor.MiddleLeft, 36, 108, 180, 40);
-            MenuKit.Block(card, "xp-line", MenuKit.Ink, 216, 115, 438, 26);
-            MenuKit.Block(card, "xp-back", MenuKit.SandLine, 220, 119, 430, 18);
-            _xp = MenuKit.Block(card, "xp", new Color(0.31f, 0.6f, 0.23f), 220, 119, 0, 18);
-            _stats = MenuKit.Label(card, "", 26, MenuKit.Brown, TextAnchor.MiddleLeft, 36, 156, 618, 36, false);
-
-            var frame = MenuKit.Frame(stage, "wardrobe", 828, 60, 1008, 918);
-            MenuKit.Label(frame, "Personnage", 44, MenuKit.Ink, TextAnchor.MiddleLeft, 48, 38, 600, 52);
-            const float inner = 912f, gap = 18f;
-            int columns = Mathf.Max(3, Mathf.CeilToInt(Db.skins.Length / 2f));
-            float w = (inner - gap * (columns - 1)) / columns;
-            for (int i = 0; i < Db.skins.Length; i++)
+            // the posters are nailed to the wall of the hold; with a 3D scenery, they are simply over it
+            var wall = UI.Stretch(_pirate, "wall");
+            if (Decor != MenuDecor.SceneMenu)
             {
-                int index = i;
-                var data = Db.Skin(i);
-                var c = new CharacterCard { card = MenuKit.MakeCard(frame, "skin-" + i, () => ChooseSkin(index), 48 + (i % columns) * (w + gap), 104 + (i / columns) * 308, w, 290) };
-                // the characters keep whole pixels: as big as fits in the card
-                float scale = w >= 260f ? 3f : 2f;
-                c.portrait = Stand(c.card.Root, "portrait", i, 0, w * 0.5f, 240, scale);
-                MenuKit.Label(c.card.Root, data.displayName, 28, MenuKit.Ink, TextAnchor.MiddleCenter, 6, 242, w - 12, 38);
-                var badge = MenuKit.Block(c.card.Root, "badge", MenuKit.Ink, w - 142, 16, 126, 42);
-                MenuKit.Picture(badge.transform, "lock", Db.lockIcon, 10, 7, 24, 27);
-                MenuKit.Label(badge.transform, "Niv. " + data.unlockLevel, 24, MenuKit.Cream, TextAnchor.MiddleLeft, 42, 0, 84, 42, false);
-                c.badge = badge.gameObject;
-                _characters.Add(c);
+                var planks = wall.gameObject.AddComponent<Image>();
+                planks.color = new Color(94 / 255f, 76 / 255f, 88 / 255f);
+                planks.raycastTarget = false;
+                Wide(MenuStage.Create(wall, "stage"), "hold");
             }
-
-            MenuKit.Label(frame, "Tenue", 44, MenuKit.Ink, TextAnchor.MiddleLeft, 48, 724, 300, 52);
-            _outfitName = MenuKit.Label(frame, "", 30, MenuKit.Brown, TextAnchor.MiddleRight, 348, 724, 612, 52, false);
-            int outfits = Db.variants.Length;
-            float o = (inner - 12f * (outfits - 1)) / outfits;
-            for (int i = 0; i < outfits; i++)
-            {
-                int index = i;
-                var c = new OutfitCard { card = MenuKit.MakeCard(frame, "outfit-" + i, () => ChooseVariant(index), 48 + i * (o + 12), 790, o, 75), stripes = new Image[3] };
-                c.stripes[0] = MenuKit.Block(c.card.Root, "main", Color.white, 6, 6, o - 12, 31);
-                c.stripes[1] = MenuKit.Block(c.card.Root, "second", Color.white, 6, 37, o - 12, 16);
-                c.stripes[2] = MenuKit.Block(c.card.Root, "third", Color.white, 6, 53, o - 12, 16);
-                c.padlock = MenuKit.Picture(c.card.Root, "lock", Db.lockIcon, o * 0.5f - 16, 19, 32, 36);
-                _outfits.Add(c);
-            }
-            Bar(_pirate, true, new PromptBar.Prompt("", "pad_dpad", "Choisir"), new PromptBar.Prompt("mouse_left", "pad_a", "Valider"), new PromptBar.Prompt("key_esc", "pad_b", "Retour"));
+            var veil = UI.Stretch(wall, "dim").gameObject.AddComponent<Image>();
+            veil.color = new Color(MenuKit.Ink.r, MenuKit.Ink.g, MenuKit.Ink.b, 0.42f);
+            veil.raycastTarget = false;
+            var page = MenuStage.Create(_pirate, "page");
+            var prompts = new List<PromptBar.Prompt> { new PromptBar.Prompt("", "pad_dpad", "Choisir"), new PromptBar.Prompt("mouse_left", "pad_a", "Valider"), new PromptBar.Prompt("key_esc", "pad_b", "Retour") };
+            _piratePage = PiratePage.Create(page);
+            if (_piratePage.HasPages) prompts.Insert(1, new PromptBar.Prompt("", "pad_lb pad_rb", "Page"));
+            Bar(_pirate, true, prompts.ToArray());
+            _piratePage.Prepare(_pirate, Decor == MenuDecor.Ile ? wall : null);
         }
 
-        void ChooseSkin(int skin)
-        {
-            _skin = skin;
-            if (Profile.IsSkinUnlocked(skin)) { Profile.Data.skin = skin; Profile.Save(); }
-            RefreshPirate();
-            Bounce();
-        }
-
-        void ChooseVariant(int variant)
-        {
-            _variant = variant;
-            if (Profile.IsVariantUnlocked(variant)) { Profile.Data.variant = variant; Profile.Save(); }
-            RefreshPirate();
-            Bounce();
-        }
-
-        void Bounce()
-        {
-            var s = _hero.rectTransform.localScale;
-            _hero.rectTransform.localScale = new Vector3(Mathf.Sign(s.x) * 1.12f, 0.88f, 1f);
-            AudioFx.Play(Db.sfx.taunt, 0.6f, 0.15f);
-        }
-
-        void RefreshPirate()
-        {
-            var skin = Db.Skin(_skin);
-            var variant = Db.Variant(_variant);
-            bool skinOk = Profile.IsSkinUnlocked(_skin), outfitOk = Profile.IsVariantUnlocked(_variant);
-            // on the island's ground, or on the name card
-            float feet = Decor == MenuDecor.Ile ? 723 : 762;
-            float height = Dress(_hero, _skin, skinOk ? _variant : 0, 360, feet, 6f);
-            // an outfit is always previewed in colour, even locked (only a locked character stays a silhouette)
-            _hero.color = !skinOk ? new Color(0.1f, 0.1f, 0.12f) : outfitOk ? variant.tint : variant.tint * new Color(0.75f, 0.75f, 0.75f, 0.85f);
-            _heroLock.text = !skinOk ? $"Se débloque au niveau {skin.unlockLevel}" : "";
-            _heroLock.rectTransform.anchoredPosition = new Vector2(40, -Mathf.Max(156, feet - height - 60));
-
-            for (int i = 0; i < _characters.Count; i++)
-            {
-                bool ok = Profile.IsSkinUnlocked(i);
-                _characters[i].card.SetOn(i == _skin);
-                _characters[i].portrait.color = ok ? Color.white : new Color(0.1f, 0.1f, 0.12f);
-                _characters[i].badge.SetActive(!ok);
-            }
-            for (int i = 0; i < _outfits.Count; i++)
-            {
-                bool ok = Profile.IsVariantUnlocked(i);
-                var c = _outfits[i];
-                c.card.line.color = i == _variant ? new Color(1f, 0.54f, 0.12f) : MenuKit.Ink;
-                c.card.fill.color = MenuKit.Ink;
-                for (int s = 0; s < c.stripes.Length; s++)
-                {
-                    var color = StripeColor(skin, Db.Variant(i), s);
-                    c.stripes[s].color = ok ? color : Color.Lerp(MenuKit.Ink, color, 0.4f);
-                }
-                c.padlock.enabled = !ok;
-            }
-            _outfitName.text = outfitOk ? variant.name : $"{variant.name}, au niveau {variant.unlockLevel}";
-
-            var p = Profile.Data;
-            _name.text = p.playerName;
-            _level.text = "Niveau " + p.level;
-            _xp.rectTransform.sizeDelta = new Vector2(430 * Profile.LevelProgress(p.xp), 18);
-            _stats.text = p.gamesPlayed == 0 ? "Aucune partie jouée" : $"{p.wins} victoire{(p.wins > 1 ? "s" : "")} en {p.gamesPlayed} partie{(p.gamesPlayed > 1 ? "s" : "")}";
-        }
-
-        /// <summary>Colour of an outfit's main, second or third piece of clothing; the classic one has the character's own.</summary>
-        static Color StripeColor(SkinData skin, SkinVariant variant, int slot)
-        {
-            if (variant.targets != null && variant.targets.Length > 0) return variant.targets[Mathf.Min(slot, variant.targets.Length - 1)];
-            if (skin.palette == null || skin.palette.Length == 0) return MenuKit.Sand;
-            var colors = skin.palette[Mathf.Min(slot, skin.palette.Length - 1)].colors;
-            return colors != null && colors.Length > 0 ? (Color)colors[0] : MenuKit.Sand;
-        }
-
-        /// <summary>Keeps what is in the name field (a random name if it is empty).</summary>
+        /// <summary>Leaving a screen keeps the name being typed.</summary>
         void CommitName()
         {
-            if (_name == null) return;
-            string n = _name.text.Trim();
-            Profile.Data.playerName = n.Length == 0 ? Profile.RandomName() : n;
-            Profile.Save();
-            if (_name.text != Profile.Data.playerName) _name.text = Profile.Data.playerName;
-        }
-
-        // ----------------------------------------------------------------
-
-        void Update()
-        {
-            if (_hero != null)
-            {
-                var rt = _hero.rectTransform;
-                rt.localScale = Vector3.Lerp(rt.localScale, new Vector3(Mathf.Sign(rt.localScale.x), 1f, 1f), 1f - Mathf.Exp(-10f * Time.unscaledDeltaTime));
-            }
+            if (_piratePage != null) _piratePage.CommitName();
         }
 
         void Quit()

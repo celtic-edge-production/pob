@@ -45,6 +45,14 @@ L'historique de l'ancien projet (PanicOnBoard) est conservé sous le tag `legacy
 - Pièges : -1 cœur + étourdissement ; au 3e cœur → retour au spawn, -10 pts, +10 pts au poseur du piège.
 - Fin dès qu'un joueur atteint 0 point → classement, titres, XP.
 
+## Ajouter un personnage
+1. Un dossier dans `Art/Pack`, avec un sous-dossier par animation (`1-Idle`, `2-Run`, `4-Jump`...) et une image par pose.
+2. Son nom dans `CharacterPivots` (`PirateBombTextureImporter`) : milieu du corps en largeur, pieds en bas. Sans cette ligne, il flotte et ses tenues ne se recolorent pas.
+3. Une ligne dans `BuildSkins` (nom, sens du regard, niveau, main) et ses couleurs de vêtements dans `Palette` (`PirateBombSetup`).
+4. *Pirate Bomb > Setup complet du projet* crée sa fiche dans `Data/Skins`. L'écran *Mon pirate* le montre tout seul, avec des pages au-delà de 6.
+
+Toujours ajouter à la **fin** de la liste : le profil des joueurs retient le numéro du personnage.
+
 ## Contrôles
 | Action | Clavier / souris (ZQSD = WASD physique) | Manette |
 |---|---|---|

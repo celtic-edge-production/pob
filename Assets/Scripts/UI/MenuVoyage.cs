@@ -284,7 +284,7 @@ namespace PirateBomb
         // nobody waits forever for a boat that no longer exists
         void OnDestroy() => _departed?.TrySetResult(false);
 
-        static bool SkipPressed()
+        internal static bool SkipPressed()
         {
             var m = Mouse.current;
             if (m != null && m.leftButton.wasPressedThisFrame) return true;
@@ -449,10 +449,10 @@ namespace PirateBomb
             return 3f * (1f - u) * u * u + u * u * u;
         }
 
-        static float Accelerate(float x) { x = Mathf.Clamp01(x); return x * x; }
+        internal static float Accelerate(float x) { x = Mathf.Clamp01(x); return x * x; }
 
         /// <summary>Comes down fast, goes a hair too far and settles.</summary>
-        static float Land(float x)
+        internal static float Land(float x)
         {
             x = Mathf.Clamp01(x) - 1f;
             return 1f + 1.9f * x * x * x + 0.9f * x * x;

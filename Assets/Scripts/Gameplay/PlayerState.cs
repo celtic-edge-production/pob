@@ -136,8 +136,8 @@ namespace PirateBomb
             {
                 Local = this;
                 var p = Profile.Data;
-                string n = string.IsNullOrWhiteSpace(p.playerName) ? Profile.RandomName() : p.playerName.Trim();
-                if (n.Length > 20) n = n.Substring(0, 20);
+                string n = NameRules.Clean(p.playerName);
+                if (n.Length == 0) n = Profile.RandomName();
                 PlayerName.Value = new FixedString32Bytes(n);
                 Skin.Value = Profile.IsSkinUnlocked(p.skin) ? p.skin : 0;
                 Variant.Value = Profile.IsVariantUnlocked(p.variant) ? p.variant : 0;

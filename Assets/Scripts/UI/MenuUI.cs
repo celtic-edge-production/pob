@@ -48,8 +48,7 @@ namespace PirateBomb
         readonly List<Button> _buttons = new List<Button>();
         // Buttons of a connection that is not available here (Steam not running...): never re-enabled.
         readonly HashSet<Button> _unavailable = new HashSet<Button>();
-        readonly List<MenuKit.Card> _maps = new List<MenuKit.Card>();
-        Text _mapDesc, _createHint, _joinHint, _lanToggleText;
+        Text _createHint, _joinHint, _lanToggleText;
         TextField _code, _ip;
         Button _create, _join, _lanToggle;
         MenuKit.Card _steamTab, _relayTab;
@@ -379,44 +378,32 @@ namespace PirateBomb
             MenuKit.Inked(MenuKit.Label(stage, "Jouer", 104, MenuKit.Cream, TextAnchor.MiddleLeft, 84, 44, 480, 104));
             const float left = 606f, width = 1230f, pad = 42f, inner = width - pad * 2f;
 
-            // create a room, on the map chosen here
-            var make = MenuKit.Frame(stage, "create", left, 60, width, 498);
-            MenuKit.Label(make, "Créer un salon", 48, MenuKit.Ink, TextAnchor.MiddleLeft, pad, 26, 440, 54);
-            _createHint = MenuKit.Label(make, "", 26, MenuKit.Brown, TextAnchor.MiddleRight, 490, 26, width - pad - 490, 54, false);
-            int count = NetBootstrap.Maps.Length;
-            float cardWidth = (inner - 24f * (count - 1)) / count, picture = Mathf.Min(198f, (cardWidth - 12f) * 168f / 300f);
-            for (int i = 0; i < count; i++)
-            {
-                int index = i;
-                var card = MenuKit.MakeCard(make, "map-" + i, () => { NetBootstrap.SelectedMap = index; RefreshMaps(); }, pad + i * (cardWidth + 24), 92, cardWidth, picture + 70);
-                MenuKit.Picture(card.Root, "picture", MenuKit.Art("map_" + NetBootstrap.Maps[i].scene), 6, 6, cardWidth - 12, picture);
-                MenuKit.Label(card.Root, NetBootstrap.Maps[i].name, 32, MenuKit.Ink, TextAnchor.MiddleLeft, 22, picture + 6, cardWidth - 28, 58);
-                _maps.Add(card);
-                _buttons.Add(card.button);
-            }
-            _mapDesc = MenuKit.Label(make, "", 26, MenuKit.Ink, TextAnchor.MiddleLeft, pad, 370, 690, 100, false);
-            _create = MenuKit.Plank(make, "Créer le salon", () => Create(b.Online, "Création du salon..."), width - pad - 420, 376, 420, 88, 44, true);
+            // create a room; it opens on the last map played, and the host changes it in the lobby
+            var make = MenuKit.Frame(stage, "create", left, 150, width, 246);
+            MenuKit.Label(make, "Créer un salon", 48, MenuKit.Ink, TextAnchor.MiddleLeft, pad, 36, 600, 54);
+            _createHint = MenuKit.Label(make, "", 28, MenuKit.Brown, TextAnchor.UpperLeft, pad, 108, 640, 100, false);
+            _create = MenuKit.Plank(make, "Créer le salon", () => Create(b.Online, "Création du salon..."), width - pad - 440, 72, 440, 100, 46, true);
             _buttons.Add(_create);
 
             // join a room by its code
-            var join = MenuKit.Frame(stage, "join", left, 582, width, 290);
-            MenuKit.Label(join, "Rejoindre un salon", 48, MenuKit.Ink, TextAnchor.MiddleLeft, pad, 26, 500, 54);
+            var join = MenuKit.Frame(stage, "join", left, 426, width, 338);
+            MenuKit.Label(join, "Rejoindre un salon", 48, MenuKit.Ink, TextAnchor.MiddleLeft, pad, 36, 500, 54);
             // in the editor, Unity Relay too, to test without Steam
             _steamTab = Tab(join, "Steam", width - pad - 220, () => ChooseOnline(b.Steam));
             _relayTab = Tab(join, "Relay", width - pad - 106, () => ChooseOnline(b.Relay));
-            _code = MenuKit.Input(join, "CODE", Profile.Data.lastJoinCode, 12, pad, 98, 561, 96, 64, TextAnchor.MiddleCenter, true);
+            _code = MenuKit.Input(join, "CODE", Profile.Data.lastJoinCode, 12, pad, 116, 561, 108, 72, TextAnchor.MiddleCenter, true);
             _join = MenuKit.Plank(join, "Rejoindre le salon", () =>
             {
                 if (_code.text.Trim().Length == 0) { SetStatus("Entre le code donné par ton ami.", true); return; }
                 Profile.Data.lastJoinCode = _code.text.Trim();
                 Profile.Save();
                 Join(b.Online, _code.text, "Connexion au salon...");
-            }, pad + 585, 102, 561, 88, 44, true);
+            }, pad + 585, 120, 561, 100, 46, true);
             _buttons.Add(_join);
-            _joinHint = MenuKit.Label(join, "", 26, MenuKit.Brown, TextAnchor.MiddleLeft, pad, 208, inner, 50, false);
+            _joinHint = MenuKit.Label(join, "", 26, MenuKit.Brown, TextAnchor.MiddleLeft, pad, 246, inner, 50, false);
 
             // local network / IP address, folded: few players need it
-            var strip = MenuKit.Block(stage, "lan", BarColor, left, 896, width, 88).transform;
+            var strip = MenuKit.Block(stage, "lan", BarColor, left, 794, width, 88).transform;
             _lanToggle = MenuKit.Plank(strip, "Réseau local", ToggleLan, 18, 12, 250, 64, 30);
             _lanToggleText = _lanToggle.GetComponentInChildren<Text>();
             _lanHint = MenuKit.Label(strip, "Pour jouer sur le même réseau ou par adresse IP, sans Steam", 26, UI.Muted, TextAnchor.MiddleLeft, 294, 0, 920, 88, false).gameObject;
@@ -436,7 +423,6 @@ namespace PirateBomb
             _lan.SetActive(false);
 
             _playBar = Bar(_play, true, new PromptBar.Prompt("", "pad_dpad", "Choisir"), new PromptBar.Prompt("mouse_left", "pad_a", "Valider"), new PromptBar.Prompt("key_esc", "pad_b", "Retour"));
-            RefreshMaps();
             // the page goes up to let the boat cross the screen
             if (_voyage != null) _voyage.AddDrop(_playPage, MenuVoyage.Stop.Play, 1200, 0.8f, 0.6f);
         }
@@ -454,16 +440,10 @@ namespace PirateBomb
 
         MenuKit.Card Tab(Transform parent, string label, float x, System.Action onClick)
         {
-            var card = MenuKit.MakeCard(parent, "tab-" + label, onClick, x, 28, 106, 50);
+            var card = MenuKit.MakeCard(parent, "tab-" + label, onClick, x, 38, 106, 50);
             MenuKit.Label(card.Root, label, 24, MenuKit.Ink, TextAnchor.MiddleCenter, 0, 0, 106, 50);
             _buttons.Add(card.button);
             return card;
-        }
-
-        void RefreshMaps()
-        {
-            for (int i = 0; i < _maps.Count; i++) _maps[i].SetOn(i == NetBootstrap.SelectedMap);
-            _mapDesc.text = NetBootstrap.Maps[NetBootstrap.SelectedMap].desc;
         }
 
         void ToggleLan()
@@ -498,7 +478,7 @@ namespace PirateBomb
             SetAvailable(_relayTab.button, b.Relay.IsAvailable);
             SetAvailable(_create, ready);
             SetAvailable(_join, ready);
-            _createHint.text = ready ? "Tu recevras un code à donner à tes amis." : online.UnavailableReason;
+            _createHint.text = ready ? "Tu recevras un code à donner à tes amis. La carte et le mode se choisissent dans le salon." : online.UnavailableReason;
             _joinHint.text = !ready ? online.UnavailableReason : online == b.Steam ? "Entre le code de ton ami, ou accepte son invitation Steam avec Maj + Tab." : "Entre le code donné par ton ami.";
         }
 

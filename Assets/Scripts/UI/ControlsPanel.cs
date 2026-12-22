@@ -29,28 +29,7 @@ namespace PirateBomb
             // feedback line under the last row, above the buttons
             var message = MenuKit.Label(panel, "", 24, MenuKit.Alert, TextAnchor.MiddleCenter, 40, under + 4, width - 80, 34, false);
 
-            var refreshers = new List<Action>();
-            void RefreshAll() { foreach (var r in refreshers) r(); }
-            Button first = null;
-            float y = rowTop;
-            foreach (var entry in InputBindings.Entries)
-            {
-                var e = entry;
-                MenuKit.Label(panel, e.label, 26, MenuKit.Ink, TextAnchor.MiddleLeft, 44, y, keyX - 60, 48);
-                var kb = KeyButton(panel, keyX, y, keyWidth);
-                kb.button.onClick.AddListener(() => Listen(root, e, InputBindings.Device.Keyboard, message, RefreshAll));
-                refreshers.Add(() => Show(kb, InputBindings.Current(e, InputBindings.Device.Keyboard)));
-                if (first == null) first = kb.button;
-                if (e.part == null)
-                {
-                    var pad = KeyButton(panel, padX, y, padWidth);
-                    pad.button.onClick.AddListener(() => Listen(root, e, InputBindings.Device.Gamepad, message, RefreshAll));
-                    refreshers.Add(() => Show(pad, InputBindings.Current(e, InputBindings.Device.Gamepad)));
-                }
-                else MenuKit.Label(panel, "stick / croix", 22, MenuKit.Brown, TextAnchor.MiddleCenter, padX, y, padWidth, 48, false);
-                y += rowStep;
-            }
-            RefreshAll();
+            var (first, RefreshAll) = Rows(panel, root, message, 44, keyX, keyWidth, padX, padWidth, rowTop, rowStep);
 
             void Close()
             {
@@ -64,6 +43,43 @@ namespace PirateBomb
             OptionsPanel.Prompts(root);
             MenuFocus.Push(root, Close, first);
             return root;
+        }
+
+        /// <summary>
+        /// One row per action in <paramref name="panel"/>. <paramref name="screen"/>: what the "press a key" window covers.
+        /// Returns the first key's button, and what shows every key again.
+        /// </summary>
+        internal static (Button first, Action refresh) Rows(Transform panel, RectTransform screen, Text message, float labelX, float keyX, float keyW, float padX, float padW, float top, float step)
+        {
+            var refreshers = new List<Action>();
+            void RefreshAll() { foreach (var r in refreshers) r(); }
+            Button first = null;
+            float y = top;
+            foreach (var entry in InputBindings.Entries)
+            {
+                var e = entry;
+                MenuKit.Label(panel, e.label, 26, MenuKit.Ink, TextAnchor.MiddleLeft, labelX, y, keyX - labelX - 16, 48);
+                var kb = KeyButton(panel, keyX, y, keyW);
+                kb.button.onClick.AddListener(() => Listen(screen, e, InputBindings.Device.Keyboard, message, RefreshAll));
+                refreshers.Add(() => Show(kb, InputBindings.Current(e, InputBindings.Device.Keyboard)));
+                if (first == null) first = kb.button;
+                if (e.part == null)
+                {
+                    var pad = KeyButton(panel, padX, y, padW);
+                    pad.button.onClick.AddListener(() => Listen(screen, e, InputBindings.Device.Gamepad, message, RefreshAll));
+                    refreshers.Add(() => Show(pad, InputBindings.Current(e, InputBindings.Device.Gamepad)));
+                }
+                else
+                {
+                    // always the stick and the d-pad: shown locked, not as a button
+                    var cell = MenuKit.Block(panel, "locked", MenuKit.Sand, padX, y, padW, 48);
+                    MenuKit.Picture(cell.transform, "lock", Db.lockIcon, 14, 10, 24, 27).color = MenuKit.Brown;
+                    MenuKit.Label(cell.transform, "stick / croix", 22, MenuKit.Brown, TextAnchor.MiddleCenter, 38, 0, padW - 44, 48, false);
+                }
+                y += step;
+            }
+            RefreshAll();
+            return (first, RefreshAll);
         }
 
         struct KeyCell
@@ -143,7 +159,8 @@ namespace PirateBomb
                 if (_closeAt >= 0f)
                 {
                     // short pause before giving the panel back, so the key just pressed does not act on it
-                    if (Time.unscaledTime >= _closeAt) Destroy(gameObject);
+                    // (clicking a stick often tilts it: wait until it is released, or the selection would jump to another row)
+                    if (Time.unscaledTime >= _closeAt && (!StickTilted() || Time.unscaledTime >= _closeAt + 1.5f)) Destroy(gameObject);
                     return;
                 }
                 if (Time.frameCount <= _startFrame) return;
@@ -167,6 +184,12 @@ namespace PirateBomb
                 AudioFx.Play(GameDatabase.I.sfx.uiClick, 0.8f);
                 refresh?.Invoke();
                 Close();
+            }
+
+            static bool StickTilted()
+            {
+                var g = Gamepad.current;
+                return g != null && (g.leftStick.ReadValue().sqrMagnitude > 0.06f || g.dpad.ReadValue().sqrMagnitude > 0.06f);
             }
 
             void Close()

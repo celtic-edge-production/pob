@@ -7,7 +7,7 @@ using UnityEngine.UI;
 namespace PirateBomb
 {
     /// <summary>
-    /// Options window, opened from the main menu and the pause menu: volumes, screen shake, display mode,
+    /// Options window of the pause menu (the main menu has its own page, <see cref="OptionsPage"/>, with the same settings): volumes, screen shake, display mode,
     /// resolution, and the keys (<see cref="ControlsPanel"/>). Volumes and shake are saved in the profile; Unity itself remembers the display mode and
     /// resolution between sessions.
     /// </summary>
@@ -16,7 +16,7 @@ namespace PirateBomb
         static GameDatabase Db => GameDatabase.I;
 
         /// <summary>Screen shake steps offered (fraction of the normal shake).</summary>
-        static readonly float[] ShakeSteps = { 1f, 0.5f, 0.25f, 0f };
+        internal static readonly float[] ShakeSteps = { 1f, 0.5f, 0.25f, 0f };
 
         /// <summary>Opens the window over <paramref name="parent"/>; <paramref name="onClose"/> runs when it closes.</summary>
         public static RectTransform Open(Transform parent, Action onClose = null)
@@ -102,21 +102,23 @@ namespace PirateBomb
             dim.raycastTarget = true;
         }
 
-        static float Step(float v, float d) => Mathf.Clamp01(Mathf.Round((v + d) * 10f) / 10f);
-        static string Percent(float v) => Mathf.RoundToInt(v * 100f) + " %";
+        internal static float Step(float v, float d) => Mathf.Clamp01(Mathf.Round((v + d) * 10f) / 10f);
+        internal static string Percent(float v) => Mathf.RoundToInt(v * 100f) + " %";
 
         static string ShakeLabel(float s) => s >= 0.99f ? "normaux" : s <= 0.01f ? "aucun" : Percent(s);
 
         /// <summary>Next shake step; dir 1 = less shake.</summary>
-        static float NextShake(float current, int dir)
+        static float NextShake(float current, int dir) => ShakeSteps[Mathf.Clamp(ShakeIndex(current) + dir, 0, ShakeSteps.Length - 1)];
+
+        internal static int ShakeIndex(float current)
         {
             int i = 0;
             for (int k = 0; k < ShakeSteps.Length; k++)
                 if (Mathf.Abs(ShakeSteps[k] - current) < Mathf.Abs(ShakeSteps[i] - current)) i = k;
-            return ShakeSteps[Mathf.Clamp(i + dir, 0, ShakeSteps.Length - 1)];
+            return i;
         }
 
-        static void ToggleFullScreen()
+        internal static void ToggleFullScreen()
         {
             bool windowed = Screen.fullScreenMode == FullScreenMode.Windowed;
             Screen.fullScreenMode = windowed ? FullScreenMode.FullScreenWindow : FullScreenMode.Windowed;
@@ -126,9 +128,9 @@ namespace PirateBomb
         static List<Vector2Int> Resolutions() =>
             Screen.resolutions.Select(r => new Vector2Int(r.width, r.height)).Distinct().OrderBy(r => r.x).ThenBy(r => r.y).ToList();
 
-        static string ResolutionLabel() => $"{Screen.width} × {Screen.height}";
+        internal static string ResolutionLabel() => $"{Screen.width} × {Screen.height}";
 
-        static void StepResolution(int dir)
+        internal static void StepResolution(int dir)
         {
             var list = Resolutions();
             if (list.Count == 0) return;

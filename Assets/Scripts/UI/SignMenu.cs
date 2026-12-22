@@ -8,7 +8,8 @@ namespace PirateBomb
 {
     /// <summary>
     /// The title screen's menu: wooden signs, one of them always selected and marked by a lit bomb. The mouse,
-    /// the arrow keys and a gamepad all move the same selection.
+    /// the arrow keys and a gamepad all move the same selection. With <see cref="tabs"/>, the signs of the options: the orange one
+    /// is the open page and only changes with a click; the bomb shows the gamepad's selection.
     /// </summary>
     public class SignMenu : MonoBehaviour
     {
@@ -25,16 +26,19 @@ namespace PirateBomb
 
         readonly List<Sign> _signs = new List<Sign>();
         RectTransform _screen;
-        int _current = -1;
+        int _current = -1, _hovered = -1;
+
+        /// <summary>The signs choose a page: see the class.</summary>
+        public bool tabs;
 
         /// <summary>The selected sign.</summary>
         public Selectable Current => _current >= 0 ? _signs[_current].button : null;
 
-        /// <param name="screen">The screen this menu belongs to, as given to <see cref="MenuFocus.Push"/>.</param>
+        /// <param name="screen">The screen this menu belongs to, as given to <see cref="MenuFocus.Push"/> (null: the menu itself).</param>
         public static SignMenu Create(RectTransform screen, Transform parent)
         {
             var m = MenuKit.Group(parent, "signs", 0, 0, MenuStage.Width, MenuStage.Height).gameObject.AddComponent<SignMenu>();
-            m._screen = screen;
+            m._screen = screen != null ? screen : (RectTransform)m.transform;
             return m;
         }
 
@@ -48,8 +52,10 @@ namespace PirateBomb
             s.button = s.image.gameObject.AddComponent<Button>();
             s.button.transition = Selectable.Transition.None;
             s.button.targetGraphic = s.image;
+            int index = _signs.Count;
             s.button.onClick.AddListener(() =>
             {
+                if (tabs) SetCurrent(index);
                 AudioFx.Play(GameDatabase.I.sfx.uiClick, 0.8f);
                 onClick?.Invoke();
             });
@@ -59,8 +65,10 @@ namespace PirateBomb
             // the bomb's body, in the lower part of its picture, is level with the middle of the sign
             s.bomb = MenuKit.Animated(s.image.transform, MenuKit.Sheet("bomb", 10, 16f), arrow ? w + 16 : -96, h * 0.5f - 75f, 2f);
             s.bomb.gameObject.SetActive(false);
-            int index = _signs.Count;
-            s.image.gameObject.AddComponent<SignTarget>().selected = () => SetCurrent(index);
+            var target = s.image.gameObject.AddComponent<SignTarget>();
+            target.selectOnHover = !tabs;
+            target.selected = () => { if (!tabs) SetCurrent(index); };
+            target.hovered = on => _hovered = on ? index : _hovered == index ? -1 : _hovered;
             _signs.Add(s);
             if (index == 0) SetCurrent(0);
         }
@@ -68,7 +76,7 @@ namespace PirateBomb
         void SetCurrent(int index)
         {
             if (index == _current) return;
-            if (_current >= 0) AudioFx.Play(GameDatabase.I.sfx.uiHover, 0.4f);
+            if (_current >= 0 && !tabs) AudioFx.Play(GameDatabase.I.sfx.uiHover, 0.4f);
             _current = index;
             for (int i = 0; i < _signs.Count; i++)
             {
@@ -77,34 +85,45 @@ namespace PirateBomb
                 s.image.sprite = on ? s.on : s.off;
                 s.text.color = on ? MenuKit.Ink : MenuKit.Cream;
                 s.outline.enabled = !on;
-                s.bomb.gameObject.SetActive(on);
+                s.bomb.gameObject.SetActive(on && !tabs);
             }
         }
 
         void Update()
         {
-            foreach (var s in _signs)
+            var es = EventSystem.current;
+            for (int i = 0; i < _signs.Count; i++)
             {
-                var goal = s.pos + new Vector2(s == _signs[Mathf.Max(0, _current)] ? s.shift : 0f, 0f);
+                var s = _signs[i];
+                bool aimed = tabs && MenuFocus.UsingGamepad && es != null && es.currentSelectedGameObject == s.button.gameObject;
+                if (tabs && s.bomb.gameObject.activeSelf != aimed) s.bomb.gameObject.SetActive(aimed);
+                var goal = s.pos + new Vector2(i == _current ? s.shift : aimed || (tabs && i == _hovered) ? s.shift * 0.5f : 0f, 0f);
                 var rt = s.image.rectTransform;
                 rt.anchoredPosition = Vector2.Lerp(rt.anchoredPosition, goal, 1f - Mathf.Exp(-22f * Time.unscaledDeltaTime));
             }
             // a click beside the signs, or a change of device, clears Unity's selection: give it back, or the arrow keys would do nothing
-            var es = EventSystem.current;
-            if (es != null && es.currentSelectedGameObject == null && _current >= 0 && MenuFocus.IsTop(_screen))
+            if (!tabs && es != null && es.currentSelectedGameObject == null && _current >= 0 && MenuFocus.IsTop(_screen))
                 es.SetSelectedGameObject(_signs[_current].button.gameObject);
         }
     }
 
     /// <summary>Tells a <see cref="SignMenu"/> that its sign is selected; the mouse selects by passing over it.</summary>
-    public class SignTarget : MonoBehaviour, IPointerEnterHandler, ISelectHandler
+    public class SignTarget : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, ISelectHandler
     {
         public Action selected;
+        public Action<bool> hovered;
+        public bool selectOnHover = true;
 
         public void OnPointerEnter(PointerEventData e)
         {
-            if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(gameObject);
+            hovered?.Invoke(true);
+            if (!selectOnHover) AudioFx.Play(GameDatabase.I.sfx.uiHover, 0.4f);
+            else if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(gameObject);
         }
+
+        public void OnPointerExit(PointerEventData e) => hovered?.Invoke(false);
+
+        void OnDisable() => hovered?.Invoke(false);
 
         public void OnSelect(BaseEventData e) => selected?.Invoke();
     }

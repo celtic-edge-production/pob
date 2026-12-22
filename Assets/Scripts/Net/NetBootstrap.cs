@@ -149,7 +149,8 @@ namespace PirateBomb
 
         // ---------------------------------------------------------------- Host / client
 
-        public async Task<string> Host(IOnlineService service)
+        /// <param name="beforeLoad">What to wait for, once the room exists, before loading the arena (the menu's departure).</param>
+        public async Task<string> Host(IOnlineService service, Func<Task> beforeLoad = null)
         {
             if (Net.IsListening) return "Déjà connecté.";
             if (!service.IsAvailable) return service.UnavailableReason;
@@ -166,6 +167,12 @@ namespace PirateBomb
                 return Friendly(e);
             }
             if (!Net.IsServer) { ShutdownSilently(); return "L'hôte n'a pas démarré."; }
+            if (beforeLoad != null)
+            {
+                await beforeLoad();
+                // the network can have stopped meanwhile
+                if (!Net.IsServer) return "L'hôte s'est arrêté.";
+            }
             Net.SceneManager.LoadScene(Maps[SelectedMap].scene, LoadSceneMode.Single);
             return null;
         }

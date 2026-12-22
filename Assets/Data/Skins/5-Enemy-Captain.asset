@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 5-Enemy-Captain
   m_EditorClassIdentifier: PirateBomb.Runtime::PirateBomb.SkinData
   displayName: Capitaine
-  facesRight: 0
+  facesRight: 1
   unlockLevel: 10
   anims:
   - name: 1-Idle

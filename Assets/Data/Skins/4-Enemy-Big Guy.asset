@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 4-Enemy-Big Guy
   m_EditorClassIdentifier: PirateBomb.Runtime::PirateBomb.SkinData
   displayName: Gros Bras
-  facesRight: 0
+  facesRight: 1
   unlockLevel: 5
   anims:
   - name: 1-Idle

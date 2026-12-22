@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: 2-Enemy-Bald Pirate
   m_EditorClassIdentifier: PirateBomb.Runtime::PirateBomb.SkinData
   displayName: Pirate Chauve
-  facesRight: 0
+  facesRight: 1
   unlockLevel: 2
   anims:
   - name: 1-Idle

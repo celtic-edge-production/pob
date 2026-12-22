@@ -548,11 +548,11 @@ namespace PirateBomb.EditorTools
             var defs = new (string folder, string name, bool right, int level, Vector2 hand)[]
             {
                 ("1-Player-Bomb Guy", "Bomb Guy", true, 1, new Vector2(0.3f, 0.36f)),
-                ("2-Enemy-Bald Pirate", "Pirate Chauve", false, 2, new Vector2(0.32f, 0.42f)),
+                ("2-Enemy-Bald Pirate", "Pirate Chauve", true, 2, new Vector2(0.32f, 0.42f)),
                 ("3-Enemy-Cucumber", "Concombre", false, 3, new Vector2(0.3f, 0.45f)),
-                ("4-Enemy-Big Guy", "Gros Bras", false, 5, new Vector2(0.28f, 0.55f)),
+                ("4-Enemy-Big Guy", "Gros Bras", true, 5, new Vector2(0.28f, 0.55f)),
                 ("6-Enemy-Whale", "Baleine", false, 7, new Vector2(0.45f, 0.3f)),
-                ("5-Enemy-Captain", "Capitaine", false, 10, new Vector2(0.34f, 0.45f)),
+                ("5-Enemy-Captain", "Capitaine", true, 10, new Vector2(0.34f, 0.45f)),
             };
             var result = new List<SkinData>();
             int keys = Enum.GetValues(typeof(AnimKey)).Length;

@@ -15,8 +15,8 @@ Patate chaude explosive + phase de construction façon Ultimate Chicken Horse.
 Les scènes, prefabs, données et sprites générés sont versionnés : ce sont eux qui font foi, et on peut les
 retoucher à la main. *Pirate Bomb > Setup complet du projet* ne crée que ce qui manque (import des sprites,
 données, prefabs, scènes, build settings) et ne touche à rien de ce qui existe.
-Pour écraser volontairement, *Pirate Bomb > Régénérer* propose trois menus, chacun avec une confirmation :
-*Données* (objets, skins, chromas, effets, sons ; pas `GameConfig`), *Prefabs* et *Scènes*. Ils remettent ces
+Pour écraser volontairement, *Pirate Bomb > Régénérer* propose quatre menus, chacun avec une confirmation :
+*Données* (objets, skins, chromas, effets, sons ; pas `GameConfig`), *Prefabs*, *Scènes* et *Carte L'Archipel seulement*. Ils remettent ces
 éléments aux valeurs du code et effacent les retouches faites à la main.
 
 ### Tester à plusieurs dans l'éditeur

@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace PirateBomb
 {
-    /// <summary>Scenery drifting slowly (clouds), coming back from the other side once off the map.</summary>
+    /// <summary>Scenery drifting slowly (clouds), coming back from the other side once off the map (inside its parent, which can move too).</summary>
     public class Drift : MonoBehaviour
     {
         public float speed = 0.3f;
@@ -13,18 +13,18 @@ namespace PirateBomb
 
         void Start()
         {
-            _y0 = transform.position.y;
-            _phase = transform.position.x * 0.37f;
+            _y0 = transform.localPosition.y;
+            _phase = transform.localPosition.x * 0.37f;
         }
 
         void Update()
         {
-            var p = transform.position;
+            var p = transform.localPosition;
             p.x += speed * Time.deltaTime;
             if (speed > 0f && p.x > maxX) p.x = minX;
             else if (speed < 0f && p.x < minX) p.x = maxX;
             p.y = _y0 + Mathf.Sin(Time.time * 0.4f + _phase) * bob;
-            transform.position = p;
+            transform.localPosition = p;
         }
     }
 }

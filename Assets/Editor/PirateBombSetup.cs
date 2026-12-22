@@ -253,6 +253,25 @@ namespace PirateBomb.EditorTools
             });
         }
 
+        [MenuItem("Pirate Bomb/Régénérer/Carte L'Archipel seulement", priority = 23)]
+        public static void RebuildIslesOnly()
+        {
+            // the open scene could be this one, or have changes to keep
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            if (!Confirm("Régénérer L'Archipel ?",
+                "Game_Isles est reconstruite à partir du code. Tout ce qui a été modifié à la main dans cette scène est perdu. Les autres scènes ne sont pas touchées.")) return;
+            RunOverwrite(() =>
+            {
+                EnsureLayers();
+                var db = AssetDatabase.LoadAssetAtPath<GameDatabase>(ResDir + "/PirateBombDatabase.asset");
+                if (db == null) { Debug.LogWarning("[PirateBomb] Base de données introuvable : lance d'abord le setup complet."); return; }
+                BuildIslesScene(db);
+            });
+        }
+
+        static void BuildIslesScene(GameDatabase db) =>
+            BuildGameScene(db, LayoutIsles, "Game_Isles", "L'Archipel", 1f, false, ArenaMap.TileStyle.Island);
+
         static bool Confirm(string title, string message) =>
             EditorUtility.DisplayDialog(title, message, "Écraser", "Annuler");
 
@@ -1161,7 +1180,7 @@ namespace PirateBomb.EditorTools
             if (SceneNeeded("Menu")) BuildMenuScene(db);
             if (SceneNeeded("Game")) BuildGameScene(db, Layout, "Game", "Le Navire", 0f, false);
             if (SceneNeeded("Game_Fort")) BuildGameScene(db, LayoutFort, "Game_Fort", "La Forteresse", 2f, true);
-            if (SceneNeeded("Game_Isles")) BuildGameScene(db, LayoutIsles, "Game_Isles", "L'Archipel", 1f, false, ArenaMap.TileStyle.Island);
+            if (SceneNeeded("Game_Isles")) BuildIslesScene(db);
         }
 
         /// <summary>Build this scene? Only if it does not exist yet, unless regenerating.</summary>
@@ -1426,7 +1445,7 @@ namespace PirateBomb.EditorTools
         }
 
         /// <summary>
-        /// The Archipelago: evening sky, clouds, horizon and distant sea, then the deadly water in the foreground
+        /// The Archipelago: evening sky, clouds, horizon and distant sea with its glints (each plane follows the camera, see BackdropLayer), then the deadly water in the foreground
         /// (animated waves, semi-transparent to show the foot of the islands).
         /// </summary>
         static void BuildIslesBackdrop(GameDatabase db, string[] layout)
@@ -1440,26 +1459,56 @@ namespace PirateBomb.EditorTools
 
             float horizon = surface + 3.5f;
             var sky = S(I + "bg_sky.png");
-            var sea = S(I + "bg_sea.png");
             var clouds = S(I + "clouds_big.png");
-            float skyH = sky != null ? sky.bounds.size.y : 5f, seaH = sea != null ? sea.bounds.size.y : 2.5f, cloudH = clouds != null ? clouds.bounds.size.y : 3f;
+            float skyH = sky != null ? sky.bounds.size.y : 5f, cloudH = clouds != null ? clouds.bounds.size.y : 3f;
             FillRect(root, "Sky", S(I + "sky_fill.png"), new Vector2(x0, horizon + skyH - 0.05f), new Vector2(x1, h + margin), -210);
             TiledSprite(root, "Sky Gradient", sky, new Vector2(cx, horizon + skyH * 0.5f), new Vector2(width, skyH), -200);
-            TiledSprite(root, "Clouds", clouds, new Vector2(cx, horizon + cloudH * 0.5f), new Vector2(width, cloudH), -195);
-            TiledSprite(root, "Far Sea", sea, new Vector2(cx, horizon - seaH * 0.5f), new Vector2(width, seaH), -190);
-            FillRect(root, "Sea", S(I + "sea_fill.png"), new Vector2(x0, -margin), new Vector2(x1, horizon - seaH + 0.05f), -190);
+            // the bank of clouds on the horizon: one more picture on each side, for the wind and the camera
+            float bank = clouds != null ? clouds.bounds.size.x : 14f;
+            var far = TiledSprite(root, "Clouds", clouds, new Vector2(cx, horizon + cloudH * 0.5f), new Vector2(width + bank * 2f, cloudH), -195);
+            FollowCamera(far.gameObject, 0.6f, cx, 0.12f, bank);
+            FillRect(root, "Sea", S(I + "sea_fill.png"), new Vector2(x0, -margin), new Vector2(x1, horizon), -190);
+            FillRect(root, "Horizon", S(Gen + "/white.png"), new Vector2(x0, horizon - 0.0625f), new Vector2(x1, horizon), -189);
 
-            // small drifting clouds
+            // small drifting clouds, nearer than the bank
+            var drifting = NewGO("Small Clouds", root).transform;
+            FollowCamera(drifting.gameObject, 0.45f, cx);
             float[] cy = { h - 4f, h - 2f, h - 6.5f, h - 3f, h - 8f };
             for (int i = 0; i < cy.Length; i++)
             {
-                var c = NewGO("Cloud", root);
+                var c = NewGO("Cloud", drifting);
                 c.transform.position = new Vector3(w * (0.12f + 0.21f * i), cy[i], 0);
                 AddSprite(c, S(I + "cloud_" + (i % 3) + ".png"), -185);
                 var d = c.AddComponent<Drift>();
                 d.speed = 0.15f + 0.07f * (i % 3);
                 d.minX = x0;
                 d.maxX = x1;
+            }
+
+            // glints on the sea: small and close together near the horizon, large and spread out near us. Low tide uncovers the lowest rows
+            var rows = new (string size, float y, float step)[]
+            {
+                ("small", horizon - 0.5f, 7f), ("small", horizon - 1.1f, 8f), ("medium", horizon - 1.9f, 9f), ("medium", horizon - 3f, 10f),
+                ("big", horizon - 4.4f, 15f), ("big", horizon - 6.4f, 17f), ("big", horizon - 8.8f, 18f), ("big", horizon - 11.4f, 20f),
+            };
+            for (int row = 0; row < rows.Length; row++)
+            {
+                var (size, y, step) = rows[row];
+                var line = NewGO("Glints", root).transform;
+                FollowCamera(line.gameObject, Mathf.Lerp(0.35f, 0.1f, row / (rows.Length - 1f)), cx);
+                var frames = new Sprite[4];
+                for (int i = 0; i < 4; i++) frames[i] = S(I + "glint_" + size + "_" + i + ".png");
+                int n = 0;
+                for (float x = x0 - 6f + row * 3.7f % step; x < x1 + 6f; x += step, n++)
+                {
+                    var g = NewGO("Glint", line);
+                    // irregular, but the same at every generation
+                    g.transform.position = new Vector3(x + (n * 7 + row * 3) % 5 * 0.6f, y + (n * 5 + row) % 3 * 0.15f, 0);
+                    var gsr = AddSprite(g, frames[0], -188);
+                    var ga = g.AddComponent<SpriteAnimator>();
+                    ga.spriteRenderer = gsr;
+                    ga.autoPlay = Anim("Glint", frames, 10f, true); // started on a random frame: they do not blink together
+                }
             }
 
             // foreground water (deadly): follows the tide (WaterRig), wave tops 0.2 above the logical surface
@@ -1477,6 +1526,16 @@ namespace PirateBomb.EditorTools
             TiledSprite(water.transform, "Water Body", S(I + "water_body.png"), new Vector2(cx, IslesWaterLow + 0.2f - 1f - depth * 0.5f), new Vector2(width, depth), 60);
         }
 
+        /// <summary>Makes a piece of scenery follow the camera (see <see cref="BackdropLayer"/>).</summary>
+        static void FollowCamera(GameObject go, float follow, float centreX, float wind = 0f, float period = 0f)
+        {
+            var layer = go.AddComponent<BackdropLayer>();
+            layer.follow = follow;
+            layer.centreX = centreX;
+            layer.wind = wind;
+            layer.period = period;
+        }
+
         /// <summary>Palm platform: pass-through foliage (like a plank), decorative trunk down to the ground.</summary>
         static void BuildPalmPlatform(Transform parent, int x, int y, int groundTop)
         {
@@ -1492,7 +1551,7 @@ namespace PirateBomb.EditorTools
             for (int yy = groundTop; yy < y; yy++)
             {
                 var trunk = NewGO("Trunk", go.transform);
-                trunk.transform.position = new Vector3(x + 0.5f, yy + 0.5f, 0);
+                trunk.transform.position = new Vector3(x + 0.5f, yy, 0); // its picture is held by the bottom, like the other palms
                 AddSprite(trunk, S(Gen + "/Isles/palm_trunk.png"), -6);
             }
             var c = go.AddComponent<BoxCollider2D>();

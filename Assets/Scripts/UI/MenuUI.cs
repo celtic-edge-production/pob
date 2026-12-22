@@ -232,7 +232,7 @@ namespace PirateBomb
             _pirateDecor = MenuStage.Create(all, "pirate");
             if (Decor == MenuDecor.Ile)
             {
-                Wide(_pirateDecor, "isle_back");
+                SeaBackdrop.Create(_pirateDecor);
                 // the same islands, moved so that the big one is under the pirate
                 MenuKit.Picture(_pirateDecor, "isles", MenuKit.Art("isle_front"), -1104, 0, 1920, 1080);
                 MenuKit.Animated(_pirateDecor, MenuKit.Sheet("palm", 4, 6f), 516, 204);

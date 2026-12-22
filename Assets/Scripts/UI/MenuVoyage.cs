@@ -44,6 +44,7 @@ namespace PirateBomb
         readonly List<Drop> _drops = new List<Drop>();
         RectTransform _root, _world, _other, _ship, _foamShip, _carrier;
         RectTransform[] _hulls;
+        SeaBackdrop _backdrop;
         Image[] _foam;
         Image _pirate;
         SpriteAnim _idle, _jump, _fall;
@@ -86,18 +87,7 @@ namespace PirateBomb
         void Build()
         {
             _world = MenuStage.Create(_root, "world");
-            // the sky has no detail from left to right: stretched, it fills any screen
-            MenuKit.Picture(_world, "sky", MenuKit.Art("voyage_sky"), -960, 0, 3840, 708);
-            var clouds = Layer("clouds", 0.18f);
-            for (int i = -1; i < 2; i++) MenuKit.Picture(clouds, "clouds", MenuKit.Art("voyage_clouds"), -600 + i * 2688, 258, 2688, 450);
-            var sea = Layer("sea", 0.7f); // faster than the boat on the screen, or it would seem to go backwards
-            for (int i = -1; i < 2; i++)
-            {
-                // one picture out of two is a mirror image: they join without a seam
-                var part = MenuKit.Picture(sea, "sea", MenuKit.Art("voyage_sea"), -1500 + i * 4608 + 2304, 708, 4608, 372).rectTransform;
-                part.pivot = new Vector2(0.5f, 1f);
-                part.localScale = new Vector3(i == 0 ? 1f : -1f, 1f, 1f);
-            }
+            _backdrop = SeaBackdrop.Create(_world);
 
             var land = Layer("land", 1f);
             // another boat, off the options' island
@@ -106,9 +96,8 @@ namespace PirateBomb
             MenuKit.Animated(other, MenuKit.Sheet("boat", 6, 8f), 0, 0);
             MenuKit.Picture(land, "options-island", MenuKit.Art("isle_options"), -Leg, 0, 1920, 1080);
             MenuKit.Animated(land, MenuKit.Sheet("palm", 4, 6f), 36 - Leg, 344);
-            MenuKit.Animated(land, MenuKit.Sheet("flag", 9, 10f), 738, 93);
+            MenuKit.Animated(land, MenuKit.Sheet("flag", 9, 10f), 858, 93);
             MenuKit.Picture(land, "home-island", MenuKit.Art("isle_home"), 0, 0, 1920, 1080);
-            MenuKit.Animated(land, MenuKit.Sheet("palm", 4, 6f), 954, 132);
             HomeLand = MenuKit.Group(land, "home-land", 0, 0, MenuStage.Width, MenuStage.Height);
 
             // the pirate stands between the sail and the hull, and the sea is in front of all of them
@@ -387,6 +376,7 @@ namespace PirateBomb
         /// <summary>Puts the planes, the boat and the pirate where they are now; the boat always rocks a little.</summary>
         void Apply()
         {
+            _backdrop.Camera = _camera;
             foreach (var (rect, factor) in _layers) rect.anchoredPosition = new Vector2(-_camera * factor, 0);
             float rock = -(Mathf.Sin(Time.unscaledTime * 2.6f) + 1f) * 3f - _dip * 15f;
             // the one of the options has its own rhythm, and pulls on its anchor

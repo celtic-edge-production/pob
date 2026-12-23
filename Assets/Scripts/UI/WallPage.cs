@@ -7,26 +7,21 @@ using UnityEngine.UI;
 namespace PanicOnBoard
 {
     /// <summary>
-    /// A screen of <see cref="MenuUI"/> made of posters nailed to the wall of the hold: a big one on the left, small ones on the right.
-    /// It arrives and leaves in motion: the wall, then the posters one after the other.
+    /// A screen of <see cref="MenuUI"/> set in the hold of the ship: things hang on its wall, some big, and many small ones.
+    /// It arrives and leaves in motion: the wall, then what hangs on it, one after the other.
     /// </summary>
     public abstract class WallPage : MonoBehaviour
     {
-        /// <summary>Where the right side of the page is.</summary>
-        protected const float Left = 870f, Width = 966f;
-        protected const float SheetWidth = 640f, SheetHeight = 948f;
-        protected static readonly Color Paper = new Color(0.925f, 0.839f, 0.651f), PaperLine = new Color(0.788f, 0.647f, 0.4f), PaperDark = new Color(0.812f, 0.663f, 0.427f);
-        static readonly Color NailHead = new Color(0.43f, 0.44f, 0.56f);
-        static readonly Vector2 SheetRest = new Vector2(452, -42);
-        static readonly float[] Tilts = { 1.2f, -0.8f, 0.6f, -1f, 0.8f, -1.2f };
+        /// <summary>The hold is drawn with pixels of this size, on a page of 1920 x 1080.</summary>
+        protected const float Pixel = 4f;
 
-        /// <summary>A small poster.</summary>
+        /// <summary>A small thing on the wall: a poster, a medal.</summary>
         protected class Nailed
         {
             public GameObject root;
             public Vector2 rest;
-            /// <summary>When it is nailed, and when it was last touched (it swings).</summary>
-            public float nailed, swung = -10f;
+            /// <summary>When it is put there, and when it was last touched (it hops).</summary>
+            public float nailed, touched = -10f;
             public bool heard = true;
         }
 
@@ -41,11 +36,12 @@ namespace PanicOnBoard
         }
 
         readonly List<Nailed> _nails = new List<Nailed>();
-        /// <summary>What comes from the top and from the bottom; <see cref="Foot"/> may be missing.</summary>
-        protected RectTransform Head, Foot;
-        RectTransform _sheet, _wall;
+        /// <summary>What comes from the top and from the bottom, and the big poster; each may be missing.</summary>
+        protected RectTransform Head, Foot, Sheet;
+        RectTransform _wall;
+        Vector2 _sheetRest;
         /// <summary>When the big poster was last touched.</summary>
-        protected float SheetSwung = -10f;
+        protected float SheetTouched = -10f;
 
         protected static GameDatabase Db => GameDatabase.I;
 
@@ -65,43 +61,22 @@ namespace PanicOnBoard
 
         // ---------------------------------------------------------------- Building
 
-        /// <summary>The big poster, still blank. It is held by its nail, at the top, and swings around it.</summary>
-        protected Transform MakeSheet(Transform page)
+        /// <summary>A picture of Resources/Menu/Cale, in pixels of the hold (its place too: from the top left corner of the page).</summary>
+        protected static Image Piece(Transform parent, string art, float x, float y)
         {
-            const float w = SheetWidth, h = SheetHeight;
-            _sheet = UI.Rect(page, "sheet", new Vector2(0, 1), new Vector2(0.5f, 1), SheetRest, new Vector2(w, h + 14));
-            MenuKit.Block(_sheet, "poster-shadow", new Color(0.08f, 0.07f, 0.1f, 0.5f), 0, 14, w, h);
-            var paper = MenuKit.Block(_sheet, "poster", MenuKit.Ink, 0, 0, w, h).transform;
-            MenuKit.Block(paper, "fill", Paper, 6, 6, w - 12, h - 12);
-            MenuKit.Block(paper, "line", PaperLine, 15, 15, w - 30, h - 30);
-            MenuKit.Block(paper, "inside", Paper, 19, 19, w - 38, h - 38);
-            Nail(paper, w * 0.5f, 15f, 18f);
-            return paper;
+            var sprite = MenuKit.Art("Cale/" + art);
+            var size = sprite != null ? sprite.rect.size * Pixel : Vector2.zero;
+            return MenuKit.Picture(parent, art, sprite, x * Pixel, y * Pixel, size.x, size.y);
         }
 
-        protected void MakeHead(Transform stage, string title)
-        {
-            Head = MenuKit.Group(stage, "head", 0, 0, MenuStage.Width, 140);
-            MenuKit.Inked(MenuKit.Label(Head, title, 72, MenuKit.Cream, TextAnchor.MiddleLeft, Left, 38, 560, 80));
-        }
-
-        /// <summary>The place of a small poster, tilted around its middle, with its shadow.</summary>
-        protected RectTransform Hang(Transform stage, Nailed poster, string name, float x, float y, float w, float h, float shadow)
+        /// <summary>The place of a small thing. It is held by its middle.</summary>
+        protected RectTransform Hang(Transform stage, Nailed thing, string name, float x, float y, float w, float h)
         {
             var root = UI.Rect(stage, name, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(x + w * 0.5f, -(y + h * 0.5f)), new Vector2(w, h));
-            MenuKit.Block(root, "shadow", new Color(0.08f, 0.07f, 0.1f, 0.45f), 0, shadow, w, h);
-            poster.root = root.gameObject;
-            poster.rest = root.anchoredPosition;
-            _nails.Add(poster);
+            thing.root = root.gameObject;
+            thing.rest = root.anchoredPosition;
+            _nails.Add(thing);
             return root;
-        }
-
-        /// <summary>A nail with its middle at (x, y).</summary>
-        protected static void Nail(Transform paper, float x, float y, float size)
-        {
-            float head = size > 12f ? 10f : size * 0.5f;
-            MenuKit.Block(paper, "nail", MenuKit.Ink, x - size * 0.5f, y - size * 0.5f, size, size);
-            MenuKit.Block(paper, "nail-head", NailHead, x - head * 0.5f, y - head * 0.5f, head, head);
         }
 
         protected Pager MakePager(Transform parent, float x, float y, int items, int perPage)
@@ -130,11 +105,13 @@ namespace PanicOnBoard
         enum Motion { None, Enter, Leave }
 
         // seconds
-        const float WallDown = 0.42f, SheetDown = 0.72f, FirstNail = 0.82f, EnterTime = 1.5f, WallUp = 0.24f, LeaveTime = 0.66f;
+        const float WallDown = 0.42f, SheetDown = 0.72f, FirstNail = 0.82f, FirstNailAlone = 0.56f, EnterTime = 1.5f, WallUp = 0.24f, LeaveTime = 0.66f;
         /// <summary>The first time takes its time; after that, the player knows it.</summary>
         const float Again = 1.5f;
         /// <summary>Further than the edge of any screen.</summary>
         const float Out = 1700f;
+        /// <summary>What a tall screen (16:10, 4:3) shows above the page.</summary>
+        const float Above = 380f;
 
         Motion _motion;
         float _t, _speed = 1f;
@@ -145,10 +122,11 @@ namespace PanicOnBoard
         /// <summary>Covers the screen while it moves: nothing can be clicked under it.</summary>
         public RectTransform Blocker { get; private set; }
 
-        /// <param name="wall">What comes down behind the posters (null: it does not move).</param>
+        /// <param name="wall">What comes down first (null: it does not move).</param>
         public void Prepare(RectTransform screen, RectTransform wall)
         {
             _wall = wall;
+            if (Sheet != null) _sheetRest = Sheet.anchoredPosition;
             Blocker = UI.Stretch(screen, "blocker");
             var glass = Blocker.gameObject.AddComponent<Image>();
             glass.color = Color.clear;
@@ -175,7 +153,7 @@ namespace PanicOnBoard
             {
                 // not before their turn (the times are set when the first one comes)
                 foreach (var p in _nails) p.nailed = float.MaxValue;
-                SheetSwung = -10f;
+                SheetTouched = -10f;
                 // without a wall to come down, the title leaves at once
                 if (_wall == null) { _t = WallDown; Cover(); }
             }
@@ -199,7 +177,7 @@ namespace PanicOnBoard
             Cover();
             foreach (var p in _nails) { p.nailed = 0f; p.heard = true; }
             _heard = 99;
-            SheetSwung = -10f;
+            SheetTouched = -10f;
             _t = 100f;
             Place();
             // the buttons only come back on the next image: the key that skips must not press one of them
@@ -207,13 +185,13 @@ namespace PanicOnBoard
             _frame = Time.frameCount;
         }
 
-        /// <summary>Nails the small posters one after the other.</summary>
+        /// <summary>Puts the small things in their place, one after the other.</summary>
         protected void NailAll(float from, float step)
         {
             for (int i = 0; i < _nails.Count; i++)
             {
                 _nails[i].nailed = from + i * step;
-                _nails[i].swung = -10f;
+                _nails[i].touched = -10f;
                 _nails[i].heard = false;
             }
         }
@@ -263,42 +241,45 @@ namespace PanicOnBoard
             AudioFx.Play(clip, volume, 0.04f, pitch);
         }
 
-        /// <summary>A poster that has just been touched swings, less and less.</summary>
-        static float Swing(float since, float angle) => since < 0f || since > 1.2f ? 0f : angle * Mathf.Exp(-4.5f * since) * Mathf.Sin(15f * since);
+        /// <summary>What has just been touched hops on its nail. Never a rotation: turned pixels are ugly.</summary>
+        static float Hop(float since, float height)
+        {
+            if (since < 0f || since > 0.3f) return 0f;
+            float up = since < 0.18f ? Mathf.Sin(since / 0.18f * Mathf.PI) : 0.3f * Mathf.Sin((since - 0.18f) / 0.12f * Mathf.PI);
+            return Mathf.Round(height * up / Pixel) * Pixel;
+        }
 
         /// <summary>Everything where it must be now.</summary>
         void Place()
         {
-            float now = Time.unscaledTime, wall = 0f, head = 0f, foot = 0f, sheet = 0f, spin = 0f, fall = -1f;
+            float now = Time.unscaledTime, wall = 0f, head = 0f, foot = 0f, sheet = 0f, fall = -1f;
             if (_motion == Motion.Enter)
             {
                 wall = Out * (1f - MenuVoyage.Accelerate(_t / WallDown));
                 if (_t >= WallDown) Cover();
                 // the big one falls along the wall and stops on its nail
                 sheet = Out * (1f - MenuVoyage.Accelerate((_t - WallDown + 0.04f) / (SheetDown - WallDown - 0.04f)));
-                if (_t >= SheetDown && SheetSwung < 0f) SheetSwung = now;
-                head = 220f * (1f - MenuVoyage.Land((_t - 0.56f) / 0.34f));
+                if (_t >= SheetDown && SheetTouched < 0f) SheetTouched = now;
+                head = 1f - MenuVoyage.Land((_t - 0.56f) / 0.34f);
                 foot = 420f * (1f - MenuVoyage.Land((_t - 0.95f) / 0.36f));
-                if (_t >= FirstNail && _nails[0].nailed == float.MaxValue) NailAll(now, NailStep / _speed);
+                if (_t >= (Sheet != null ? FirstNail : FirstNailAlone) && _nails[0].nailed == float.MaxValue) NailAll(now, NailStep / _speed);
                 if (_wall != null) Hear(1, WallDown, Db.sfx.land, 0.9f, 0.7f);
-                Hear(2, SheetDown, Db.sfx.place, 0.9f, 0.75f);
+                if (Sheet != null) Hear(2, SheetDown, Db.sfx.place, 0.9f, 0.75f);
             }
             else if (_motion == Motion.Leave)
             {
                 fall = _t;
                 if (_t >= WallUp - 0.05f) Cover();
                 wall = Out * MenuVoyage.Accelerate((_t - WallUp) / (LeaveTime - WallUp));
-                head = 220f * MenuVoyage.Accelerate(_t / 0.24f);
+                head = MenuVoyage.Accelerate(_t / 0.24f);
                 foot = 420f * MenuVoyage.Accelerate(_t / 0.3f);
                 sheet = -Out * MenuVoyage.Accelerate(_t / 0.46f);
-                spin = -16f * MenuVoyage.Accelerate(_t / 0.46f);
                 Hear(1, 0f, Db.sfx.whoosh, 0.5f, 1f);
             }
             if (_wall != null) _wall.anchoredPosition = new Vector2(0, wall);
-            Head.anchoredPosition = new Vector2(0, head);
+            if (Head != null) Head.anchoredPosition = new Vector2(0, head * (Head.sizeDelta.y + Above));
             if (Foot != null) Foot.anchoredPosition = new Vector2(0, -foot);
-            _sheet.anchoredPosition = SheetRest + new Vector2(0, sheet);
-            _sheet.localRotation = Quaternion.Euler(0, 0, spin + Swing(now - SheetSwung, _motion == Motion.Enter ? 4.5f : 2f));
+            if (Sheet != null) Sheet.anchoredPosition = _sheetRest + new Vector2(0, sheet + Hop(now - SheetTouched, 8f));
 
             for (int i = 0; i < _nails.Count; i++)
             {
@@ -308,21 +289,18 @@ namespace PanicOnBoard
                 if (u >= 1f && !p.heard)
                 {
                     p.heard = true;
-                    p.swung = now;
+                    p.touched = now;
                     // many small ones: not a sound for each
                     if (p.root.activeSelf && i % Mathf.Max(1, Mathf.RoundToInt(0.06f / NailStep)) == 0) AudioFx.Play(Db.sfx.place, 0.45f, 0.03f, 1.05f + 0.3f * i / _nails.Count);
                 }
-                float drop = 0f, turn = 0f;
+                float drop = 0f;
                 if (fall >= 0f)
                 {
-                    // each at its own moment, and not all on the same side
-                    float g = MenuVoyage.Accelerate((fall - 0.025f * ((i * 2) % 5)) / 0.42f);
-                    drop = -Out * g;
-                    turn = (i % 2 == 0 ? 38f : -30f) * g;
+                    // each at its own moment
+                    drop = -Out * MenuVoyage.Accelerate((fall - 0.025f * ((i * 2) % 5)) / 0.42f);
                 }
-                rt.anchoredPosition = p.rest + new Vector2(0, drop);
-                rt.localScale = u <= 0f ? Vector3.zero : Vector3.one * Mathf.Lerp(1.45f, 1f, u * u);
-                rt.localRotation = Quaternion.Euler(0, 0, Tilts[i % Tilts.Length] + turn + (1f - u) * 9f + Swing(now - p.swung, i % 2 == 0 ? 4f : -4f));
+                rt.anchoredPosition = p.rest + new Vector2(0, drop + Hop(now - p.touched, 12f));
+                rt.localScale = u <= 0f ? Vector3.zero : Vector3.one * Mathf.Lerp(1.25f, 1f, u * u);
             }
         }
     }

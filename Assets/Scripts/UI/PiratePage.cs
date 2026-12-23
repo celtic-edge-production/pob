@@ -12,14 +12,17 @@ namespace PanicOnBoard
     public class PiratePage : WallPage
     {
         const int Columns = 3, Rows = 2, PerPage = Columns * Rows, OutfitsPerPage = 9;
-        // the picture of the big poster
-        const float PictureWidth = 520f, PictureHeight = 450f, Ground = 36f;
-        static readonly Color Chosen = new Color(1f, 0.54f, 0.12f), Gold = new Color(1f, 0.81f, 0.44f);
+        // the big poster: where it is, the window of its picture, and how high its floor is
+        const float SheetX = 96f, SheetY = 52f, SheetWidth = 608f, PictureX = 164f, PictureY = 236f, PictureWidth = 476f, PictureHeight = 348f, Floor = 28f, BarWidth = 264f;
+        // a small one, and the window of its picture
+        const float PosterWidth = 320f, PosterHeight = 300f, WindowWidth = 272f, WindowHeight = 184f;
+        static readonly Color Gold = new Color(0.98f, 0.776f, 0.275f), Tan = new Color(0.478f, 0.329f, 0.282f), Groove = new Color(0.792f, 0.627f, 0.392f),
+            Badge = new Color(0.424f, 0.29f, 0.282f), Green = new Color(0.431f, 0.667f, 0.275f), GreenLight = new Color(0.627f, 0.824f, 0.392f), Sand = new Color(0.957f, 0.863f, 0.769f);
 
         class Poster : Nailed
         {
-            public MenuKit.Card card;
-            public Image portrait;
+            public Button button;
+            public Image paper, portrait;
             public Text name, level;
             public GameObject badge;
         }
@@ -28,13 +31,13 @@ namespace PanicOnBoard
         {
             public MenuKit.Card card;
             public Image[] stripes;
-            public Image padlock;
+            public Image ring, padlock;
         }
 
         readonly List<Poster> _posters = new List<Poster>();
         readonly List<Outfit> _outfits = new List<Outfit>();
         Pager _crew, _wardrobe;
-        Image _hero, _xp;
+        Image _hero, _xp, _xpLight;
         GameObject _heroLock;
         Text _heroLevel, _outfitName, _level, _stats, _nameHint;
         TextField _name;
@@ -43,7 +46,7 @@ namespace PanicOnBoard
         public override bool HasPages => _crew.count > 1;
 
         /// <summary>The poster of the chosen character, for the gamepad.</summary>
-        public override Selectable Current => _posters[_skin % PerPage].card.button;
+        public override Selectable Current => _posters[_skin % PerPage].button;
 
         /// <param name="stage">A page of 1920 x 1080.</param>
         public static PiratePage Create(RectTransform stage)
@@ -71,35 +74,48 @@ namespace PanicOnBoard
 
         void BuildPoster(Transform page)
         {
-            const float w = SheetWidth, x = (w - PictureWidth) * 0.5f, inner = PictureWidth;
-            var paper = MakeSheet(page);
-            MenuKit.Label(paper, Loc.T("pirate.wanted"), 100, MenuKit.Ink, TextAnchor.MiddleCenter, 20, 30, w - 40, 112);
-            MenuKit.Label(paper, Loc.T("pirate.wanted.for"), 28, MenuKit.Brown, TextAnchor.MiddleCenter, 20, 142, w - 40, 38, false);
+            var paper = Piece(page, "avis", SheetX / Pixel, SheetY / Pixel).transform;
+            Sheet = (RectTransform)paper;
+            const float w = SheetWidth, x = PictureX - SheetX, y = PictureY - SheetY, left = 184f - SheetX;
+            AchievementsPage.Fitted(MenuKit.Label(paper, Loc.T("pirate.wanted"), 84, MenuKit.Ink, TextAnchor.MiddleCenter, 24, 30, w - 48, 104), 50);
+            MenuKit.Label(paper, Loc.T("pirate.wanted.for"), 27, Tan, TextAnchor.MiddleCenter, 0, 130, w, 40, false);
 
-            var picture = MenuKit.Block(paper, "picture", MenuKit.Ink, x - 6, 190, PictureWidth + 12, PictureHeight + 12).transform;
-            MenuKit.Block(picture, "wall", PaperDark, 6, 6, PictureWidth, PictureHeight);
-            MenuKit.Block(picture, "ground-line", MenuKit.Ink, 6, 6 + PictureHeight - Ground, PictureWidth, 6);
-            MenuKit.Block(picture, "ground", MenuKit.Wood, 6, 12 + PictureHeight - Ground, PictureWidth, Ground - 6);
-            _hero = MenuKit.Picture(picture, "hero", null, 0, 0, 0, 0);
-            var locked = MenuKit.Block(picture, "locked", MenuKit.Ink, PictureWidth - 176, 18, 170, 46);
-            MenuKit.Picture(locked.transform, "lock", Db.lockIcon, 12, 9, 24, 27);
-            _heroLevel = MenuKit.Label(locked.transform, "", 28, Gold, TextAnchor.MiddleLeft, 46, 0, 122, 44);
-            _heroLock = locked.gameObject;
+            _hero = MenuKit.Picture(Window(paper, "picture", x, y, PictureWidth, PictureHeight), "hero", null, 0, 0, 0, 0);
+            var locked = LockBadge(paper, x + PictureWidth - 148, y + 12, out _heroLevel);
+            _heroLock = locked;
 
-            _nameHint = MenuKit.Label(paper, "", 25, MenuKit.Brown, TextAnchor.MiddleCenter, 20, 666, w - 40, 32, false);
-            _name = MenuKit.Input(paper, Loc.T("pirate.name"), Profile.Data.playerName, NameRules.MaxLength, x, 700, inner, 76, 58, TextAnchor.MiddleCenter);
-            // written on the paper itself, over a dashed line
+            _name = MenuKit.Input(paper, Loc.T("pirate.name"), Profile.Data.playerName, NameRules.MaxLength, 40, 550, w - 80, 74, 60, TextAnchor.MiddleCenter);
+            // written on the paper itself, over the line that is drawn on it
             _name.GetComponent<Image>().color = Color.clear;
             _name.idleColor = Color.clear;
             _name.focusColor = new Color(1f, 0.97f, 0.9f, 0.6f);
-            for (float d = 0; d < inner; d += 18) MenuKit.Block(paper, "dash", MenuKit.Wood, x + d, 778, Mathf.Min(11, inner - d), 5);
             _name.EndEdit += v => CommitName();
 
-            _level = MenuKit.Label(paper, "", 34, MenuKit.Ink, TextAnchor.MiddleLeft, x, 812, 200, 44);
-            MenuKit.Block(paper, "xp-line", MenuKit.Ink, x + 180, 822, inner - 180, 26);
-            MenuKit.Block(paper, "xp-back", PaperLine, x + 184, 826, inner - 188, 18);
-            _xp = MenuKit.Block(paper, "xp", new Color(0.31f, 0.6f, 0.23f), x + 184, 826, 0, 18);
-            _stats = MenuKit.Label(paper, "", 28, MenuKit.Brown, TextAnchor.MiddleLeft, x, 866, inner, 40, false);
+            _level = AchievementsPage.Fitted(MenuKit.Label(paper, "", 36, MenuKit.Ink, TextAnchor.MiddleLeft, left, 654, 164, 50), 22);
+            var bar = MenuKit.Block(paper, "xp-line", MenuKit.Ink, 356 - SheetX, 662, BarWidth + 8, 36).transform;
+            MenuKit.Block(bar, "xp-back", Groove, 4, 4, BarWidth, 28);
+            _xp = MenuKit.Block(bar, "xp", Green, 4, 4, 0, 28);
+            _xpLight = MenuKit.Block(bar, "xp-light", GreenLight, 4, 4, 0, 8);
+            _stats = AchievementsPage.Fitted(MenuKit.Label(paper, "", 28, Tan, TextAnchor.MiddleLeft, left, 716, w - 2 * left, 44, false), 20);
+            _nameHint = AchievementsPage.Fitted(MenuKit.Label(paper, "", 24, Tan, TextAnchor.MiddleLeft, left, 764, w - 2 * left, 36, false), 18);
+        }
+
+        /// <summary>A hole in the paper: what is behind does not leave it.</summary>
+        static Transform Window(Transform paper, string name, float x, float y, float w, float h)
+        {
+            var window = MenuKit.Group(paper, name, x, y, w, h);
+            window.gameObject.AddComponent<RectMask2D>();
+            return window;
+        }
+
+        /// <summary>"Niv. 7", with a padlock.</summary>
+        static GameObject LockBadge(Transform paper, float x, float y, out Text level)
+        {
+            var line = MenuKit.Block(paper, "badge", MenuKit.Ink, x, y, 136, 48);
+            MenuKit.Block(line.transform, "fill", Badge, 4, 4, 128, 40);
+            MenuKit.Picture(line.transform, "lock", Db.lockIcon, 16, 10, 24, 27);
+            level = AchievementsPage.Fitted(MenuKit.Label(line.transform, "", 25, MenuKit.Cream, TextAnchor.MiddleLeft, 48, 4, 84, 38), 18);
+            return line.gameObject;
         }
 
         /// <summary>Keeps what is in the name field, within the rules (a random name if nothing is left).</summary>
@@ -115,28 +131,21 @@ namespace PanicOnBoard
 
         void BuildCrew(Transform stage)
         {
-            MakeHead(stage, Loc.T("menu.pirate"));
-            _crew = MakePager(Head, Left + Width - 270, 48, Db.skins.Length, PerPage);
-            const float w = 302f, h = 296f;
+            // the pages only show with more characters than there are now
+            Head = MenuKit.Group(stage, "head", 0, 0, MenuStage.Width, 60);
+            _crew = MakePager(Head, 1608, 4, Db.skins.Length, PerPage);
+            _crew.root.transform.localScale = Vector3.one * 0.8f;
             for (int i = 0; i < PerPage; i++)
             {
                 int slot = i;
-                float x = Left + i % Columns * (w + 30), y = 146 + i / Columns * (h + 24);
                 var c = new Poster();
-                var root = Hang(stage, c, "wanted-" + i, x, y, w, h, 9f);
-                c.card = MenuKit.MakeCard(root, "skin-" + i, () => ChooseSkin(_crew.page * PerPage + slot), 0, 0, w, h);
-                c.card.line.color = MenuKit.Ink;
-                Nail(c.card.Root, w * 0.5f, 20f, 12f);
-                c.portrait = MenuKit.Picture(c.card.Root, "portrait", null, 0, 0, 0, 0);
-                c.name = MenuKit.Label(c.card.Root, "", 28, MenuKit.Ink, TextAnchor.MiddleCenter, 10, 244, w - 20, 38);
-                c.name.verticalOverflow = VerticalWrapMode.Truncate;
-                c.name.resizeTextForBestFit = true;
-                c.name.resizeTextMinSize = 16;
-                c.name.resizeTextMaxSize = 28;
-                var badge = MenuKit.Block(c.card.Root, "badge", MenuKit.Ink, w - 130, 14, 116, 40);
-                MenuKit.Picture(badge.transform, "lock", Db.lockIcon, 10, 6, 24, 27);
-                c.level = MenuKit.Label(badge.transform, "", 24, MenuKit.Cream, TextAnchor.MiddleLeft, 42, 0, 74, 38, false);
-                c.badge = badge.gameObject;
+                var root = Hang(stage, c, "wanted-" + i, (196 + i % Columns * 90) * Pixel, (14 + i / Columns * 81) * Pixel, PosterWidth, PosterHeight);
+                // the picture has the shadow of the paper on its right and under it
+                c.button = MenuKit.PictureButton(root, "skin-" + i, null, () => ChooseSkin(_crew.page * PerPage + slot), 0, 0, PosterWidth + 12, PosterHeight + 12);
+                c.paper = (Image)c.button.targetGraphic;
+                c.portrait = MenuKit.Picture(Window(c.paper.transform, "picture", 24, 44, WindowWidth, WindowHeight), "portrait", null, 0, 0, 0, 0);
+                c.name = AchievementsPage.Fitted(MenuKit.Label(c.paper.transform, "", 28, MenuKit.Ink, TextAnchor.MiddleCenter, 16, 238, PosterWidth - 32, 44), 16);
+                c.badge = LockBadge(c.paper.transform, PosterWidth - 144, 24, out c.level);
                 _posters.Add(c);
             }
         }
@@ -146,22 +155,22 @@ namespace PanicOnBoard
         void BuildOutfits(Transform stage)
         {
             Foot = MenuKit.Group(stage, "foot", 0, 0, MenuStage.Width, MenuStage.Height);
-            var frame = MenuKit.Frame(Foot, "outfits", Left, 800, Width, 190);
-            MenuKit.Label(frame, Loc.T("pirate.outfit"), 36, MenuKit.Ink, TextAnchor.MiddleLeft, 30, 18, 160, 46);
-            _wardrobe = MakePager(frame, 180, 16, Db.variants.Length, OutfitsPerPage);
+            Piece(Foot, "tenues", 196, 178);
+            MenuKit.Inked(MenuKit.Label(Foot, Loc.T("pirate.outfit"), 38, MenuKit.Cream, TextAnchor.MiddleLeft, 824, 734, 170, 52));
+            _wardrobe = MakePager(Foot, 1000, 736, Db.variants.Length, OutfitsPerPage);
             _wardrobe.root.transform.localScale = Vector3.one * 0.8f;
-            _wardrobe.label.color = MenuKit.Ink;
-            _wardrobe.label.GetComponent<InkOutline>().enabled = false;
-            _outfitName = MenuKit.Label(frame, "", 28, MenuKit.Brown, TextAnchor.MiddleRight, 420, 18, Width - 450, 46, false);
-            const float w = 89f, h = 84f;
+            _outfitName = MenuKit.Label(Foot, "", 30, Sand, TextAnchor.MiddleRight, 1230, 736, 554, 48, false);
+            const float w = 92f, h = 80f;
             for (int i = 0; i < OutfitsPerPage; i++)
             {
                 int slot = i;
-                var c = new Outfit { card = MenuKit.MakeCard(frame, "outfit-" + i, () => ChooseVariant(_wardrobe.page * OutfitsPerPage + slot), 30 + i * (w + 13), 78, w, h), stripes = new Image[3] };
-                c.stripes[0] = MenuKit.Block(c.card.Root, "main", Color.white, 6, 6, w - 12, 36);
-                c.stripes[1] = MenuKit.Block(c.card.Root, "second", Color.white, 6, 42, w - 12, 18);
-                c.stripes[2] = MenuKit.Block(c.card.Root, "third", Color.white, 6, 60, w - 12, 18);
-                c.padlock = MenuKit.Picture(c.card.Root, "lock", Db.lockIcon, w * 0.5f - 16, 24, 32, 36);
+                float x = 820 + i * 108, y = 792;
+                var c = new Outfit { ring = MenuKit.Block(Foot, "ring-" + i, Gold, x - 6, y - 6, w + 12, h + 12), stripes = new Image[3] };
+                c.card = MenuKit.MakeCard(Foot, "outfit-" + i, () => ChooseVariant(_wardrobe.page * OutfitsPerPage + slot), x, y, w, h);
+                c.stripes[0] = MenuKit.Block(c.card.Root, "main", Color.white, 4, 4, w - 8, 28);
+                c.stripes[1] = MenuKit.Block(c.card.Root, "second", Color.white, 4, 32, w - 8, 24);
+                c.stripes[2] = MenuKit.Block(c.card.Root, "third", Color.white, 4, 56, w - 8, 20);
+                c.padlock = MenuKit.Picture(c.card.Root, "lock", Db.lockIcon, w * 0.5f - 16, 22, 32, 36);
                 _outfits.Add(c);
             }
         }
@@ -174,7 +183,7 @@ namespace PanicOnBoard
             bool ok = Profile.IsSkinUnlocked(skin);
             if (ok) { Profile.Data.skin = skin; Profile.Save(); }
             Refresh();
-            _posters[skin % PerPage].swung = SheetSwung = Time.unscaledTime;
+            _posters[skin % PerPage].touched = SheetTouched = Time.unscaledTime;
             Bounce(ok);
         }
 
@@ -203,13 +212,13 @@ namespace PanicOnBoard
             bool skinOk = Profile.IsSkinUnlocked(_skin), outfitOk = Profile.IsVariantUnlocked(_variant);
             var variant = Db.Variant(_variant);
 
-            // whole pixels, as big as fits in the picture
-            MenuUI.Dress(_hero, _skin, skinOk ? _variant : 0, 6 + PictureWidth * 0.5f, 6 + PictureHeight - Ground, Fit(_skin, 6, PictureWidth - 20, PictureHeight - Ground - 10));
+            Portrait(_hero, _skin, skinOk ? _variant : 0, 8, PictureWidth, PictureHeight, Floor);
             // an outfit is always previewed in colour, even locked; a locked character stays a silhouette
             _hero.color = !skinOk ? Color.black : outfitOk ? variant.tint : variant.tint * new Color(0.75f, 0.75f, 0.75f, 0.85f);
             _heroLock.SetActive(!skinOk);
             _heroLevel.text = Loc.T("ui.level", Db.Skin(_skin).unlockLevel);
 
+            var papers = MenuKit.Sheet("Cale/affiches", PerPage * 2, 1f);
             for (int i = 0; i < _posters.Count; i++)
             {
                 int index = _crew.page * PerPage + i;
@@ -218,8 +227,10 @@ namespace PanicOnBoard
                 c.root.SetActive(there);
                 if (!there) continue;
                 bool ok = Profile.IsSkinUnlocked(index);
-                c.card.fill.color = index == _skin ? MenuKit.Orange : Paper;
-                MenuUI.Dress(c.portrait, index, ok && index == _skin ? _variant : 0, 151, 238, Fit(index, 3, 282, 224));
+                // two pictures for each poster: the paper, and the same one lit up
+                c.paper.sprite = papers?.frames[i * 2 + (index == _skin ? 1 : 0)];
+                c.paper.enabled = c.paper.sprite != null;
+                Portrait(c.portrait, index, ok && index == _skin ? _variant : 0, 4, WindowWidth, WindowHeight, 0f);
                 c.portrait.color = ok ? Color.white : Color.black;
                 c.name.text = ok ? Db.Skin(index).Name : "???";
                 c.level.text = Loc.T("ui.level.short", Db.Skin(index).unlockLevel);
@@ -234,10 +245,10 @@ namespace PanicOnBoard
                 var c = _outfits[i];
                 bool there = index < Db.variants.Length;
                 c.card.line.gameObject.SetActive(there);
+                c.ring.enabled = there && index == _variant;
                 if (!there) continue;
                 bool ok = Profile.IsVariantUnlocked(index);
-                c.card.line.color = index == _variant ? Chosen : MenuKit.Ink;
-                c.card.fill.color = MenuKit.Ink;
+                c.card.line.color = c.card.fill.color = MenuKit.Ink;
                 for (int s = 0; s < c.stripes.Length; s++)
                 {
                     var color = StripeColor(worn, Db.Variant(index), s);
@@ -251,17 +262,24 @@ namespace PanicOnBoard
 
             if (!_name.Focused) _name.text = p.playerName;
             _level.text = Loc.T("ui.level", p.level);
-            _xp.rectTransform.sizeDelta = new Vector2((PictureWidth - 188) * Profile.LevelProgress(p.xp), 18);
+            float xp = BarWidth * Profile.LevelProgress(p.xp);
+            _xp.rectTransform.sizeDelta = new Vector2(xp, 28);
+            _xpLight.rectTransform.sizeDelta = new Vector2(xp, 8);
             _stats.text = p.gamesPlayed == 0 ? Loc.T("pirate.stats.none") : Loc.T("pirate.stats", Loc.N("pirate.wins", p.wins), Loc.N("pirate.games", p.gamesPlayed));
         }
 
-        /// <summary>The largest whole scale at which the character fits in that space (at least 1).</summary>
-        static float Fit(int skin, int largest, float width, float height)
+        /// <summary>
+        /// A character in the window of a poster, in whole pixels (at most <paramref name="largest"/> times its size). A tall one is cut under
+        /// the shoulders by the edge of the window, a small one stands on the floor.
+        /// </summary>
+        static void Portrait(Image img, int skin, int variant, int largest, float width, float height, float floor)
         {
-            var anim = SkinPalette.Get(skin, 0, AnimKey.Idle);
-            if (anim == null || !anim.IsValid) return 1f;
+            var anim = SkinPalette.Get(skin, variant, AnimKey.Idle);
+            if (anim == null || !anim.IsValid) { img.enabled = false; return; }
             var size = anim.frames[0].rect.size;
-            return Mathf.Clamp(Mathf.FloorToInt(Mathf.Min(width / size.x, height / size.y)), 1, largest);
+            // a little of the sides and up to half of the height may be out of the window
+            float scale = Mathf.Clamp(Mathf.FloorToInt(Mathf.Min(width * 1.1f / size.x, height * 2f / size.y)), 1, largest);
+            MenuUI.Dress(img, skin, variant, width * 0.5f, Mathf.Max(height - floor, floor + size.y * scale), scale);
         }
 
         /// <summary>Colour of an outfit's main, second or third piece of clothing; the classic one has the character's own.</summary>

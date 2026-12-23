@@ -627,7 +627,7 @@ namespace PanicOnBoard
         void BuildPirate()
         {
             _pirate = NewScreen("pirate", false);
-            var page = Wall(_pirate, out var wall);
+            var page = Wall(_pirate, "mur_pirate", out var wall, out _);
             var prompts = new List<PromptBar.Prompt> { new PromptBar.Prompt("", "pad_dpad", Loc.T("ui.choose")), new PromptBar.Prompt("mouse_left", "pad_a", Loc.T("ui.confirm")), new PromptBar.Prompt("key_esc", "pad_b", Loc.T("ui.back")) };
             FinishWall(_pirate, wall, _piratePage = PiratePage.Create(page), prompts);
         }
@@ -635,26 +635,22 @@ namespace PanicOnBoard
         void BuildAchievements()
         {
             _achievements = NewScreen("achievements", false);
-            var page = Wall(_achievements, out var wall);
+            var page = Wall(_achievements, "mur_succes", out var wall, out var decor);
             var prompts = new List<PromptBar.Prompt> { new PromptBar.Prompt("mouse_left", "pad_dpad", Loc.T("ui.choose")), new PromptBar.Prompt("key_esc", "pad_b", Loc.T("ui.back")) };
-            FinishWall(_achievements, wall, _achievementsPage = AchievementsPage.Create(page), prompts);
+            FinishWall(_achievements, wall, _achievementsPage = AchievementsPage.Create(page, decor), prompts);
         }
 
-        /// <summary>The wall of a <see cref="WallPage"/>. Returns where its posters go.</summary>
-        RectTransform Wall(RectTransform screen, out RectTransform wall)
+        /// <summary>The wall of a <see cref="WallPage"/>: the hold of the ship. Returns where what hangs on it goes.</summary>
+        /// <param name="decor">What belongs to the wall and comes with it.</param>
+        RectTransform Wall(RectTransform screen, string art, out RectTransform wall, out RectTransform decor)
         {
-            // the posters are nailed to the wall of the hold; with a 3D scenery, they are simply over it
             wall = UI.Stretch(screen, "wall");
-            if (Decor != MenuDecor.SceneMenu)
-            {
-                var planks = wall.gameObject.AddComponent<Image>();
-                planks.color = new Color(94 / 255f, 76 / 255f, 88 / 255f);
-                planks.raycastTarget = false;
-                Wide(MenuStage.Create(wall, "stage"), "hold");
-            }
-            var veil = UI.Stretch(wall, "dim").gameObject.AddComponent<Image>();
-            veil.color = new Color(MenuKit.Ink.r, MenuKit.Ink.g, MenuKit.Ink.b, 0.42f);
-            veil.raycastTarget = false;
+            var planks = wall.gameObject.AddComponent<Image>();
+            planks.color = new Color(116 / 255f, 65 / 255f, 58 / 255f);
+            planks.raycastTarget = false;
+            // two screens wide and a little higher than the page, for the other screen shapes
+            decor = MenuStage.Create(wall, "stage");
+            MenuKit.Picture(decor, art, MenuKit.Art("Cale/" + art), -960, -240, 3840, 1320);
             return MenuStage.Create(screen, "page");
         }
 

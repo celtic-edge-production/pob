@@ -1862,6 +1862,10 @@ MonoBehaviour:
     m_Localized: Punch back {0} bombs.
     m_Metadata:
       m_Items: []
+  - m_Id: 89719184232448
+    m_Localized: trophies aboard
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

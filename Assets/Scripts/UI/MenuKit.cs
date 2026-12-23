@@ -145,6 +145,10 @@ namespace PanicOnBoard
             return b;
         }
 
+        /// <summary>A picture that is a button.</summary>
+        public static Button PictureButton(Transform parent, string name, Sprite sprite, Action onClick, float x, float y, float w, float h)
+            => MakeButton(Picture(parent, name, sprite, x, y, w, h), onClick);
+
         /// <summary>Wooden plank; the main action of a panel is <paramref name="primary"/> (orange).</summary>
         public static Button Plank(Transform parent, string label, Action onClick, float x, float y, float w, float h, int fontSize, bool primary = false)
         {

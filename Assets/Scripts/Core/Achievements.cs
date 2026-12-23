@@ -17,7 +17,8 @@ namespace PanicOnBoard
     /// <summary>
     /// The game's own achievements: who counts, when one is won, and where it is kept (the profile). Only what this player does himself counts,
     /// against bots as well as people. Stores (Steam, Epic) are to be plugged on <see cref="Unlocked"/>, and brought up to date with <see cref="Won"/>.
-    /// The names and descriptions are the texts "achv.id" and "achv.id.desc", the icons Resources/Menu/Succes/id.
+    /// The names and descriptions are the texts "achv.id" and "achv.id.desc", the icons Resources/Menu/Succes/id,
+    /// the medals of the page Resources/Menu/Succes/Medailles/id (won, then not won, side by side).
     /// </summary>
     public static class Achievements
     {

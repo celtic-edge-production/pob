@@ -1512,6 +1512,112 @@ MonoBehaviour:
     m_Localized: 'Outfit: {0}'
     m_Metadata:
       m_Items: []
+  - m_Id: 33925910695936
+    m_Localized: On board
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942144
+    m_Localized: Switch controller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942145
+    m_Localized: '{0}: {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942146
+    m_Localized: The local game could not be started.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942147
+    m_Localized: Free seat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942148
+    m_Localized: gamepad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942149
+    m_Localized: Up to 4 players on this screen, on keyboard and gamepads, with or
+      without bots. Offline.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942150
+    m_Localized: Space or A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942151
+    m_Localized: keyboard and mouse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942152
+    m_Localized: Give up my seat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942153
+    m_Localized: '{0} has lost their gamepad: plug it back in, or press A (Space
+      on the keyboard) to take a free one.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942154
+    m_Localized: '{0} must press Space or A.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942155
+    m_Localized: A local game cannot be joined.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942156
+    m_Localized: Everything is stopped, even the fuse.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942157
+    m_Localized: Play here
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942158
+    m_Localized: Player {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942159
+    m_Localized: Press Space or A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942160
+    m_Localized: Press A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942161
+    m_Localized: Leave the game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942162
+    m_Localized: Settings and gamepads
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942163
+    m_Localized: A player
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942164
+    m_Localized: Throw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942165
+    m_Localized: Local game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942166
+    m_Localized: '{0}: +{1} XP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942167
+    m_Localized: 'BOMBS: touch the survivors!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942168
+    m_Localized: 'SURVIVORS: hold on until the explosion!'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -28,6 +28,30 @@ bot.level0,Facile,Easy
 bot.level1,Normal,Normal
 bot.level2,Difficile,Hard
 bot.names,Barbe-Grise|Jambe-de-Bois|Crochet|Mille-Sabords|Calamar|Sardine|Gouvernail|Boussole|Tonnerre|Coquillage|Vieux Loup|Œil-de-Verre,Greybeard|Peg Leg|Hook|Barnacle|Squid|Sardine|Rudder|Compass|Thunder|Seashell|Sea Dog|Glass Eye
+couch.aboard,À bord,On board
+couch.change,Changer clavier / manette,Switch controller
+couch.device,{0} : {1},{0}: {1}
+couch.failed,Impossible de démarrer la partie locale.,The local game could not be started.
+couch.free,Place libre,Free seat
+couch.gamepad,manette,gamepad
+couch.hint,"Jusqu'à 4 joueurs sur cet écran, au clavier et à la manette, avec ou sans bots. Sans Internet.","Up to 4 players on this screen, on keyboard and gamepads, with or without bots. Offline."
+couch.join,Espace ou A,Space or A
+couch.keyboard,clavier et souris,keyboard and mouse
+couch.leave,Rendre ma place,Give up my seat
+couch.lost,"{0} n'a plus sa manette : rebranche-la, ou appuie sur A (Espace au clavier) pour en prendre une libre.","{0} has lost their gamepad: plug it back in, or press A (Space on the keyboard) to take a free one."
+couch.mustPress,{0} doit appuyer sur Espace ou A.,{0} must press Space or A.
+couch.noJoin,Une partie locale ne se rejoint pas.,A local game cannot be joined.
+couch.paused,"Tout est arrêté, même la mèche.","Everything is stopped, even the fuse."
+couch.play,Jouer ici,Play here
+couch.player,Joueur {0},Player {0}
+couch.press,Appuie sur Espace ou A,Press Space or A
+couch.pressA,Appuie sur A,Press A
+couch.quit,Quitter la partie,Leave the game
+couch.settings,Réglages et manettes,Settings and gamepads
+couch.someone,Un joueur,A player
+couch.throw,Lancer,Throw
+couch.title,Partie locale,Local game
+couch.xp,{0} : +{1} XP,{0}: +{1} XP
 credits.art,Graphismes,Art
 credits.code,Conception et code,Design and code
 credits.fast,Accélérer (maintenir),Speed up (hold)
@@ -60,6 +84,7 @@ fx.survivors.other,{0} SURVIVANTS !,{0} SURVIVORS!
 fx.touched,TOUCHÉ !,TAG!
 fx.youBomb,TU ES UNE BOMBE !,YOU ARE A BOMB!
 hud.bomb,BOMBE,BOMB
+hud.bombs,BOMBES : touchez les survivants !,BOMBS: touch the survivors!
 hud.boom,BOOM !,BOOM!
 hud.character,Personnage,Character
 hud.copied,Copié : {0},Copied: {0}
@@ -77,6 +102,7 @@ hud.rotate,Tourner,Rotate
 hud.round,MANCHE {0},ROUND {0}
 hud.survivors.one,{0} survivant,{0} survivor
 hud.survivors.other,{0} survivants,{0} survivors
+hud.survivorsAll,SURVIVANTS : tenez jusqu'à l'explosion !,SURVIVORS: hold on until the explosion!
 hud.waiting,En attente de l'hôte...,Waiting for the host...
 hud.you,TOI,YOU
 hud.youBomb,TU ES UNE BOMBE : touche les survivants avant l'explosion !,YOU ARE A BOMB: touch the survivors before it blows up!

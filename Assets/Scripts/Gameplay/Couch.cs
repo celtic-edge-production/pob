@@ -133,7 +133,7 @@ namespace PirateBomb
             var p = seat.Player;
             AudioFx.Play(GameDatabase.I.sfx.pick, 1f);
             if (p == null) return;
-            HudUI.Feed($"{p.Name} : {DeviceName(seat)}", p.Color);
+            HudUI.Feed(Loc.T("couch.device", p.Name, DeviceName(seat)), p.Color);
             Fx.Burst(p.BodyCenter, p.Color, 16, 6f);
         }
 
@@ -155,7 +155,7 @@ namespace PirateBomb
             _ignoreUntil = Time.frameCount + 1;
         }
 
-        public static string DeviceName(Seat seat) => seat.OnGamepad ? "manette" : "clavier et souris";
+        public static string DeviceName(Seat seat) => seat.OnGamepad ? Loc.T("couch.gamepad") : Loc.T("couch.keyboard");
 
         // ---------------------------------------------------------------- Pause
 

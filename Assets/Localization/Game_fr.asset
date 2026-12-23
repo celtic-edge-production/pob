@@ -1518,6 +1518,112 @@ MonoBehaviour:
     m_Localized: 'Tenue : {0}'
     m_Metadata:
       m_Items: []
+  - m_Id: 33925910695936
+    m_Localized: "\xC0 bord"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942144
+    m_Localized: Changer clavier / manette
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942145
+    m_Localized: '{0} : {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942146
+    m_Localized: "Impossible de d\xE9marrer la partie locale."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942147
+    m_Localized: Place libre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942148
+    m_Localized: manette
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942149
+    m_Localized: "Jusqu'\xE0 4 joueurs sur cet \xE9cran, au clavier et \xE0 la manette,
+      avec ou sans bots. Sans Internet."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942150
+    m_Localized: Espace ou A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942151
+    m_Localized: clavier et souris
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942152
+    m_Localized: Rendre ma place
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942153
+    m_Localized: '{0} n''a plus sa manette : rebranche-la, ou appuie sur A (Espace
+      au clavier) pour en prendre une libre.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942154
+    m_Localized: '{0} doit appuyer sur Espace ou A.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942155
+    m_Localized: Une partie locale ne se rejoint pas.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942156
+    m_Localized: "Tout est arr\xEAt\xE9, m\xEAme la m\xE8che."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942157
+    m_Localized: Jouer ici
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942158
+    m_Localized: Joueur {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942159
+    m_Localized: Appuie sur Espace ou A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942160
+    m_Localized: Appuie sur A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942161
+    m_Localized: Quitter la partie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942162
+    m_Localized: "R\xE9glages et manettes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942163
+    m_Localized: Un joueur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942164
+    m_Localized: Lancer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942165
+    m_Localized: Partie locale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942166
+    m_Localized: '{0} : +{1} XP'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942167
+    m_Localized: 'BOMBES : touchez les survivants !'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942168
+    m_Localized: "SURVIVANTS : tenez jusqu'\xE0 l'explosion !"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

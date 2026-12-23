@@ -1487,6 +1487,110 @@ MonoBehaviour:
     m_Key: unlock.outfit
     m_Metadata:
       m_Items: []
+  - m_Id: 33925910695936
+    m_Key: couch.aboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942144
+    m_Key: couch.change
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942145
+    m_Key: couch.device
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942146
+    m_Key: couch.failed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942147
+    m_Key: couch.free
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942148
+    m_Key: couch.gamepad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942149
+    m_Key: couch.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942150
+    m_Key: couch.join
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942151
+    m_Key: couch.keyboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942152
+    m_Key: couch.leave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942153
+    m_Key: couch.lost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942154
+    m_Key: couch.mustPress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942155
+    m_Key: couch.noJoin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942156
+    m_Key: couch.paused
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942157
+    m_Key: couch.play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942158
+    m_Key: couch.player
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942159
+    m_Key: couch.press
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942160
+    m_Key: couch.pressA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942161
+    m_Key: couch.quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942162
+    m_Key: couch.settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942163
+    m_Key: couch.someone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942164
+    m_Key: couch.throw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942165
+    m_Key: couch.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942166
+    m_Key: couch.xp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942167
+    m_Key: hud.bombs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33926023942168
+    m_Key: hud.survivorsAll
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

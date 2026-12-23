@@ -28,7 +28,7 @@ namespace PirateBomb
     /// </summary>
     public class LocalService : IOnlineService
     {
-        public string DisplayName => "Partie locale";
+        public string DisplayName => Loc.T("couch.title");
         public bool IsAvailable => true;
         public string UnavailableReason => "";
         public string JoinInfo => null;
@@ -39,11 +39,11 @@ namespace PirateBomb
             if (!b.TryGetComponent(out SinglePlayerTransport transport)) transport = b.gameObject.AddComponent<SinglePlayerTransport>();
             b.UseTransport(transport);
             Couch.Begin(MenuFocus.UsingGamepad ? Gamepad.current : null);
-            if (!b.Net.StartHost()) throw new Exception("Impossible de démarrer la partie locale : voir la console.");
+            if (!b.Net.StartHost()) throw new Exception(Loc.T("couch.failed"));
             return Task.CompletedTask;
         }
 
-        public Task JoinAsync(string target) => throw new Exception("Une partie locale ne se rejoint pas.");
+        public Task JoinAsync(string target) => throw new Exception(Loc.T("couch.noJoin"));
 
         public void Leave() { }
     }

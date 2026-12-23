@@ -118,14 +118,14 @@ namespace PirateBomb
             PlayerState.ById.TryGetValue(to, out var b);
             if (b == null) return;
             var db = GameDatabase.I;
-            bool involved = b.IsMe || (a != null && a.IsMe);
+            bool involved = b.IsHere || (a != null && a.IsHere);
             AudioFx.Play(db.sfx.pass, involved ? 1f : 0.6f);
             AudioFx.Play(db.sfx.tickHot, 0.7f, 0f, 1.2f);
             b.Visual.Squash(1.4f, 0.65f);
             b.Visual.ShowBubble(true);
             Fx.Burst(b.BodyCenter, new Color(1f, 0.45f, 0.2f), 16, 7f);
             HudUI.FloatingText(b.BodyCenter + Vector2.up * 1.1f, Loc.T("fx.infected", C.infectionTimeBonus), new Color(1f, 0.5f, 0.25f), 1.1f);
-            if (b.IsMe)
+            if (b.IsYou)
             {
                 HudUI.Banner(Loc.T("fx.youBomb"), new Color(1f, 0.4f, 0.25f), 1.2f, 1f);
                 HudUI.Feed(Loc.T("msg.touchThem"), b.Color);

@@ -52,7 +52,7 @@ namespace PirateBomb
 
         /// <summary>
         /// Rectangle to frame: every living player (and the bomb flying or on the ground); while placing,
-        /// the local player's cursor; while picking and on the results, the whole map.
+        /// the cursors of this screen's players; while picking and on the results, the whole map.
         /// </summary>
         bool FrameTargets(out Vector2 min, out Vector2 max)
         {
@@ -67,7 +67,7 @@ namespace PirateBomb
             if (phase == GamePhase.Place)
             {
                 var bm = BuildManager.Instance;
-                if (bm != null && bm.LocalCursorActive) Add(bm.LocalCursor);
+                if (bm != null) foreach (var c in bm.LocalCursors) Add(c);
                 foreach (var p in PlayerState.ById.Values)
                     if (p != null && p.Visual != null) Add(p.BodyCenter);
                 min = lo; max = hi;

@@ -12,14 +12,14 @@ namespace PirateBomb
             PlayerState.ById.TryGetValue(to, out var receiver);
             PlayerState.ById.TryGetValue(from, out var giver);
             if (receiver == null) return;
-            bool localInvolved = receiver.IsMe || (giver != null && giver.IsMe);
+            bool localInvolved = receiver.IsHere || (giver != null && giver.IsHere);
             if (isPass)
             {
                 AudioFx.Play(Db.sfx.pass, localInvolved ? 1f : 0.6f);
                 receiver.Visual.ShowBubble(true);
                 receiver.Visual.Squash(1.4f, 0.65f);
                 Fx.Burst(receiver.BodyCenter, new Color(1f, 0.6f, 0.2f), 12, 6f);
-                if (giver != null) AudioFx.Play(Db.sfx.shield, giver.IsMe ? 0.7f : 0.25f);
+                if (giver != null) AudioFx.Play(Db.sfx.shield, giver.IsHere ? 0.7f : 0.25f);
                 HudUI.FloatingText(receiver.BodyCenter + Vector2.up * 1.1f, byThrow ? Loc.T("fx.headshot") : Loc.T("fx.touched"), new Color(1f, 0.75f, 0.3f), byThrow ? 1.2f : 1f);
                 if (localInvolved)
                 {
@@ -35,7 +35,7 @@ namespace PirateBomb
             }
             else
             {
-                AudioFx.Play(Db.sfx.pickup, receiver.IsMe ? 0.9f : 0.4f);
+                AudioFx.Play(Db.sfx.pickup, receiver.IsHere ? 0.9f : 0.4f);
             }
         }
 
@@ -45,7 +45,7 @@ namespace PirateBomb
             AudioFx.Play(Db.sfx.throwBomb, 0.6f + power * 0.4f, 0.04f, 0.85f + power * 0.4f);
             if (power > 0.85f) Fx.Burst(start, new Color(1f, 0.7f, 0.3f), 10, 6f, 0.08f, 0.35f);
             _view.OnThrownFrom(start);
-            if (PlayerState.ById.TryGetValue(thrower, out var p) && p.IsMe) CameraRig.Punch(0.2f);
+            if (PlayerState.ById.TryGetValue(thrower, out var p) && p.IsHere) CameraRig.Punch(0.2f);
         }
 
         [Rpc(SendTo.ClientsAndHost)]
@@ -56,7 +56,7 @@ namespace PirateBomb
             Fx.Burst(pos, new Color(1f, 0.6f, 0.2f), 14, 8f);
             _view.SnapToBody();
             if (PlayerState.ById.TryGetValue(who, out var p))
-                HudUI.FloatingText(pos + Vector2.up * 0.8f, p.IsMe ? Loc.T("fx.returned") : Loc.T("fx.returnedBy", p.Name), p.Color, 0.9f);
+                HudUI.FloatingText(pos + Vector2.up * 0.8f, p.IsYou ? Loc.T("fx.returned") : Loc.T("fx.returnedBy", p.Name), p.Color, 0.9f);
             CameraRig.Shake(0.3f);
         }
 
@@ -86,7 +86,7 @@ namespace PirateBomb
             if (PlayerState.ById.TryGetValue(owner, out var p) && p != null)
             {
                 Fx.Burst(p.BodyCenter + Vector2.up * 0.6f, p.Color, 12, 5f);
-                if (p.IsMe) HudUI.Feed(Loc.T("msg.splashBack"), new Color(1f, 0.7f, 0.4f));
+                if (p.IsYou) HudUI.Feed(Loc.T("msg.splashBack"), new Color(1f, 0.7f, 0.4f));
             }
         }
 

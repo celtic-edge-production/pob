@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Utilities;
 
 namespace PirateBomb
 {
@@ -9,18 +10,26 @@ namespace PirateBomb
     /// Input actions created in code (no asset to set up).
     /// Keyboard keys are physical: ZQSD on AZERTY = WASD on QWERTY.
     /// The keys the player can change come from <see cref="InputBindings"/>, with his choices applied on top.
+    /// Online, the player uses every device he has. In a local game, each player only has his own (<see cref="Use"/>).
     /// </summary>
     public sealed class GameInput : IDisposable
     {
         public readonly InputAction Move, Jump, Dash, Throw, Punch, Aim, Taunt, Confirm, Rotate, NextSkin, NextVariant, StartGame, Pause, AddBot, RemoveBot, Spotlight, Dance;
         readonly InputAction[] _all;
+        /// <summary>The actions are in a map: it can be limited to some devices, an action alone cannot.</summary>
+        readonly InputActionMap _map = new InputActionMap("Player");
+        /// <summary>Local game: this player's keyboard or gamepad (null: he has none yet). Otherwise, always null.</summary>
+        InputDevice _own;
+        readonly bool _shared;
 
         public bool MouseActive { get; private set; }
         Vector2 _lastMouse;
 
-        public GameInput()
+        /// <param name="shared">Several players on this machine: nothing works until <see cref="Use"/> gives a device.</param>
+        public GameInput(bool shared = false)
         {
-            Move = new InputAction("Move", InputActionType.Value, expectedControlType: "Vector2");
+            _shared = shared;
+            Move = _map.AddAction("Move", InputActionType.Value, expectedControlLayout: "Vector2");
             // first composite: the changeable keys (ZQSD by default); the arrows stay as they are
             Move.AddCompositeBinding("2DVector")
                 .With("Up", Def("up")).With("Down", Def("down"))
@@ -49,19 +58,36 @@ namespace PirateBomb
             Dance = Changeable("Dance", "dance");
             Pause = Button("Pause", "<Keyboard>/escape", "<Gamepad>/select");
 
-            Aim = new InputAction("Aim", InputActionType.Value, expectedControlType: "Vector2");
+            Aim = _map.AddAction("Aim", InputActionType.Value, expectedControlLayout: "Vector2");
             Aim.AddBinding("<Gamepad>/rightStick");
 
             _all = new[] { Move, Jump, Dash, Throw, Punch, Aim, Taunt, Confirm, Rotate, NextSkin, NextVariant, StartGame, Pause, AddBot, RemoveBot, Spotlight, Dance };
             ApplyCustomKeys();
-            foreach (var a in _all) a.Enable();
+            if (!_shared) _map.Enable();
             InputBindings.Changed += ApplyCustomKeys;
         }
+
+        /// <summary>Local game: this player only answers to this keyboard (with the mouse) or this gamepad; null: to nothing.</summary>
+        public void Use(InputDevice device)
+        {
+            if (!_shared || device == _own) return;
+            _own = device;
+            _map.Disable();
+            MouseActive = false;
+            if (device == null) return;
+            var mouse = device is Keyboard ? (InputDevice)Mouse.current : null;
+            _map.devices = new ReadOnlyArray<InputDevice>(mouse != null ? new[] { device, mouse } : new[] { device });
+            _map.Enable();
+        }
+
+        /// <summary>The mouse, if it is this player's.</summary>
+        Mouse OwnMouse => !_shared || _own is Keyboard ? Mouse.current : null;
+        Gamepad OwnGamepad => _shared ? _own as Gamepad : Gamepad.current;
 
         static string Def(string id) => InputBindings.Find(id).keyboard;
 
         /// <summary>Action built from a changeable entry: its keyboard / mouse key, then its gamepad button.</summary>
-        static InputAction Changeable(string name, string id)
+        InputAction Changeable(string name, string id)
         {
             var e = InputBindings.Find(id);
             var paths = new List<string>();
@@ -111,9 +137,9 @@ namespace PirateBomb
             }
         }
 
-        static InputAction Button(string name, params string[] bindings)
+        InputAction Button(string name, params string[] bindings)
         {
-            var a = new InputAction(name, InputActionType.Button);
+            var a = _map.AddAction(name, InputActionType.Button);
             foreach (var b in bindings) a.AddBinding(b);
             return a;
         }
@@ -121,41 +147,32 @@ namespace PirateBomb
         /// <summary>Call once per frame: detects whether the mouse is the active aiming device.</summary>
         public void Tick()
         {
-            var m = Mouse.current;
+            var m = OwnMouse;
             if (m != null)
             {
                 Vector2 p = m.position.ReadValue();
                 if ((p - _lastMouse).sqrMagnitude > 4f || m.leftButton.wasPressedThisFrame || m.rightButton.wasPressedThisFrame) MouseActive = true;
                 _lastMouse = p;
             }
-            var g = Gamepad.current;
+            var g = OwnGamepad;
             if (g != null && (g.leftStick.ReadValue().sqrMagnitude > 0.2f || g.rightStick.ReadValue().sqrMagnitude > 0.2f || g.buttonSouth.wasPressedThisFrame))
                 MouseActive = false;
         }
 
         public Vector2 MouseWorld(Camera cam)
         {
-            var m = Mouse.current;
+            var m = OwnMouse;
             if (m == null || cam == null) return Vector2.zero;
             Vector3 p = m.position.ReadValue();
             p.z = -cam.transform.position.z;
             return cam.ScreenToWorldPoint(p);
         }
 
-        public bool ThrowFromMouse => Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
-
-        public void SetEnabled(bool enabled)
-        {
-            foreach (var a in _all)
-            {
-                if (enabled) a.Enable(); else a.Disable();
-            }
-        }
-
         public void Dispose()
         {
             InputBindings.Changed -= ApplyCustomKeys;
-            foreach (var a in _all) a.Dispose();
+            _map.Disable();
+            _map.Dispose();
         }
     }
 }

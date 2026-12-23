@@ -89,7 +89,7 @@ namespace PirateBomb
             if (IsOwner)
             {
                 _bot = GetComponent<BotBrain>();
-                if (_bot == null) _input = new GameInput();
+                if (_bot == null) _input = new GameInput(Couch.Active);
                 Body.gravityScale = 0f;
                 Body.interpolation = RigidbodyInterpolation2D.Interpolate;
                 Body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
@@ -110,7 +110,7 @@ namespace PirateBomb
             get
             {
                 var p = Phase;
-                return (UiBlocksInput && _bot == null) || _state.Dead.Value || p == GamePhase.Countdown || p == GamePhase.Explosion || p == GamePhase.Results;
+                return (UiBlocksInput && _bot == null) || Couch.Frozen || _state.Dead.Value || p == GamePhase.Countdown || p == GamePhase.Explosion || p == GamePhase.Results;
             }
         }
 

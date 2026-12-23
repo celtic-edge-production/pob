@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.UI;
+using UnityEngine.InputSystem.Utilities;
 using UnityEngine.UI;
 
 namespace PirateBomb
@@ -60,6 +62,33 @@ namespace PirateBomb
             return false;
         }
 
+        // ---------------------------------------------------------------- Local game: whose menu is it?
+
+        static InputDevice _only;
+
+        static Gamepad Pad => _only == null ? Gamepad.current : _only as Gamepad;
+        static Keyboard Keys => _only == null ? Keyboard.current : _only as Keyboard;
+
+        /// <summary>
+        /// Local game: the open menu only answers to this keyboard or gamepad (and to the mouse), so that the others do not press its buttons.
+        /// Null: to everyone, as usual.
+        /// </summary>
+        public static void OnlyFor(InputDevice device)
+        {
+            _only = device;
+            var module = EventSystem.current != null ? EventSystem.current.GetComponent<InputSystemUIInputModule>() : null;
+            if (module != null && module.actionsAsset != null)
+            {
+                if (device == null) module.actionsAsset.devices = null;
+                else
+                {
+                    var mouse = (InputDevice)Mouse.current;
+                    module.actionsAsset.devices = new ReadOnlyArray<InputDevice>(mouse != null ? new[] { device, mouse } : new[] { device });
+                }
+            }
+            if (device != null) SetGamepad(device is Gamepad);
+        }
+
         static int _handledFrame = -1;
 
         /// <summary>A menu already used this frame's Escape / B / Select (closing, cancelling): the pause must not react too.</summary>
@@ -83,9 +112,9 @@ namespace PirateBomb
 
         static bool CancelPressed(bool escape)
         {
-            var g = Gamepad.current;
+            var g = Pad;
             if (g != null && g.buttonEast.wasPressedThisFrame) return true;
-            var k = Keyboard.current;
+            var k = Keys;
             return escape && k != null && k.escapeKey.wasPressedThisFrame;
         }
 
@@ -107,16 +136,23 @@ namespace PirateBomb
 
         static void DetectDevice()
         {
+            // several players use several devices at the same time: only a menu has one user
+            if (Couch.Active && _stack.Count == 0) return;
             bool gamepad = UsingGamepad;
-            var g = Gamepad.current;
+            var g = Pad;
             if (g != null && (g.leftStick.ReadValue().sqrMagnitude > 0.25f || g.rightStick.ReadValue().sqrMagnitude > 0.25f
                               || g.dpad.ReadValue().sqrMagnitude > 0.25f || AnyButton(g)))
                 gamepad = true;
             var m = Mouse.current;
             if (m != null && (m.delta.ReadValue().sqrMagnitude > 9f || m.leftButton.wasPressedThisFrame || m.rightButton.wasPressedThisFrame))
                 gamepad = false;
-            var k = Keyboard.current;
+            var k = Keys;
             if (k != null && k.anyKey.wasPressedThisFrame) gamepad = false;
+            SetGamepad(gamepad);
+        }
+
+        static void SetGamepad(bool gamepad)
+        {
             if (gamepad == UsingGamepad) return;
             UsingGamepad = gamepad;
             // back to the mouse: no button stays highlighted as if it were selected

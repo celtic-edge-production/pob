@@ -80,7 +80,7 @@ namespace PirateBomb
         {
             _requested = false;
             PlayerState.ById.TryGetValue(who, out var p);
-            bool mine = p != null && p.IsMe;
+            bool mine = p != null && p.IsHere;
             AudioFx.Play(Db.sfx.pickup, mine ? 1f : 0.45f, 0.05f, 1.4f);
             Fx.Burst(transform.position, new Color(1f, 0.85f, 0.25f), 12, 4f, 0.05f, 0.35f);
             if (p != null) HudUI.FloatingText(p.BodyCenter + Vector2.up, Loc.T("fx.coinPending", C.coinReward), new Color(1f, 0.85f, 0.3f), 0.8f);

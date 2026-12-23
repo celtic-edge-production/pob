@@ -5,7 +5,7 @@ using UnityEngine;
 namespace PirateBomb
 {
     /// <summary>
-    /// The build phase on this screen: the local player's cursor and keys (pick, rotate, place), the crate board,
+    /// The build phase on this screen: the cursor and keys of the local player (of each one, in a local game) (pick, rotate, place), the crate board,
     /// every player's cursor and ghost item, and the previews. Runs on every peer; the server only gets the
     /// requests (<see cref="BuildManager.PickRpc"/>, <see cref="BuildManager.PlaceRpc"/>). Added by <see cref="BuildManager"/>.
     /// </summary>
@@ -22,13 +22,20 @@ namespace PirateBomb
         readonly Dictionary<ulong, SpriteRenderer> _cursors = new Dictionary<ulong, SpriteRenderer>();
         readonly Dictionary<ulong, SpriteRenderer> _ghosts = new Dictionary<ulong, SpriteRenderer>();
         SpriteRenderer _board;
-        Vector2 _localCursor;
-        int _localRot;
-        bool _cursorInit;
-        int _lastLocalItem = -1;
+        /// <summary>What a player of this machine is doing: his cursor, and how he turned his item.</summary>
+        class Hand
+        {
+            public Vector2 cursor;
+            public int rot, item = -1;
+        }
 
-        public Vector2 LocalCursor => _localCursor;
-        public bool LocalCursorActive => _cursorInit;
+        readonly Dictionary<ulong, Hand> _hands = new Dictionary<ulong, Hand>();
+        readonly List<int> _hovered = new List<int>();
+
+        public IEnumerable<Vector2> LocalCursors
+        {
+            get { foreach (var h in _hands.Values) yield return h.cursor; }
+        }
 
         void Awake()
         {
@@ -56,11 +63,12 @@ namespace PirateBomb
             if (!build)
             {
                 if (_board != null) Clear();
-                _cursorInit = false;
+                _hands.Clear();
                 return;
             }
-            var local = PlayerState.Local;
-            if (local != null && local.Controller.Input != null && !PlayerController.UiBlocksInput) HandleLocalInput(local, phase);
+            if (!PlayerController.UiBlocksInput)
+                foreach (var p in PlayerState.Simulated)
+                    if (p != null && p.IsHere && p.Controller.Input != null) HandleLocalInput(p, phase);
             DrawBoard(phase);
             _preview.BeginFrame();
             DrawCursorsAndGhosts(phase);
@@ -89,43 +97,44 @@ namespace PirateBomb
         {
             var input = local.Controller.Input;
             var arena = ArenaMap.Instance;
-            if (!_cursorInit)
+            if (!_hands.TryGetValue(local.PlayerId, out var hand))
             {
-                _cursorInit = true;
-                _localCursor = arena.Center + new Vector2((local.Slot.Value % 2 == 0 ? -1 : 1) * 3f, -2f);
+                // side by side when several players share the screen
+                float x = Couch.Active ? (local.Slot.Value % 4 - 1.5f) * 2.6f : (local.Slot.Value % 2 == 0 ? -1 : 1) * 3f;
+                _hands[local.PlayerId] = hand = new Hand { cursor = arena.Center + new Vector2(x, -2f) };
             }
-            if (input.MouseActive) _localCursor = input.MouseWorld(CameraRig.Cam);
-            else _localCursor += input.Move.ReadValue<Vector2>() * C.cursorSpeed * Time.unscaledDeltaTime;
+            if (input.MouseActive) hand.cursor = input.MouseWorld(CameraRig.Cam);
+            else hand.cursor += input.Move.ReadValue<Vector2>() * C.cursorSpeed * Time.unscaledDeltaTime;
             Vector2 min = arena.origin + Vector2.one * 0.5f, max = arena.origin + arena.Size - Vector2.one * 0.5f;
-            _localCursor = new Vector2(Mathf.Clamp(_localCursor.x, min.x, max.x), Mathf.Clamp(_localCursor.y, min.y, max.y));
-            if ((local.Cursor.Value - _localCursor).sqrMagnitude > 0.0004f) local.Cursor.Value = _localCursor;
+            hand.cursor = new Vector2(Mathf.Clamp(hand.cursor.x, min.x, max.x), Mathf.Clamp(hand.cursor.y, min.y, max.y));
+            if ((local.Cursor.Value - hand.cursor).sqrMagnitude > 0.0004f) local.Cursor.Value = hand.cursor;
 
             var item = Db.Item(local.HeldItem.Value);
-            if (local.HeldItem.Value != _lastLocalItem)
+            if (local.HeldItem.Value != hand.item)
             {
                 // new item: rotation back to zero
-                _lastLocalItem = local.HeldItem.Value;
-                _localRot = 0;
+                hand.item = local.HeldItem.Value;
+                hand.rot = 0;
                 local.CursorRot.Value = 0;
             }
             if (phase == GamePhase.Place && item != null && input.Rotate.WasPressedThisFrame() && item.rotation != RotationMode.None)
             {
-                _localRot = (_localRot + 1) % item.RotationCount;
-                local.CursorRot.Value = (byte)_localRot;
+                hand.rot = (hand.rot + 1) % item.RotationCount;
+                local.CursorRot.Value = (byte)hand.rot;
                 AudioFx.Play(Db.sfx.uiHover, 0.8f);
             }
 
             if (!input.Confirm.WasPressedThisFrame()) return;
             if (phase == GamePhase.Pick && local.HeldItem.Value < 0)
             {
-                int slot = HoveredSlot(_localCursor);
-                if (slot >= 0 && _build.CrateTaker[slot] == BuildManager.Free) _build.PickRpc(slot);
+                int slot = HoveredSlot(hand.cursor);
+                if (slot >= 0 && _build.CrateTaker[slot] == BuildManager.Free) _build.PickRpc(local.PlayerId, slot);
                 else AudioFx.Play(Db.sfx.denied, 0.5f);
             }
             else if (phase == GamePhase.Place && item != null && !local.HasPlaced.Value)
             {
-                var cell = PlacementRules.AnchorFor(item, _localCursor, _localRot);
-                if (PlacementRules.CanPlace(item, cell, _localRot)) _build.PlaceRpc(cell.x, cell.y, (byte)_localRot, _localCursor);
+                var cell = PlacementRules.AnchorFor(item, hand.cursor, hand.rot);
+                if (PlacementRules.CanPlace(item, cell, hand.rot)) _build.PlaceRpc(local.PlayerId, cell.x, cell.y, (byte)hand.rot, hand.cursor);
                 else { AudioFx.Play(Db.sfx.denied, 0.7f); CameraRig.Shake(0.1f); }
             }
         }
@@ -158,7 +167,14 @@ namespace PirateBomb
                 _slotFrames.Add(MakeSprite("slot-frame", Db.panelOutline, 201));
                 _slotIcons.Add(MakeSprite("slot-icon", null, 202));
             }
-            int hovered = PlayerState.Local != null ? HoveredSlot(_localCursor) : -1;
+            _hovered.Clear();
+            foreach (var h in _hands)
+            {
+                // on a shared screen, only those who still have to choose
+                if (Couch.Active && PlayerState.ById.TryGetValue(h.Key, out var hp) && hp.HeldItem.Value >= 0) continue;
+                int slot = HoveredSlot(h.Value.cursor);
+                if (slot >= 0 && !_hovered.Contains(slot)) _hovered.Add(slot);
+            }
             for (int i = 0; i < _slotIcons.Count; i++)
             {
                 bool on = show && i < n;
@@ -169,7 +185,8 @@ namespace PirateBomb
                 Vector2 pos = _build.SlotPosition(i);
                 ulong taker = _build.CrateTaker[i];
                 bool taken = taker != BuildManager.Free;
-                float pop = (!taken && i == hovered) ? 1.15f + 0.05f * Mathf.Sin(Time.time * 10f) : 1f;
+                int hovered = _hovered.IndexOf(i);
+                float pop = (!taken && hovered >= 0) ? 1.15f + 0.05f * Mathf.Sin(Time.time * 10f) : 1f;
                 var icon = _slotIcons[i];
                 icon.sprite = item.icon;
                 icon.transform.position = pos + Vector2.up * (taken ? 0f : 0.08f * Mathf.Sin(Time.time * 3f + i));
@@ -183,7 +200,7 @@ namespace PirateBomb
                 if (taken && PlayerState.ById.TryGetValue(taker, out var tp)) fc = tp.Color;
                 frame.color = fc;
                 HudUI.WorldLabel(("slot", i), pos + Vector2.down * 1.25f, taken && PlayerState.ById.TryGetValue(taker, out var t2) ? t2.Name : item.Name, taken ? fc : Color.white, 0.75f);
-                if (i == hovered && !taken) HudUI.WorldLabel("slot-desc", arena.Center + new Vector2(0, -1.75f), item.Description, new Color(1f, 0.9f, 0.7f), 0.7f);
+                if (hovered >= 0 && !taken) HudUI.WorldLabel(("slot-desc", hovered), arena.Center + new Vector2(0, -1.75f - 0.55f * hovered), item.Description, new Color(1f, 0.9f, 0.7f), 0.7f);
             }
         }
 
@@ -208,9 +225,9 @@ namespace PirateBomb
                 if (p == null || !p.IsSpawned) continue;
                 ulong id = p.PlayerId;
                 seen.Add(id);
-                bool isLocal = p.IsMe;
-                Vector2 pos = DrawCursor(p, isLocal, phase);
-                DrawGhost(p, isLocal, pos, phase);
+                _hands.TryGetValue(id, out var hand);
+                Vector2 pos = DrawCursor(p, hand, phase);
+                DrawGhost(p, hand, pos, phase);
             }
             foreach (var id in _cursors.Keys.ToList())
             {
@@ -223,10 +240,11 @@ namespace PirateBomb
         }
 
         /// <summary>A player's cursor with his name. Returns where it is drawn.</summary>
-        Vector2 DrawCursor(PlayerState p, bool isLocal, GamePhase phase)
+        Vector2 DrawCursor(PlayerState p, Hand hand, GamePhase phase)
         {
             ulong id = p.PlayerId;
-            Vector2 target = isLocal ? _localCursor : p.Cursor.Value;
+            bool isLocal = hand != null;
+            Vector2 target = isLocal ? hand.cursor : p.Cursor.Value;
             if (!_cursors.TryGetValue(id, out var cur) || cur == null)
             {
                 cur = MakeSprite("cursor", Db.cursor, 260);
@@ -234,7 +252,7 @@ namespace PirateBomb
                 _cursors[id] = cur;
             }
             bool done = phase == GamePhase.Place && (p.HasPlaced.Value || p.HeldItem.Value < 0);
-            cur.enabled = !done && !(phase == GamePhase.Pick && p.HeldItem.Value >= 0 && !isLocal);
+            cur.enabled = !done && !(phase == GamePhase.Pick && p.HeldItem.Value >= 0 && (!isLocal || Couch.Active));
             cur.color = p.Color;
             cur.sortingOrder = isLocal ? 270 : 260;
             Vector3 pos = isLocal ? (Vector3)target : Vector3.Lerp(cur.transform.position, target, 1f - Mathf.Exp(-18f * Time.deltaTime));
@@ -245,9 +263,10 @@ namespace PirateBomb
         }
 
         /// <summary>Ghost of the item a player holds, red where it cannot go, with its preview.</summary>
-        void DrawGhost(PlayerState p, bool isLocal, Vector2 pos, GamePhase phase)
+        void DrawGhost(PlayerState p, Hand hand, Vector2 pos, GamePhase phase)
         {
             ulong id = p.PlayerId;
+            bool isLocal = hand != null;
             if (!_ghosts.TryGetValue(id, out var ghost) || ghost == null)
             {
                 ghost = MakeSprite("ghost", null, 150);
@@ -257,7 +276,7 @@ namespace PirateBomb
             bool showGhost = phase == GamePhase.Place && item != null && !p.HasPlaced.Value;
             ghost.enabled = showGhost;
             if (!showGhost) return;
-            int rot = isLocal ? _localRot : p.CursorRot.Value;
+            int rot = isLocal ? hand.rot : p.CursorRot.Value;
             var cell = PlacementRules.AnchorFor(item, pos, rot);
             var fp = item.Footprint(rot);
             var arena = ArenaMap.Instance;

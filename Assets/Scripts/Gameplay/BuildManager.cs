@@ -26,9 +26,8 @@ namespace PirateBomb
 
         BuildView _view;
 
-        /// <summary>The local player's build cursor (followed by the camera on big maps).</summary>
-        public Vector2 LocalCursor => _view.LocalCursor;
-        public bool LocalCursorActive => _view.LocalCursorActive;
+        /// <summary>The build cursors of the players of this screen (followed by the camera on big maps).</summary>
+        public IEnumerable<Vector2> LocalCursors => _view.LocalCursors;
 
         void Awake()
         {
@@ -203,16 +202,16 @@ namespace PirateBomb
         }
 
         [Rpc(SendTo.Server)]
-        public void PickRpc(int slot, RpcParams rpcParams = default)
+        public void PickRpc(ulong actor, int slot, RpcParams rpcParams = default)
         {
-            if (PlayerState.TryGetControlled(rpcParams.Receive.SenderClientId, rpcParams.Receive.SenderClientId, out var p)) ServerPick(p, slot);
+            if (PlayerState.TryGetControlled(actor, rpcParams.Receive.SenderClientId, out var p)) ServerPick(p, slot);
         }
 
         [Rpc(SendTo.Server)]
-        public void PlaceRpc(int cellX, int cellY, byte rot, Vector2 cursor, RpcParams rpcParams = default)
+        public void PlaceRpc(ulong actor, int cellX, int cellY, byte rot, Vector2 cursor, RpcParams rpcParams = default)
         {
             ulong sender = rpcParams.Receive.SenderClientId;
-            if (PlayerState.TryGetControlled(sender, sender, out var p) && !ServerPlace(p, cellX, cellY, rot, cursor))
+            if (PlayerState.TryGetControlled(actor, sender, out var p) && !ServerPlace(p, cellX, cellY, rot, cursor))
                 DeniedRpc(RpcTarget.Single(sender, RpcTargetUse.Temp));
         }
 
@@ -347,8 +346,9 @@ namespace PirateBomb
         void PickFxRpc(int slot, ulong who)
         {
             Vector2 pos = SlotPosition(slot);
-            AudioFx.Play(Db.sfx.pick, PlayerState.Local != null && PlayerState.Local.PlayerId == who ? 1f : 0.5f);
-            Color c = PlayerState.ById.TryGetValue(who, out var p) ? p.Color : Color.white;
+            PlayerState.ById.TryGetValue(who, out var p);
+            AudioFx.Play(Db.sfx.pick, p != null && p.IsHere ? 1f : 0.5f);
+            Color c = p != null ? p.Color : Color.white;
             Fx.Burst(pos, c, 12, 5f);
         }
 

@@ -24,6 +24,12 @@ Pour écraser volontairement, *Pirate Bomb > Régénérer* propose quatre menus,
 - Joueur 1 : *Jouer > Réseau local > Héberger*. Les autres : *Jouer > Réseau local > Rejoindre* avec `127.0.0.1`.
 - Pour tester seul : `Data/GameConfig` → `minPlayersToStart = 1`, ou ajouter des bots dans le salon.
 
+### Partie locale
+*Jouer > Partie locale > Jouer ici* : jusqu'à 4 joueurs devant le même écran, avec ou sans bots, sans réseau. Chacun prend sa place dans le salon
+en appuyant sur Espace ou A, avec le clavier (et la souris) ou sa manette : le premier est le joueur 1, celui du profil et de l'XP. Pour changer de
+commande ou rendre sa place, ouvrir la pause dans le salon avec la sienne. La pause arrête vraiment la partie ; elle s'ouvre toute seule si une
+manette se débranche. Dans le code : `Couch` (places et appareils), `LocalService` (hôte sans connexion), `PlayerState.IsHere / IsYou / IsMe`.
+
 ### En ligne
 - **Steam** : réseau de sortie, par code de salon ou invitation (Steamworks.NET et le transport SteamNetworkingSockets,
   AppID 480 Spacewar en dev, client Steam ouvert).
@@ -75,7 +81,7 @@ Scripts/
   Gameplay/   GameManager (machine à états serveur), Bomb, PlayerState/Controller/Visual, BuildManager, ArenaMap
   Placeables/ Placeable (base), Spikes, Cannon(+CannonBall local), PowderKeg, Potion (soin/vitesse/poison)
   Juice/      CameraRig (shake/punch), TimeFx (hitstop/ralenti), Fx (particules), AudioFx, SpriteAnimator
-  UI/         HudUI, LobbyPanel (salon : code, carte, mode, bots), MenuUI, MenuVoyage (décor et trajets de caméra du menu), SeaBackdrop (ciel, nuages et mer animés), LoadingCurtain (écran noir vers le lobby), OptionsPage (options du menu), OptionsPanel (options de la pause), UI (fabrique uGUI en code), TextField
+  UI/         HudUI, LobbyPanel (salon : code ou places locales, carte, mode, bots), MenuUI, MenuVoyage (décor et trajets de caméra du menu), SeaBackdrop (ciel, nuages et mer animés), LoadingCurtain (écran noir vers le lobby), OptionsPage (options du menu), OptionsPanel (options de la pause), UI (fabrique uGUI en code), TextField
 Editor/       PirateBombSetup (génération), import des textures, installeur de packages
 ```
 - Mouvement : autorité **propriétaire** (réactif), score/cœurs/bombe : autorité **serveur**.

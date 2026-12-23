@@ -26,6 +26,19 @@ namespace PirateBomb
             }
         }
 
+        /// <summary>Which icons to show. Both: a local game with a keyboard and gamepads.</summary>
+        public enum Icons { InUse, Keyboard, Gamepad, Both }
+
+        Icons _icons;
+        /// <summary>InUse (default): the device the player uses. In a local game several are used at the same time: the HUD sets the others.</summary>
+        public Icons Shown
+        {
+            get => _icons;
+            set { if (_icons == value) return; _icons = value; Rebuild(); }
+        }
+
+        bool ForGamepad => _icons == Icons.InUse ? MenuFocus.UsingGamepad : _icons == Icons.Gamepad;
+
         const float IconHeight = 40f;
         int _fontSize = 24;
         Color _color = Color.white;
@@ -57,7 +70,7 @@ namespace PirateBomb
         {
             var sig = new System.Text.StringBuilder();
             foreach (var p in prompts) sig.Append(string.Join(" ", p.keyboard)).Append('|').Append(string.Join(" ", p.gamepad)).Append('|').Append(p.label).Append('#');
-            if (sig.ToString() == _signature && _builtForGamepad == MenuFocus.UsingGamepad) return;
+            if (sig.ToString() == _signature && _builtForGamepad == ForGamepad) return;
             _signature = sig.ToString();
             _prompts.Clear();
             _prompts.AddRange(prompts);
@@ -66,33 +79,44 @@ namespace PirateBomb
 
         public void Clear() => Show();
 
-        void OnEnable() => MenuFocus.DeviceChanged += Rebuild;
-        void OnDisable() => MenuFocus.DeviceChanged -= Rebuild;
+        void OnEnable() => MenuFocus.DeviceChanged += OnDeviceChanged;
+        void OnDisable() => MenuFocus.DeviceChanged -= OnDeviceChanged;
+        void OnDeviceChanged() { if (_icons == Icons.InUse) Rebuild(); }
 
         void Rebuild()
         {
             for (int i = transform.childCount - 1; i >= 0; i--) Destroy(transform.GetChild(i).gameObject);
-            _builtForGamepad = MenuFocus.UsingGamepad;
+            _builtForGamepad = ForGamepad;
             var db = GameDatabase.I;
             bool any = false;
             foreach (var p in _prompts)
             {
                 var icons = _builtForGamepad ? p.gamepad : p.keyboard;
                 var others = _builtForGamepad ? p.keyboard : p.gamepad;
-                if (icons.Length == 0 && others.Length > 0) continue; // only meant for the other device
+                if (icons.Length == 0 && others.Length > 0 && _icons != Icons.Both) continue; // only meant for the other device
                 if (any) Label("    ");
                 any = true;
-                foreach (var name in icons)
+                Row(icons, db);
+                if (_icons == Icons.Both && others.Length > 0)
                 {
-                    var sprite = name.StartsWith("#") ? null : db.Prompt(name);
-                    // no icon: the key's name ("#Name" from InputBindings.Icon), rather than nothing
-                    if (sprite == null) { Label("[" + (name.StartsWith("#") ? name.Substring(1) : name) + "]"); continue; }
-                    var img = UI.Image(transform, name, sprite, Color.white, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
-                    var le = img.gameObject.AddComponent<LayoutElement>();
-                    le.preferredHeight = IconHeight;
-                    le.preferredWidth = IconHeight * sprite.rect.width / Mathf.Max(1f, sprite.rect.height);
+                    if (icons.Length > 0) Label("/");
+                    Row(others, db);
                 }
                 if (!string.IsNullOrEmpty(p.label)) Label(p.label);
+            }
+        }
+
+        void Row(string[] icons, GameDatabase db)
+        {
+            foreach (var name in icons)
+            {
+                var sprite = name.StartsWith("#") ? null : db.Prompt(name);
+                // no icon: the key's name ("#Name" from InputBindings.Icon), rather than nothing
+                if (sprite == null) { Label("[" + (name.StartsWith("#") ? name.Substring(1) : name) + "]"); continue; }
+                var img = UI.Image(transform, name, sprite, Color.white, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero);
+                var le = img.gameObject.AddComponent<LayoutElement>();
+                le.preferredHeight = IconHeight;
+                le.preferredWidth = IconHeight * sprite.rect.width / Mathf.Max(1f, sprite.rect.height);
             }
         }
 

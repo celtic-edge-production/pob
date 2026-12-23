@@ -20,6 +20,14 @@ namespace PirateBomb
         static GameManager Gm => GameManager.Instance;
         static NetBootstrap Net => NetBootstrap.I;
 
+        /// <summary>One of the four seats of a local game.</summary>
+        class SeatRow
+        {
+            public Image stripe, portrait, icon;
+            public Text name, detail;
+        }
+
+        readonly List<SeatRow> _seats = new List<SeatRow>();
         RectTransform _root, _code, _host, _open, _guest;
         Text _codeText, _codeLabel, _who, _desc, _bots, _level, _fold, _summary, _guestSummary;
         Image _guestPicture;
@@ -38,6 +46,7 @@ namespace PirateBomb
             var p = root.gameObject.AddComponent<LobbyPanel>();
             p._root = root;
             p.BuildCode(copy);
+            if (Couch.Active) p.BuildSeats();
             p.BuildHost();
             p.BuildGuest();
             root.gameObject.SetActive(false);
@@ -72,6 +81,62 @@ namespace PirateBomb
             t.resizeTextMaxSize = t.fontSize;
             t.resizeTextMinSize = min;
             return t;
+        }
+
+        // ---------------------------------------------------------------- Seats (local game)
+
+        const float SeatsWidth = 560f, SeatStep = 88f;
+
+        void BuildSeats()
+        {
+            float height = 96f + SeatStep * Couch.MaxSeats + 14f;
+            var box = UI.Rect(_root, "seats", new Vector2(0, 1), new Vector2(0, 1), new Vector2(48, -48), new Vector2(SeatsWidth, height));
+            var frame = MenuKit.Frame(box, "frame", 0, 0, SeatsWidth, height);
+            MenuKit.Label(frame, Loc.T("couch.aboard"), 42, MenuKit.Ink, TextAnchor.MiddleLeft, 30, 24, SeatsWidth - 60, 52);
+            for (int i = 0; i < Couch.MaxSeats; i++)
+            {
+                float y = 92f + i * SeatStep;
+                var row = new SeatRow
+                {
+                    stripe = MenuKit.Block(frame, "stripe", MenuKit.Edge, 30, y, 10, SeatStep - 12),
+                    portrait = MenuKit.Picture(frame, "portrait", null, 50, y + 4, 68, 68),
+                    name = Fit(MenuKit.Label(frame, "", 32, MenuKit.Ink, TextAnchor.MiddleLeft, 130, y, 330, 40), 20),
+                    detail = MenuKit.Label(frame, "", 24, MenuKit.Brown, TextAnchor.MiddleLeft, 130, y + 40, 340, 34, false),
+                    icon = MenuKit.Picture(frame, "icon", null, SeatsWidth - 88, y + 10, 56, 56),
+                };
+                row.icon.preserveAspect = row.portrait.preserveAspect = true;
+                _seats.Add(row);
+            }
+            _who.rectTransform.parent.GetComponent<RectTransform>().anchoredPosition = new Vector2(54, -(48 + height + 14));
+        }
+
+        void RefreshSeats()
+        {
+            var db = GameDatabase.I;
+            bool press = Mathf.Repeat(Time.unscaledTime, 1.1f) < 0.75f;
+            // what a free device has to press: the key while the keyboard is free, else the button
+            string key = !Couch.KeyboardTaken && Mathf.Repeat(Time.unscaledTime, 4.4f) < 2.2f ? "key_space" : "pad_a";
+            bool nextFree = true; // only the next free seat asks for a player
+            for (int i = 0; i < _seats.Count; i++)
+            {
+                var row = _seats[i];
+                var seat = Couch.At(i);
+                var p = seat?.Player;
+                bool ready = seat != null && seat.Ready;
+                row.portrait.enabled = p != null;
+                if (p != null)
+                {
+                    row.portrait.sprite = SkinPalette.Portrait(p.Skin.Value, p.Variant.Value);
+                    row.portrait.color = db.Variant(p.Variant.Value).tint;
+                }
+                row.stripe.color = p != null ? p.Color : MenuKit.Edge;
+                Set(row.name, p != null ? p.Name : i == 0 ? Loc.T("couch.player", 1) : Loc.T("couch.free"));
+                bool asks = !ready && (seat != null || (nextFree && Couch.Missing == null));
+                if (seat == null) nextFree = false;
+                Set(row.detail, ready ? Couch.DeviceName(seat) : asks ? Couch.KeyboardTaken ? Loc.T("couch.pressA") : Loc.T("couch.press") : "");
+                row.icon.sprite = ready ? db.Prompt(seat.OnGamepad ? "pad_dpad" : "mouse_left") : asks ? db.Prompt(key) : null;
+                row.icon.enabled = row.icon.sprite != null && (ready || press);
+            }
         }
 
         // ---------------------------------------------------------------- Host
@@ -173,6 +238,8 @@ namespace PirateBomb
             Set(_who, Loc.N("lobby.players", players) + (bots > 0 ? Loc.N("lobby.ofBots", bots) : "")
                       + (players < min ? Loc.T("lobby.needed", min) : ""));
 
+            if (_seats.Count > 0) RefreshSeats();
+
             int map = NetBootstrap.CurrentMap;
             string mode = GameManager.ModeName(Gm.Mode.Value);
             if (_host.gameObject.activeSelf != host) _host.gameObject.SetActive(host);
@@ -190,7 +257,7 @@ namespace PirateBomb
                 _more.interactable = !busy && players < GameDatabase.Config.maxPlayers;
                 Set(_level, BotBrain.LevelName(Gm.BotLevel.Value));
                 Set(_summary, Loc.T("lobby.summary", NetBootstrap.Maps[map].Name, mode, Loc.N("lobby.nbots", bots)));
-                _start.interactable = !busy && players >= min;
+                _start.interactable = !busy && players >= min && Couch.Missing == null;
             }
             else
             {

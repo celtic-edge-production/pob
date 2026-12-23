@@ -61,6 +61,7 @@ namespace PirateBomb
         /// <summary>Message shown by the menu on return (disconnection, error).</summary>
         public string PendingMessage;
 
+        public readonly LocalService Local = new LocalService();
         public readonly DirectIpService Direct = new DirectIpService();
         public readonly RelayService Relay = new RelayService();
         public readonly SteamService Steam = new SteamService();
@@ -105,6 +106,7 @@ namespace PirateBomb
             I = this;
             DontDestroyOnLoad(gameObject);
             Application.runInBackground = true;
+            gameObject.AddComponent<Couch>();
             gameObject.AddComponent<SteamBootstrap>(); // before any online call: starts the Steam API
             Loc.Load(); // after Steam, which knows the player's language
             Net = GetComponent<NetworkManager>();
@@ -295,6 +297,7 @@ namespace PirateBomb
         {
             ChangingMap = false;
             LobbyMemory.Clear();
+            Couch.End();
         }
 
         // ---------------------------------------------------------------- Callbacks

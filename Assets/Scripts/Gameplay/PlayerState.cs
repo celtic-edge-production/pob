@@ -15,7 +15,7 @@ namespace PirateBomb
     /// <summary>
     /// A player's network state: identity, score, hearts, timed statuses, build data.
     /// The server has authority over score and hearts; the owner over his looks and his cursor.
-    /// Bots are players owned by the server, identified by a synthetic <see cref="PlayerId"/>.
+    /// Bots, and the guests of a local game (<see cref="Couch"/>), are players owned by the server, identified by a synthetic <see cref="PlayerId"/>.
     /// </summary>
     public class PlayerState : NetworkBehaviour
     {
@@ -28,6 +28,8 @@ namespace PirateBomb
 
         /// <summary>First bot id (very far from NGO client ids).</summary>
         public const ulong BotIdBase = 1UL << 40;
+        /// <summary>First guest id: guests are players 2 to 4 of a local game.</summary>
+        public const ulong GuestIdBase = 1UL << 41;
         /// <summary>Set by the server right before a bot's Spawn (OnNetworkSpawn runs during Spawn).</summary>
         internal static ulong PendingBotId;
         internal static string PendingBotName;
@@ -56,7 +58,7 @@ namespace PirateBomb
         public readonly NetworkVariable<bool> Dead = new NetworkVariable<bool>(false);
         public readonly NetworkVariable<int> HeldItem = new NetworkVariable<int>(-1);
         public readonly NetworkVariable<bool> HasPlaced = new NetworkVariable<bool>(false);
-        /// <summary>0 for a human, otherwise the bot's id.</summary>
+        /// <summary>0 for a human with his own machine, otherwise the bot's or the guest's id.</summary>
         public readonly NetworkVariable<ulong> BotId = new NetworkVariable<ulong>(0);
         public readonly NetworkVariable<byte> BotLevel = new NetworkVariable<byte>(0);
         /// <summary>Infection mode: this player has become a bomb.</summary>
@@ -69,7 +71,9 @@ namespace PirateBomb
         float _localHitGuard;
         double _punchImmuneUntil, _lastPunchAt = -10;
 
-        public static double Now => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening ? NetworkManager.Singleton.ServerTime.Time : 0d;
+        /// <summary>The game's clock: the network's, which stops during the pause of a local game.</summary>
+        public static double Now => Couch.GameTime(NetworkNow);
+        public static double NetworkNow => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening ? NetworkManager.Singleton.ServerTime.Time : 0d;
         static GameConfig C => GameDatabase.Config;
 
         public Color Color => GameDatabase.I.PlayerColor(Slot.Value);
@@ -80,7 +84,9 @@ namespace PirateBomb
         public bool IsImmune => Now < ImmuneUntil.Value;
         public bool HasBoost => Now < BoostUntil.Value;
         public bool IsHolder => Infected.Value || (Bomb.Instance != null && Bomb.Instance.IsHeldBy(PlayerId));
-        public bool IsBot => BotId.Value != 0;
+        public bool IsBot => BotId.Value != 0 && !IsGuest;
+        /// <summary>Player 2, 3 or 4 of a local game.</summary>
+        public bool IsGuest => BotId.Value >= GuestIdBase;
         /// <summary>
         /// Classic mode: the bomb is in the air or on the ground (not in hand) but it is still his:
         /// if nobody picks it up, he is the one who explodes.
@@ -95,10 +101,14 @@ namespace PirateBomb
                 return (st == BombState.Thrown || st == BombState.Loose || st == BombState.Swallowed) && b.LastHolder.Value == PlayerId;
             }
         }
-        /// <summary>Game id: network client for a human, synthetic id for a bot.</summary>
+        /// <summary>Game id: network client for a human, synthetic id for a bot or a guest.</summary>
         public ulong PlayerId => BotId.Value != 0 ? BotId.Value : OwnerClientId;
-        /// <summary>The human player of this machine (camera feedback, sounds in front, "TOI"...).</summary>
+        /// <summary>The player of this machine's profile (player 1 of a local game).</summary>
         public bool IsMe => IsOwner && BotId.Value == 0;
+        /// <summary>He plays on this machine: me, or a guest of a local game (camera feedback, sounds in front).</summary>
+        public bool IsHere => IsMe || IsGuest;
+        /// <summary>The texts can call him "you": he is the only one in front of this screen.</summary>
+        public bool IsYou => IsMe && !Couch.Active;
 
         /// <summary>May the sender of an RPC drive player <paramref name="id"/>? (bots: only the host)</summary>
         public static bool TryGetControlled(ulong id, ulong sender, out PlayerState p)
@@ -190,30 +200,32 @@ namespace PirateBomb
         /// <summary>Skin change (lobby only), saved in the profile.</summary>
         public void CycleSkin(int dir)
         {
-            if (!IsMe) return;
+            if (!IsHere) return;
             var db = GameDatabase.I;
             int s = Skin.Value;
             for (int i = 0; i < db.skins.Length; i++)
             {
                 s = (s + dir + db.skins.Length) % db.skins.Length;
-                if (Profile.IsSkinUnlocked(s)) break;
+                if (IsGuest || Profile.IsSkinUnlocked(s)) break; // guests have no profile: everything is open
             }
             Skin.Value = s;
+            if (IsGuest) return;
             Profile.Data.skin = s;
             Profile.Save();
         }
 
         public void CycleVariant(int dir)
         {
-            if (!IsMe) return;
+            if (!IsHere) return;
             var db = GameDatabase.I;
             int v = Variant.Value;
             for (int i = 0; i < db.variants.Length; i++)
             {
                 v = (v + dir + db.variants.Length) % db.variants.Length;
-                if (Profile.IsVariantUnlocked(v)) break;
+                if (IsGuest || Profile.IsVariantUnlocked(v)) break;
             }
             Variant.Value = v;
+            if (IsGuest) return;
             Profile.Data.variant = v;
             Profile.Save();
         }
@@ -367,7 +379,7 @@ namespace PirateBomb
             AudioFx.Play(db.sfx.whoosh, 0.9f, 0.1f, 0.7f);
             var gm = GameManager.Instance;
             if (gm != null && gm.Phase.Value == GamePhase.Playing) HudUI.Feed(Loc.T("msg.water", Name), Color);
-            if (IsMe) CameraRig.Shake(0.4f);
+            if (IsHere) CameraRig.Shake(0.4f);
         }
 
         public void ServerHeal()
@@ -427,7 +439,7 @@ namespace PirateBomb
         {
             var db = GameDatabase.I;
             ById.TryGetValue(targetId, out var target);
-            bool involved = IsMe || (target != null && target.IsMe);
+            bool involved = IsHere || (target != null && target.IsHere);
             if (!landed)
             {
                 Fx.Pop(db.fx.impact, point, 0.6f, 0f, 0.15f, new Color(1, 1, 1, 0.6f));
@@ -472,7 +484,7 @@ namespace PirateBomb
         {
             HudUI.FloatingText(BodyCenter + Vector2.up * 0.9f, (delta > 0 ? "+" : "") + delta, delta > 0 ? new Color(0.5f, 1f, 0.45f) : new Color(1f, 0.35f, 0.3f), delta > 0 ? 1f : 1.3f);
             var sfx = GameDatabase.I.sfx;
-            if (IsMe) AudioFx.Play(delta > 0 ? sfx.scoreUp : sfx.scoreDown, 0.8f);
+            if (IsHere) AudioFx.Play(delta > 0 ? sfx.scoreUp : sfx.scoreDown, 0.8f);
         }
 
         [Rpc(SendTo.ClientsAndHost)]
@@ -480,10 +492,10 @@ namespace PirateBomb
         {
             var db = GameDatabase.I;
             Visual.Flash(new Color(1f, 0.3f, 0.3f), 0.15f);
-            AudioFx.Play(db.sfx.hit, IsMe ? 1f : 0.5f);
+            AudioFx.Play(db.sfx.hit, IsHere ? 1f : 0.5f);
             Fx.Burst(BodyCenter, new Color(1f, 0.85f, 0.8f), 8, 5f);
             HudUI.HeartPop(this, heartsLeft);
-            if (IsMe)
+            if (IsHere)
             {
                 CameraRig.Shake(0.35f);
                 TimeFx.Hitstop(0.05f);
@@ -499,7 +511,7 @@ namespace PirateBomb
             AudioFx.Play(db.sfx.respawn, 0.8f);
             string killerName = ById.TryGetValue(killer, out var k) && k != this ? k.Name : null;
             HudUI.Feed(killerName != null ? Loc.T("msg.trapKill", killerName, Name) : Loc.T("msg.trapped", Name), Color);
-            if (IsMe) CameraRig.Shake(0.5f);
+            if (IsHere) CameraRig.Shake(0.5f);
         }
     }
 }

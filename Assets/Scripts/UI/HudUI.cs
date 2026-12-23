@@ -831,10 +831,10 @@ namespace PanicOnBoard
                 var d = Profile.Data;
                 d.gamesPlayed++;
                 if (mine.rank == 1) d.wins++;
-                d.totalPasses += mine.passes;
-                d.totalTrapKills += mine.trapKills;
-                d.totalBombDeaths += mine.bombDeaths;
                 var res = Profile.AddXp(xp);
+                int here = 1;
+                foreach (var other in PlayerState.ById.Values) if (other != null && other.IsGuest) here++;
+                Achievements.GameEnded(mine.rank == 1, NetBootstrap.CurrentMap, results.Length, here);
                 var panel = UI.Panel(_results, "xp", UI.Ink, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(560, -200), new Vector2(440, 400)).transform;
                 // local game: only player 1 has a profile here
                 UI.Text(panel, Couch.Active ? Loc.T("couch.xp", local.Name, xp) : $"+{xp} XP", Couch.Active ? 30 : 56, new Color(0.6f, 1f, 0.5f), TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -20), new Vector2(420, 70), true);

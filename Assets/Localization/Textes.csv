@@ -1,4 +1,62 @@
 Key,French(fr),English(en)
+achv.allAboard,Tous à bord,All Aboard
+achv.allAboard.desc,"Joue une partie à 8, bots compris.","Play a game with 8 pirates, bots included."
+achv.bath,Bain forcé,Forced Bath
+achv.bath.desc,Tombe à l'eau {0} fois.,Fall into the water {0} times.
+achv.bottomsUp,Cul sec,Bottoms Up
+achv.bottomsUp.desc,Bois {0} potions.,Drink {0} potions.
+achv.builder,Bâtisseur,Builder
+achv.builder.desc,Pose {0} objets.,Place {0} items.
+achv.chaos,Architecte du chaos,Architect of Chaos
+achv.chaos.desc,Élimine {0} pirates avec tes pièges en une seule partie.,Take out {0} pirates with your traps in a single game.
+achv.couchNight,Soirée canapé,Couch Night
+achv.couchNight.desc,Joue une partie à plusieurs sur le même écran.,Play a game with friends on the same screen.
+achv.date,le {0},{0}
+achv.deckKing,Roi du pont,King of the Deck
+achv.deckKing.desc,Gagne ta première partie.,Win your first game.
+achv.deckhand,Moussaillon,Deckhand
+achv.deckhand.desc,Termine ta première partie.,Finish your first game.
+achv.demolition,Démolisseur,Wrecker
+achv.demolition.desc,Détruis {0} objets d'un coup.,Destroy {0} items at once.
+achv.epidemic,Épidémie,Epidemic
+achv.epidemic.desc,"Contamine {0} pirates en une partie, en mode Infection.","Infect {0} pirates in one game, in Infection mode."
+achv.firstBoom,Premier boum,First Boom
+achv.firstBoom.desc,Explose pour la première fois.,Blow up for the first time.
+achv.gulp,Gloup !,Gulp!
+achv.gulp.desc,Fais avaler la bombe à une baleine.,Feed the bomb to a whale.
+achv.hotPotato,Patate chaude,Hot Potato
+achv.hotPotato.desc,Refile la bombe {0} fois.,Pass the bomb {0} times.
+achv.hothead,Tête brûlée,Hothead
+achv.hothead.desc,Explose {0} fois.,Blow up {0} times.
+achv.juggler,Jongleur,Juggler
+achv.juggler.desc,Renvoie {0} bombes d'un coup de poing.,Punch back {0} bombs.
+achv.lastSecond,In extremis,Last Second
+achv.lastSecond.desc,Refile la bombe dans la dernière seconde.,Pass the bomb in its last second.
+achv.lastStanding,Dernier debout,Last One Standing
+achv.lastStanding.desc,Sois le seul survivant en mode Infection.,Be the only survivor in Infection mode.
+achv.notyet,Pas encore,Not yet
+achv.ownTrap,Arroseur arrosé,Own Medicine
+achv.ownTrap.desc,Meurs dans ton propre piège.,Die in your own trap.
+achv.seaDog,Loup de mer,Sea Dog
+achv.seaDog.desc,Gagne {0} parties.,Win {0} games.
+achv.secret,Succès secret : à toi de trouver.,Secret achievement: find it yourself.
+achv.sentBack,Retour à l'envoyeur,Return to Sender
+achv.sentBack.desc,Renvoie d'un coup de poing une bombe lancée sur toi.,Punch back a bomb thrown at you.
+achv.sharpshooter,Tireur d'élite,Sharpshooter
+achv.sharpshooter.desc,Touche {0} pirates en lançant la bombe.,Hit {0} pirates by throwing the bomb.
+achv.trapper,Piégeur,Trapper
+achv.trapper.desc,Élimine {0} pirates avec tes pièges.,Take out {0} pirates with your traps.
+achv.treasure,Magot,Treasure
+achv.treasure.desc,Encaisse {0} pièces d'or.,Cash in {0} gold coins.
+achv.unlocked,Succès débloqué !,Achievement unlocked!
+achv.untouchable,Intouchable,Untouchable
+achv.untouchable.desc,Gagne une partie sans perdre un seul cœur.,Win a game without losing a single heart.
+achv.wardrobe,Garde-robe,Wardrobe
+achv.wardrobe.desc,Atteins le niveau {0} : toutes les tenues sont à toi.,Reach level {0}: every outfit is yours.
+achv.won,Débloqué,Unlocked
+achv.worldTour,Tour du monde,World Tour
+achv.worldTour.desc,Gagne une partie sur chacune des {0} cartes.,Win a game on each of the {0} maps.
+achv.yourturn,à toi de jouer !,your turn!
 action.dance,Danser,Dance
 action.dash,Dash,Dash
 action.down,Bas (traverser),Down (drop through)
@@ -61,6 +119,8 @@ credits.music,Musiques et sons,Music and sound
 credits.packs,Pirate Bomb et Treasure Hunters,Pirate Bomb and Treasure Hunters
 credits.shanties,d'après des chants de marins,based on sea shanties
 credits.thanks,Merci d'avoir joué !,Thanks for playing!
+date.full,{0} {1} {2},"{1} {0}, {2}"
+date.months,janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre,January|February|March|April|May|June|July|August|September|October|November|December
 fx.bam,BAM !,BAM!
 fx.bombsWin,LES BOMBES GAGNENT !,THE BOMBS WIN!
 fx.boom,BOUM !,BOOM!
@@ -236,6 +296,7 @@ map.Game_Fort,La Forteresse,The Fortress
 map.Game_Fort.desc,"Grande carte : départ commun, salles fermées à ouvrir à la bombe de démolition.","A big map: everybody starts together, closed rooms to open with demolition bombs."
 map.Game_Isles,L'Archipel,Archipelago
 map.Game_Isles.desc,"Deux îles face à face, la moitié des joueurs sur chacune. L'eau tue ; la bombe qui y tombe revient à son propriétaire.","Two islands face to face, half of the players on each. Water kills; a bomb that falls in goes back to its owner."
+menu.achievements,Succès,Achievements
 menu.credits,Crédits,Credits
 menu.credits.line,Sprites : Pixel Frog  ·  Police : Pixelify Sans (OFL),Sprites: Pixel Frog  ·  Font: Pixelify Sans (OFL)
 menu.pirate,Mon pirate,My pirate

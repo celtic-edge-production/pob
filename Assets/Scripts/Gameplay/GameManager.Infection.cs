@@ -22,6 +22,8 @@ namespace PanicOnBoard
             to.Infected.Value = true;
             Coin.ServerDropFrom(to, to.BodyCenter); // infected: his coins drop
             from.Stats.passes++;
+            from.ServerFeat(Feat.Pass);
+            from.ServerFeat(Feat.InfectedInGame, from.Stats.passes); // in this mode, every pass is an infection
             from.ServerAddScore(C.infectionReward);
             InfectionEnd.Value += C.infectionTimeBonus;
             int left = SurvivorCount;
@@ -69,6 +71,7 @@ namespace PanicOnBoard
             {
                 b.Dead.Value = true;
                 b.Stats.bombDeaths++;
+                b.ServerFeat(Feat.Explosion);
                 b.ServerAddScore(-penalty);
             }
             // lone survivor: rewarded
@@ -78,6 +81,8 @@ namespace PanicOnBoard
                 survivors[0].ServerAddScore(bonus);
                 AnnounceRpc(Loc.Pack("msg.loneSurvivor", survivors[0].Name, bonus));
             }
+            // alone against several bombs, not in a duel
+            if (survivors.Count == 1 && bombers.Count > 1) survivors[0].ServerFeat(Feat.LoneSurvivor);
             // survivors who stayed next to a bomb get the blast
             var splashed = new List<string>();
             foreach (var s in survivors)
@@ -103,6 +108,7 @@ namespace PanicOnBoard
                 _lastVictim = lastCaught.PlayerId;
                 lastCaught.Dead.Value = true;
                 lastCaught.Stats.bombDeaths++;
+                lastCaught.ServerFeat(Feat.Explosion);
                 lastCaught.ServerAddScore(-C.infectionLastSurvivorPenalty);
                 positions = new[] { lastCaught.BodyCenter };
                 ids = new[] { lastCaught.PlayerId };

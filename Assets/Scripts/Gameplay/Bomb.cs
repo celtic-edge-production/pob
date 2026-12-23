@@ -283,6 +283,7 @@ namespace PanicOnBoard
             if (State.Value != BombState.Thrown && State.Value != BombState.Loose) return;
             _whale = whale;
             _whaleChain++;
+            if (PlayerState.ById.TryGetValue(LastHolder.Value, out var feeder) && feeder != null) feeder.ServerFeat(Feat.WhaleFed);
             SwallowedBy.Value = whale.NetworkObjectId;
             State.Value = BombState.Swallowed;
             body.bodyType = RigidbodyType2D.Kinematic;

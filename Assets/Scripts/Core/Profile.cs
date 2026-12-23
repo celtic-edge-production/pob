@@ -16,9 +16,17 @@ namespace PanicOnBoard
         public int level = 1;
         public int gamesPlayed;
         public int wins;
+        // counted before the achievements: read once, to start their counters (Achievements.Prepare)
         public int totalPasses;
         public int totalTrapKills;
         public int totalBombDeaths;
+        /// <summary>What the achievements count, by <see cref="Feat"/>.</summary>
+        public int[] feats = new int[0];
+        public List<WonAchievement> achievements = new List<WonAchievement>();
+        /// <summary>Maps where he won, one bit each.</summary>
+        public int mapsWon;
+        /// <summary>Games played with every place taken, and with several people on this screen.</summary>
+        public int fullGames, couchGames;
         public float musicVolume = 0.6f;
         public float sfxVolume = 0.9f;
         /// <summary>Screen shake and zoom punches, as a fraction of the normal (options: 1, 0.5, 0.25, 0).</summary>
@@ -32,6 +40,12 @@ namespace PanicOnBoard
         public string language = "";
         /// <summary>Keys changed by the player (Options > Touches); see <see cref="InputBindings"/>.</summary>
         public List<BindingOverride> bindings = new List<BindingOverride>();
+    }
+
+    [Serializable]
+    public class WonAchievement
+    {
+        public string id, date;
     }
 
     public struct XpResult
@@ -100,6 +114,7 @@ namespace PanicOnBoard
             _data.playerName = NameRules.Clean(_data.playerName);
             if (_data.playerName.Length == 0) _data.playerName = RandomName();
             _data.level = LevelForXp(_data.xp);
+            Achievements.Prepare(_data);
         }
 
         public static void Save()

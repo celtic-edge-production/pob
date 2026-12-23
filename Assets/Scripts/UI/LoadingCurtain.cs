@@ -44,6 +44,9 @@ namespace PanicOnBoard
             return _i._covered.Task;
         }
 
+        /// <summary>The screen is dark, or on its way.</summary>
+        public static bool Busy => _i != null && _i.gameObject.activeSelf;
+
         /// <summary>Shows the game again (nothing if the screen is not dark).</summary>
         public static void Open()
         {

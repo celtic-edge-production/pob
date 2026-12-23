@@ -143,6 +143,7 @@ namespace PanicOnBoard
                 {
                     int payout = CoinRules.Payout(kv.Value, C.coinReward);
                     p.ServerAddScore(payout);
+                    p.ServerFeat(Feat.Coin, kv.Value);
                     if (gm != null) gm.AnnounceRpc(Loc.PackN("msg.coins", kv.Value, p.Name, payout));
                 }
             // dropped coins nobody picked up: back to their place

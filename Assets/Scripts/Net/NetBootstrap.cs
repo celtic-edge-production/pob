@@ -109,6 +109,8 @@ namespace PanicOnBoard
             gameObject.AddComponent<Couch>();
             gameObject.AddComponent<SteamBootstrap>(); // before any online call: starts the Steam API
             Loc.Load(); // after Steam, which knows the player's language
+            Achievements.CatchUp();
+            gameObject.AddComponent<AchievementToast>();
             Net = GetComponent<NetworkManager>();
             Utp = GetComponent<UnityTransport>();
             Configure();

@@ -17,7 +17,7 @@ namespace PanicOnBoard
         const float BarHeight = 66f;
         static readonly Color BarColor = new Color(MenuKit.Ink.r, MenuKit.Ink.g, MenuKit.Ink.b, 0.9f);
 
-        RectTransform _root, _home, _homePage, _play, _pirate, _homeDecor, _toast, _homeFocus, _playPage;
+        RectTransform _root, _home, _homePage, _play, _pirate, _achievements, _homeDecor, _toast, _homeFocus, _playPage;
         MenuVoyage _voyage;
         RectTransform _options; // only with the islands: elsewhere, the options are a window
         OptionsPage _optionsPage;
@@ -44,6 +44,7 @@ namespace PanicOnBoard
         bool _busy, _refused;
 
         PiratePage _piratePage;
+        AchievementsPage _achievementsPage;
 
         static GameDatabase Db => GameDatabase.I;
         static MenuDecor Decor => GameDatabase.Config.menuDecor;
@@ -62,6 +63,7 @@ namespace PanicOnBoard
             BuildPlay();
             BuildOptions();
             BuildPirate();
+            BuildAchievements();
             // over every screen: during a trip, the buttons of the page that is coming down cannot be pressed either
             if (_voyage != null) _voyage.Blocker.SetParent(_root, false);
             BuildToast();
@@ -101,7 +103,8 @@ namespace PanicOnBoard
                 _voyage.OptionsLand.gameObject.SetActive(screen == _options);
             }
             _pirate.gameObject.SetActive(screen == _pirate);
-            _homeDecor.gameObject.SetActive(screen != _pirate);
+            _achievements.gameObject.SetActive(screen == _achievements);
+            _homeDecor.gameObject.SetActive(screen != _pirate && screen != _achievements);
             foreach (var bar in new[] { _homeBar, _playBar, _optionsBar }) if (bar != null) bar.SetActive(true);
             if (screen == _home)
             {
@@ -116,40 +119,45 @@ namespace PanicOnBoard
                 if (!_create.interactable && !_lan.activeSelf) ToggleLan();
                 MenuFocus.Push(_play, Back, _create.interactable ? _create : _lanToggle);
             }
-            else MenuFocus.Push(_pirate, Back, _piratePage.Current);
+            else MenuFocus.Push(screen, Back, PageOf(screen).Current);
         }
 
         void Back()
         {
             if (_busy) return;
-            if (_pirate.gameObject.activeSelf) ClosePirate();
+            if (_pirate.gameObject.activeSelf) CloseWall(_pirate);
+            else if (_achievements.gameObject.activeSelf) CloseWall(_achievements);
             else if (_voyage != null) Travel(_home, MenuVoyage.Stop.Home);
             else Show(_home);
         }
 
         /// <summary>The wall of the hold comes down over the title, then the posters are nailed to it.</summary>
-        void OpenPirate()
+        void OpenWall(RectTransform screen)
         {
+            var page = PageOf(screen);
             CommitName();
             SetStatus(null);
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
-            _homeBar.SetActive(false); // the pirate's bar takes its place
-            _pirate.gameObject.SetActive(true);
-            _piratePage.Open();
-            _piratePage.Enter(() => ShowHome(false), () => Show(_pirate));
-            MenuFocus.Push(_piratePage.Blocker, _piratePage.Skip);
+            _homeBar.SetActive(false); // the bar of the page takes its place
+            screen.gameObject.SetActive(true);
+            page.Open();
+            page.Enter(() => ShowHome(false), () => Show(screen));
+            MenuFocus.Push(page.Blocker, page.Skip);
         }
 
         /// <summary>The posters fall, and the wall goes back up.</summary>
-        void ClosePirate()
+        void CloseWall(RectTransform screen)
         {
+            var page = PageOf(screen);
             CommitName();
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
             _homeBar.SetActive(false);
             RefreshTag(); // the pirate behind the wall already wears his new clothes
-            _piratePage.Leave(() => ShowHome(true), () => Show(_home));
-            MenuFocus.Push(_piratePage.Blocker, _piratePage.Skip);
+            page.Leave(() => ShowHome(true), () => Show(_home));
+            MenuFocus.Push(page.Blocker, page.Skip);
         }
+
+        WallPage PageOf(RectTransform screen) => screen == _pirate ? (WallPage)_piratePage : _achievementsPage;
 
         /// <summary>The title behind the wall: only there while some of it can be seen.</summary>
         void ShowHome(bool there)
@@ -350,15 +358,15 @@ namespace PanicOnBoard
             _signs = SignMenu.Create(_homeFocus, isle ? _voyage.HomeLand : stage);
             var entries = new (string label, System.Action action)[]
             {
-                (Loc.T("menu.play"), OpenPlay), (Loc.T("menu.pirate"), OpenPirate), (Loc.T("options.title"), OpenOptions), (Loc.T("menu.quit"), Quit),
+                (Loc.T("menu.play"), OpenPlay), (Loc.T("menu.pirate"), () => OpenWall(_pirate)), (Loc.T("menu.achievements"), () => OpenWall(_achievements)), (Loc.T("options.title"), OpenOptions), (Loc.T("menu.quit"), Quit),
             };
-            float top = 384;
+            float top = hold ? 384 : 365;
             for (int i = 0; i < entries.Length; i++)
             {
                 bool big = i == 0;
                 float w = hold ? (big ? 570 : 450) : (big ? 492 : 420), h = hold ? (big ? 114 : 84) : (big ? 108 : 78);
                 _signs.Add(entries[i].label, entries[i].action, hold ? 960 - w * 0.5f : 96, top, w, h, big ? 64 : 42, big, !hold);
-                top += h + (hold ? 21 : 12);
+                top += h + (hold ? 21 : big ? 12 : 10);
             }
             _homeBar = Bar(_homePage, false, new PromptBar.Prompt("key_up key_down", "pad_dpad", Loc.T("ui.choose")), new PromptBar.Prompt("key_enter", "pad_a", Loc.T("ui.confirm")));
         }
@@ -614,13 +622,29 @@ namespace PanicOnBoard
             _toastText.color = error ? new Color(1f, 0.65f, 0.55f) : MenuKit.Cream;
         }
 
-        // ---------------------------------------------------------------- "Mon pirate"
+        // ---------------------------------------------------------------- "Mon pirate" and "Succès"
 
         void BuildPirate()
         {
             _pirate = NewScreen("pirate", false);
+            var page = Wall(_pirate, out var wall);
+            var prompts = new List<PromptBar.Prompt> { new PromptBar.Prompt("", "pad_dpad", Loc.T("ui.choose")), new PromptBar.Prompt("mouse_left", "pad_a", Loc.T("ui.confirm")), new PromptBar.Prompt("key_esc", "pad_b", Loc.T("ui.back")) };
+            FinishWall(_pirate, wall, _piratePage = PiratePage.Create(page), prompts);
+        }
+
+        void BuildAchievements()
+        {
+            _achievements = NewScreen("achievements", false);
+            var page = Wall(_achievements, out var wall);
+            var prompts = new List<PromptBar.Prompt> { new PromptBar.Prompt("mouse_left", "pad_dpad", Loc.T("ui.choose")), new PromptBar.Prompt("key_esc", "pad_b", Loc.T("ui.back")) };
+            FinishWall(_achievements, wall, _achievementsPage = AchievementsPage.Create(page), prompts);
+        }
+
+        /// <summary>The wall of a <see cref="WallPage"/>. Returns where its posters go.</summary>
+        RectTransform Wall(RectTransform screen, out RectTransform wall)
+        {
             // the posters are nailed to the wall of the hold; with a 3D scenery, they are simply over it
-            var wall = UI.Stretch(_pirate, "wall");
+            wall = UI.Stretch(screen, "wall");
             if (Decor != MenuDecor.SceneMenu)
             {
                 var planks = wall.gameObject.AddComponent<Image>();
@@ -631,12 +655,14 @@ namespace PanicOnBoard
             var veil = UI.Stretch(wall, "dim").gameObject.AddComponent<Image>();
             veil.color = new Color(MenuKit.Ink.r, MenuKit.Ink.g, MenuKit.Ink.b, 0.42f);
             veil.raycastTarget = false;
-            var page = MenuStage.Create(_pirate, "page");
-            var prompts = new List<PromptBar.Prompt> { new PromptBar.Prompt("", "pad_dpad", Loc.T("ui.choose")), new PromptBar.Prompt("mouse_left", "pad_a", Loc.T("ui.confirm")), new PromptBar.Prompt("key_esc", "pad_b", Loc.T("ui.back")) };
-            _piratePage = PiratePage.Create(page);
-            if (_piratePage.HasPages) prompts.Insert(1, new PromptBar.Prompt("", "pad_lb pad_rb", Loc.T("ui.page")));
-            Bar(_pirate, true, prompts.ToArray());
-            _piratePage.Prepare(_pirate, Decor == MenuDecor.Ile ? wall : null);
+            return MenuStage.Create(screen, "page");
+        }
+
+        void FinishWall(RectTransform screen, RectTransform wall, WallPage page, List<PromptBar.Prompt> prompts)
+        {
+            if (page.HasPages) prompts.Insert(1, new PromptBar.Prompt("", "pad_lb pad_rb", Loc.T("ui.page")));
+            Bar(screen, true, prompts.ToArray());
+            page.Prepare(screen, Decor == MenuDecor.Ile ? wall : null);
         }
 
         /// <summary>Leaving a screen keeps the name being typed.</summary>

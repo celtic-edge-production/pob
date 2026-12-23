@@ -130,6 +130,14 @@ namespace PanicOnBoard
         /// <summary>The text of this key if there is one, else <paramref name="text"/> as it is (names in the data and in the credits).</summary>
         public static string Or(string key, string text) => Has(key) ? T(key) : text;
 
+        /// <summary>"2026-12-23" written in full, as it is said in this language.</summary>
+        public static string Date(string day)
+        {
+            if (!DateTime.TryParseExact(day, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var d)) return day;
+            var months = List("date.months");
+            return months.Length < 12 ? day : T("date.full", d.Day, months[d.Month - 1], d.Year);
+        }
+
         /// <summary>A text that is a list, separated by vertical bars.</summary>
         public static string[] List(string key) => T(key).Split('|');
 

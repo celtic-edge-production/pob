@@ -81,6 +81,10 @@ namespace PanicOnBoard
                 giver.ImmuneUntil.Value = Now + C.passImmunity;
                 giver.Stats.passes++;
                 if (byThrow) giver.Stats.throwHits++;
+                giver.ServerFeat(Feat.Pass);
+                if (byThrow) giver.ServerFeat(Feat.ThrowHit);
+                // before the overtime gives the fuse some more
+                if (Armed.Value && !Practice.Value && ExplodeAt.Value - Now < 1d) giver.ServerFeat(Feat.LastSecond);
             }
             float overtime = -1f;
             if (isPass && Armed.Value && !Practice.Value) overtime = ApplyOvertime();
@@ -137,10 +141,13 @@ namespace PanicOnBoard
                     giver.ImmuneUntil.Value = _lastHit.prevImmuneUntil;
                     giver.Stats.passes = Mathf.Max(0, giver.Stats.passes - 1);
                     giver.Stats.throwHits = Mathf.Max(0, giver.Stats.throwHits - 1);
+                    giver.ServerFeat(Feat.Pass, -1);
+                    giver.ServerFeat(Feat.ThrowHit, -1);
                 }
                 body.position = puncher.Visual != null ? puncher.Visual.HandPosition : puncher.BodyCenter;
                 _lastHit.valid = false;
             }
+            if (saved || (State.Value == BombState.Thrown && _thrower != puncher.PlayerId)) puncher.ServerFeat(Feat.SentBack);
             // owner unchanged (LastHolder): punching the bomb does not make it ours
             Launch(puncher.PlayerId, dir.normalized * C.punchBombSpeed, -Mathf.Sign(dir.x) * 1080f, false);
             PunchedFxRpc(body.position, puncher.PlayerId);

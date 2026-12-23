@@ -225,7 +225,9 @@ namespace PanicOnBoard
 
             if (item.isTool)
             {
+                _removed = 0;
                 ServerDemolish(cursor, item.size.x);
+                p.ServerFeat(Feat.Demolished, _removed);
                 p.HasPlaced.Value = true;
                 return true;
             }
@@ -234,6 +236,7 @@ namespace PanicOnBoard
             if (pl is Door door) Door.ServerPair(door);
             p.HasPlaced.Value = true;
             p.Stats.placed++;
+            p.ServerFeat(Feat.Placed);
             return true;
         }
 
@@ -281,8 +284,12 @@ namespace PanicOnBoard
             }
         }
 
+        /// <summary>Items gone with the last demolition.</summary>
+        int _removed;
+
         void ServerRemove(Placeable pl, HashSet<Vector2Int> gone)
         {
+            _removed++;
             if (gone != null && pl.Item != null)
             {
                 var fp = pl.Item.overlay ? Vector2Int.zero : pl.Item.Footprint(pl.Rot.Value); // honey carries nothing

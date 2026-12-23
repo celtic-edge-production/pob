@@ -1591,6 +1591,250 @@ MonoBehaviour:
     m_Key: hud.survivorsAll
     m_Metadata:
       m_Items: []
+  - m_Id: 59873452298240
+    m_Key: achv.allAboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544448
+    m_Key: achv.allAboard.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544449
+    m_Key: achv.bath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544450
+    m_Key: achv.bath.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544451
+    m_Key: achv.bottomsUp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544452
+    m_Key: achv.bottomsUp.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544453
+    m_Key: achv.builder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544454
+    m_Key: achv.builder.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544455
+    m_Key: achv.chaos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544456
+    m_Key: achv.chaos.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544457
+    m_Key: achv.couchNight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544458
+    m_Key: achv.couchNight.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544459
+    m_Key: achv.date
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544460
+    m_Key: achv.deckKing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544461
+    m_Key: achv.deckKing.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544462
+    m_Key: achv.deckhand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544463
+    m_Key: achv.deckhand.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544464
+    m_Key: achv.demolition
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544465
+    m_Key: achv.demolition.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544466
+    m_Key: achv.epidemic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738752
+    m_Key: achv.epidemic.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738753
+    m_Key: achv.firstBoom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738754
+    m_Key: achv.firstBoom.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738755
+    m_Key: achv.gulp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738756
+    m_Key: achv.gulp.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738757
+    m_Key: achv.hotPotato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738758
+    m_Key: achv.hotPotato.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738759
+    m_Key: achv.hothead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738760
+    m_Key: achv.hothead.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738761
+    m_Key: achv.lastSecond
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738762
+    m_Key: achv.lastSecond.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738763
+    m_Key: achv.lastStanding
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738764
+    m_Key: achv.lastStanding.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738765
+    m_Key: achv.notyet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738766
+    m_Key: achv.ownTrap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738767
+    m_Key: achv.ownTrap.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738768
+    m_Key: achv.seaDog
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738769
+    m_Key: achv.seaDog.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738770
+    m_Key: achv.secret
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738771
+    m_Key: achv.sentBack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738772
+    m_Key: achv.sentBack.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738773
+    m_Key: achv.sharpshooter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738774
+    m_Key: achv.sharpshooter.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738775
+    m_Key: achv.trapper
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738776
+    m_Key: achv.trapper.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738777
+    m_Key: achv.treasure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738778
+    m_Key: achv.treasure.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738779
+    m_Key: achv.unlocked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738780
+    m_Key: achv.untouchable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738781
+    m_Key: achv.untouchable.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738782
+    m_Key: achv.wardrobe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738783
+    m_Key: achv.wardrobe.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738784
+    m_Key: achv.won
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738785
+    m_Key: achv.worldTour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738786
+    m_Key: achv.worldTour.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738787
+    m_Key: achv.yourturn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738788
+    m_Key: date.full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738789
+    m_Key: date.months
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873578127360
+    m_Key: menu.achievements
+    m_Metadata:
+      m_Items: []
+  - m_Id: 62409450131456
+    m_Key: achv.juggler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 62409542406144
+    m_Key: achv.juggler.desc
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

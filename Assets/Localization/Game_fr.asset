@@ -1624,6 +1624,250 @@ MonoBehaviour:
     m_Localized: "SURVIVANTS : tenez jusqu'\xE0 l'explosion !"
     m_Metadata:
       m_Items: []
+  - m_Id: 59873452298240
+    m_Localized: "Tous \xE0 bord"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544448
+    m_Localized: "Joue une partie \xE0 8, bots compris."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544449
+    m_Localized: "Bain forc\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544450
+    m_Localized: "Tombe \xE0 l'eau {0} fois."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544451
+    m_Localized: Cul sec
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544452
+    m_Localized: Bois {0} potions.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544453
+    m_Localized: "B\xE2tisseur"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544454
+    m_Localized: Pose {0} objets.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544455
+    m_Localized: Architecte du chaos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544456
+    m_Localized: "\xC9limine {0} pirates avec tes pi\xE8ges en une seule partie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544457
+    m_Localized: "Soir\xE9e canap\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544458
+    m_Localized: "Joue une partie \xE0 plusieurs sur le m\xEAme \xE9cran."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544459
+    m_Localized: le {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544460
+    m_Localized: Roi du pont
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544461
+    m_Localized: "Gagne ta premi\xE8re partie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544462
+    m_Localized: Moussaillon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544463
+    m_Localized: "Termine ta premi\xE8re partie."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544464
+    m_Localized: "D\xE9molisseur"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544465
+    m_Localized: "D\xE9truis {0} objets d'un coup."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544466
+    m_Localized: "\xC9pid\xE9mie"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738752
+    m_Localized: Contamine {0} pirates en une partie, en mode Infection.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738753
+    m_Localized: Premier boum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738754
+    m_Localized: "Explose pour la premi\xE8re fois."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738755
+    m_Localized: Gloup !
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738756
+    m_Localized: "Fais avaler la bombe \xE0 une baleine."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738757
+    m_Localized: Patate chaude
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738758
+    m_Localized: Refile la bombe {0} fois.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738759
+    m_Localized: "T\xEAte br\xFBl\xE9e"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738760
+    m_Localized: Explose {0} fois.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738761
+    m_Localized: In extremis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738762
+    m_Localized: "Refile la bombe dans la derni\xE8re seconde."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738763
+    m_Localized: Dernier debout
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738764
+    m_Localized: Sois le seul survivant en mode Infection.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738765
+    m_Localized: Pas encore
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738766
+    m_Localized: "Arroseur arros\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738767
+    m_Localized: "Meurs dans ton propre pi\xE8ge."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738768
+    m_Localized: Loup de mer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738769
+    m_Localized: Gagne {0} parties.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738770
+    m_Localized: "Succ\xE8s secret : \xE0 toi de trouver."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738771
+    m_Localized: "Retour \xE0 l'envoyeur"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738772
+    m_Localized: "Renvoie d'un coup de poing une bombe lanc\xE9e sur toi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738773
+    m_Localized: "Tireur d'\xE9lite"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738774
+    m_Localized: "Touche {0} pirates en lan\xE7ant la bombe."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738775
+    m_Localized: "Pi\xE9geur"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738776
+    m_Localized: "\xC9limine {0} pirates avec tes pi\xE8ges."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738777
+    m_Localized: Magot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738778
+    m_Localized: "Encaisse {0} pi\xE8ces d'or."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738779
+    m_Localized: "Succ\xE8s d\xE9bloqu\xE9 !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738780
+    m_Localized: Intouchable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738781
+    m_Localized: "Gagne une partie sans perdre un seul c\u0153ur."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738782
+    m_Localized: Garde-robe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738783
+    m_Localized: "Atteins le niveau {0} : toutes les tenues sont \xE0 toi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738784
+    m_Localized: "D\xE9bloqu\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738785
+    m_Localized: Tour du monde
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738786
+    m_Localized: Gagne une partie sur chacune des {0} cartes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738787
+    m_Localized: "\xE0 toi de jouer !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738788
+    m_Localized: '{0} {1} {2}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738789
+    m_Localized: "janvier|f\xE9vrier|mars|avril|mai|juin|juillet|ao\xFBt|septembre|octobre|novembre|d\xE9cembre"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873578127360
+    m_Localized: "Succ\xE8s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 62409450131456
+    m_Localized: Jongleur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 62409542406144
+    m_Localized: Renvoie {0} bombes d'un coup de poing.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

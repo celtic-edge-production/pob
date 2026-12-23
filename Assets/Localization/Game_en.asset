@@ -1618,6 +1618,250 @@ MonoBehaviour:
     m_Localized: 'SURVIVORS: hold on until the explosion!'
     m_Metadata:
       m_Items: []
+  - m_Id: 59873452298240
+    m_Localized: All Aboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544448
+    m_Localized: Play a game with 8 pirates, bots included.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544449
+    m_Localized: Forced Bath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544450
+    m_Localized: Fall into the water {0} times.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544451
+    m_Localized: Bottoms Up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544452
+    m_Localized: Drink {0} potions.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544453
+    m_Localized: Builder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544454
+    m_Localized: Place {0} items.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544455
+    m_Localized: Architect of Chaos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544456
+    m_Localized: Take out {0} pirates with your traps in a single game.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544457
+    m_Localized: Couch Night
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544458
+    m_Localized: Play a game with friends on the same screen.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544459
+    m_Localized: '{0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544460
+    m_Localized: King of the Deck
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544461
+    m_Localized: Win your first game.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544462
+    m_Localized: Deckhand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544463
+    m_Localized: Finish your first game.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544464
+    m_Localized: Wrecker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544465
+    m_Localized: Destroy {0} items at once.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873565544466
+    m_Localized: Epidemic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738752
+    m_Localized: Infect {0} pirates in one game, in Infection mode.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738753
+    m_Localized: First Boom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738754
+    m_Localized: Blow up for the first time.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738755
+    m_Localized: Gulp!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738756
+    m_Localized: Feed the bomb to a whale.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738757
+    m_Localized: Hot Potato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738758
+    m_Localized: Pass the bomb {0} times.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738759
+    m_Localized: Hothead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738760
+    m_Localized: Blow up {0} times.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738761
+    m_Localized: Last Second
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738762
+    m_Localized: Pass the bomb in its last second.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738763
+    m_Localized: Last One Standing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738764
+    m_Localized: Be the only survivor in Infection mode.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738765
+    m_Localized: Not yet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738766
+    m_Localized: Own Medicine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738767
+    m_Localized: Die in your own trap.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738768
+    m_Localized: Sea Dog
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738769
+    m_Localized: Win {0} games.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738770
+    m_Localized: 'Secret achievement: find it yourself.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738771
+    m_Localized: Return to Sender
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738772
+    m_Localized: Punch back a bomb thrown at you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738773
+    m_Localized: Sharpshooter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738774
+    m_Localized: Hit {0} pirates by throwing the bomb.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738775
+    m_Localized: Trapper
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738776
+    m_Localized: Take out {0} pirates with your traps.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738777
+    m_Localized: Treasure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738778
+    m_Localized: Cash in {0} gold coins.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738779
+    m_Localized: Achievement unlocked!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738780
+    m_Localized: Untouchable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738781
+    m_Localized: Win a game without losing a single heart.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738782
+    m_Localized: Wardrobe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738783
+    m_Localized: 'Reach level {0}: every outfit is yours.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738784
+    m_Localized: Unlocked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738785
+    m_Localized: World Tour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738786
+    m_Localized: Win a game on each of the {0} maps.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738787
+    m_Localized: your turn!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738788
+    m_Localized: '{1} {0}, {2}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873569738789
+    m_Localized: January|February|March|April|May|June|July|August|September|October|November|December
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59873578127360
+    m_Localized: Achievements
+    m_Metadata:
+      m_Items: []
+  - m_Id: 62409450131456
+    m_Localized: Juggler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 62409542406144
+    m_Localized: Punch back {0} bombs.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

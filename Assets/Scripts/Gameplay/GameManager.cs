@@ -356,6 +356,7 @@ namespace PanicOnBoard
             {
                 v.Dead.Value = true;
                 v.Stats.bombDeaths++;
+                v.ServerFeat(Feat.Explosion);
                 v.ServerAddScore(-C.bombDeathPenalty);
                 Coin.ServerDropFrom(v, pos);
             }
@@ -387,6 +388,10 @@ namespace PanicOnBoard
         {
             Bomb.Instance?.ServerHide();
             var results = BuildResults();
+            if (results.Length > 1)
+                foreach (var r in results)
+                    if (r.rank == 1 && PlayerState.ById.TryGetValue(r.clientId, out var w) && w != null && w.Stats.heartsLost == 0 && w.Stats.trapDeaths == 0)
+                        w.ServerFeat(Feat.Untouched);
             SetPhase(GamePhase.Results, 0);
             ResultsRpc(results);
         }

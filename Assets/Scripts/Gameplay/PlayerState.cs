@@ -286,6 +286,20 @@ namespace PanicOnBoard
             if (GameManager.Instance != null) GameManager.Instance.ServerOnScoreChanged(this);
         }
 
+        /// <summary>
+        /// This player has done something the achievements count: his own machine is told. Not in the lobby, where the bomb is only for practice;
+        /// neither for a bot nor for the guest of a local game, who have no profile.
+        /// </summary>
+        public void ServerFeat(Feat feat, int n = 1)
+        {
+            var gm = GameManager.Instance;
+            if (!IsServer || BotId.Value != 0 || gm == null || gm.Phase.Value == GamePhase.Lobby) return;
+            FeatRpc(feat, n);
+        }
+
+        [Rpc(SendTo.Owner)]
+        void FeatRpc(Feat feat, int n) => Achievements.Count(feat, n);
+
         public void ServerTeleportToSpawn()
         {
             History.Clear(); // no rewinding across a teleport
@@ -319,6 +333,8 @@ namespace PanicOnBoard
         {
             var gm = GameManager.Instance;
             Stats.trapDeaths++;
+            if (drowned) ServerFeat(Feat.Drowned);
+            else if (attacker == PlayerId) ServerFeat(Feat.OwnTrap);
             ulong killer = attacker;
             // Infection mode: the placer is only rewarded if the victim was still a survivor
             bool infection = gm.IsInfection && gm.Phase.Value == GamePhase.Playing;
@@ -326,6 +342,8 @@ namespace PanicOnBoard
             if (killer != PlayerId && (!infection || wasSurvivor) && ById.TryGetValue(killer, out var k) && k != null)
             {
                 k.Stats.trapKills++;
+                k.ServerFeat(Feat.TrapKill);
+                k.ServerFeat(Feat.TrapKillsInGame, k.Stats.trapKills);
                 k.ServerAddScore(C.trapKillReward);
             }
             Hearts.Value = C.startHearts;
@@ -386,12 +404,14 @@ namespace PanicOnBoard
         {
             Hearts.Value = Mathf.Min(C.startHearts, Hearts.Value + 1);
             Stats.potions++;
+            ServerFeat(Feat.Potion);
         }
 
         public void ServerBoost()
         {
             BoostUntil.Value = Now + C.speedBoostDuration;
             Stats.potions++;
+            ServerFeat(Feat.Potion);
         }
 
         // ================================================================ Punch

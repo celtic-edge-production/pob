@@ -67,8 +67,30 @@ namespace PirateBomb
             return dp.Contains("VP") || dp.Contains("mppm") ? Mathf.Abs(dp.GetHashCode()).ToString() : "main";
         }
 
+        /// <summary>
+        /// The folder of the saves is named after the studio and the game, and both had other names during development.
+        /// The first launch under the new ones copies the profile; the old one stays where it is.
+        /// </summary>
+        static void BringOldProfile()
+        {
+            if (File.Exists(PathOnDisk)) return;
+            // .../<studio>/<game>
+            string root = System.IO.Path.GetDirectoryName(System.IO.Path.GetDirectoryName(Application.persistentDataPath));
+            if (string.IsNullOrEmpty(root)) return;
+            foreach (string game in new[] { "Panic on Board!", "Pirate Bomb Party" })
+            {
+                string old = System.IO.Path.Combine(root, "DefaultCompany", game, FileName);
+                if (!File.Exists(old)) continue;
+                File.Copy(old, PathOnDisk);
+                Debug.Log("[PirateBomb] Profil repris depuis " + old);
+                return;
+            }
+        }
+
         public static void Load()
         {
+            try { BringOldProfile(); }
+            catch (Exception e) { Debug.LogWarning("[PirateBomb] Ancien profil non repris : " + e.Message); }
             try
             {
                 if (File.Exists(PathOnDisk)) _data = JsonUtility.FromJson<ProfileData>(File.ReadAllText(PathOnDisk));

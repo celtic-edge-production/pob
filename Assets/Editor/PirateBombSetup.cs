@@ -368,6 +368,8 @@ namespace PirateBomb.EditorTools
 
         static void ConfigureProject()
         {
+            // both name the folder of the saves: changing one means bringing the profiles along (Profile.BringOldProfile)
+            PlayerSettings.companyName = "Celtic Edge Production";
             PlayerSettings.productName = "Panic on Board!";
             if (string.IsNullOrEmpty(PlayerSettings.bundleVersion) || PlayerSettings.bundleVersion == "1.0") PlayerSettings.bundleVersion = "0.1.0";
             PlayerSettings.runInBackground = true;

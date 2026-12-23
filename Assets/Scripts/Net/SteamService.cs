@@ -24,7 +24,7 @@ namespace PirateBomb
 #if PB_STEAM
         const string RoomCodeKey = "RoomCode";
         const string GameKey = "game";
-        const string GameValue = "piratebombparty";
+        const string GameValue = "paniconboard";
         const int SteamTimeoutMs = 15000;
 
         // CallResults must stay referenced until Steam answers, or they are collected and never called.

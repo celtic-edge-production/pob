@@ -12,10 +12,10 @@ namespace PanicOnBoard
     public class PiratePage : WallPage
     {
         const int Columns = 3, Rows = 2, PerPage = Columns * Rows, OutfitsPerPage = 9;
-        // the big poster: where it is, the window of its picture, and how high its floor is
-        const float SheetX = 96f, SheetY = 52f, SheetWidth = 608f, PictureX = 164f, PictureY = 236f, PictureWidth = 476f, PictureHeight = 348f, Floor = 28f, BarWidth = 264f;
+        // the big poster: where it is, the window of its picture, the room over the head (hats jump) and how high the floor is
+        const float SheetX = 96f, SheetY = 52f, SheetWidth = 608f, PictureX = 164f, PictureY = 236f, PictureWidth = 476f, PictureHeight = 348f, Headroom = 36f, Floor = 28f, BarWidth = 264f;
         // a small one, and the window of its picture
-        const float PosterWidth = 320f, PosterHeight = 300f, WindowWidth = 272f, WindowHeight = 184f;
+        const float PosterWidth = 320f, PosterHeight = 300f, WindowWidth = 272f, WindowHeight = 208f, PosterHeadroom = 24f;
         static readonly Color Gold = new Color(0.98f, 0.776f, 0.275f), Tan = new Color(0.478f, 0.329f, 0.282f), Groove = new Color(0.792f, 0.627f, 0.392f),
             Badge = new Color(0.424f, 0.29f, 0.282f), Green = new Color(0.431f, 0.667f, 0.275f), GreenLight = new Color(0.627f, 0.824f, 0.392f), Sand = new Color(0.957f, 0.863f, 0.769f);
 
@@ -143,7 +143,7 @@ namespace PanicOnBoard
                 // the picture has the shadow of the paper on its right and under it
                 c.button = MenuKit.PictureButton(root, "skin-" + i, null, () => ChooseSkin(_crew.page * PerPage + slot), 0, 0, PosterWidth + 12, PosterHeight + 12);
                 c.paper = (Image)c.button.targetGraphic;
-                c.portrait = MenuKit.Picture(Window(c.paper.transform, "picture", 24, 44, WindowWidth, WindowHeight), "portrait", null, 0, 0, 0, 0);
+                c.portrait = MenuKit.Picture(Window(c.paper.transform, "picture", 24, 20, WindowWidth, WindowHeight), "portrait", null, 0, 0, 0, 0);
                 c.name = AchievementsPage.Fitted(MenuKit.Label(c.paper.transform, "", 28, MenuKit.Ink, TextAnchor.MiddleCenter, 16, 238, PosterWidth - 32, 44), 16);
                 c.badge = LockBadge(c.paper.transform, PosterWidth - 144, 24, out c.level);
                 _posters.Add(c);
@@ -212,7 +212,7 @@ namespace PanicOnBoard
             bool skinOk = Profile.IsSkinUnlocked(_skin), outfitOk = Profile.IsVariantUnlocked(_variant);
             var variant = Db.Variant(_variant);
 
-            Portrait(_hero, _skin, skinOk ? _variant : 0, 8, PictureWidth, PictureHeight, Floor);
+            Portrait(_hero, _skin, skinOk ? _variant : 0, 8, PictureWidth, PictureHeight, Headroom, Floor);
             // an outfit is always previewed in colour, even locked; a locked character stays a silhouette
             _hero.color = !skinOk ? Color.black : outfitOk ? variant.tint : variant.tint * new Color(0.75f, 0.75f, 0.75f, 0.85f);
             _heroLock.SetActive(!skinOk);
@@ -230,7 +230,7 @@ namespace PanicOnBoard
                 // two pictures for each poster: the paper, and the same one lit up
                 c.paper.sprite = papers?.frames[i * 2 + (index == _skin ? 1 : 0)];
                 c.paper.enabled = c.paper.sprite != null;
-                Portrait(c.portrait, index, ok && index == _skin ? _variant : 0, 4, WindowWidth, WindowHeight, 0f);
+                Portrait(c.portrait, index, ok && index == _skin ? _variant : 0, 4, WindowWidth, WindowHeight, PosterHeadroom, 0f);
                 c.portrait.color = ok ? Color.white : Color.black;
                 c.name.text = ok ? Db.Skin(index).Name : "???";
                 c.level.text = Loc.T("ui.level.short", Db.Skin(index).unlockLevel);
@@ -272,14 +272,18 @@ namespace PanicOnBoard
         /// A character in the window of a poster, in whole pixels (at most <paramref name="largest"/> times its size). A tall one is cut under
         /// the shoulders by the edge of the window, a small one stands on the floor.
         /// </summary>
-        static void Portrait(Image img, int skin, int variant, int largest, float width, float height, float floor)
+        static void Portrait(Image img, int skin, int variant, int largest, float width, float height, float headroom, float floor)
         {
             var anim = SkinPalette.Get(skin, variant, AnimKey.Idle);
             if (anim == null || !anim.IsValid) { img.enabled = false; return; }
+            // the character itself, without the empty space around it; the outfits only change its colours
+            var body = SkinBody.Of(Db.Skin(skin).Get(AnimKey.Idle));
             var size = anim.frames[0].rect.size;
-            // a little of the sides and up to half of the height may be out of the window
-            float scale = Mathf.Clamp(Mathf.FloorToInt(Mathf.Min(width * 1.1f / size.x, height * 2f / size.y)), 1, largest);
-            MenuUI.Dress(img, skin, variant, width * 0.5f, Mathf.Max(height - floor, floor + size.y * scale), scale);
+            // all of its width in the window, and at least half of its height
+            float scale = Mathf.Clamp(Mathf.FloorToInt(Mathf.Min(width / body.width, (height - headroom) * 2f / body.height)), 1, largest);
+            // its middle in the middle of the window (the picture is turned over for those that look left), its head at the top
+            float side = (size.x * 0.5f - body.x - body.width * 0.5f) * scale * (Db.Skin(skin).facesRight ? 1f : -1f);
+            MenuUI.Dress(img, skin, variant, width * 0.5f + side, Mathf.Max(height - floor, headroom + body.height * scale) + body.y * scale, scale);
         }
 
         /// <summary>Colour of an outfit's main, second or third piece of clothing; the classic one has the character's own.</summary>

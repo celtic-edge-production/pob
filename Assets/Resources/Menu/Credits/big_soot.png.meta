@@ -1,0 +1,3267 @@
+fileFormatVersion: 2
+guid: 155a4757a186afb43bcfe2ee399f1e82
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2121292802289582185
+    second: big_soot_0
+  - first:
+      213: -1240284409632407067
+    second: big_soot_1
+  - first:
+      213: 4645394322742952246
+    second: big_soot_2
+  - first:
+      213: -635595467099065650
+    second: big_soot_3
+  - first:
+      213: -4906973219264842247
+    second: big_soot_4
+  - first:
+      213: -3209581404683948342
+    second: big_soot_5
+  - first:
+      213: 9091797061461982894
+    second: big_soot_6
+  - first:
+      213: 789443049959642485
+    second: big_soot_7
+  - first:
+      213: -603309124658286253
+    second: big_soot_8
+  - first:
+      213: -3883505267111901807
+    second: big_soot_9
+  - first:
+      213: -8610466085931709532
+    second: big_soot_10
+  - first:
+      213: 5397523239566469309
+    second: big_soot_11
+  - first:
+      213: 8638416689280514768
+    second: big_soot_12
+  - first:
+      213: -131485070830127080
+    second: big_soot_13
+  - first:
+      213: -428504487504544132
+    second: big_soot_14
+  - first:
+      213: 4933365137325717914
+    second: big_soot_15
+  - first:
+      213: -6925843744923579976
+    second: big_soot_16
+  - first:
+      213: 2016434585517353624
+    second: big_soot_17
+  - first:
+      213: 3728175306151222808
+    second: big_soot_18
+  - first:
+      213: 4190147581570690628
+    second: big_soot_19
+  - first:
+      213: -8632932792922614095
+    second: big_soot_20
+  - first:
+      213: 5503206965412588965
+    second: big_soot_21
+  - first:
+      213: -1704364144345963677
+    second: big_soot_22
+  - first:
+      213: -6529321841312654383
+    second: big_soot_23
+  - first:
+      213: 149409092359497942
+    second: big_soot_24
+  - first:
+      213: -4135209018404087086
+    second: big_soot_25
+  - first:
+      213: 8416920615953947336
+    second: big_soot_26
+  - first:
+      213: 6406796078026269365
+    second: big_soot_27
+  - first:
+      213: -2740736820679112705
+    second: big_soot_28
+  - first:
+      213: 5971363205319227956
+    second: big_soot_29
+  - first:
+      213: 6780779728646962669
+    second: big_soot_30
+  - first:
+      213: -6402550315859734000
+    second: big_soot_31
+  - first:
+      213: -4901131663552975686
+    second: big_soot_32
+  - first:
+      213: -9079031781868726214
+    second: big_soot_33
+  - first:
+      213: -3961935957274600636
+    second: big_soot_34
+  - first:
+      213: 3787888603040771391
+    second: big_soot_35
+  - first:
+      213: -8400996180004659566
+    second: big_soot_36
+  - first:
+      213: 5080712237807458708
+    second: big_soot_37
+  - first:
+      213: 4714381868995465310
+    second: big_soot_38
+  - first:
+      213: 5254199837864784651
+    second: big_soot_39
+  - first:
+      213: 2741700932995994852
+    second: big_soot_40
+  - first:
+      213: 4005563515249626826
+    second: big_soot_41
+  - first:
+      213: -912037740215849804
+    second: big_soot_42
+  - first:
+      213: -2194464170005191863
+    second: big_soot_43
+  - first:
+      213: 7363520279916933570
+    second: big_soot_44
+  - first:
+      213: 1717731763562687962
+    second: big_soot_45
+  - first:
+      213: -7487237146066353131
+    second: big_soot_46
+  - first:
+      213: -2871402552402912041
+    second: big_soot_47
+  - first:
+      213: 8809089881476671718
+    second: big_soot_48
+  - first:
+      213: 59448943534849692
+    second: big_soot_49
+  - first:
+      213: -1750665550263277516
+    second: big_soot_50
+  - first:
+      213: 8925183877814521485
+    second: big_soot_51
+  - first:
+      213: 3815669244493048716
+    second: big_soot_52
+  - first:
+      213: 2295187163422333237
+    second: big_soot_53
+  - first:
+      213: 5543123401404708056
+    second: big_soot_54
+  - first:
+      213: -7182820503873127688
+    second: big_soot_55
+  - first:
+      213: 229613818484033387
+    second: big_soot_56
+  - first:
+      213: 241423668413026607
+    second: big_soot_57
+  - first:
+      213: 5678547802573767652
+    second: big_soot_58
+  - first:
+      213: 7902752649980603042
+    second: big_soot_59
+  - first:
+      213: 9013088886772584213
+    second: big_soot_60
+  - first:
+      213: 6377471916332240011
+    second: big_soot_61
+  - first:
+      213: 1645011904350662619
+    second: big_soot_62
+  - first:
+      213: 120361749064029363
+    second: big_soot_63
+  - first:
+      213: 8298436104961060101
+    second: big_soot_64
+  - first:
+      213: 5475323588983936992
+    second: big_soot_65
+  - first:
+      213: 2303053792882685605
+    second: big_soot_66
+  - first:
+      213: -7271743769202481064
+    second: big_soot_67
+  - first:
+      213: -6752611416026729075
+    second: big_soot_68
+  - first:
+      213: 3114721745870623968
+    second: big_soot_69
+  - first:
+      213: -7758643101086998998
+    second: big_soot_70
+  - first:
+      213: -8748428327294906529
+    second: big_soot_71
+  - first:
+      213: -4258361595511599686
+    second: big_soot_72
+  - first:
+      213: 6222342912087185517
+    second: big_soot_73
+  - first:
+      213: -275893657347110077
+    second: big_soot_74
+  - first:
+      213: 225697257225887522
+    second: big_soot_75
+  - first:
+      213: 5289721750450009201
+    second: big_soot_76
+  - first:
+      213: -1926925097165017602
+    second: big_soot_77
+  - first:
+      213: 5960485513753920836
+    second: big_soot_78
+  - first:
+      213: 5002785986760038519
+    second: big_soot_79
+  - first:
+      213: -2519249128145155084
+    second: big_soot_80
+  - first:
+      213: 7004102325242178953
+    second: big_soot_81
+  - first:
+      213: 8467436118602457035
+    second: big_soot_82
+  - first:
+      213: -3204912339020233534
+    second: big_soot_83
+  - first:
+      213: 6479792351928120724
+    second: big_soot_84
+  - first:
+      213: -630180552586569257
+    second: big_soot_85
+  - first:
+      213: -5460644963531433500
+    second: big_soot_86
+  - first:
+      213: -8351737384251508869
+    second: big_soot_87
+  - first:
+      213: -2443490488503525391
+    second: big_soot_88
+  - first:
+      213: 7434871841835501538
+    second: big_soot_89
+  - first:
+      213: -6016809725241419416
+    second: big_soot_90
+  - first:
+      213: 4313027587773230662
+    second: big_soot_91
+  - first:
+      213: 7718935873926774799
+    second: big_soot_92
+  - first:
+      213: -7903224944471250830
+    second: big_soot_93
+  - first:
+      213: 883058610883130865
+    second: big_soot_94
+  - first:
+      213: 8945281358300617712
+    second: big_soot_95
+  - first:
+      213: -6617023597139867882
+    second: big_soot_96
+  - first:
+      213: 1685360169559739418
+    second: big_soot_97
+  - first:
+      213: -2346168340827739279
+    second: big_soot_98
+  - first:
+      213: 6961546449432003659
+    second: big_soot_99
+  - first:
+      213: 901428327422572481
+    second: big_soot_100
+  - first:
+      213: -2459841633095332133
+    second: big_soot_101
+  - first:
+      213: -5748871057581224383
+    second: big_soot_102
+  - first:
+      213: -5502393289971155605
+    second: big_soot_103
+  - first:
+      213: -287580343449771899
+    second: big_soot_104
+  - first:
+      213: -374543133815746792
+    second: big_soot_105
+  - first:
+      213: -4671944235530208821
+    second: big_soot_106
+  - first:
+      213: -7472204401085593474
+    second: big_soot_107
+  - first:
+      213: 812291445919749715
+    second: big_soot_108
+  - first:
+      213: 3436866891249494922
+    second: big_soot_109
+  - first:
+      213: -85871866380348850
+    second: big_soot_110
+  - first:
+      213: -6592384851636939695
+    second: big_soot_111
+  - first:
+      213: -3399876749252163077
+    second: big_soot_112
+  - first:
+      213: 147932934550326971
+    second: big_soot_113
+  - first:
+      213: 6669783619342403978
+    second: big_soot_114
+  - first:
+      213: -9137179230963899601
+    second: big_soot_115
+  - first:
+      213: -3992520195736066985
+    second: big_soot_116
+  - first:
+      213: -4478371777373767401
+    second: big_soot_117
+  - first:
+      213: 4800139098219769613
+    second: big_soot_118
+  - first:
+      213: -5003195792359334676
+    second: big_soot_119
+  - first:
+      213: 8482412938237193268
+    second: big_soot_120
+  - first:
+      213: -2184172362603256632
+    second: big_soot_121
+  - first:
+      213: -8235108931971229724
+    second: big_soot_122
+  - first:
+      213: 7636922136262320403
+    second: big_soot_123
+  - first:
+      213: 4799371492028579626
+    second: big_soot_124
+  - first:
+      213: -655641633935581177
+    second: big_soot_125
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: big_soot_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 295
+        width: 56
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79fbfe67f67af82e0800000000000000
+      internalID: -2121292802289582185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_1
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 295
+        width: 56
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e1c76796ef99cee0800000000000000
+      internalID: -1240284409632407067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_2
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 295
+        width: 56
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 631c5b03681c77040800000000000000
+      internalID: 4645394322742952246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_3
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 295
+        width: 56
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec236ba4a49ed27f0800000000000000
+      internalID: -635595467099065650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_4
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 295
+        width: 56
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f53d57fadde6ebb0800000000000000
+      internalID: -4906973219264842247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_5
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 295
+        width: 56
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ace2d10b7b64573d0800000000000000
+      internalID: -3209581404683948342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_6
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 295
+        width: 56
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaeb16ac14d8c2e70800000000000000
+      internalID: 9091797061461982894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_7
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 295
+        width: 56
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 575de33754aa4fa00800000000000000
+      internalID: 789443049959642485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_8
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 295
+        width: 56
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 351bdfe2c8d90a7f0800000000000000
+      internalID: -603309124658286253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_9
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 285
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 195cf6609840b1ac0800000000000000
+      internalID: -3883505267111901807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_10
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 295
+        width: 56
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ab0e7d07ba718880800000000000000
+      internalID: -8610466085931709532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_11
+      rect:
+        serializedVersion: 2
+        x: 716
+        y: 285
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db866410acad7ea40800000000000000
+      internalID: 5397523239566469309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_12
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 295
+        width: 56
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dafe5ae532d1e770800000000000000
+      internalID: 8638416689280514768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_13
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 285
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81837e3560fdc2ef0800000000000000
+      internalID: -131485070830127080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_14
+      rect:
+        serializedVersion: 2
+        x: 851
+        y: 295
+        width: 56
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7e71ad5075ad0af0800000000000000
+      internalID: -428504487504544132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_15
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 295
+        width: 56
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a99789d4475d67440800000000000000
+      internalID: 4933365137325717914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_16
+      rect:
+        serializedVersion: 2
+        x: 1005
+        y: 295
+        width: 56
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b908f50fc572ef90800000000000000
+      internalID: -6925843744923579976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_17
+      rect:
+        serializedVersion: 2
+        x: 1081
+        y: 295
+        width: 58
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89ae29e6290dbfb10800000000000000
+      internalID: 2016434585517353624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_18
+      rect:
+        serializedVersion: 2
+        x: 1158
+        y: 295
+        width: 58
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81ed68f20b32db330800000000000000
+      internalID: 3728175306151222808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_19
+      rect:
+        serializedVersion: 2
+        x: 1236
+        y: 295
+        width: 56
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44eabfb6605662a30800000000000000
+      internalID: 4190147581570690628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_20
+      rect:
+        serializedVersion: 2
+        x: 1313
+        y: 295
+        width: 56
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b6d6043d59a13880800000000000000
+      internalID: -8632932792922614095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_21
+      rect:
+        serializedVersion: 2
+        x: 1390
+        y: 295
+        width: 56
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ad6fdae3915f5c40800000000000000
+      internalID: 5503206965412588965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_22
+      rect:
+        serializedVersion: 2
+        x: 1467
+        y: 295
+        width: 56
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 363a85047d1e858e0800000000000000
+      internalID: -1704364144345963677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_23
+      rect:
+        serializedVersion: 2
+        x: 1486
+        y: 286
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1db1c5011603365a0800000000000000
+      internalID: -6529321841312654383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_24
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 221
+        width: 56
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d82d4427cec21200800000000000000
+      internalID: 149409092359497942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_25
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 221
+        width: 56
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2da580a9e49cc96c0800000000000000
+      internalID: -4135209018404087086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_26
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 221
+        width: 56
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cad89894b8eec470800000000000000
+      internalID: 8416920615953947336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_27
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 221
+        width: 56
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b22f1b961389e850800000000000000
+      internalID: 6406796078026269365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_28
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 221
+        width: 56
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff78694f162f6f9d0800000000000000
+      internalID: -2740736820679112705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_29
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 221
+        width: 56
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43af3e5923b8ed250800000000000000
+      internalID: 5971363205319227956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_30
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 221
+        width: 56
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dedfb22bc3b2a1e50800000000000000
+      internalID: 6780779728646962669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_31
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 221
+        width: 56
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0129d9ee8629527a0800000000000000
+      internalID: -6402550315859734000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_32
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 221
+        width: 58
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abc618428beabfbb0800000000000000
+      internalID: -4901131663552975686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_33
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 221
+        width: 58
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a389b3972bcc00280800000000000000
+      internalID: -9079031781868726214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_34
+      rect:
+        serializedVersion: 2
+        x: 773
+        y: 221
+        width: 58
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44bdcc3fc306409c0800000000000000
+      internalID: -3961935957274600636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_35
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 221
+        width: 58
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3deef88d98419430800000000000000
+      internalID: 3787888603040771391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_36
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 281
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29e98631c7aa96b80800000000000000
+      internalID: -8400996180004659566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_37
+      rect:
+        serializedVersion: 2
+        x: 927
+        y: 221
+        width: 58
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4995e7c8cd0528640800000000000000
+      internalID: 5080712237807458708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_38
+      rect:
+        serializedVersion: 2
+        x: 1005
+        y: 221
+        width: 56
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e50540df459dc6140800000000000000
+      internalID: 4714381868995465310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_39
+      rect:
+        serializedVersion: 2
+        x: 1082
+        y: 221
+        width: 56
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0378d22aeaaae840800000000000000
+      internalID: 5254199837864784651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_40
+      rect:
+        serializedVersion: 2
+        x: 1159
+        y: 221
+        width: 56
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e4559fe87a7c0620800000000000000
+      internalID: 2741700932995994852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_41
+      rect:
+        serializedVersion: 2
+        x: 1236
+        y: 221
+        width: 56
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ace08b37bce969730800000000000000
+      internalID: 4005563515249626826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_42
+      rect:
+        serializedVersion: 2
+        x: 1313
+        y: 221
+        width: 56
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bc2fa8e18ac753f0800000000000000
+      internalID: -912037740215849804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_43
+      rect:
+        serializedVersion: 2
+        x: 1390
+        y: 224
+        width: 56
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 943a482d672bb81e0800000000000000
+      internalID: -2194464170005191863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_44
+      rect:
+        serializedVersion: 2
+        x: 1467
+        y: 226
+        width: 56
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c175d45eaa703660800000000000000
+      internalID: 7363520279916933570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_45
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 152
+        width: 56
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: add2f8220fb96d710800000000000000
+      internalID: 1717731763562687962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_46
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 212
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5140b971c7df71890800000000000000
+      internalID: -7487237146066353131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_47
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 152
+        width: 56
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dcdfd8879ab628d0800000000000000
+      internalID: -2871402552402912041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_48
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 212
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e8a7eb139c204a70800000000000000
+      internalID: 8809089881476671718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_49
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 210
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9ebaa9cf7433d000800000000000000
+      internalID: 59448943534849692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_50
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 147
+        width: 58
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4382b0c15f264b7e0800000000000000
+      internalID: -1750665550263277516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_51
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 147
+        width: 58
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8e8d20037f9cdb70800000000000000
+      internalID: 8925183877814521485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_52
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 147
+        width: 58
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8b246a26faf3f430800000000000000
+      internalID: 3815669244493048716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_53
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 151
+        width: 56
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53913d090942adf10800000000000000
+      internalID: 2295187163422333237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_54
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 153
+        width: 56
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d4f1e66d512dec40800000000000000
+      internalID: 5543123401404708056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_55
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 212
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8faff35dece715c90800000000000000
+      internalID: -7182820503873127688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_56
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 153
+        width: 56
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6703462d80cf2300800000000000000
+      internalID: 229613818484033387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_57
+      rect:
+        serializedVersion: 2
+        x: 639
+        y: 212
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f21512c1c85b95300800000000000000
+      internalID: 241423668413026607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_58
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 153
+        width: 56
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e30c74e3214ece40800000000000000
+      internalID: 5678547802573767652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_59
+      rect:
+        serializedVersion: 2
+        x: 716
+        y: 212
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2aaeed12aa73cad60800000000000000
+      internalID: 7902752649980603042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_60
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 210
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51fc911d69ce41d70800000000000000
+      internalID: 9013088886772584213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_61
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 147
+        width: 58
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8c430a2be4518850800000000000000
+      internalID: 6377471916332240011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_62
+      rect:
+        serializedVersion: 2
+        x: 927
+        y: 147
+        width: 58
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdf2c128c9144d610800000000000000
+      internalID: 1645011904350662619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_63
+      rect:
+        serializedVersion: 2
+        x: 1004
+        y: 147
+        width: 58
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b491818f5c9ba100800000000000000
+      internalID: 120361749064029363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_64
+      rect:
+        serializedVersion: 2
+        x: 1101
+        y: 205
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50dea73aba7f92370800000000000000
+      internalID: 8298436104961060101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_65
+      rect:
+        serializedVersion: 2
+        x: 1161
+        y: 147
+        width: 54
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e754bf6bc14cfb40800000000000000
+      internalID: 5475323588983936992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_66
+      rect:
+        serializedVersion: 2
+        x: 1238
+        y: 147
+        width: 54
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a67367f83716ff10800000000000000
+      internalID: 2303053792882685605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_67
+      rect:
+        serializedVersion: 2
+        x: 1315
+        y: 147
+        width: 54
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 858a60bb193951b90800000000000000
+      internalID: -7271743769202481064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_68
+      rect:
+        serializedVersion: 2
+        x: 1391
+        y: 147
+        width: 55
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d85ba79a1b7e942a0800000000000000
+      internalID: -6752611416026729075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_69
+      rect:
+        serializedVersion: 2
+        x: 1467
+        y: 147
+        width: 56
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e49dc4ece6b93b20800000000000000
+      internalID: 3114721745870623968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_70
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 148
+        width: 56
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2e9ca4e433c35490800000000000000
+      internalID: -7758643101086998998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_71
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 138
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5f4f9899c6579680800000000000000
+      internalID: -8748428327294906529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_72
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 138
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abd8d5ec0b247e4c0800000000000000
+      internalID: -4258361595511599686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_73
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 138
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6850a149e33a5650800000000000000
+      internalID: 6222342912087185517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_74
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 149
+        width: 56
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34bca0e2e24db2cf0800000000000000
+      internalID: -275893657347110077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_75
+      rect:
+        serializedVersion: 2
+        x: 947
+        y: 138
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22f9abba576d12300800000000000000
+      internalID: 225697257225887522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_76
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 138
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 174fa38e7edd86940800000000000000
+      internalID: 5289721750450009201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_77
+      rect:
+        serializedVersion: 2
+        x: 1084
+        y: 147
+        width: 54
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efda1ba55df2245e0800000000000000
+      internalID: -1926925097165017602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_78
+      rect:
+        serializedVersion: 2
+        x: 1101
+        y: 138
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4450a28aef5e7b250800000000000000
+      internalID: 5960485513753920836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_79
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 73
+        width: 56
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 778522c59577d6540800000000000000
+      internalID: 5002785986760038519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_80
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 73
+        width: 56
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fb0238f344d90dd0800000000000000
+      internalID: -2519249128145155084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_81
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 73
+        width: 56
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98d2c8a94f1933160800000000000000
+      internalID: 7004102325242178953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_82
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 76
+        width: 56
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcf9c979940628570800000000000000
+      internalID: 8467436118602457035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_83
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 78
+        width: 56
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c4ce60453dd583d0800000000000000
+      internalID: -3204912339020233534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_84
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 78
+        width: 56
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 495f7fa00d8dce950800000000000000
+      internalID: 6479792351928120724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_85
+      rect:
+        serializedVersion: 2
+        x: 466
+        y: 78
+        width: 56
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d9d7b250262147f0800000000000000
+      internalID: -630180552586569257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_86
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 74
+        width: 56
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e9de206654e734b0800000000000000
+      internalID: -5460644963531433500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_87
+      rect:
+        serializedVersion: 2
+        x: 562
+        y: 136
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b77b652391ba81c80800000000000000
+      internalID: -8351737384251508869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_88
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 73
+        width: 58
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ff93bcc85af61ed0800000000000000
+      internalID: -2443490488503525391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_89
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 73
+        width: 58
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e7c82b6c88fd2760800000000000000
+      internalID: 7434871841835501538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_90
+      rect:
+        serializedVersion: 2
+        x: 773
+        y: 73
+        width: 58
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8699eddee6fff7ca0800000000000000
+      internalID: -6016809725241419416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_91
+      rect:
+        serializedVersion: 2
+        x: 851
+        y: 77
+        width: 56
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64eeeab5db3fadb30800000000000000
+      internalID: 4313027587773230662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_92
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 79
+        width: 56
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f00cc69d74b2f1b60800000000000000
+      internalID: 7718935873926774799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_93
+      rect:
+        serializedVersion: 2
+        x: 1005
+        y: 79
+        width: 56
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 278e8cc39ca125290800000000000000
+      internalID: -7903224944471250830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_94
+      rect:
+        serializedVersion: 2
+        x: 1082
+        y: 79
+        width: 56
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f5f981c021414c00800000000000000
+      internalID: 883058610883130865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_95
+      rect:
+        serializedVersion: 2
+        x: 1159
+        y: 75
+        width: 56
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fb9e615006042c70800000000000000
+      internalID: 8945281358300617712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_96
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 136
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 617c91ec81c9b24a0800000000000000
+      internalID: -6617023597139867882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_97
+      rect:
+        serializedVersion: 2
+        x: 1235
+        y: 73
+        width: 58
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1c4331152a936710800000000000000
+      internalID: 1685360169559739418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_98
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 73
+        width: 58
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17be1b5135cb07fd0800000000000000
+      internalID: -2346168340827739279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_99
+      rect:
+        serializedVersion: 2
+        x: 1389
+        y: 73
+        width: 58
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b44c6c5ac916c9060800000000000000
+      internalID: 6961546449432003659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_100
+      rect:
+        serializedVersion: 2
+        x: 1467
+        y: 73
+        width: 56
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c73f7ea944828c00800000000000000
+      internalID: 901428327422572481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_101
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 0
+        width: 56
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdec2a74113ecddd0800000000000000
+      internalID: -2459841633095332133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_102
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 0
+        width: 56
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14ec8516b38e730b0800000000000000
+      internalID: -5748871057581224383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_103
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 0
+        width: 52
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6db6c8a47293a3b0800000000000000
+      internalID: -5502393289971155605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_104
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 60
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 580aa48833f420cf0800000000000000
+      internalID: -287580343449771899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_105
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 0
+        width: 48
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81fc9d3110b5dcaf0800000000000000
+      internalID: -374543133815746792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_106
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 0
+        width: 48
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc9b9c6887be92fb0800000000000000
+      internalID: -4671944235530208821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_107
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 0
+        width: 44
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e78ce28cfa56d4890800000000000000
+      internalID: -7472204401085593474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_108
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 0
+        width: 53
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 356922034c6d54b00800000000000000
+      internalID: 812291445919749715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_109
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 0
+        width: 58
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8b2a317a3432bf20800000000000000
+      internalID: 3436866891249494922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_110
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 0
+        width: 58
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4213341efbeecef0800000000000000
+      internalID: -85871866380348850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_111
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 0
+        width: 58
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1549387c7e42384a0800000000000000
+      internalID: -6592384851636939695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_112
+      rect:
+        serializedVersion: 2
+        x: 775
+        y: 2
+        width: 70
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf907b02c1631d0d0800000000000000
+      internalID: -3399876749252163077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_113
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 60
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbe047e58309d0200800000000000000
+      internalID: 147932934550326971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_114
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 2
+        width: 70
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a898f9f1dd4df8c50800000000000000
+      internalID: 6669783619342403978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_115
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 60
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f23e15976e7323180800000000000000
+      internalID: -9137179230963899601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_116
+      rect:
+        serializedVersion: 2
+        x: 929
+        y: 2
+        width: 70
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75424960908b798c0800000000000000
+      internalID: -3992520195736066985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_117
+      rect:
+        serializedVersion: 2
+        x: 947
+        y: 60
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 719708d8890a9d1c0800000000000000
+      internalID: -4478371777373767401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_118
+      rect:
+        serializedVersion: 2
+        x: 1006
+        y: 2
+        width: 70
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0f6addd3158d9240800000000000000
+      internalID: 4800139098219769613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_119
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 60
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cec51b65fe3119ab0800000000000000
+      internalID: -5003195792359334676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_120
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 2
+        width: 70
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43c2ec520a597b570800000000000000
+      internalID: 8482412938237193268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_121
+      rect:
+        serializedVersion: 2
+        x: 1101
+        y: 60
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c4aec6fec240b1e0800000000000000
+      internalID: -2184172362603256632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_122
+      rect:
+        serializedVersion: 2
+        x: 1159
+        y: 2
+        width: 70
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e7553fce0407bd80800000000000000
+      internalID: -8235108931971229724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_123
+      rect:
+        serializedVersion: 2
+        x: 1178
+        y: 59
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 311ab35883ccbf960800000000000000
+      internalID: 7636922136262320403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_124
+      rect:
+        serializedVersion: 2
+        x: 1236
+        y: 1
+        width: 69
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2fff7f91faca9240800000000000000
+      internalID: 4799371492028579626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: big_soot_125
+      rect:
+        serializedVersion: 2
+        x: 1313
+        y: 1
+        width: 54
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 700205d5861b6e6f0800000000000000
+      internalID: -655641633935581177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

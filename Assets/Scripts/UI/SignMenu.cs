@@ -42,8 +42,11 @@ namespace PirateBomb
             return m;
         }
 
-        /// <summary>Adds a sign. <paramref name="arrow"/>: pointing right, on a post, with the bomb at its tip; else hanging, bomb on the left.</summary>
-        public void Add(string label, Action onClick, float x, float y, float w, float h, int fontSize, bool big, bool arrow)
+        /// <summary>
+        /// Adds a sign. <paramref name="arrow"/>: pointing right, on a post, with the bomb at its tip; else hanging, bomb on the left.
+        /// <paramref name="page"/>: with <see cref="tabs"/>, false for a sign that opens no page (the orange one does not change).
+        /// </summary>
+        public void Add(string label, Action onClick, float x, float y, float w, float h, int fontSize, bool big, bool arrow, bool page = true)
         {
             string art = (arrow ? "sign_" : "plank") + (arrow ? (big ? "big" : "mid") : (big ? "_big" : ""));
             var s = new Sign { off = MenuKit.Art(art), on = MenuKit.Art(art + "_on"), pos = new Vector2(x, -y), shift = arrow ? 24f : 0f };
@@ -55,7 +58,7 @@ namespace PirateBomb
             int index = _signs.Count;
             s.button.onClick.AddListener(() =>
             {
-                if (tabs) SetCurrent(index);
+                if (tabs && page) SetCurrent(index);
                 AudioFx.Play(GameDatabase.I.sfx.uiClick, 0.8f);
                 onClick?.Invoke();
             });
@@ -72,6 +75,9 @@ namespace PirateBomb
             _signs.Add(s);
             if (index == 0) SetCurrent(0);
         }
+
+        /// <summary>As if this sign was clicked.</summary>
+        public void Press(int index) => _signs[index].button.onClick.Invoke();
 
         void SetCurrent(int index)
         {

@@ -6,12 +6,17 @@ using UnityEngine.UI;
 namespace PirateBomb
 {
     /// <summary>
-    /// The options of the main menu, on their own island: three signs (sound, picture, keys) and the sheet of the chosen one. Same settings as
+    /// The options of the main menu, on their own island: three signs (sound, picture, keys) and the sheet of the chosen one,
+    /// then a fourth sign for the credits. Same settings as
     /// the pause menu's window (<see cref="OptionsPanel"/>).
     /// </summary>
     public class OptionsPage : MonoBehaviour
     {
         const float SheetX = 576f, SheetY = 60f, SheetWidth = 1260f, Margin = 54f;
+        const float SignX = 84f, FirstY = 222f, SignStep = 96f, SignWidth = 420f, SignHeight = 78f, CreditsY = FirstY + 5f * SignStep;
+
+        /// <summary>Middle of the "Crédits" sign, on the page of the island.</summary>
+        public static readonly Vector2 CreditsSign = new Vector2(SignX + SignWidth * 0.5f, CreditsY + SignHeight * 0.5f);
 
         readonly List<GameObject> _sheets = new List<GameObject>();
         readonly List<Action> _refresh = new List<Action>();
@@ -23,7 +28,8 @@ namespace PirateBomb
 
         /// <param name="land">The island, a page of 1920 x 1080.</param>
         /// <param name="screen">The whole screen, for the "press a key" window.</param>
-        public static OptionsPage Create(RectTransform land, RectTransform screen)
+        /// <param name="credits">What the "Crédits" sign does.</param>
+        public static OptionsPage Create(RectTransform land, RectTransform screen, Action credits)
         {
             var p = land.gameObject.AddComponent<OptionsPage>();
             p._screen = screen;
@@ -34,8 +40,10 @@ namespace PirateBomb
             for (int i = 0; i < names.Length; i++)
             {
                 int index = i;
-                p._signs.Add(names[i], () => p.Open(index), 84, 222 + i * 96, 420, 78, 42, false, true);
+                p._signs.Add(names[i], () => p.Open(index), SignX, FirstY + i * SignStep, SignWidth, SignHeight, 42, false, true);
             }
+            // not a setting: apart, near the ground (two empty places after the last one)
+            p._signs.Add("Crédits", credits, SignX, CreditsY, SignWidth, SignHeight, 42, false, true, false);
             p.BuildSound(land);
             p.BuildPicture(land);
             p.BuildKeys(land);

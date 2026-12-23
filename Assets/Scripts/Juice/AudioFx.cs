@@ -11,6 +11,7 @@ namespace PirateBomb
         int _next;
         float _musicPitchTarget = 1f;
         float _duck = 1f;
+        float _level = 1f;
 
         static AudioFx Instance
         {
@@ -60,13 +61,23 @@ namespace PirateBomb
             a._music.Play();
         }
 
+        /// <summary>The music starts again from its beginning.</summary>
+        public static void RestartMusic()
+        {
+            Instance._music.Stop();
+            Instance._music.Play();
+        }
+
+        /// <summary>How loud the music is, times the player's own setting (the credits stop it and bring it back).</summary>
+        public static float MusicLevel { get => Instance._level; set => Instance._level = Mathf.Clamp01(value); }
+
         public static void MusicPitch(float p) => Instance._musicPitchTarget = p;
         public static void Duck(float amount) => Instance._duck = Mathf.Min(Instance._duck, amount);
 
         void Update()
         {
             _duck = Mathf.MoveTowards(_duck, 1f, Time.unscaledDeltaTime * 0.8f);
-            _music.volume = Profile.Data.musicVolume * 0.55f * _duck;
+            _music.volume = Profile.Data.musicVolume * 0.55f * _duck * _level;
             _music.pitch = Mathf.MoveTowards(_music.pitch, _musicPitchTarget * Mathf.Lerp(0.85f, 1f, Time.timeScale), Time.unscaledDeltaTime * 0.6f);
         }
     }

@@ -1,0 +1,1767 @@
+fileFormatVersion: 2
+guid: af9740251debd1044ab2b6e6a0baaf38
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2207638746771541813
+    second: cap_soot_0
+  - first:
+      213: 2334595687217971609
+    second: cap_soot_1
+  - first:
+      213: 2019407588331479979
+    second: cap_soot_2
+  - first:
+      213: -1672683933113761046
+    second: cap_soot_3
+  - first:
+      213: -1532509912661147839
+    second: cap_soot_4
+  - first:
+      213: -4971012557595129595
+    second: cap_soot_5
+  - first:
+      213: 4641360953548422037
+    second: cap_soot_6
+  - first:
+      213: -8106309853839753889
+    second: cap_soot_7
+  - first:
+      213: 46053998307777458
+    second: cap_soot_8
+  - first:
+      213: 8874385382401430431
+    second: cap_soot_9
+  - first:
+      213: -198477108508058846
+    second: cap_soot_10
+  - first:
+      213: 7303591544508643791
+    second: cap_soot_11
+  - first:
+      213: 6949198086685361190
+    second: cap_soot_12
+  - first:
+      213: -4415180479308000488
+    second: cap_soot_13
+  - first:
+      213: -8511737377743691842
+    second: cap_soot_14
+  - first:
+      213: 8514337162983959561
+    second: cap_soot_15
+  - first:
+      213: -4194984529793638485
+    second: cap_soot_16
+  - first:
+      213: -6185926896817668988
+    second: cap_soot_17
+  - first:
+      213: -277475575073431194
+    second: cap_soot_18
+  - first:
+      213: -594527651480195950
+    second: cap_soot_19
+  - first:
+      213: 4933566398316146049
+    second: cap_soot_20
+  - first:
+      213: -8477315347226595294
+    second: cap_soot_21
+  - first:
+      213: -8483112508603463808
+    second: cap_soot_22
+  - first:
+      213: -2836003775070282188
+    second: cap_soot_23
+  - first:
+      213: -4864361903296429749
+    second: cap_soot_24
+  - first:
+      213: 6380173624538365783
+    second: cap_soot_25
+  - first:
+      213: 5907828748760890446
+    second: cap_soot_26
+  - first:
+      213: 2604282493469413552
+    second: cap_soot_27
+  - first:
+      213: 3596867249548426827
+    second: cap_soot_28
+  - first:
+      213: -6411675898087377406
+    second: cap_soot_29
+  - first:
+      213: -7108618523128634844
+    second: cap_soot_30
+  - first:
+      213: -4523604246337868438
+    second: cap_soot_31
+  - first:
+      213: 4720990054528252849
+    second: cap_soot_32
+  - first:
+      213: 5413436868436683025
+    second: cap_soot_33
+  - first:
+      213: -4189567923217986101
+    second: cap_soot_34
+  - first:
+      213: -8341736846246386123
+    second: cap_soot_35
+  - first:
+      213: -4282246442226575977
+    second: cap_soot_36
+  - first:
+      213: 1751523146688824670
+    second: cap_soot_37
+  - first:
+      213: 218117064037860191
+    second: cap_soot_38
+  - first:
+      213: 714315587602688065
+    second: cap_soot_39
+  - first:
+      213: 7784719794999914917
+    second: cap_soot_40
+  - first:
+      213: 6095560426625321428
+    second: cap_soot_41
+  - first:
+      213: 8180322722134778960
+    second: cap_soot_42
+  - first:
+      213: 7679347457122785837
+    second: cap_soot_43
+  - first:
+      213: -2287776474218117464
+    second: cap_soot_44
+  - first:
+      213: -5091584142152871847
+    second: cap_soot_45
+  - first:
+      213: -7312748781271174949
+    second: cap_soot_46
+  - first:
+      213: 4721250861877953741
+    second: cap_soot_47
+  - first:
+      213: 6377985741295497027
+    second: cap_soot_48
+  - first:
+      213: -4531194784176437506
+    second: cap_soot_49
+  - first:
+      213: -2080835991750485365
+    second: cap_soot_50
+  - first:
+      213: 4253007358685123020
+    second: cap_soot_51
+  - first:
+      213: -863918850510593014
+    second: cap_soot_52
+  - first:
+      213: -351806903810960859
+    second: cap_soot_53
+  - first:
+      213: -2261389942523022379
+    second: cap_soot_54
+  - first:
+      213: 7116684369179566849
+    second: cap_soot_55
+  - first:
+      213: -1944360876830767169
+    second: cap_soot_56
+  - first:
+      213: 5815193583003735925
+    second: cap_soot_57
+  - first:
+      213: -896395320394450989
+    second: cap_soot_58
+  - first:
+      213: 6495303575340841357
+    second: cap_soot_59
+  - first:
+      213: -9205007547367821763
+    second: cap_soot_60
+  - first:
+      213: 7695261435395109708
+    second: cap_soot_61
+  - first:
+      213: -5922249729423223922
+    second: cap_soot_62
+  - first:
+      213: 1721387085172639917
+    second: cap_soot_63
+  - first:
+      213: -2743678251618676494
+    second: cap_soot_64
+  - first:
+      213: 3356719188666017766
+    second: cap_soot_65
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: cap_soot_0
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 215
+        width: 50
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53fc4bd5ebb13ae10800000000000000
+      internalID: 2207638746771541813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_1
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 215
+        width: 50
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99149c68866266020800000000000000
+      internalID: 2334595687217971609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_2
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 215
+        width: 50
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba3e9379080660c10800000000000000
+      internalID: 2019407588331479979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_3
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 215
+        width: 50
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae2404933de69c8e0800000000000000
+      internalID: -1672683933113761046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_4
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 215
+        width: 50
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14f3111aa5e6bbae0800000000000000
+      internalID: -1532509912661147839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_5
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 215
+        width: 50
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 509498a9a6a630bb0800000000000000
+      internalID: -4971012557595129595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_6
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 215
+        width: 50
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59b3f9e323d696040800000000000000
+      internalID: 4641360953548422037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_7
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 215
+        width: 50
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5df1a2132a908f80800000000000000
+      internalID: -8106309853839753889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_8
+      rect:
+        serializedVersion: 2
+        x: 650
+        y: 215
+        width: 50
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bb1f911edd93a000800000000000000
+      internalID: 46053998307777458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_9
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 215
+        width: 50
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f93d4fd9c76282b70800000000000000
+      internalID: 8874385382401430431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_10
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 215
+        width: 50
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22b94531f1ede3df0800000000000000
+      internalID: -198477108508058846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_11
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 215
+        width: 50
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc9fbfa40d19b5560800000000000000
+      internalID: 7303591544508643791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_12
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 215
+        width: 50
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62484b667d2807060800000000000000
+      internalID: 6949198086685361190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_13
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 215
+        width: 50
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8139b972fb02ab2c0800000000000000
+      internalID: -4415180479308000488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_14
+      rect:
+        serializedVersion: 2
+        x: 1052
+        y: 148
+        width: 47
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebf1c2ab3fb30e980800000000000000
+      internalID: -8511737377743691842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_15
+      rect:
+        serializedVersion: 2
+        x: 1130
+        y: 215
+        width: 50
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90ce091f980092670800000000000000
+      internalID: 8514337162983959561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_16
+      rect:
+        serializedVersion: 2
+        x: 1132
+        y: 148
+        width: 47
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baf146fcbcb68c5c0800000000000000
+      internalID: -4194984529793638485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_17
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 215
+        width: 50
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48cf5a4034c272aa0800000000000000
+      internalID: -6185926896817668988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_18
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 148
+        width: 47
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 661a6e14f65362cf0800000000000000
+      internalID: -277475575073431194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_19
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 215
+        width: 50
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29c206c3040dfb7f0800000000000000
+      internalID: -594527651480195950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_20
+      rect:
+        serializedVersion: 2
+        x: 1370
+        y: 215
+        width: 50
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18def67008c877440800000000000000
+      internalID: 4933566398316146049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_21
+      rect:
+        serializedVersion: 2
+        x: 1450
+        y: 215
+        width: 50
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 220779f3b968a5a80800000000000000
+      internalID: -8477315347226595294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_22
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 215
+        width: 50
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 087840f6e1ee54a80800000000000000
+      internalID: -8483112508603463808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_23
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 143
+        width: 50
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43ed445a79d74a8d0800000000000000
+      internalID: -2836003775070282188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_24
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 143
+        width: 50
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b41c2171f905e7cb0800000000000000
+      internalID: -4864361903296429749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_25
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 143
+        width: 50
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75ffcef9b1eea8850800000000000000
+      internalID: 6380173624538365783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_26
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 143
+        width: 50
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4cbbbb22f2dcf150800000000000000
+      internalID: 5907828748760890446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_27
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 143
+        width: 50
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b053063125442420800000000000000
+      internalID: 2604282493469413552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_28
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 143
+        width: 52
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4ef199d4b3aae130800000000000000
+      internalID: 3596867249548426827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_29
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 143
+        width: 52
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 206719fbdb62507a0800000000000000
+      internalID: -6411675898087377406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_30
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 143
+        width: 52
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 422e725cd1d195d90800000000000000
+      internalID: -7108618523128634844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_31
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 143
+        width: 52
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6d2590b7ede831c0800000000000000
+      internalID: -4523604246337868438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_32
+      rect:
+        serializedVersion: 2
+        x: 728
+        y: 143
+        width: 52
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bbfe441173548140800000000000000
+      internalID: 4720990054528252849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_33
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 143
+        width: 52
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 119eb257624602b40800000000000000
+      internalID: 5413436868436683025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_34
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 143
+        width: 50
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcd883ecb2aabd5c0800000000000000
+      internalID: -4189567923217986101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_35
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 145
+        width: 46
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53662b5e8823c3c80800000000000000
+      internalID: -8341736846246386123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_36
+      rect:
+        serializedVersion: 2
+        x: 1293
+        y: 146
+        width: 46
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79597629c876294c0800000000000000
+      internalID: -4282246442226575977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_37
+      rect:
+        serializedVersion: 2
+        x: 1369
+        y: 143
+        width: 52
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e55034e9509ae4810800000000000000
+      internalID: 1751523146688824670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_38
+      rect:
+        serializedVersion: 2
+        x: 1449
+        y: 143
+        width: 52
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f538d696058e60300800000000000000
+      internalID: 218117064037860191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_39
+      rect:
+        serializedVersion: 2
+        x: 1531
+        y: 146
+        width: 48
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14825980e32c9e900800000000000000
+      internalID: 714315587602688065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_40
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 77
+        width: 47
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a1fbe88861e80c60800000000000000
+      internalID: 7784719794999914917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_41
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 77
+        width: 47
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d94eef89e7c79450800000000000000
+      internalID: 6095560426625321428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_42
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 77
+        width: 47
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05466e0bc28568170800000000000000
+      internalID: 8180322722134778960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_43
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 75
+        width: 48
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2a5a9843d5829a60800000000000000
+      internalID: 7679347457122785837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_44
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 71
+        width: 52
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a6cbb8fa6f2040e0800000000000000
+      internalID: -2287776474218117464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_45
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 71
+        width: 52
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95057f6f23f0759b0800000000000000
+      internalID: -5091584142152871847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_46
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 73
+        width: 50
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd039a06ab5e38a90800000000000000
+      internalID: -7312748781271174949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_47
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 75
+        width: 50
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc40eb505a0458140800000000000000
+      internalID: 4721250861877953741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_48
+      rect:
+        serializedVersion: 2
+        x: 650
+        y: 75
+        width: 50
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34fac6c5d38238850800000000000000
+      internalID: 6377985741295497027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_49
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 73
+        width: 50
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef68f01e956fd11c0800000000000000
+      internalID: -4531194784176437506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_50
+      rect:
+        serializedVersion: 2
+        x: 809
+        y: 71
+        width: 52
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8a5dd3b0b26f13e0800000000000000
+      internalID: -2080835991750485365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_51
+      rect:
+        serializedVersion: 2
+        x: 889
+        y: 71
+        width: 52
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc19c89c8a7b50b30800000000000000
+      internalID: 4253007358685123020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_52
+      rect:
+        serializedVersion: 2
+        x: 970
+        y: 74
+        width: 50
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a046d88f16eb204f0800000000000000
+      internalID: -863918850510593014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_53
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 76
+        width: 50
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52251d42c712e1bf0800000000000000
+      internalID: -351806903810960859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_54
+      rect:
+        serializedVersion: 2
+        x: 1130
+        y: 76
+        width: 50
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d3364124dded90e0800000000000000
+      internalID: -2261389942523022379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_55
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 74
+        width: 50
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 103e58b5aba83c260800000000000000
+      internalID: 7116684369179566849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_56
+      rect:
+        serializedVersion: 2
+        x: 1289
+        y: 71
+        width: 52
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb7c55d851e3405e0800000000000000
+      internalID: -1944360876830767169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_57
+      rect:
+        serializedVersion: 2
+        x: 1369
+        y: 71
+        width: 52
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5779117e0c7b3b050800000000000000
+      internalID: 5815193583003735925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_58
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 77
+        width: 47
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d7f095943d5f83f0800000000000000
+      internalID: -896395320394450989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_59
+      rect:
+        serializedVersion: 2
+        x: 1532
+        y: 77
+        width: 47
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d89f38c2034f32a50800000000000000
+      internalID: 6495303575340841357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_60
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 5
+        width: 47
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3ee958e76e314080800000000000000
+      internalID: -9205007547367821763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_61
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 5
+        width: 47
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c43fc76118f0bca60800000000000000
+      internalID: 7695261435395109708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_62
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 5
+        width: 47
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e83539e9f31ffcda0800000000000000
+      internalID: -5922249729423223922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_63
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 5
+        width: 47
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da809a40f6893e710800000000000000
+      internalID: 1721387085172639917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_64
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 4
+        width: 48
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f0dd42ba2f7ce9d0800000000000000
+      internalID: -2743678251618676494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cap_soot_65
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 1
+        width: 50
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e7ec234156759e20800000000000000
+      internalID: 3356719188666017766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,3092 @@
+fileFormatVersion: 2
+guid: d2fa2f7e93e8d19489e4b95d78559084
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7716895900453480576
+    second: whale_0
+  - first:
+      213: -4397520024194578228
+    second: whale_1
+  - first:
+      213: -2033525305930379928
+    second: whale_2
+  - first:
+      213: 529094514949162681
+    second: whale_3
+  - first:
+      213: -4059715700986792661
+    second: whale_4
+  - first:
+      213: -4257942331729270267
+    second: whale_5
+  - first:
+      213: 5736509806181203774
+    second: whale_6
+  - first:
+      213: 5726037195879673464
+    second: whale_7
+  - first:
+      213: 6390364661078275375
+    second: whale_8
+  - first:
+      213: -5838023281421771432
+    second: whale_9
+  - first:
+      213: 5474966129816933662
+    second: whale_10
+  - first:
+      213: -8294717531158730622
+    second: whale_11
+  - first:
+      213: 7252132511789130356
+    second: whale_12
+  - first:
+      213: -3507870879917889527
+    second: whale_13
+  - first:
+      213: 3610498653911779183
+    second: whale_14
+  - first:
+      213: 3790291722151901919
+    second: whale_15
+  - first:
+      213: 5182773119481700729
+    second: whale_16
+  - first:
+      213: 2027305494791474600
+    second: whale_17
+  - first:
+      213: 824892669727744986
+    second: whale_18
+  - first:
+      213: -5512884735191836482
+    second: whale_19
+  - first:
+      213: 5422396259696499619
+    second: whale_20
+  - first:
+      213: 4504938201512645149
+    second: whale_21
+  - first:
+      213: 3599352828893742967
+    second: whale_22
+  - first:
+      213: 48171963884105392
+    second: whale_23
+  - first:
+      213: -8569543647085212121
+    second: whale_24
+  - first:
+      213: -4212260129741581421
+    second: whale_25
+  - first:
+      213: 1744949443914407199
+    second: whale_26
+  - first:
+      213: -3495243978517322204
+    second: whale_27
+  - first:
+      213: -4279960336455833003
+    second: whale_28
+  - first:
+      213: -3824613329388155926
+    second: whale_29
+  - first:
+      213: 9058412229476863329
+    second: whale_30
+  - first:
+      213: 7089939689844215906
+    second: whale_31
+  - first:
+      213: 220138043552001017
+    second: whale_32
+  - first:
+      213: 7395464416402159369
+    second: whale_33
+  - first:
+      213: -4645524611191852419
+    second: whale_34
+  - first:
+      213: 481997285548743004
+    second: whale_35
+  - first:
+      213: 2362152285006858039
+    second: whale_36
+  - first:
+      213: -2459326024410006541
+    second: whale_37
+  - first:
+      213: -711644753951806179
+    second: whale_38
+  - first:
+      213: 570271639746584792
+    second: whale_39
+  - first:
+      213: -6530228265400536053
+    second: whale_40
+  - first:
+      213: 2804216207964152057
+    second: whale_41
+  - first:
+      213: 7977840127359506108
+    second: whale_42
+  - first:
+      213: -5950397464740368780
+    second: whale_43
+  - first:
+      213: -5701490360110039183
+    second: whale_44
+  - first:
+      213: -4741036005163478235
+    second: whale_45
+  - first:
+      213: 3658418758185954743
+    second: whale_46
+  - first:
+      213: 1474004388530994682
+    second: whale_47
+  - first:
+      213: -7042847619963224321
+    second: whale_48
+  - first:
+      213: 596956978162883807
+    second: whale_49
+  - first:
+      213: -7653166873238617249
+    second: whale_50
+  - first:
+      213: 6110667513803341463
+    second: whale_51
+  - first:
+      213: 3291059269235861775
+    second: whale_52
+  - first:
+      213: -6261673518129832232
+    second: whale_53
+  - first:
+      213: -6300282468572014963
+    second: whale_54
+  - first:
+      213: -6342653258816085286
+    second: whale_55
+  - first:
+      213: -6650514731664237094
+    second: whale_56
+  - first:
+      213: 4000930969873422428
+    second: whale_57
+  - first:
+      213: -3174279027177028363
+    second: whale_58
+  - first:
+      213: 3657564483180889624
+    second: whale_59
+  - first:
+      213: -8413606051222099320
+    second: whale_60
+  - first:
+      213: -8992038854952090763
+    second: whale_61
+  - first:
+      213: 2351782075862790379
+    second: whale_62
+  - first:
+      213: -3522098775983171283
+    second: whale_63
+  - first:
+      213: -4959522005246287843
+    second: whale_64
+  - first:
+      213: 1242765999713274897
+    second: whale_65
+  - first:
+      213: -2359955724175166319
+    second: whale_66
+  - first:
+      213: 4018464949579103198
+    second: whale_67
+  - first:
+      213: -2754389696048055438
+    second: whale_68
+  - first:
+      213: -1059262469845515951
+    second: whale_69
+  - first:
+      213: -7729360631309826098
+    second: whale_70
+  - first:
+      213: 7311568891553034225
+    second: whale_71
+  - first:
+      213: 3483382596795933049
+    second: whale_72
+  - first:
+      213: -3209254685755925109
+    second: whale_73
+  - first:
+      213: -2592381217232859537
+    second: whale_74
+  - first:
+      213: -1218334434089772730
+    second: whale_75
+  - first:
+      213: -7806408528005114923
+    second: whale_76
+  - first:
+      213: -8533475080042748627
+    second: whale_77
+  - first:
+      213: -1349042605885737493
+    second: whale_78
+  - first:
+      213: -6634037422474956625
+    second: whale_79
+  - first:
+      213: -8640079340960661725
+    second: whale_80
+  - first:
+      213: 3107287303688270223
+    second: whale_81
+  - first:
+      213: -3283403282583272055
+    second: whale_82
+  - first:
+      213: -4733740869028821206
+    second: whale_83
+  - first:
+      213: -8442104098179545431
+    second: whale_84
+  - first:
+      213: -5209869733232812759
+    second: whale_85
+  - first:
+      213: -574393551420508727
+    second: whale_86
+  - first:
+      213: -759174805499292698
+    second: whale_87
+  - first:
+      213: 373508992658519540
+    second: whale_88
+  - first:
+      213: -4875188474155924940
+    second: whale_89
+  - first:
+      213: 4619528751349687419
+    second: whale_90
+  - first:
+      213: -1736850000650567727
+    second: whale_91
+  - first:
+      213: -9181455973039798060
+    second: whale_92
+  - first:
+      213: -4886703270691621045
+    second: whale_93
+  - first:
+      213: 1375775573458358272
+    second: whale_94
+  - first:
+      213: -6568578327048591188
+    second: whale_95
+  - first:
+      213: 7656135932061324070
+    second: whale_96
+  - first:
+      213: -7668467955414948847
+    second: whale_97
+  - first:
+      213: 5692793635199615965
+    second: whale_98
+  - first:
+      213: -2930592584610315069
+    second: whale_99
+  - first:
+      213: -7858777509910913670
+    second: whale_100
+  - first:
+      213: 2635911756232402027
+    second: whale_101
+  - first:
+      213: 4561306115647771685
+    second: whale_102
+  - first:
+      213: 1882995994500292470
+    second: whale_103
+  - first:
+      213: -2716818785236218951
+    second: whale_104
+  - first:
+      213: 7764725153139764335
+    second: whale_105
+  - first:
+      213: 8292429397108699454
+    second: whale_106
+  - first:
+      213: -6672603918941980495
+    second: whale_107
+  - first:
+      213: -7238518860057890965
+    second: whale_108
+  - first:
+      213: -6309940783012406440
+    second: whale_109
+  - first:
+      213: -4327266986791765998
+    second: whale_110
+  - first:
+      213: 132173944324631082
+    second: whale_111
+  - first:
+      213: 4369654987058839942
+    second: whale_112
+  - first:
+      213: 1870111131363868524
+    second: whale_113
+  - first:
+      213: 5455821047973304647
+    second: whale_114
+  - first:
+      213: 6344403030525713474
+    second: whale_115
+  - first:
+      213: 1588511714008740985
+    second: whale_116
+  - first:
+      213: -7051704591325300454
+    second: whale_117
+  - first:
+      213: 2446507814353966413
+    second: whale_118
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: whale_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 088a2338febe71b60800000000000000
+      internalID: 7716895900453480576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_1
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc8073946ded8f2c0800000000000000
+      internalID: -4397520024194578228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_2
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86d8042228777c3e0800000000000000
+      internalID: -2033525305930379928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_3
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b6072878a8b75700800000000000000
+      internalID: 529094514949162681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_4
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b253b99441ef8a7c0800000000000000
+      internalID: -4059715700986792661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_5
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50aad234200c8e4c0800000000000000
+      internalID: -4257942331729270267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_6
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3fb9ff764d2c9f40800000000000000
+      internalID: 5736509806181203774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_7
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87ee417ed78f67f40800000000000000
+      internalID: 5726037195879673464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_8
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f25b7c83dc22fa850800000000000000
+      internalID: 6390364661078275375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_9
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85d1568b1cc2bfea0800000000000000
+      internalID: -5838023281421771432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_10
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e15980dffacfafb40800000000000000
+      internalID: 5474966129816933662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_11
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 288241b4a5e33ec80800000000000000
+      internalID: -8294717531158730622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_12
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 472a0459810c4a460800000000000000
+      internalID: 7252132511789130356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_13
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 908ae8c250a815fc0800000000000000
+      internalID: -3507870879917889527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_14
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f67007085611b1230800000000000000
+      internalID: 3610498653911779183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_15
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdab7fd4d32d99430800000000000000
+      internalID: 3790291722151901919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_16
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 971662251b8ece740800000000000000
+      internalID: 5182773119481700729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_17
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ad4e3c3b9f622c10800000000000000
+      internalID: 2027305494791474600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_18
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad322fc338b927b00800000000000000
+      internalID: 824892669727744986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_19
+      rect:
+        serializedVersion: 2
+        x: 1293
+        y: 229
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb89737ba8c4e73b0800000000000000
+      internalID: -5512884735191836482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_20
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 183
+        width: 62
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3abdd9a4ba8304b40800000000000000
+      internalID: 5422396259696499619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_21
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 183
+        width: 62
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d129f341d61c48e30800000000000000
+      internalID: 4504938201512645149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_22
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 183
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7774283e35873f130800000000000000
+      internalID: 3599352828893742967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_23
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 183
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bee17b55242ba000800000000000000
+      internalID: 48171963884105392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_24
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 183
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72ec744d47dd21980800000000000000
+      internalID: -8569543647085212121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_25
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 183
+        width: 64
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3935631cabb0b85c0800000000000000
+      internalID: -4212260129741581421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_26
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 183
+        width: 64
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1d988b264e473810800000000000000
+      internalID: 1744949443914407199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_27
+      rect:
+        serializedVersion: 2
+        x: 477
+        y: 183
+        width: 64
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 426e621ce166e7fc0800000000000000
+      internalID: -3495243978517322204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_28
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 183
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55ae9cc00c68a94c0800000000000000
+      internalID: -4279960336455833003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_29
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 183
+        width: 66
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aeb489ac07e3ceac0800000000000000
+      internalID: -3824613329388155926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_30
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 183
+        width: 66
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16dc50fdde1f5bd70800000000000000
+      internalID: 9058412229476863329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_31
+      rect:
+        serializedVersion: 2
+        x: 749
+        y: 183
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2609b147596846260800000000000000
+      internalID: 7089939689844215906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_32
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 183
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fb677f52661e0300800000000000000
+      internalID: 220138043552001017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_33
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 142
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90731b034b7f1a660800000000000000
+      internalID: 7395464416402159369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_34
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 183
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d72339aaaf7c78fb0800000000000000
+      internalID: -4645524611191852419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_35
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 142
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c59d5db3af560b600800000000000000
+      internalID: 481997285548743004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_36
+      rect:
+        serializedVersion: 2
+        x: 953
+        y: 183
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 737063decfc08c020800000000000000
+      internalID: 2362152285006858039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_37
+      rect:
+        serializedVersion: 2
+        x: 1021
+        y: 183
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fbfa28c208beddd0800000000000000
+      internalID: -2459326024410006541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_38
+      rect:
+        serializedVersion: 2
+        x: 1089
+        y: 183
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1dae62eddabf16f0800000000000000
+      internalID: -711644753951806179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_39
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 183
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d02390f8030ae700800000000000000
+      internalID: 570271639746584792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_40
+      rect:
+        serializedVersion: 2
+        x: 1225
+        y: 183
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b04f592cdf7ff55a0800000000000000
+      internalID: -6530228265400536053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_41
+      rect:
+        serializedVersion: 2
+        x: 1293
+        y: 183
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f0a815a8c39ae620800000000000000
+      internalID: 2804216207964152057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_42
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 137
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb6de12d35bf6be60800000000000000
+      internalID: 7977840127359506108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_43
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 137
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47ee3c94801fb6da0800000000000000
+      internalID: -5950397464740368780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_44
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 137
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17fb35ba9bc30e0b0800000000000000
+      internalID: -5701490360110039183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_45
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 137
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 523d4e45fd4743eb0800000000000000
+      internalID: -4741036005163478235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_46
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 138
+        width: 66
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bdac493a7055c230800000000000000
+      internalID: 3658418758185954743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_47
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 139
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afdb1c78e27b47410800000000000000
+      internalID: 1474004388530994682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_48
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 140
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffef2ec7767c24e90800000000000000
+      internalID: -7042847619963224321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_49
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 140
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdcd6957531d84800800000000000000
+      internalID: 596956978162883807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_50
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 139
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5343d9e64d7ac590800000000000000
+      internalID: -7653166873238617249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_51
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 137
+        width: 68
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79e74c46ab37dc450800000000000000
+      internalID: 6110667513803341463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_52
+      rect:
+        serializedVersion: 2
+        x: 679
+        y: 137
+        width: 68
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f096f85f7f03cad20800000000000000
+      internalID: 3291059269235861775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_53
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 139
+        width: 66
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8de966c6c111a19a0800000000000000
+      internalID: -6261673518129832232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_54
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 140
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d86d424a976e098a0800000000000000
+      internalID: -6300282468572014963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_55
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 140
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad22bc6477e5af7a0800000000000000
+      internalID: -6342653258816085286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_56
+      rect:
+        serializedVersion: 2
+        x: 1087
+        y: 137
+        width: 68
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: add96a56610a4b3a0800000000000000
+      internalID: -6650514731664237094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_57
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 137
+        width: 68
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c581a2ee489268730800000000000000
+      internalID: 4000930969873422428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_58
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 137
+        width: 66
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f40427fa02b2f3d0800000000000000
+      internalID: -3174279027177028363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_59
+      rect:
+        serializedVersion: 2
+        x: 1292
+        y: 137
+        width: 65
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8160513d48742c230800000000000000
+      internalID: 3657564483180889624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_60
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 91
+        width: 61
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88a64d4afdddc3b80800000000000000
+      internalID: -8413606051222099320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_61
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 91
+        width: 61
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5730214ad4cd53380800000000000000
+      internalID: -8992038854952090763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_62
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 91
+        width: 61
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be0bee4765533a020800000000000000
+      internalID: 2351782075862790379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_63
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 91
+        width: 62
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d295fa9f2ddfe1fc0800000000000000
+      internalID: -3522098775983171283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_64
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 91
+        width: 68
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d10ef8d430d3c2bb0800000000000000
+      internalID: -4959522005246287843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_65
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 91
+        width: 68
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11cc7df97113f3110800000000000000
+      internalID: 1242765999713274897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_66
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 91
+        width: 66
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 194b3eeb5c0cf3fd0800000000000000
+      internalID: -2359955724175166319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_67
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 91
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edb3506b49474c730800000000000000
+      internalID: 4018464949579103198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_68
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 94
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27b3f023a2176c9d0800000000000000
+      internalID: -2754389696048055438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_69
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 94
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15184f8556ebc41f0800000000000000
+      internalID: -1059262469845515951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_70
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 94
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec783ed257bcbb490800000000000000
+      internalID: -7729360631309826098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_71
+      rect:
+        serializedVersion: 2
+        x: 749
+        y: 94
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ffa0d32b29e77560800000000000000
+      internalID: 7311568891553034225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_72
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 94
+        width: 62
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 971acca1406775030800000000000000
+      internalID: 3483382596795933049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_73
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 94
+        width: 62
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8d92cddddf6673d0800000000000000
+      internalID: -3209254685755925109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_74
+      rect:
+        serializedVersion: 2
+        x: 953
+        y: 94
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6ec0789403060cd0800000000000000
+      internalID: -2592381217232859537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_75
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 91
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 649d376894b971fe0800000000000000
+      internalID: -1218334434089772730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_76
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 91
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d3dcaccdc01aa390800000000000000
+      internalID: -7806408528005114923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_77
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 91
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d25676280a1039980800000000000000
+      internalID: -8533475080042748627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_78
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 91
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be53051c5ec374de0800000000000000
+      internalID: -1349042605885737493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_79
+      rect:
+        serializedVersion: 2
+        x: 1292
+        y: 91
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa07bb6ec1a2fe3a0800000000000000
+      internalID: -6634037422474956625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_80
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 45
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32f39d2dd95481880800000000000000
+      internalID: -8640079340960661725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_81
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 45
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f81bb6fe65d4f1b20800000000000000
+      internalID: 3107287303688270223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_82
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 45
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 985c5475c120f62d0800000000000000
+      internalID: -3283403282583272055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_83
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 45
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a27c9c292cf5e4eb0800000000000000
+      internalID: -4733740869028821206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_84
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 45
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a683270d0f97da80800000000000000
+      internalID: -8442104098179545431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_85
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 45
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92d5998a413d2b7b0800000000000000
+      internalID: -5209869733232812759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_86
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 45
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c53e46bb185708f0800000000000000
+      internalID: -574393551420508727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_87
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 45
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e3d9c3698ed675f0800000000000000
+      internalID: -759174805499292698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_88
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 45
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f533db2378fe2500800000000000000
+      internalID: 373508992658519540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_89
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 45
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4328bd0a9e9d75cb0800000000000000
+      internalID: -4875188474155924940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_90
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 45
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b74e6ed8cecdb1040800000000000000
+      internalID: 4619528751349687419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_91
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 45
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dff51b602875e7e0800000000000000
+      internalID: -1736850000650567727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_92
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 45
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d8031e107ae49080800000000000000
+      internalID: -9181455973039798060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_93
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 45
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b47bfa32441fe2cb0800000000000000
+      internalID: -4886703270691621045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_94
+      rect:
+        serializedVersion: 2
+        x: 953
+        y: 45
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00015aa489cb71310800000000000000
+      internalID: 1375775573458358272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_95
+      rect:
+        serializedVersion: 2
+        x: 1022
+        y: 45
+        width: 62
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca860f830d8b7d4a0800000000000000
+      internalID: -6568578327048591188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_96
+      rect:
+        serializedVersion: 2
+        x: 1090
+        y: 45
+        width: 62
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6239e96f01f004a60800000000000000
+      internalID: 7656135932061324070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_97
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 45
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 114a60a1601249590800000000000000
+      internalID: -7668467955414948847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_98
+      rect:
+        serializedVersion: 2
+        x: 1225
+        y: 45
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd38da546add00f40800000000000000
+      internalID: 5692793635199615965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_99
+      rect:
+        serializedVersion: 2
+        x: 1293
+        y: 45
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c488ec32917457d0800000000000000
+      internalID: -2930592584610315069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_100
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 0
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7d5ee80e7300f290800000000000000
+      internalID: -7858777509910913670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_101
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 0
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b642281d6c3a49420800000000000000
+      internalID: 2635911756232402027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_102
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 0
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 524900fceb30d4f30800000000000000
+      internalID: 4561306115647771685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_103
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 0
+        width: 64
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67f5ca561eeb12a10800000000000000
+      internalID: 1882995994500292470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_104
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 0
+        width: 66
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bb03ea85bbeb4ad0800000000000000
+      internalID: -2716818785236218951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_105
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 0
+        width: 66
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6caf633368d1cb60800000000000000
+      internalID: 7764725153139764335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_106
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 0
+        width: 64
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e31bbabf990a41370800000000000000
+      internalID: 8292429397108699454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_107
+      rect:
+        serializedVersion: 2
+        x: 477
+        y: 0
+        width: 64
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b87594b6162663a0800000000000000
+      internalID: -6672603918941980495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_108
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 0
+        width: 64
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6fa846b27d9b8b90800000000000000
+      internalID: -7238518860057890965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_109
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 0
+        width: 64
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85b9bc21a469e68a0800000000000000
+      internalID: -6309940783012406440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_110
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 0
+        width: 64
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21870043a9572f3c0800000000000000
+      internalID: -4327266986791765998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_111
+      rect:
+        serializedVersion: 2
+        x: 749
+        y: 0
+        width: 64
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2a2808808395d100800000000000000
+      internalID: 132173944324631082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_112
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 0
+        width: 64
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68108ae2f0224ac30800000000000000
+      internalID: 4369654987058839942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_113
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 0
+        width: 64
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6f727b6a28f3f910800000000000000
+      internalID: 1870111131363868524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_114
+      rect:
+        serializedVersion: 2
+        x: 953
+        y: 0
+        width: 64
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7495c824658f6bb40800000000000000
+      internalID: 5455821047973304647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_115
+      rect:
+        serializedVersion: 2
+        x: 1021
+        y: 0
+        width: 64
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24c956231f8db0850800000000000000
+      internalID: 6344403030525713474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_116
+      rect:
+        serializedVersion: 2
+        x: 1089
+        y: 0
+        width: 64
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 974b903dcf68b0610800000000000000
+      internalID: 1588511714008740985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_117
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 0
+        width: 64
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1970152900532e90800000000000000
+      internalID: -7051704591325300454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_118
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 0
+        width: 66
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4519ce15edb3f120800000000000000
+      internalID: 2446507814353966413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

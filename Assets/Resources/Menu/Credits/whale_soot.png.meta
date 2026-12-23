@@ -1,0 +1,3092 @@
+fileFormatVersion: 2
+guid: 8c23b8fb20615e249b0057407784c246
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4885445768835823482
+    second: whale_soot_0
+  - first:
+      213: 8320057054462404805
+    second: whale_soot_1
+  - first:
+      213: 8281581062009997623
+    second: whale_soot_2
+  - first:
+      213: 2853258113468091302
+    second: whale_soot_3
+  - first:
+      213: 368528409981601882
+    second: whale_soot_4
+  - first:
+      213: 5797469171468202623
+    second: whale_soot_5
+  - first:
+      213: 4701801905834819172
+    second: whale_soot_6
+  - first:
+      213: 622334098225588980
+    second: whale_soot_7
+  - first:
+      213: 2796283173875540436
+    second: whale_soot_8
+  - first:
+      213: -8091496403565660939
+    second: whale_soot_9
+  - first:
+      213: -8577663817683780434
+    second: whale_soot_10
+  - first:
+      213: -1014948598306000255
+    second: whale_soot_11
+  - first:
+      213: -3985853133938475984
+    second: whale_soot_12
+  - first:
+      213: -991935491884132385
+    second: whale_soot_13
+  - first:
+      213: 2141300659054101102
+    second: whale_soot_14
+  - first:
+      213: -7060692479185507103
+    second: whale_soot_15
+  - first:
+      213: 7120982162637918625
+    second: whale_soot_16
+  - first:
+      213: -975842531650615964
+    second: whale_soot_17
+  - first:
+      213: -5951363685570895534
+    second: whale_soot_18
+  - first:
+      213: -6362940567278351939
+    second: whale_soot_19
+  - first:
+      213: 6827130151065481089
+    second: whale_soot_20
+  - first:
+      213: 5653877200793590449
+    second: whale_soot_21
+  - first:
+      213: -7104110306960408157
+    second: whale_soot_22
+  - first:
+      213: -3412345993165939217
+    second: whale_soot_23
+  - first:
+      213: 563717501930481259
+    second: whale_soot_24
+  - first:
+      213: 697347361394149433
+    second: whale_soot_25
+  - first:
+      213: 1773132201970450121
+    second: whale_soot_26
+  - first:
+      213: 4336396891134996806
+    second: whale_soot_27
+  - first:
+      213: 8583262836675543917
+    second: whale_soot_28
+  - first:
+      213: 2450364251459528317
+    second: whale_soot_29
+  - first:
+      213: 8037673692143765934
+    second: whale_soot_30
+  - first:
+      213: -5242258092216339327
+    second: whale_soot_31
+  - first:
+      213: 8906214686480014740
+    second: whale_soot_32
+  - first:
+      213: -4705921878026568587
+    second: whale_soot_33
+  - first:
+      213: -8014424557477581001
+    second: whale_soot_34
+  - first:
+      213: 8053307064671863259
+    second: whale_soot_35
+  - first:
+      213: 1872616925733155810
+    second: whale_soot_36
+  - first:
+      213: 493500389085622313
+    second: whale_soot_37
+  - first:
+      213: -3131632869971691945
+    second: whale_soot_38
+  - first:
+      213: 5548350597565708165
+    second: whale_soot_39
+  - first:
+      213: -7347794447696676763
+    second: whale_soot_40
+  - first:
+      213: 2361226368413456980
+    second: whale_soot_41
+  - first:
+      213: -6658620920653059884
+    second: whale_soot_42
+  - first:
+      213: 1631379697226247858
+    second: whale_soot_43
+  - first:
+      213: -4667898501885494400
+    second: whale_soot_44
+  - first:
+      213: 1510852673924963126
+    second: whale_soot_45
+  - first:
+      213: -6481374228976617356
+    second: whale_soot_46
+  - first:
+      213: 8495146335516083321
+    second: whale_soot_47
+  - first:
+      213: 5731014342077317091
+    second: whale_soot_48
+  - first:
+      213: -769626644898864181
+    second: whale_soot_49
+  - first:
+      213: 5725360915896081382
+    second: whale_soot_50
+  - first:
+      213: 3573396228513794666
+    second: whale_soot_51
+  - first:
+      213: -2094848579805535253
+    second: whale_soot_52
+  - first:
+      213: 4778389523531096164
+    second: whale_soot_53
+  - first:
+      213: -6147788837583842426
+    second: whale_soot_54
+  - first:
+      213: -8708986891095608713
+    second: whale_soot_55
+  - first:
+      213: 4131388420064374732
+    second: whale_soot_56
+  - first:
+      213: 8221965682868006569
+    second: whale_soot_57
+  - first:
+      213: -1009994622258952831
+    second: whale_soot_58
+  - first:
+      213: -1532838330749181467
+    second: whale_soot_59
+  - first:
+      213: 6885123844601881629
+    second: whale_soot_60
+  - first:
+      213: -7309813522263588436
+    second: whale_soot_61
+  - first:
+      213: -1908060228562879300
+    second: whale_soot_62
+  - first:
+      213: 8965143834551709961
+    second: whale_soot_63
+  - first:
+      213: 649627762520370860
+    second: whale_soot_64
+  - first:
+      213: -2002453620395084900
+    second: whale_soot_65
+  - first:
+      213: 5081085856937700802
+    second: whale_soot_66
+  - first:
+      213: 9155895540915468863
+    second: whale_soot_67
+  - first:
+      213: -8248182505711340582
+    second: whale_soot_68
+  - first:
+      213: -1859759389911008031
+    second: whale_soot_69
+  - first:
+      213: 6335731793415148754
+    second: whale_soot_70
+  - first:
+      213: -276802155288617182
+    second: whale_soot_71
+  - first:
+      213: -459962772667049339
+    second: whale_soot_72
+  - first:
+      213: -6325755562470061759
+    second: whale_soot_73
+  - first:
+      213: -6653096107766246633
+    second: whale_soot_74
+  - first:
+      213: 9012873556324097828
+    second: whale_soot_75
+  - first:
+      213: -8118876130440949168
+    second: whale_soot_76
+  - first:
+      213: -7525764210280292711
+    second: whale_soot_77
+  - first:
+      213: 2348167627270224646
+    second: whale_soot_78
+  - first:
+      213: 8572014123010777252
+    second: whale_soot_79
+  - first:
+      213: 3065178180967077879
+    second: whale_soot_80
+  - first:
+      213: -7259643230427301609
+    second: whale_soot_81
+  - first:
+      213: 6337121229175159323
+    second: whale_soot_82
+  - first:
+      213: 4249927053012493398
+    second: whale_soot_83
+  - first:
+      213: -7622408276056910916
+    second: whale_soot_84
+  - first:
+      213: -3326362533789083643
+    second: whale_soot_85
+  - first:
+      213: -1712904237977843298
+    second: whale_soot_86
+  - first:
+      213: -5801441072087528300
+    second: whale_soot_87
+  - first:
+      213: 5672471110324918319
+    second: whale_soot_88
+  - first:
+      213: -6411929134761504083
+    second: whale_soot_89
+  - first:
+      213: 6587100365510991129
+    second: whale_soot_90
+  - first:
+      213: -3781534808181654011
+    second: whale_soot_91
+  - first:
+      213: 8297232826980490709
+    second: whale_soot_92
+  - first:
+      213: 3323590451059229304
+    second: whale_soot_93
+  - first:
+      213: -3029743188726028279
+    second: whale_soot_94
+  - first:
+      213: -3648485164020543903
+    second: whale_soot_95
+  - first:
+      213: -6872794914090995664
+    second: whale_soot_96
+  - first:
+      213: 7403391083978285768
+    second: whale_soot_97
+  - first:
+      213: -2579929372611016320
+    second: whale_soot_98
+  - first:
+      213: -6821218267213743669
+    second: whale_soot_99
+  - first:
+      213: 119041302341435806
+    second: whale_soot_100
+  - first:
+      213: 2496436060406397669
+    second: whale_soot_101
+  - first:
+      213: -2626389673761367768
+    second: whale_soot_102
+  - first:
+      213: 2321232013351663912
+    second: whale_soot_103
+  - first:
+      213: -2901244143752078139
+    second: whale_soot_104
+  - first:
+      213: 518865800186993117
+    second: whale_soot_105
+  - first:
+      213: -6873607468304877056
+    second: whale_soot_106
+  - first:
+      213: 4539013014245484958
+    second: whale_soot_107
+  - first:
+      213: -5979143817912040856
+    second: whale_soot_108
+  - first:
+      213: 8934398093856323774
+    second: whale_soot_109
+  - first:
+      213: -2590039688877066851
+    second: whale_soot_110
+  - first:
+      213: -4302586515931380991
+    second: whale_soot_111
+  - first:
+      213: 5930060723691692888
+    second: whale_soot_112
+  - first:
+      213: -7563115762967726476
+    second: whale_soot_113
+  - first:
+      213: 6206859035577277004
+    second: whale_soot_114
+  - first:
+      213: -3172682894073378477
+    second: whale_soot_115
+  - first:
+      213: -790169115200682073
+    second: whale_soot_116
+  - first:
+      213: 2191731311351440606
+    second: whale_soot_117
+  - first:
+      213: -4899637934873359115
+    second: whale_soot_118
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: whale_soot_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a77f4e4ea079cc340800000000000000
+      internalID: 4885445768835823482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_1
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c8e63a3fc7c67370800000000000000
+      internalID: 8320057054462404805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_2
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73945b329161ee270800000000000000
+      internalID: 8281581062009997623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_3
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ab44c1132fc89720800000000000000
+      internalID: 2853258113468091302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_4
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a58c796e2a64d1500800000000000000
+      internalID: 368528409981601882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_5
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f72f3a1ce7fb47050800000000000000
+      internalID: 5797469171468202623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_6
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46ef9811ce7204140800000000000000
+      internalID: 4701801905834819172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_7
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fa6958a099f2a800800000000000000
+      internalID: 622334098225588980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_8
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d1e0463bb46ec620800000000000000
+      internalID: 2796283173875540436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_9
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f43e1c34ea35bf80800000000000000
+      internalID: -8091496403565660939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_10
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eacbc38443406f880800000000000000
+      internalID: -8577663817683780434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_11
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 182b0b490ad2ae1f0800000000000000
+      internalID: -1014948598306000255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_12
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03c38b051b76fa8c0800000000000000
+      internalID: -3985853133938475984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_13
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd7d426fcefeb32f0800000000000000
+      internalID: -991935491884132385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_14
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e62ca34ba9d67bd10800000000000000
+      internalID: 2141300659054101102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_15
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ec20ed6991630e90800000000000000
+      internalID: -7060692479185507103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_16
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a11def5c8fc2d260800000000000000
+      internalID: 7120982162637918625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_17
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4654f30436c1572f0800000000000000
+      internalID: -975842531650615964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_18
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 229
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25123687242886da0800000000000000
+      internalID: -5951363685570895534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_19
+      rect:
+        serializedVersion: 2
+        x: 1293
+        y: 229
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db98370344b42b7a0800000000000000
+      internalID: -6362940567278351939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_20
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 183
+        width: 62
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18fed9163b6debe50800000000000000
+      internalID: 6827130151065481089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_21
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 183
+        width: 62
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ba5bfccb5b967e40800000000000000
+      internalID: 5653877200793590449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_22
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 183
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a10f64a051296d90800000000000000
+      internalID: -7104110306960408157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_23
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 183
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: feddd9a0669e4a0d0800000000000000
+      internalID: -3412345993165939217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_24
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 183
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b66ac30d41ab2d700800000000000000
+      internalID: 563717501930481259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_25
+      rect:
+        serializedVersion: 2
+        x: 341
+        y: 183
+        width: 64
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93844f00bb97da900800000000000000
+      internalID: 697347361394149433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_26
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 183
+        width: 64
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ce314ed75e6b9810800000000000000
+      internalID: 1773132201970450121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_27
+      rect:
+        serializedVersion: 2
+        x: 477
+        y: 183
+        width: 64
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 641b53d4ff9fd2c30800000000000000
+      internalID: 4336396891134996806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_28
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 183
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d638bd9e210ed1770800000000000000
+      internalID: 8583262836675543917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_29
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 183
+        width: 66
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d76af8add41710220800000000000000
+      internalID: 2450364251459528317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_30
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 183
+        width: 66
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea94bb833ad8b8f60800000000000000
+      internalID: 8037673692143765934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_31
+      rect:
+        serializedVersion: 2
+        x: 749
+        y: 183
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18437803a02cf37b0800000000000000
+      internalID: -5242258092216339327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_32
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 183
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49d1209f11b399b70800000000000000
+      internalID: 8906214686480014740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_33
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 142
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57cbc772cf431beb0800000000000000
+      internalID: -4705921878026568587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_34
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 183
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73fa164c35b07c090800000000000000
+      internalID: -8014424557477581001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_35
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 142
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd109e86b1813cf60800000000000000
+      internalID: 8053307064671863259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_36
+      rect:
+        serializedVersion: 2
+        x: 953
+        y: 183
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e375b22c2fdcf910800000000000000
+      internalID: 1872616925733155810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_37
+      rect:
+        serializedVersion: 2
+        x: 1021
+        y: 183
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92037fb3df349d600800000000000000
+      internalID: 493500389085622313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_38
+      rect:
+        serializedVersion: 2
+        x: 1089
+        y: 183
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75676623f743a84d0800000000000000
+      internalID: -3131632869971691945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_39
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 183
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 587fa39d873bffc40800000000000000
+      internalID: 5548350597565708165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_40
+      rect:
+        serializedVersion: 2
+        x: 1225
+        y: 183
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 568b37e41e3670a90800000000000000
+      internalID: -7347794447696676763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_41
+      rect:
+        serializedVersion: 2
+        x: 1293
+        y: 183
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45ad19b2fd2c4c020800000000000000
+      internalID: 2361226368413456980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_42
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 137
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d86d723d83d793a0800000000000000
+      internalID: -6658620920653059884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_43
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 137
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2be64f2f033d3a610800000000000000
+      internalID: 1631379697226247858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_44
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 137
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08b798b4b0b483fb0800000000000000
+      internalID: -4667898501885494400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_45
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 137
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63b1f398080a7f410800000000000000
+      internalID: 1510852673924963126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_46
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 138
+        width: 66
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4783a718a788d06a0800000000000000
+      internalID: -6481374228976617356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_47
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 139
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 974c56b3592d4e570800000000000000
+      internalID: 8495146335516083321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_48
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 140
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3efff2e0e27a88f40800000000000000
+      internalID: 5731014342077317091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_49
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 140
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc3a025e4acb155f0800000000000000
+      internalID: -769626644898864181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_50
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 139
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6eb14e23b61947f40800000000000000
+      internalID: 5725360915896081382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_51
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 137
+        width: 68
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6a094aefe0479130800000000000000
+      internalID: 3573396228513794666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_52
+      rect:
+        serializedVersion: 2
+        x: 679
+        y: 137
+        width: 68
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be3a57ec05a9de2e0800000000000000
+      internalID: -2094848579805535253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_53
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 139
+        width: 66
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 460e48464ff305240800000000000000
+      internalID: 4778389523531096164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_54
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 140
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68314b5ef9aaeaaa0800000000000000
+      internalID: -6147788837583842426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_55
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 140
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77276b29096732780800000000000000
+      internalID: -8708986891095608713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_56
+      rect:
+        serializedVersion: 2
+        x: 1087
+        y: 137
+        width: 68
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccf691701e3a55930800000000000000
+      internalID: 4131388420064374732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_57
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 137
+        width: 68
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9aeacca0a3a4a1270800000000000000
+      internalID: 8221965682868006569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_58
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 137
+        width: 66
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18543330e37cbf1f0800000000000000
+      internalID: -1009994622258952831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_59
+      rect:
+        serializedVersion: 2
+        x: 1292
+        y: 137
+        width: 65
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e1a795d8a34abae0800000000000000
+      internalID: -1532838330749181467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_60
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 91
+        width: 61
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d14211068afdc8f50800000000000000
+      internalID: 6885123844601881629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_61
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 91
+        width: 61
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca1c12f94535e8a90800000000000000
+      internalID: -7309813522263588436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_62
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 91
+        width: 61
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbc757ad4553585e0800000000000000
+      internalID: -1908060228562879300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_63
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 91
+        width: 62
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 901fcb271d69a6c70800000000000000
+      internalID: 8965143834551709961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_64
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 91
+        width: 68
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cae22451201f30900800000000000000
+      internalID: 649627762520370860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_65
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 91
+        width: 68
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c93f72daa0bd534e0800000000000000
+      internalID: -2002453620395084900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_66
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 91
+        width: 66
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cd68088aa4a38640800000000000000
+      internalID: 5081085856937700802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_67
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 91
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3a79d40c76401f70800000000000000
+      internalID: 9155895540915468863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_68
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 94
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad3fb7836b1988d80800000000000000
+      internalID: -8248182505711340582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_69
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 94
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ec38a430bec036e0800000000000000
+      internalID: -1859759389911008031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_70
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 94
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d498aa7f7a0de750800000000000000
+      internalID: 6335731793415148754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_71
+      rect:
+        serializedVersion: 2
+        x: 749
+        y: 94
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22f95f408e9982cf0800000000000000
+      internalID: -276802155288617182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_72
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 94
+        width: 62
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58ad6459b42ed99f0800000000000000
+      internalID: -459962772667049339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_73
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 94
+        width: 62
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 149450bc4d66638a0800000000000000
+      internalID: -6325755562470061759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_74
+      rect:
+        serializedVersion: 2
+        x: 953
+        y: 94
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7131f00f6547ba3a0800000000000000
+      internalID: -6653096107766246633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_75
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 91
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42f953a4fb8241d70800000000000000
+      internalID: 9012873556324097828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_76
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 91
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0525badcc25f35f80800000000000000
+      internalID: -8118876130440949168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_77
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 91
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99e15eee25d1f8790800000000000000
+      internalID: -7525764210280292711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_78
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 91
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60b7380140e569020800000000000000
+      internalID: 2348167627270224646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_79
+      rect:
+        serializedVersion: 2
+        x: 1292
+        y: 91
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a060bbad69e5f670800000000000000
+      internalID: 8572014123010777252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_80
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 45
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f712d9c053b98a20800000000000000
+      internalID: 3065178180967077879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_81
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 45
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 719bf46f1f0904b90800000000000000
+      internalID: -7259643230427301609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_82
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 45
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1a7293be2af1f750800000000000000
+      internalID: 6337121229175159323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_83
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 45
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 654e12c3326cafa30800000000000000
+      internalID: 4249927053012493398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_84
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 45
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb351a4ee04c73690800000000000000
+      internalID: -7622408276056910916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_85
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 45
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 508555b36e266d1d0800000000000000
+      internalID: -3326362533789083643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_86
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 45
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e99c111cbaa8a38e0800000000000000
+      internalID: -1712904237977843298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_87
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 45
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49c8cd015142d7fa0800000000000000
+      internalID: -5801441072087528300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_88
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 45
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f281599bb6aa8be40800000000000000
+      internalID: 5672471110324918319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_89
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 45
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da2109d7c604407a0800000000000000
+      internalID: -6411929134761504083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_90
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 45
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91dd02ae1e41a6b50800000000000000
+      internalID: 6587100365510991129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_91
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 45
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50ebe8c902a458bc0800000000000000
+      internalID: -3781534808181654011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_92
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 45
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ddd1e6ab41b52370800000000000000
+      internalID: 8297232826980490709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_93
+      rect:
+        serializedVersion: 2
+        x: 884
+        y: 45
+        width: 66
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8720446f7e3cf1e20800000000000000
+      internalID: 3323590451059229304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_94
+      rect:
+        serializedVersion: 2
+        x: 953
+        y: 45
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90863534f9034f5d0800000000000000
+      internalID: -3029743188726028279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_95
+      rect:
+        serializedVersion: 2
+        x: 1022
+        y: 45
+        width: 62
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16ec546e21afd5dc0800000000000000
+      internalID: -3648485164020543903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_96
+      rect:
+        serializedVersion: 2
+        x: 1090
+        y: 45
+        width: 62
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 030be73707dee90a0800000000000000
+      internalID: -6872794914090995664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_97
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 45
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c2e1dd47f02eb660800000000000000
+      internalID: 7403391083978285768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_98
+      rect:
+        serializedVersion: 2
+        x: 1225
+        y: 45
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0898ce797ef323cd0800000000000000
+      internalID: -2579929372611016320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_99
+      rect:
+        serializedVersion: 2
+        x: 1293
+        y: 45
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc9b157502a2651a0800000000000000
+      internalID: -6821218267213743669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_100
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 0
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9149ab0f6be6a100800000000000000
+      internalID: 119041302341435806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_101
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 0
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eabff8ce5f15a220800000000000000
+      internalID: 2496436060406397669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_102
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 0
+        width: 64
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82913b5c1803d8bd0800000000000000
+      internalID: -2626389673761367768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_103
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 0
+        width: 64
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 829371db73ca63020800000000000000
+      internalID: 2321232013351663912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_104
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 0
+        width: 66
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cc99fc92d5bcb7d0800000000000000
+      internalID: -2901244143752078139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_105
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 0
+        width: 66
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd99e3a32b1633700800000000000000
+      internalID: 518865800186993117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_106
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 0
+        width: 64
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00a373eec6a0c90a0800000000000000
+      internalID: -6873607468304877056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_107
+      rect:
+        serializedVersion: 2
+        x: 477
+        y: 0
+        width: 64
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e992af8a940ddfe30800000000000000
+      internalID: 4539013014245484958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_108
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 0
+        width: 64
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86241606060d50da0800000000000000
+      internalID: -5979143817912040856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_109
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 0
+        width: 64
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb8bb3adabb5dfb70800000000000000
+      internalID: 8934398093856323774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_110
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 0
+        width: 64
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d95b15620a45e0cd0800000000000000
+      internalID: -2590039688877066851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_111
+      rect:
+        serializedVersion: 2
+        x: 749
+        y: 0
+        width: 64
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 103468e1c542a44c0800000000000000
+      internalID: -4302586515931380991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_112
+      rect:
+        serializedVersion: 2
+        x: 817
+        y: 0
+        width: 64
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 853a3243fcecb4250800000000000000
+      internalID: 5930060723691692888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_113
+      rect:
+        serializedVersion: 2
+        x: 885
+        y: 0
+        width: 64
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 476b621e84a6a0790800000000000000
+      internalID: -7563115762967726476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_114
+      rect:
+        serializedVersion: 2
+        x: 953
+        y: 0
+        width: 64
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4ad1825861332650800000000000000
+      internalID: 6206859035577277004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_115
+      rect:
+        serializedVersion: 2
+        x: 1021
+        y: 0
+        width: 64
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3594cc9a7bd58f3d0800000000000000
+      internalID: -3172682894073378477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_116
+      rect:
+        serializedVersion: 2
+        x: 1089
+        y: 0
+        width: 64
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a78aff4061c805f0800000000000000
+      internalID: -790169115200682073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_117
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 0
+        width: 64
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed42430f3089a6e10800000000000000
+      internalID: 2191731311351440606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: whale_soot_118
+      rect:
+        serializedVersion: 2
+        x: 1224
+        y: 0
+        width: 66
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fc48d3f14df00cb0800000000000000
+      internalID: -4899637934873359115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

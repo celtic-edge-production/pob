@@ -20,6 +20,7 @@ namespace PirateBomb
         MenuVoyage _voyage;
         RectTransform _options; // only with the islands: elsewhere, the options are a window
         OptionsPage _optionsPage;
+        CreditsPage _credits;
         GameObject _homeBar, _playBar, _optionsBar;
         SignMenu _signs;
         Text _toastText;
@@ -49,6 +50,7 @@ namespace PirateBomb
         void Start()
         {
             TimeFx.ResetTime();
+            AudioFx.MusicLevel = 1f;
             LoadingCurtain.Open(); // back here because the room could not be joined
             PlayerController.UiBlocksInput = false;
             var canvas = UI.Canvas("Menu", 0);
@@ -182,6 +184,12 @@ namespace PirateBomb
             OptionsPanel.Open(_root, () => { if (_homePage != null) _homePage.gameObject.SetActive(true); });
         }
 
+        /// <summary>The credits are played over the menu, which waits under them.</summary>
+        void OpenCredits()
+        {
+            if (_credits == null) _credits = CreditsPage.Open(_root, OptionsPage.CreditsSign);
+        }
+
         RectTransform NewScreen(string name, bool dim)
         {
             var screen = UI.Stretch(_root, name);
@@ -205,7 +213,9 @@ namespace PirateBomb
             var right = new Vector2(1, 0.5f);
             if (!back)
             {
-                UI.Text(bar, "v" + Application.version + "  ·  Sprites : Pixel Frog  ·  Police : Pixelify Sans (OFL)", 22, UI.Muted, TextAnchor.MiddleRight, right, right, new Vector2(-48, 0), new Vector2(1000, 40), false, false);
+                // without the islands there is no "Crédits" sign: they are written here
+                string credits = _voyage != null ? "" : "  ·  Sprites : Pixel Frog  ·  Police : Pixelify Sans (OFL)";
+                UI.Text(bar, "v" + Application.version + credits, 22, UI.Muted, TextAnchor.MiddleRight, right, right, new Vector2(-48, 0), new Vector2(1000, 40), false, false);
                 return bar.gameObject;
             }
             var b = MenuKit.Plank(bar, "Retour", Back, 0, 0, 240, 54, 30);
@@ -424,7 +434,7 @@ namespace PirateBomb
             var title = MenuKit.Group(MenuStage.Create(_options, "page"), "title", 84, 44, 480, 120);
             MenuKit.Inked(MenuKit.Label(title, "Options", 104, MenuKit.Cream, TextAnchor.MiddleLeft, 0, 0, 480, 104));
             _voyage.AddDrop(title, MenuVoyage.Stop.Options, 200, 0.62f, 0.45f);
-            _optionsPage = OptionsPage.Create(_voyage.OptionsLand, _root);
+            _optionsPage = OptionsPage.Create(_voyage.OptionsLand, _root, OpenCredits);
             _optionsBar = Bar(_options, true, new PromptBar.Prompt("", "pad_dpad", "Choisir"), new PromptBar.Prompt("mouse_left", "pad_a", "Valider"), new PromptBar.Prompt("key_esc", "pad_b", "Retour"));
         }
 

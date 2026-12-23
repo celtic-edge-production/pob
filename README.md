@@ -85,4 +85,6 @@ Editor/       PirateBombSetup (génération), import des textures, installeur de
 - Modifier l'arène : tableau `Layout` dans `PirateBombSetup` (`#` bloc, `=` plateforme, `S` spawn, `B` bombe d'entraînement, `c w k t h b x` décor), puis *Régénérer > Scènes* (écrase les cinq scènes).
 
 ## Crédits
-Sprites : Pirate Bomb par Pixel Frog. Police : Pixelify Sans (OFL, voir `Fonts/`). SFX et musique : générés procéduralement pour le projet.
+Joués dans le jeu (Options > Crédits) : noms dans `Scripts/UI/CreditsText.cs`, licences dans `Resources/Licences/`.
+
+Sprites : Pirate Bomb et Treasure Hunters par Pixel Frog (CC0). Icônes de touches : Kenney (CC0). Police : Pixelify Sans (OFL, voir `Fonts/`). SFX et musique : générés procéduralement pour le projet.

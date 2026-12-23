@@ -1,0 +1,1767 @@
+fileFormatVersion: 2
+guid: 4faf65d0618f7a84b9560a3ab4ac924b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5825962325020897370
+    second: bald_soot_0
+  - first:
+      213: 5867099923303846424
+    second: bald_soot_1
+  - first:
+      213: 1145547470577980568
+    second: bald_soot_2
+  - first:
+      213: -77024501438101526
+    second: bald_soot_3
+  - first:
+      213: 2378670824417474479
+    second: bald_soot_4
+  - first:
+      213: 5635787657247252307
+    second: bald_soot_5
+  - first:
+      213: 195744942254328313
+    second: bald_soot_6
+  - first:
+      213: -8703211985537973111
+    second: bald_soot_7
+  - first:
+      213: 148962951867988132
+    second: bald_soot_8
+  - first:
+      213: 3847350598954790192
+    second: bald_soot_9
+  - first:
+      213: -4634037899047311734
+    second: bald_soot_10
+  - first:
+      213: 3354644623133507620
+    second: bald_soot_11
+  - first:
+      213: 8220779473536463562
+    second: bald_soot_12
+  - first:
+      213: 7828986151290385456
+    second: bald_soot_13
+  - first:
+      213: -8920263347132893566
+    second: bald_soot_14
+  - first:
+      213: 3659418487031044597
+    second: bald_soot_15
+  - first:
+      213: 5687005942227923597
+    second: bald_soot_16
+  - first:
+      213: -1569440228727639191
+    second: bald_soot_17
+  - first:
+      213: 7739261760438399719
+    second: bald_soot_18
+  - first:
+      213: -8802533284742827120
+    second: bald_soot_19
+  - first:
+      213: 6917246273682387237
+    second: bald_soot_20
+  - first:
+      213: -2163574296660396895
+    second: bald_soot_21
+  - first:
+      213: -4528092674941743090
+    second: bald_soot_22
+  - first:
+      213: -4994622507521156326
+    second: bald_soot_23
+  - first:
+      213: 7278027120012651569
+    second: bald_soot_24
+  - first:
+      213: -1792640442056446571
+    second: bald_soot_25
+  - first:
+      213: 4323521021219568827
+    second: bald_soot_26
+  - first:
+      213: 5056170431225581779
+    second: bald_soot_27
+  - first:
+      213: -3548726798791845481
+    second: bald_soot_28
+  - first:
+      213: -5525795629769899473
+    second: bald_soot_29
+  - first:
+      213: -359916460021011115
+    second: bald_soot_30
+  - first:
+      213: 3378849744447971858
+    second: bald_soot_31
+  - first:
+      213: -5508263709419925046
+    second: bald_soot_32
+  - first:
+      213: 2855664422831494767
+    second: bald_soot_33
+  - first:
+      213: -5407204437506309877
+    second: bald_soot_34
+  - first:
+      213: 8675526723675212196
+    second: bald_soot_35
+  - first:
+      213: 6115213078065239646
+    second: bald_soot_36
+  - first:
+      213: 8474317146505197789
+    second: bald_soot_37
+  - first:
+      213: -3641520542285350409
+    second: bald_soot_38
+  - first:
+      213: -1858166661814546462
+    second: bald_soot_39
+  - first:
+      213: -1633683298055419748
+    second: bald_soot_40
+  - first:
+      213: -8254715590275495361
+    second: bald_soot_41
+  - first:
+      213: -7305208326538570615
+    second: bald_soot_42
+  - first:
+      213: 4386811910499957754
+    second: bald_soot_43
+  - first:
+      213: -3279402165435004152
+    second: bald_soot_44
+  - first:
+      213: -8897490298146859258
+    second: bald_soot_45
+  - first:
+      213: -8375985649408211902
+    second: bald_soot_46
+  - first:
+      213: 3072667654530189737
+    second: bald_soot_47
+  - first:
+      213: 8053887863187185017
+    second: bald_soot_48
+  - first:
+      213: -7492824151151094642
+    second: bald_soot_49
+  - first:
+      213: 8773066593001185404
+    second: bald_soot_50
+  - first:
+      213: 569530891223232163
+    second: bald_soot_51
+  - first:
+      213: 7759264148702394866
+    second: bald_soot_52
+  - first:
+      213: -4473758001861281711
+    second: bald_soot_53
+  - first:
+      213: -3664175447210782695
+    second: bald_soot_54
+  - first:
+      213: -4830890109479856273
+    second: bald_soot_55
+  - first:
+      213: 1528655378405363593
+    second: bald_soot_56
+  - first:
+      213: 967699103134896731
+    second: bald_soot_57
+  - first:
+      213: -5937189044035059727
+    second: bald_soot_58
+  - first:
+      213: -7422788996272507120
+    second: bald_soot_59
+  - first:
+      213: -6780232262153116774
+    second: bald_soot_60
+  - first:
+      213: -3081327290702636624
+    second: bald_soot_61
+  - first:
+      213: -7051184524191092407
+    second: bald_soot_62
+  - first:
+      213: -3414639076518405381
+    second: bald_soot_63
+  - first:
+      213: -1589303161559586973
+    second: bald_soot_64
+  - first:
+      213: -636655236059794809
+    second: bald_soot_65
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bald_soot_0
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 200
+        width: 41
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6af0256f126062fa0800000000000000
+      internalID: -5825962325020897370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_1
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 200
+        width: 41
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8125f368b402c6150800000000000000
+      internalID: 5867099923303846424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_2
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 200
+        width: 41
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 894d529ea5dc5ef00800000000000000
+      internalID: 1145547470577980568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_3
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 200
+        width: 41
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae7c7c0cf9a5eeef0800000000000000
+      internalID: -77024501438101526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_4
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 200
+        width: 41
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa73df6138cb20120800000000000000
+      internalID: 2378670824417474479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_5
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 200
+        width: 41
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35fd0cbb307563e40800000000000000
+      internalID: 5635787657247252307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_6
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 200
+        width: 41
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f906a5ecfc67b200800000000000000
+      internalID: 195744942254328313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_7
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 200
+        width: 41
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 984461d8fcaf73780800000000000000
+      internalID: -8703211985537973111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_8
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 200
+        width: 41
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a8f8c6f309311200800000000000000
+      internalID: 148962951867988132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_9
+      rect:
+        serializedVersion: 2
+        x: 575
+        y: 200
+        width: 41
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03d26115cf8846530800000000000000
+      internalID: 3847350598954790192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_10
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 200
+        width: 41
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a86669f351790bfb0800000000000000
+      internalID: -4634037899047311734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_11
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 200
+        width: 41
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4200c85d2871e8e20800000000000000
+      internalID: 3354644623133507620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_12
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 200
+        width: 41
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac2b6f82063161270800000000000000
+      internalID: 8220779473536463562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_13
+      rect:
+        serializedVersion: 2
+        x: 827
+        y: 200
+        width: 41
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 034bd13cc6526ac60800000000000000
+      internalID: 7828986151290385456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_14
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 200
+        width: 41
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 286f4335fbbd43480800000000000000
+      internalID: -8920263347132893566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_15
+      rect:
+        serializedVersion: 2
+        x: 953
+        y: 200
+        width: 41
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f99bfbb9bdd8c230800000000000000
+      internalID: 3659418487031044597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_16
+      rect:
+        serializedVersion: 2
+        x: 1016
+        y: 200
+        width: 41
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d82f70ef5cd4cee40800000000000000
+      internalID: 5687005942227923597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_17
+      rect:
+        serializedVersion: 2
+        x: 1079
+        y: 200
+        width: 41
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9633b7e5d6a383ae0800000000000000
+      internalID: -1569440228727639191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_18
+      rect:
+        serializedVersion: 2
+        x: 1142
+        y: 200
+        width: 41
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e2f1b61191676b60800000000000000
+      internalID: 7739261760438399719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_19
+      rect:
+        serializedVersion: 2
+        x: 1205
+        y: 200
+        width: 40
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 093f9578d9e17d580800000000000000
+      internalID: -8802533284742827120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_20
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 133
+        width: 40
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 521bbb636defeff50800000000000000
+      internalID: 6917246273682387237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_21
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 133
+        width: 40
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a4346ae3a079f1e0800000000000000
+      internalID: -2163574296660396895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_22
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 133
+        width: 40
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e009c08f3bbf821c0800000000000000
+      internalID: -4528092674941743090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_23
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 133
+        width: 40
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1bd704ca498faab0800000000000000
+      internalID: -4994622507521156326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_24
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 133
+        width: 40
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13c6302ea1fb00560800000000000000
+      internalID: 7278027120012651569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_25
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 133
+        width: 40
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59de93904034f17e0800000000000000
+      internalID: -1792640442056446571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_26
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 133
+        width: 40
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbcf9b8367b300c30800000000000000
+      internalID: 4323521021219568827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_27
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 133
+        width: 40
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d0d80de7302b2640800000000000000
+      internalID: 5056170431225581779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_28
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 133
+        width: 40
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7995a1947c360cec0800000000000000
+      internalID: -3548726798791845481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_29
+      rect:
+        serializedVersion: 2
+        x: 575
+        y: 133
+        width: 40
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f22c822d62e6053b0800000000000000
+      internalID: -5525795629769899473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_30
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 133
+        width: 40
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55da1a3f2e1510bf0800000000000000
+      internalID: -359916460021011115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_31
+      rect:
+        serializedVersion: 2
+        x: 701
+        y: 133
+        width: 40
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 212ad3fc0f514ee20800000000000000
+      internalID: 3378849744447971858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_32
+      rect:
+        serializedVersion: 2
+        x: 764
+        y: 68
+        width: 44
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac199de1757be83b0800000000000000
+      internalID: -5508263709419925046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_33
+      rect:
+        serializedVersion: 2
+        x: 827
+        y: 69
+        width: 44
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f669790a9ab51a720800000000000000
+      internalID: 2855664422831494767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_34
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 135
+        width: 41
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0145827630c5f4b0800000000000000
+      internalID: -5407204437506309877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_35
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 138
+        width: 42
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a9c11c1799a56870800000000000000
+      internalID: 8675526723675212196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_36
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 138
+        width: 42
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e56d6eb05e99dd450800000000000000
+      internalID: 6115213078065239646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_37
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 138
+        width: 42
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd8b17fbb82da9570800000000000000
+      internalID: 8474317146505197789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_38
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 137
+        width: 42
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f93bc24c58b67dc0800000000000000
+      internalID: -3641520542285350409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_39
+      rect:
+        serializedVersion: 2
+        x: 1205
+        y: 134
+        width: 41
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ef021d14477636e0800000000000000
+      internalID: -1858166661814546462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_40
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 66
+        width: 43
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c980bef22bdf359e0800000000000000
+      internalID: -1633683298055419748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_41
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 66
+        width: 43
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3a00cfe7eb517d80800000000000000
+      internalID: -8254715590275495361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_42
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 68
+        width: 41
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 984517e4bbfae9a90800000000000000
+      internalID: -7305208326538570615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_43
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 71
+        width: 41
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afb7dc5b03611ec30800000000000000
+      internalID: 4386811910499957754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_44
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 71
+        width: 41
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80b89950b193d72d0800000000000000
+      internalID: -3279402165435004152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_45
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 67
+        width: 41
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 607d87af6b3c58480800000000000000
+      internalID: -8897490298146859258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_46
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 66
+        width: 43
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24401430e6582cb80800000000000000
+      internalID: -8375985649408211902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_47
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 66
+        width: 43
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a9ca1db3fe44aa20800000000000000
+      internalID: 3072667654530189737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_48
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 66
+        width: 41
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97d1a1a175825cf60800000000000000
+      internalID: 8053887863187185017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_49
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 66
+        width: 42
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e84db2a1224240890800000000000000
+      internalID: -7492824151151094642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_50
+      rect:
+        serializedVersion: 2
+        x: 637
+        y: 66
+        width: 42
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c70aeaaa59130c970800000000000000
+      internalID: 8773066593001185404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_51
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 66
+        width: 42
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3aee8fbf35167e700800000000000000
+      internalID: 569530891223232163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_52
+      rect:
+        serializedVersion: 2
+        x: 892
+        y: 75
+        width: 42
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f974d502a17eab60800000000000000
+      internalID: 7759264148702394866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_53
+      rect:
+        serializedVersion: 2
+        x: 955
+        y: 72
+        width: 39
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1583fffdcc40ae1c0800000000000000
+      internalID: -4473758001861281711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_54
+      rect:
+        serializedVersion: 2
+        x: 1018
+        y: 70
+        width: 39
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9101b4a28db362dc0800000000000000
+      internalID: -3664175447210782695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_55
+      rect:
+        serializedVersion: 2
+        x: 1078
+        y: 66
+        width: 43
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6751836a0b35fcb0800000000000000
+      internalID: -4830890109479856273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_56
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 66
+        width: 43
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98f87dda7ffd63510800000000000000
+      internalID: 1528655378405363593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_57
+      rect:
+        serializedVersion: 2
+        x: 1205
+        y: 66
+        width: 41
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b52d1db0535fd6d00800000000000000
+      internalID: 967699103134896731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_58
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 3
+        width: 43
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fff2f1650eda9da0800000000000000
+      internalID: -5937189044035059727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_59
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 3
+        width: 43
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 017bf7a4cb4fcf890800000000000000
+      internalID: -7422788996272507120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_60
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 3
+        width: 43
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9368b74ea6c7e1a0800000000000000
+      internalID: -6780232262153116774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_61
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 3
+        width: 43
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b9d3f8972dec35d0800000000000000
+      internalID: -3081327290702636624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_62
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 3
+        width: 43
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 941bbd5b809252e90800000000000000
+      internalID: -7051184524191092407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_63
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 3
+        width: 44
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfad3f7f9d3cc90d0800000000000000
+      internalID: -3414639076518405381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_64
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 2
+        width: 42
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 367e5dee139a1f9e0800000000000000
+      internalID: -1589303161559586973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bald_soot_65
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 0
+        width: 41
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 782734a9f652a27f0800000000000000
+      internalID: -636655236059794809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,1717 @@
+fileFormatVersion: 2
+guid: ec73bea5b463fb046816ecde4ca16bca
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4861633932623811035
+    second: cuc_soot_0
+  - first:
+      213: 5688340997979777839
+    second: cuc_soot_1
+  - first:
+      213: 2723685850373233272
+    second: cuc_soot_2
+  - first:
+      213: 2457505951721245700
+    second: cuc_soot_3
+  - first:
+      213: -614557021456216683
+    second: cuc_soot_4
+  - first:
+      213: -6043593206357908618
+    second: cuc_soot_5
+  - first:
+      213: 1691317073147090021
+    second: cuc_soot_6
+  - first:
+      213: -8962276846866997109
+    second: cuc_soot_7
+  - first:
+      213: 3286700940964913208
+    second: cuc_soot_8
+  - first:
+      213: -4463638478512714633
+    second: cuc_soot_9
+  - first:
+      213: -1495312263805855948
+    second: cuc_soot_10
+  - first:
+      213: 2951575303277608479
+    second: cuc_soot_11
+  - first:
+      213: 4450416513544016125
+    second: cuc_soot_12
+  - first:
+      213: -8815732615626709216
+    second: cuc_soot_13
+  - first:
+      213: 297318641244733374
+    second: cuc_soot_14
+  - first:
+      213: 3417838372088318159
+    second: cuc_soot_15
+  - first:
+      213: 3779723424041088564
+    second: cuc_soot_16
+  - first:
+      213: 2012946336882561935
+    second: cuc_soot_17
+  - first:
+      213: -4460487495251962741
+    second: cuc_soot_18
+  - first:
+      213: 3681499332060829114
+    second: cuc_soot_19
+  - first:
+      213: -8026198158325372434
+    second: cuc_soot_20
+  - first:
+      213: -2144316085891452177
+    second: cuc_soot_21
+  - first:
+      213: 1650141285836411416
+    second: cuc_soot_22
+  - first:
+      213: 6850325513766855208
+    second: cuc_soot_23
+  - first:
+      213: 229610166696696684
+    second: cuc_soot_24
+  - first:
+      213: -8891525244437038458
+    second: cuc_soot_25
+  - first:
+      213: -2189090713776482632
+    second: cuc_soot_26
+  - first:
+      213: -2143468147536637426
+    second: cuc_soot_27
+  - first:
+      213: -4256441777173904634
+    second: cuc_soot_28
+  - first:
+      213: -1300105948680934427
+    second: cuc_soot_29
+  - first:
+      213: 5729610585513873736
+    second: cuc_soot_30
+  - first:
+      213: -1566021805323236046
+    second: cuc_soot_31
+  - first:
+      213: 7481443046662871761
+    second: cuc_soot_32
+  - first:
+      213: -590407899164228202
+    second: cuc_soot_33
+  - first:
+      213: -5292152347366784171
+    second: cuc_soot_34
+  - first:
+      213: -274683926429554937
+    second: cuc_soot_35
+  - first:
+      213: 7898548475726323066
+    second: cuc_soot_36
+  - first:
+      213: 3742761622466133757
+    second: cuc_soot_37
+  - first:
+      213: -1283627984699495004
+    second: cuc_soot_38
+  - first:
+      213: 7243559129081019657
+    second: cuc_soot_39
+  - first:
+      213: 2514700071537045802
+    second: cuc_soot_40
+  - first:
+      213: 6593353931563753770
+    second: cuc_soot_41
+  - first:
+      213: -6311162621879348208
+    second: cuc_soot_42
+  - first:
+      213: 3244375276142437305
+    second: cuc_soot_43
+  - first:
+      213: -3812463047873511744
+    second: cuc_soot_44
+  - first:
+      213: -6125660458934986492
+    second: cuc_soot_45
+  - first:
+      213: -8452486111057779057
+    second: cuc_soot_46
+  - first:
+      213: 6901397608189647859
+    second: cuc_soot_47
+  - first:
+      213: -2188485529331766413
+    second: cuc_soot_48
+  - first:
+      213: 7694883448755874886
+    second: cuc_soot_49
+  - first:
+      213: -440809595845567884
+    second: cuc_soot_50
+  - first:
+      213: 772082397078242524
+    second: cuc_soot_51
+  - first:
+      213: -4100433750632621079
+    second: cuc_soot_52
+  - first:
+      213: 4767801645717075421
+    second: cuc_soot_53
+  - first:
+      213: -4675044818196063188
+    second: cuc_soot_54
+  - first:
+      213: -2096216076718584411
+    second: cuc_soot_55
+  - first:
+      213: 4955514307870545739
+    second: cuc_soot_56
+  - first:
+      213: 6393146341281169837
+    second: cuc_soot_57
+  - first:
+      213: 1952434566166069874
+    second: cuc_soot_58
+  - first:
+      213: 5777225601998356315
+    second: cuc_soot_59
+  - first:
+      213: 534655489023043599
+    second: cuc_soot_60
+  - first:
+      213: -731886095929855007
+    second: cuc_soot_61
+  - first:
+      213: -7789608664037363332
+    second: cuc_soot_62
+  - first:
+      213: -3105806594968562919
+    second: cuc_soot_63
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: cuc_soot_0
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 203
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd1170ebd4ef77340800000000000000
+      internalID: 4861633932623811035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_1
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 203
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2b20e1effb01fe40800000000000000
+      internalID: 5688340997979777839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_2
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 135
+        width: 32
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87a1147a9d97cc520800000000000000
+      internalID: 2723685850373233272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_3
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 203
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40cc0c584a0da1220800000000000000
+      internalID: 2457505951721245700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_4
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 135
+        width: 32
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59d41e125a7a877f0800000000000000
+      internalID: -614557021456216683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_5
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 203
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 673a218cff7d02ca0800000000000000
+      internalID: -6043593206357908618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_6
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 203
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5645c73cae3c87710800000000000000
+      internalID: 1691317073147090021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_7
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 203
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b80e8c321b89f9380800000000000000
+      internalID: -8962276846866997109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_8
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 203
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 830e7259715bc9d20800000000000000
+      internalID: 3286700940964913208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_9
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 203
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77c0c720478fd02c0800000000000000
+      internalID: -4463638478512714633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_10
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 203
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43711972b659f3be0800000000000000
+      internalID: -1495312263805855948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_11
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 203
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1e7da7a91a16f820800000000000000
+      internalID: 2951575303277608479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_12
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 203
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df0d2506d3e03cd30800000000000000
+      internalID: 4450416513544016125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_13
+      rect:
+        serializedVersion: 2
+        x: 719
+        y: 203
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 027aeb2d4e938a580800000000000000
+      internalID: -8815732615626709216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_14
+      rect:
+        serializedVersion: 2
+        x: 783
+        y: 203
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebf7e7c9ab9402400800000000000000
+      internalID: 297318641244733374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_15
+      rect:
+        serializedVersion: 2
+        x: 847
+        y: 203
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc8060414e99e6f20800000000000000
+      internalID: 3417838372088318159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_16
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 203
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4363137ad66447430800000000000000
+      internalID: 3779723424041088564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_17
+      rect:
+        serializedVersion: 2
+        x: 975
+        y: 203
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f831fc1470c6feb10800000000000000
+      internalID: 2012946336882561935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_18
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 203
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b845f68714a2912c0800000000000000
+      internalID: -4460487495251962741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_19
+      rect:
+        serializedVersion: 2
+        x: 1102
+        y: 203
+        width: 34
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab5d2581320571330800000000000000
+      internalID: 3681499332060829114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_20
+      rect:
+        serializedVersion: 2
+        x: 1166
+        y: 203
+        width: 34
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee92f14bc473d9090800000000000000
+      internalID: -8026198158325372434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_21
+      rect:
+        serializedVersion: 2
+        x: 1231
+        y: 203
+        width: 32
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe2b84681ebdd32e0800000000000000
+      internalID: -2144316085891452177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_22
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 135
+        width: 32
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8125c73b1ca76e610800000000000000
+      internalID: 1650141285836411416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_23
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 135
+        width: 32
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8226edb92ce311f50800000000000000
+      internalID: 6850325513766855208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_24
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 135
+        width: 32
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6b56c6ea3dbf2300800000000000000
+      internalID: 229610166696696684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_25
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 135
+        width: 32
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68a79e546e4fa9480800000000000000
+      internalID: -8891525244437038458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_26
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 135
+        width: 31
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b61f381899ce91e0800000000000000
+      internalID: -2189090713776482632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_27
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 135
+        width: 31
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e02d6be831fd042e0800000000000000
+      internalID: -2143468147536637426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_28
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 135
+        width: 31
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 603ca6851c41ee4c0800000000000000
+      internalID: -4256441777173904634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_29
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 135
+        width: 32
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eb2086278815fde0800000000000000
+      internalID: -1300105948680934427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_30
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 135
+        width: 32
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8415fd2887aa38f40800000000000000
+      internalID: 5729610585513873736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_31
+      rect:
+        serializedVersion: 2
+        x: 719
+        y: 70
+        width: 32
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23d4137177f544ae0800000000000000
+      internalID: -1566021805323236046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_32
+      rect:
+        serializedVersion: 2
+        x: 783
+        y: 70
+        width: 32
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1da18a300dc63d760800000000000000
+      internalID: 7481443046662871761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_33
+      rect:
+        serializedVersion: 2
+        x: 847
+        y: 70
+        width: 32
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6954bb1d4237ec7f0800000000000000
+      internalID: -590407899164228202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_34
+      rect:
+        serializedVersion: 2
+        x: 910
+        y: 135
+        width: 34
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55304f5aa7f7e86b0800000000000000
+      internalID: -5292152347366784171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_35
+      rect:
+        serializedVersion: 2
+        x: 974
+        y: 135
+        width: 34
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70728ab9c60203cf0800000000000000
+      internalID: -274683926429554937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_36
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 137
+        width: 32
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7dded88df74d9d60800000000000000
+      internalID: 7898548475726323066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_37
+      rect:
+        serializedVersion: 2
+        x: 1103
+        y: 139
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfefe0a9dd5f0f330800000000000000
+      internalID: 3742761622466133757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_38
+      rect:
+        serializedVersion: 2
+        x: 1167
+        y: 139
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ad6c3c1623af2ee0800000000000000
+      internalID: -1283627984699495004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_39
+      rect:
+        serializedVersion: 2
+        x: 1231
+        y: 137
+        width: 32
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90d796e56aa468460800000000000000
+      internalID: 7243559129081019657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_40
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 67
+        width: 34
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a217d90446206e220800000000000000
+      internalID: 2514700071537045802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_41
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 67
+        width: 34
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a216849b77c408b50800000000000000
+      internalID: 6593353931563753770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_42
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 70
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 014982b880f3a68a0800000000000000
+      internalID: -6311162621879348208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_43
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 72
+        width: 32
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b3a78ccf16560d20800000000000000
+      internalID: 3244375276142437305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_44
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 72
+        width: 32
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ce3238ae09671bc0800000000000000
+      internalID: -3812463047873511744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_45
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 70
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 409168a84484dfaa0800000000000000
+      internalID: -6125660458934986492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_46
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 67
+        width: 34
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f866a794aacb2ba80800000000000000
+      internalID: -8452486111057779057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_47
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 67
+        width: 34
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fbdfd93f80b6cf50800000000000000
+      internalID: 6901397608189647859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_48
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 67
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37be8149100f0a1e0800000000000000
+      internalID: -2188485529331766413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_49
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 67
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64c60273ab7b9ca60800000000000000
+      internalID: 7694883448755874886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_50
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 68
+        width: 32
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47a9a02120ee1e9f0800000000000000
+      internalID: -440809595845567884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_51
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 67
+        width: 32
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd44e2779dcf6ba00800000000000000
+      internalID: 772082397078242524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_52
+      rect:
+        serializedVersion: 2
+        x: 975
+        y: 67
+        width: 36
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9eb15849a355817c0800000000000000
+      internalID: -4100433750632621079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_53
+      rect:
+        serializedVersion: 2
+        x: 1039
+        y: 67
+        width: 36
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd53d7cf552aa2240800000000000000
+      internalID: 4767801645717075421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_54
+      rect:
+        serializedVersion: 2
+        x: 1103
+        y: 67
+        width: 36
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2c946ed187ee1fb0800000000000000
+      internalID: -4675044818196063188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_55
+      rect:
+        serializedVersion: 2
+        x: 1167
+        y: 67
+        width: 34
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5adc9be959eb8e2e0800000000000000
+      internalID: -2096216076718584411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_56
+      rect:
+        serializedVersion: 2
+        x: 1235
+        y: 70
+        width: 28
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b475dffe10685c440800000000000000
+      internalID: 4955514307870545739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_57
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 2
+        width: 28
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da1072d99b409b850800000000000000
+      internalID: 6393146341281169837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_58
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 2
+        width: 28
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 272c58bb4e0781b10800000000000000
+      internalID: 1952434566166069874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_59
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 2
+        width: 28
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5f77627314dc2050800000000000000
+      internalID: 5777225601998356315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_60
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 2
+        width: 28
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f086e64a55a7b6700800000000000000
+      internalID: 534655489023043599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_61
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 2
+        width: 27
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e3bd043971d7d5f0800000000000000
+      internalID: -731886095929855007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_62
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 1
+        width: 30
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c717fb0f030c5e390800000000000000
+      internalID: -7789608664037363332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cuc_soot_63
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 0
+        width: 32
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91355dd6b55f5e4d0800000000000000
+      internalID: -3105806594968562919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable: {}
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

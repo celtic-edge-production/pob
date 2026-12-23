@@ -816,7 +816,12 @@ namespace PanicOnBoard
                 var awards = new List<string>();
                 for (int a = 0; a < 6; a++) if ((r.awards & (1 << a)) != 0) awards.Add(GameManager.AwardName((Award)a));
                 string stats = Loc.T("result.stats", r.passes, r.throwHits, r.trapKills, r.bombDeaths);
-                UI.Text(row, stats + (awards.Count > 0 ? "   <color=#ffcc55>★ " + string.Join(" ★ ", awards) + "</color>" : ""), 18, UI.Muted, TextAnchor.MiddleLeft, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(176, -20), new Vector2(720, 30), false);
+                var line = UI.Text(row, stats + (awards.Count > 0 ? "   <color=#ffcc55>★ " + string.Join(" ★ ", awards) + "</color>" : ""), 23, UI.Muted, TextAnchor.MiddleLeft, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(176, -20), new Vector2(690, 32), false);
+                // as big as the titles leave room for: the Steam Deck's screen is small
+                line.verticalOverflow = VerticalWrapMode.Truncate;
+                line.resizeTextForBestFit = true;
+                line.resizeTextMinSize = 12;
+                line.resizeTextMaxSize = 23;
                 UI.Text(row, r.score.ToString(), 44, UI.Paper, TextAnchor.MiddleRight, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-20, 0), new Vector2(140, 70), true);
             }
 

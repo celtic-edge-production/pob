@@ -41,6 +41,12 @@ manette se débranche. Dans le code : `Couch` (places et appareils), `LocalServi
 
 L'historique de l'ancien projet (PanicOnBoard) est conservé sous le tag `legacy-panic-on-board`.
 
+### Fabriquer le jeu (Windows, Linux, Steam Deck)
+- *Panic on Board > Builds > Windows*, *Linux et Steam Deck* ou *Les deux* : le résultat est dans `Builds/Windows` et `Builds/Linux`, à côté de `Assets`.
+- Pour Linux, installer une fois le module **Linux Build Support (Mono)** : Unity Hub > Installs > roue dentée > Add modules.
+- Un dossier copié à la main sur Linux perd le droit d'être lancé : `chmod +x PanicOnBoard.x86_64`.
+- Sur Steam Deck, la version Windows se lance aussi (par Proton) : comparer les deux avant de choisir laquelle mettre sur Steam.
+
 ## Règles implémentées
 - Début de manche : un porteur tiré au hasard (jamais la dernière victime si possible).
 - Mèche aléatoire entre `fuseMin` et `fuseMax` (22–38 s).

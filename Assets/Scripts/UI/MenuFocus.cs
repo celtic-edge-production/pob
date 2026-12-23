@@ -151,6 +151,9 @@ namespace PanicOnBoard
             SetGamepad(gamepad);
         }
 
+        /// <summary>The right buttons are shown at once, before the player has touched any (Steam Deck).</summary>
+        public static void StartOnGamepad() => SetGamepad(true);
+
         static void SetGamepad(bool gamepad)
         {
             if (gamepad == UsingGamepad) return;

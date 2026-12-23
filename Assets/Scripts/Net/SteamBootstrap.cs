@@ -36,6 +36,21 @@ namespace PanicOnBoard
             }
         }
 
+        /// <summary>
+        /// The game runs on a Steam Deck, whether it is the Linux build or the Windows one: it is held like a gamepad, and has no keyboard.
+        /// </summary>
+        public static bool OnSteamDeck
+        {
+            get
+            {
+#if PB_STEAM
+                return Initialized && SteamUtils.IsSteamRunningOnSteamDeck();
+#else
+                return false;
+#endif
+            }
+        }
+
         const string ConnectLobbyArgument = "+connect_lobby";
 
         /// <summary>The lobby id passed by Steam on the command line, if the game was launched from an invite.</summary>
@@ -74,6 +89,7 @@ namespace PanicOnBoard
 
             Initialized = true;
             _error = null;
+            if (OnSteamDeck) MenuFocus.StartOnGamepad();
             _joinRequested = Callback<GameLobbyJoinRequested_t>.Create(OnJoinRequested);
 
             if (TryGetLaunchLobby(Environment.GetCommandLineArgs(), out ulong lobbyId))

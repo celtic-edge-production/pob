@@ -49,7 +49,10 @@ namespace PanicOnBoard
 
         public void OnPointerClick(PointerEventData e)
         {
+            // a finger on the Steam Deck's screen: there is no keyboard to type with
+            bool typing = Focused;
             Focus();
+            if (!typing && SteamBootstrap.OnSteamDeck) _steamOpen = OpenSteamKeyboard();
         }
 
         public void Focus()

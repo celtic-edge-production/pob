@@ -1,0 +1,1500 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Game Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Game
+  m_TableCollectionNameGuidString: 0831e84994c8c8841bd2762793b54af0
+  m_Entries:
+  - m_Id: 2098925568
+    m_Key: action.dance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2325417984
+    m_Key: action.dash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2325417985
+    m_Key: action.down
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2325417986
+    m_Key: action.jump
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2329612288
+    m_Key: action.left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2329612289
+    m_Key: action.punch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2329612290
+    m_Key: action.right
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2329612291
+    m_Key: action.rotate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2329612292
+    m_Key: action.spotlight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2329612293
+    m_Key: action.taunt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2329612294
+    m_Key: action.throw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2329612295
+    m_Key: action.up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806592
+    m_Key: award.architect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806593
+    m_Key: award.architect.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806594
+    m_Key: award.collector
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806595
+    m_Key: award.collector.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806596
+    m_Key: award.hotPotato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806597
+    m_Key: award.hotPotato.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806598
+    m_Key: award.kamikaze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806599
+    m_Key: award.kamikaze.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806600
+    m_Key: award.sniper
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806601
+    m_Key: award.sniper.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806602
+    m_Key: award.untouchable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806603
+    m_Key: award.untouchable.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806604
+    m_Key: bot.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806605
+    m_Key: bot.level0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806606
+    m_Key: bot.level1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806607
+    m_Key: bot.level2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806608
+    m_Key: bot.names
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806609
+    m_Key: credits.art
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806610
+    m_Key: credits.code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806611
+    m_Key: credits.fast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806612
+    m_Key: credits.font
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806613
+    m_Key: credits.icons
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806614
+    m_Key: credits.music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806615
+    m_Key: credits.packs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806616
+    m_Key: credits.shanties
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806617
+    m_Key: credits.thanks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806618
+    m_Key: fx.bam
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806619
+    m_Key: fx.bombsWin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806620
+    m_Key: fx.boom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806621
+    m_Key: fx.build
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806622
+    m_Key: fx.coinPending
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806623
+    m_Key: fx.fuseZero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806624
+    m_Key: fx.gulp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806625
+    m_Key: fx.gulp.small
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806626
+    m_Key: fx.headshot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806627
+    m_Key: fx.heart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806628
+    m_Key: fx.infected
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806629
+    m_Key: fx.overtime
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806630
+    m_Key: fx.poison
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806631
+    m_Key: fx.pong
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806632
+    m_Key: fx.pow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806633
+    m_Key: fx.returned
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806634
+    m_Key: fx.returnedBy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806635
+    m_Key: fx.speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806636
+    m_Key: fx.survivors.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806637
+    m_Key: fx.survivors.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806638
+    m_Key: fx.touched
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806639
+    m_Key: fx.youBomb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806640
+    m_Key: hud.bomb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806641
+    m_Key: hud.boom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806642
+    m_Key: hud.character
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806643
+    m_Key: hud.copied
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806644
+    m_Key: hud.go
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806645
+    m_Key: hud.infection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806646
+    m_Key: hud.lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806647
+    m_Key: hud.move
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806648
+    m_Key: hud.pick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806649
+    m_Key: hud.pick.prompt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806650
+    m_Key: hud.place
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806651
+    m_Key: hud.place.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806652
+    m_Key: hud.place.prompt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806653
+    m_Key: hud.ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806654
+    m_Key: hud.rotate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806655
+    m_Key: hud.round
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806656
+    m_Key: hud.survivors.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806657
+    m_Key: hud.survivors.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806658
+    m_Key: hud.waiting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806659
+    m_Key: hud.you
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806660
+    m_Key: hud.youBomb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806661
+    m_Key: hud.youSurvivor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806662
+    m_Key: item.cannon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806663
+    m_Key: item.cannon.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806664
+    m_Key: item.coin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806665
+    m_Key: item.coin.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806666
+    m_Key: item.crate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806667
+    m_Key: item.crate.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806668
+    m_Key: item.demo1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806669
+    m_Key: item.demo1.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806670
+    m_Key: item.demo3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806671
+    m_Key: item.demo3.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806672
+    m_Key: item.demo5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806673
+    m_Key: item.demo5.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806674
+    m_Key: item.door
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806675
+    m_Key: item.door.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806676
+    m_Key: item.fan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806677
+    m_Key: item.fan.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806678
+    m_Key: item.firecracker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806679
+    m_Key: item.firecracker.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806680
+    m_Key: item.keg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806681
+    m_Key: item.keg.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806682
+    m_Key: item.pendulum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806683
+    m_Key: item.pendulum.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806684
+    m_Key: item.plank
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806685
+    m_Key: item.plank.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806686
+    m_Key: item.plank1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806687
+    m_Key: item.plank1.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806688
+    m_Key: item.plank2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806689
+    m_Key: item.plank2.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806690
+    m_Key: item.plank3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806691
+    m_Key: item.plank3.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806692
+    m_Key: item.plank4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806693
+    m_Key: item.plank4.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806694
+    m_Key: item.plank5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806695
+    m_Key: item.plank5.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806696
+    m_Key: item.plank6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806697
+    m_Key: item.plank6.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806698
+    m_Key: item.platform
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806699
+    m_Key: item.platform.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806700
+    m_Key: item.poison
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806701
+    m_Key: item.poison.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806702
+    m_Key: item.potion_heal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806703
+    m_Key: item.potion_heal.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806704
+    m_Key: item.potion_speed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806705
+    m_Key: item.potion_speed.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806706
+    m_Key: item.puddle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806707
+    m_Key: item.puddle.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806708
+    m_Key: item.saw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806709
+    m_Key: item.saw.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806710
+    m_Key: item.spikes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806711
+    m_Key: item.spikes.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806712
+    m_Key: item.spring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806713
+    m_Key: item.spring.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806714
+    m_Key: item.wall
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806715
+    m_Key: item.wall.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806716
+    m_Key: item.whale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806717
+    m_Key: item.whale.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806718
+    m_Key: key.backButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806719
+    m_Key: key.backspace
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806720
+    m_Key: key.capsLock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806721
+    m_Key: key.downArrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000896
+    m_Key: key.enter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000897
+    m_Key: key.escape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000898
+    m_Key: key.forwardButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000899
+    m_Key: key.leftArrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000900
+    m_Key: key.leftButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000901
+    m_Key: key.leftShift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000902
+    m_Key: key.leftStickPress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000903
+    m_Key: key.middleButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000904
+    m_Key: key.rightArrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000905
+    m_Key: key.rightButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000906
+    m_Key: key.rightCtrl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000907
+    m_Key: key.rightShift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000908
+    m_Key: key.rightStickPress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000909
+    m_Key: key.space
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000910
+    m_Key: key.upArrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000911
+    m_Key: keys.cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000912
+    m_Key: keys.cancelled
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000913
+    m_Key: keys.gamepad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000914
+    m_Key: keys.keyboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000915
+    m_Key: keys.keyboard.short
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000916
+    m_Key: keys.keyboardOnly
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000917
+    m_Key: keys.open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000918
+    m_Key: keys.press
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000919
+    m_Key: keys.press.pad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000920
+    m_Key: keys.refused
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000921
+    m_Key: keys.reserved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000922
+    m_Key: keys.reset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000923
+    m_Key: keys.stick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000924
+    m_Key: keys.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000925
+    m_Key: keys.unknown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000926
+    m_Key: keys.used
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000927
+    m_Key: licence.Licence MIT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000928
+    m_Key: licences.by
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000929
+    m_Key: licences.font
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000930
+    m_Key: licences.images
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000931
+    m_Key: licences.scroll
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000932
+    m_Key: licences.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000933
+    m_Key: loading.lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000934
+    m_Key: loading.map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000935
+    m_Key: loading.map.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000936
+    m_Key: lobby.address
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000937
+    m_Key: lobby.bots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000938
+    m_Key: lobby.code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000939
+    m_Key: lobby.copy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000940
+    m_Key: lobby.fold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000941
+    m_Key: lobby.guest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000942
+    m_Key: lobby.level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000943
+    m_Key: lobby.map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000944
+    m_Key: lobby.mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000945
+    m_Key: lobby.nbots.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000946
+    m_Key: lobby.nbots.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000947
+    m_Key: lobby.needed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000948
+    m_Key: lobby.ofBots.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000949
+    m_Key: lobby.ofBots.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000950
+    m_Key: lobby.players.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000951
+    m_Key: lobby.players.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000952
+    m_Key: lobby.settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000953
+    m_Key: lobby.start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000954
+    m_Key: lobby.summary
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000955
+    m_Key: lobby.unfold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000956
+    m_Key: lobby.waiting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000957
+    m_Key: map.Game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000958
+    m_Key: map.Game.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000959
+    m_Key: map.Game_Fort
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000960
+    m_Key: map.Game_Fort.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000961
+    m_Key: map.Game_Isles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000962
+    m_Key: map.Game_Isles.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000963
+    m_Key: menu.credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000964
+    m_Key: menu.credits.line
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000965
+    m_Key: menu.pirate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000966
+    m_Key: menu.play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000967
+    m_Key: menu.quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000968
+    m_Key: mode.classic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000969
+    m_Key: mode.classic.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000970
+    m_Key: mode.infection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000971
+    m_Key: mode.infection.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000972
+    m_Key: msg.bomb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000973
+    m_Key: msg.bombsLose.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000974
+    m_Key: msg.bombsLose.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000975
+    m_Key: msg.botJoins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000976
+    m_Key: msg.botLeaves
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000977
+    m_Key: msg.coins.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000978
+    m_Key: msg.coins.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000979
+    m_Key: msg.full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000980
+    m_Key: msg.infects
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000981
+    m_Key: msg.loneSurvivor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000982
+    m_Key: msg.mapFailed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000983
+    m_Key: msg.minPlayers.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000984
+    m_Key: msg.minPlayers.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000985
+    m_Key: msg.mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000986
+    m_Key: msg.notEnough
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000987
+    m_Key: msg.occupied
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000988
+    m_Key: msg.patient
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000989
+    m_Key: msg.splash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000990
+    m_Key: msg.splashBack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000991
+    m_Key: msg.touchThem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000992
+    m_Key: msg.trapInfects
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000993
+    m_Key: msg.trapKill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000994
+    m_Key: msg.trapped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000995
+    m_Key: msg.water
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000996
+    m_Key: msg.youBomb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000997
+    m_Key: msg.youPatient
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000998
+    m_Key: name.first
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000999
+    m_Key: name.second
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001000
+    m_Key: net.already
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001001
+    m_Key: net.changingMap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001002
+    m_Key: net.clientFailed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001003
+    m_Key: net.cloud
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001004
+    m_Key: net.code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001005
+    m_Key: net.hostFailed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001006
+    m_Key: net.hostNotStarted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001007
+    m_Key: net.hostStopped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001008
+    m_Key: net.inGame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001009
+    m_Key: net.lost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001010
+    m_Key: net.notFound
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001011
+    m_Key: net.transport
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001012
+    m_Key: net.unknown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001013
+    m_Key: net.version
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001014
+    m_Key: options.effects
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001015
+    m_Key: options.effects.value
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001016
+    m_Key: options.fullscreen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001017
+    m_Key: options.language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001018
+    m_Key: options.music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001019
+    m_Key: options.music.value
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001020
+    m_Key: options.picture
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001021
+    m_Key: options.resolution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195200
+    m_Key: options.resolution.value
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195201
+    m_Key: options.shake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195202
+    m_Key: options.shake.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195203
+    m_Key: options.shake.normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195204
+    m_Key: options.shake.value
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195205
+    m_Key: options.sound
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195206
+    m_Key: options.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195207
+    m_Key: options.window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195208
+    m_Key: options.window.full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195209
+    m_Key: options.window.windowed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195210
+    m_Key: options.windowed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195211
+    m_Key: outfit.Classique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195212
+    m_Key: outfit.Corsaire noir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195213
+    m_Key: "outfit.Fant\xF4me"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195214
+    m_Key: outfit.Givre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195215
+    m_Key: outfit.Jungle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195216
+    m_Key: outfit.Lave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195217
+    m_Key: "outfit.Oc\xE9an"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195218
+    m_Key: outfit.Or massif
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195219
+    m_Key: outfit.Royal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195220
+    m_Key: pause.bots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195221
+    m_Key: pause.copy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195222
+    m_Key: pause.leave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195223
+    m_Key: pause.map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195224
+    m_Key: pause.maps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195225
+    m_Key: pause.mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195226
+    m_Key: pause.resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195227
+    m_Key: pause.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195228
+    m_Key: pirate.games.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195229
+    m_Key: pirate.games.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195230
+    m_Key: pirate.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195231
+    m_Key: pirate.outfit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195232
+    m_Key: pirate.outfit.locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195233
+    m_Key: pirate.rename
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195234
+    m_Key: pirate.rename.pad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195235
+    m_Key: pirate.stats
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195236
+    m_Key: pirate.stats.none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195237
+    m_Key: pirate.wanted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195238
+    m_Key: pirate.wanted.for
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195239
+    m_Key: pirate.wins.one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195240
+    m_Key: pirate.wins.other
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195241
+    m_Key: play.code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195242
+    m_Key: play.connecting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195243
+    m_Key: play.create
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195244
+    m_Key: play.create.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195245
+    m_Key: play.create.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195246
+    m_Key: play.creating
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195247
+    m_Key: play.join
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195248
+    m_Key: play.join.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195249
+    m_Key: play.join.steam
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195250
+    m_Key: play.join.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195251
+    m_Key: play.joining
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195252
+    m_Key: play.lan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195253
+    m_Key: play.lan.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195254
+    m_Key: play.lan.host
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195255
+    m_Key: play.lan.hosting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195256
+    m_Key: play.lan.ip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195257
+    m_Key: play.lan.join
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195258
+    m_Key: relay.editor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195259
+    m_Key: relay.host
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195260
+    m_Key: relay.package
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195261
+    m_Key: result.award
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195262
+    m_Key: result.menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195263
+    m_Key: result.rematch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195264
+    m_Key: result.stats
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195265
+    m_Key: result.tie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195266
+    m_Key: result.tieFirst
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195267
+    m_Key: result.unlocked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195268
+    m_Key: result.waiting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195269
+    m_Key: result.win
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195270
+    m_Key: result.winOf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195271
+    m_Key: skin.1-Player-Bomb Guy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389504
+    m_Key: skin.2-Enemy-Bald Pirate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389505
+    m_Key: skin.3-Enemy-Cucumber
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389506
+    m_Key: skin.4-Enemy-Big Guy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389507
+    m_Key: skin.5-Enemy-Captain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389508
+    m_Key: skin.6-Enemy-Whale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389509
+    m_Key: steam.closed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389510
+    m_Key: steam.connect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389511
+    m_Key: steam.create
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389512
+    m_Key: steam.editor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389513
+    m_Key: steam.host
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389514
+    m_Key: steam.join
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389515
+    m_Key: steam.launch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389516
+    m_Key: steam.library
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389517
+    m_Key: steam.network
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389518
+    m_Key: steam.noLobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389519
+    m_Key: steam.silent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389520
+    m_Key: steam.transport
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389521
+    m_Key: ui.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389522
+    m_Key: ui.choose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389523
+    m_Key: ui.close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389524
+    m_Key: ui.confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389525
+    m_Key: ui.defaults
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389526
+    m_Key: ui.level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389527
+    m_Key: ui.level.short
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389528
+    m_Key: ui.page
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389529
+    m_Key: ui.percent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389530
+    m_Key: unlock.character
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389531
+    m_Key: unlock.outfit
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 5108815341303365738
+  references:
+    version: 2
+    RefIds:
+    - rid: 5108815341303365738
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1798036183423

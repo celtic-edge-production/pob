@@ -19,6 +19,7 @@ namespace PirateBomb.EditorTools
             "com.unity.netcode.gameobjects",
             "com.unity.services.multiplayer",
             "com.unity.inputsystem",
+            "com.unity.localization",
             "com.unity.multiplayer.playmode",
             "com.unity.2d.tilemap",
         };

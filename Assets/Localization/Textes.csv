@@ -1,0 +1,373 @@
+Key,French(fr),English(en)
+action.dance,Danser,Dance
+action.dash,Dash,Dash
+action.down,Bas (traverser),Down (drop through)
+action.jump,Sauter,Jump
+action.left,Gauche,Left
+action.punch,Frapper,Punch
+action.right,Droite,Right
+action.rotate,Tourner un objet,Rotate an item
+action.spotlight,Me repérer,Find me
+action.taunt,Provoquer,Taunt
+action.throw,Lancer (maintenir),Throw (hold)
+action.up,Haut (viser),Up (aim)
+award.architect,Architecte du chaos,Architect of chaos
+award.architect.desc,le plus d'éliminations par piège,most trap eliminations
+award.collector,Alchimiste,Alchemist
+award.collector.desc,le plus de potions bues,most potions drunk
+award.hotPotato,Patate chaude,Hot potato
+award.hotPotato.desc,le plus de passes,most passes
+award.kamikaze,Kamikaze,Kamikaze
+award.kamikaze.desc,a explosé le plus souvent,blew up the most
+award.sniper,Tireur d'élite,Sharpshooter
+award.sniper.desc,le plus de lancers réussis,most successful throws
+award.untouchable,Intouchable,Untouchable
+award.untouchable.desc,le moins de cœurs perdus,fewest hearts lost
+bot.default,Matelot,Sailor
+bot.level0,Facile,Easy
+bot.level1,Normal,Normal
+bot.level2,Difficile,Hard
+bot.names,Barbe-Grise|Jambe-de-Bois|Crochet|Mille-Sabords|Calamar|Sardine|Gouvernail|Boussole|Tonnerre|Coquillage|Vieux Loup|Œil-de-Verre,Greybeard|Peg Leg|Hook|Barnacle|Squid|Sardine|Rudder|Compass|Thunder|Seashell|Sea Dog|Glass Eye
+credits.art,Graphismes,Art
+credits.code,Conception et code,Design and code
+credits.fast,Accélérer (maintenir),Speed up (hold)
+credits.font,Police : The Pixelify Sans Project Authors,Font: The Pixelify Sans Project Authors
+credits.icons,Icônes des touches,Button icons
+credits.music,Musiques et sons,Music and sound
+credits.packs,Pirate Bomb et Treasure Hunters,Pirate Bomb and Treasure Hunters
+credits.shanties,d'après des chants de marins,based on sea shanties
+credits.thanks,Merci d'avoir joué !,Thanks for playing!
+fx.bam,BAM !,BAM!
+fx.bombsWin,LES BOMBES GAGNENT !,THE BOMBS WIN!
+fx.boom,BOUM !,BOOM!
+fx.build,CONSTRUCTION,BUILD TIME
+fx.coinPending,+{0} si tu survis !,+{0} if you survive!
+fx.fuseZero,MÈCHE À ZÉRO !,FUSE AT ZERO!
+fx.gulp,GLOUP !,GULP!
+fx.gulp.small,gloup,gulp
+fx.headshot,EN PLEINE TÊTE !,RIGHT IN THE FACE!
+fx.heart,+1 VIE,+1 LIFE
+fx.infected,CONTAMINÉ ! +{0:0} s,INFECTED! +{0:0} s
+fx.overtime,SURTEMPS : {0:0} s,OVERTIME: {0:0} s
+fx.poison,BEURK !,YUCK!
+fx.pong,PONG !,PONG!
+fx.pow,POW !,POW!
+fx.returned,RENVOYÉE !,SENT BACK!
+fx.returnedBy,{0} LA RENVOIE !,{0} SENDS IT BACK!
+fx.speed,VITESSE !,SPEED!
+fx.survivors.one,{0} SURVIVANT !,{0} SURVIVOR!
+fx.survivors.other,{0} SURVIVANTS !,{0} SURVIVORS!
+fx.touched,TOUCHÉ !,TAG!
+fx.youBomb,TU ES UNE BOMBE !,YOU ARE A BOMB!
+hud.bomb,BOMBE,BOMB
+hud.boom,BOOM !,BOOM!
+hud.character,Personnage,Character
+hud.copied,Copié : {0},Copied: {0}
+hud.go,GO !,GO!
+hud.infection,INFECTION · MANCHE {0} · {1},INFECTION · ROUND {0} · {1}
+hud.lobby,SALON,LOBBY
+hud.move,Bouger,Move
+hud.pick,CHOISIS UN OBJET,PICK AN ITEM
+hud.pick.prompt,Choisir un objet,Pick an item
+hud.place,POSE TON OBJET,PLACE YOUR ITEM
+hud.place.hint,Les objets restent d'une manche à l'autre (sauf s'ils explosent !),Items stay from one round to the next (unless they blow up!)
+hud.place.prompt,Poser,Place
+hud.ready,PRÊTS ?,READY?
+hud.rotate,Tourner,Rotate
+hud.round,MANCHE {0},ROUND {0}
+hud.survivors.one,{0} survivant,{0} survivor
+hud.survivors.other,{0} survivants,{0} survivors
+hud.waiting,En attente de l'hôte...,Waiting for the host...
+hud.you,TOI,YOU
+hud.youBomb,TU ES UNE BOMBE : touche les survivants avant l'explosion !,YOU ARE A BOMB: touch the survivors before it blows up!
+hud.youSurvivor,"SURVIVANT : ne te fais pas toucher, tiens jusqu'à l'explosion !","SURVIVOR: do not get touched, hold on until the explosion!"
+item.cannon,Canon,Cannon
+item.cannon.desc,"Tire un boulet régulièrement, renvoie la bombe. R : 8 directions.","Fires a cannonball regularly, sends the bomb back. R: 8 directions."
+item.coin,Pièce d'or,Gold coin
+item.coin.desc,"Ramasse-la et survis : +10 points (elle est alors consommée). Si tu meurs, elle tombe !","Pick it up and survive: +10 points (it is then used up). If you die, it drops!"
+item.crate,Caisse,Crate
+item.crate.desc,"Un bloc plein. Simple, efficace.","A solid block. Simple, effective."
+item.demo1,Démolition (1x1),Demolition (1x1)
+item.demo1.desc,Détruit l'objet ou le bloc visé (et ce qui y est collé). Pas la coque.,Destroys the targeted item or block (and what is stuck to it). Not the hull.
+item.demo3,Démolition (3x3),Demolition (3x3)
+item.demo3.desc,Détruit objets posés et blocs du décor sur 3x3 cases (pas la coque).,Destroys placed items and scenery blocks on 3x3 tiles (not the hull).
+item.demo5,Démolition (5x5),Demolition (5x5)
+item.demo5.desc,Grosse charge : détruit tout sur 5x5 cases (pas la coque).,Big charge: destroys everything on 5x5 tiles (not the hull).
+item.door,Porte magique,Magic door
+item.door.desc,Se relie à la porte suivante. Ouverte : les joueurs y entrent et ressortent par l'autre.,Links to the next door. Open: players go in and come out of the other one.
+item.fan,Ventilateur,Fan
+item.fan.desc,"Souffle joueurs, bombe et boulets. R : tourner.","Blows players, bomb and cannonballs. R: rotate."
+item.firecracker,Bombe de démolition,Demolition bomb
+item.firecracker.desc,Détruit objets posés ET blocs du décor autour (pas la coque).,Destroys placed items AND scenery blocks around it (not the hull).
+item.keg,Tonneau de poudre,Powder keg
+item.keg.desc,"On peut monter dessus... il explose peu après, puis disparaît !","You can climb on it... it blows up soon after, then disappears!"
+item.pendulum,Boulier,Wrecking ball
+item.pendulum.desc,"Poutre avec un boulet qui se balance dessous : blesse, renvoie bombe et boulets.","A beam with a ball swinging under it: hurts, sends back bomb and cannonballs."
+item.plank,Planche,Plank
+item.plank.desc,Plateforme traversable d'un côté. R : tourner.,A platform you can cross from one side. R: rotate.
+item.plank1,Planche (1),Plank (1)
+item.plank1.desc,"Plateforme traversable par en dessous, 1 case. R : tourner.","A platform you can cross from below, 1 tile. R: rotate."
+item.plank2,Planche (2),Plank (2)
+item.plank2.desc,"Plateforme traversable par en dessous, 2 cases. R : tourner.","A platform you can cross from below, 2 tiles. R: rotate."
+item.plank3,Planche (3),Plank (3)
+item.plank3.desc,"Plateforme traversable par en dessous, 3 cases. R : tourner.","A platform you can cross from below, 3 tiles. R: rotate."
+item.plank4,Planche (4),Plank (4)
+item.plank4.desc,"Plateforme traversable par en dessous, 4 cases. R : tourner.","A platform you can cross from below, 4 tiles. R: rotate."
+item.plank5,Planche (5),Plank (5)
+item.plank5.desc,"Plateforme traversable par en dessous, 5 cases. R : tourner.","A platform you can cross from below, 5 tiles. R: rotate."
+item.plank6,Planche (6),Plank (6)
+item.plank6.desc,"Plateforme traversable par en dessous, 6 cases. R : tourner.","A platform you can cross from below, 6 tiles. R: rotate."
+item.platform,Plateforme mobile,Moving platform
+item.platform.desc,Fait des allers-retours et emporte ce qui est collé dessus. R : horizontal / vertical.,Goes back and forth and carries what is stuck to it. R: horizontal / vertical.
+item.poison,Fiole verte,Green vial
+item.poison.desc,Ressemble à une potion. C'est du poison.,Looks like a potion. It is poison.
+item.potion_heal,Potion de vie,Life potion
+item.potion_heal.desc,Rend un cœur. Réapparaît après un moment.,Gives back one heart. Comes back after a while.
+item.potion_speed,Potion de vitesse,Speed potion
+item.potion_speed.desc,Boost de vitesse temporaire.,Temporary speed boost.
+item.puddle,Miel de rhum,Rum honey
+item.puddle.desc,Enduit une face d'un bloc (n'occupe pas de case) : ralentit qui le touche. Colle les objets aux plateformes mobiles. R : face.,Coats one side of a block (takes no tile): slows down whoever touches it. Sticks items to moving platforms. R: side.
+item.saw,Scie sur rail,Rail saw
+item.saw.desc,Barre basse de 3 cases où l'on marche ; la lame fait l'aller-retour dessus. R : tourner.,A low bar of 3 tiles you can walk on; the blade goes back and forth on it. R: rotate.
+item.spikes,Pics,Spikes
+item.spikes.desc,-1 cœur au contact. Se colle contre une surface (la flèche montre laquelle). R : tourner.,-1 heart on contact. Sticks to a surface (the arrow shows which one). R: rotate.
+item.spring,Ressort,Spring
+item.spring.desc,"Socle plein, plateau qui propulse joueurs et bombe (pas les boulets). R : tourner.","Solid base, with a plate that launches players and bomb (not cannonballs). R: rotate."
+item.wall,Mur,Wall
+item.wall.desc,Trois blocs d'un coup. R : tourner.,Three blocks at once. R: rotate.
+item.whale,Baleine affamée,Hungry whale
+item.whale.desc,"Aspire la bombe et les boulets comme un trou noir, puis les recrache. R : 8 directions.","Sucks in the bomb and cannonballs like a black hole, then spits them out. R: 8 directions."
+key.backButton,Souris arrière,Mouse back
+key.backspace,Retour arrière,Backspace
+key.capsLock,Verr. maj,Caps Lock
+key.downArrow,Flèche bas,Down arrow
+key.enter,Entrée,Enter
+key.escape,Échap,Esc
+key.forwardButton,Souris avant,Mouse forward
+key.leftArrow,Flèche gauche,Left arrow
+key.leftButton,Clic gauche,Left click
+key.leftShift,Maj,Shift
+key.leftStickPress,Stick gauche (clic),Left stick (click)
+key.middleButton,Clic molette,Middle click
+key.rightArrow,Flèche droite,Right arrow
+key.rightButton,Clic droit,Right click
+key.rightCtrl,Ctrl droit,Right Ctrl
+key.rightShift,Maj droite,Right Shift
+key.rightStickPress,Stick droit (clic),Right stick (click)
+key.space,Espace,Space
+key.upArrow,Flèche haut,Up arrow
+keys.cancel,{0} : annuler,{0}: cancel
+keys.cancelled,Changement annulé,Change canceled
+keys.gamepad,Manette,Gamepad
+keys.keyboard,Clavier et souris,Keyboard and mouse
+keys.keyboard.short,Clavier / souris,Keyboard / mouse
+keys.keyboardOnly,Clavier seulement,Keyboard only
+keys.open,Touches...,Controls...
+keys.press,Appuie sur une touche ou un bouton de la souris,Press a key or a mouse button
+keys.press.pad,Appuie sur un bouton de la manette,Press a button on the gamepad
+keys.refused,{0} : choisis-en une autre,{0}: choose another one
+keys.reserved,"« {0} » est réservée (menus, salon ou déplacement)","""{0}"" is reserved (menus, lobby or moving)"
+keys.reset,Touches d'origine remises,Default keys restored
+keys.stick,stick / croix,stick / d-pad
+keys.title,Touches,Controls
+keys.unknown,Touche inconnue,Unknown key
+keys.used,« {0} » sert déjà à « {1} »,"""{0}"" is already used for ""{1}"""
+licence.Licence MIT,Licence MIT,MIT License
+licences.by,par {0},by {0}
+licences.font,Police,Font
+licences.images,Images,Images
+licences.scroll,Défiler,Scroll
+licences.title,Licences,Licenses
+loading.lobby,Cap sur le lobby,Setting sail for the lobby
+loading.map,Cap sur {0},Setting sail for {0}
+loading.map.hint,"Tout le salon suit, le code ne change pas","The whole lobby follows, the code does not change"
+lobby.address,Adresse du salon,Lobby address
+lobby.bots,Bots,Bots
+lobby.code,Code du salon,Lobby code
+lobby.copy,Copier,Copy
+lobby.fold,Réduire,Minimize
+lobby.guest,"{0}
+Mode {1}","{0}
+{1} mode"
+lobby.level,Niveau,Level
+lobby.map,Carte,Map
+lobby.mode,Mode,Mode
+lobby.nbots.one,{0} bot,{0} bot
+lobby.nbots.other,{0} bots,{0} bots
+lobby.needed, (il en faut {0}), ({0} needed)
+lobby.ofBots.one,", dont {0} bot",", including {0} bot"
+lobby.ofBots.other,", dont {0} bots",", including {0} bots"
+lobby.players.one,{0} joueur à bord,{0} player on board
+lobby.players.other,{0} joueurs à bord,{0} players on board
+lobby.settings,Réglages du salon,Lobby settings
+lobby.start,Lancer la partie,Start the game
+lobby.summary,{0} · {1} · {2},{0} · {1} · {2}
+lobby.unfold,Ouvrir,Open
+lobby.waiting,En attente de l'hôte,Waiting for the host
+map.Game,Le Navire,The Ship
+map.Game.desc,"L'arène classique : tout est ouvert, chacun son point de départ.","The classic arena: everything is open, each player has their own starting point."
+map.Game_Fort,La Forteresse,The Fortress
+map.Game_Fort.desc,"Grande carte : départ commun, salles fermées à ouvrir à la bombe de démolition.","A big map: everybody starts together, closed rooms to open with demolition bombs."
+map.Game_Isles,L'Archipel,Archipelago
+map.Game_Isles.desc,"Deux îles face à face, la moitié des joueurs sur chacune. L'eau tue ; la bombe qui y tombe revient à son propriétaire.","Two islands face to face, half of the players on each. Water kills; a bomb that falls in goes back to its owner."
+menu.credits,Crédits,Credits
+menu.credits.line,Sprites : Pixel Frog  ·  Police : Pixelify Sans (OFL),Sprites: Pixel Frog  ·  Font: Pixelify Sans (OFL)
+menu.pirate,Mon pirate,My pirate
+menu.play,Jouer,Play
+menu.quit,Quitter,Quit
+mode.classic,Classique,Classic
+mode.classic.desc,Une seule bombe à refiler avant qu'elle n'explose.,A single bomb to pass on before it blows up.
+mode.infection,Infection,Infection
+mode.infection.desc,Chaque contact transforme un survivant en bombe (+temps). Survivants : tenez jusqu'à l'explosion !,Each touch turns a survivor into a bomb (+time). Survivors: hold on until the explosion!
+msg.bomb,{0} a la bombe !,{0} has the bomb!
+msg.bombsLose.one,Chaque bombe perd {1} points ({0} survivant).,Each bomb loses {1} points ({0} survivor).
+msg.bombsLose.other,Chaque bombe perd {1} points ({0} survivants).,Each bomb loses {1} points ({0} survivors).
+msg.botJoins,{0} monte à bord ({1}).,{0} comes aboard ({1}).
+msg.botLeaves,{0} quitte le navire.,{0} leaves the ship.
+msg.coins.one,{1} encaisse {0} pièce d'or (+{2}),{1} cashes in {0} gold coin (+{2})
+msg.coins.other,{1} encaisse {0} pièces d'or (+{2}),{1} cashes in {0} gold coins (+{2})
+msg.full,Salon complet.,The lobby is full.
+msg.infects,{0} a contaminé {1} ! ({2}),{0} infected {1}! ({2})
+msg.loneSurvivor,{0} est le SEUL SURVIVANT ! (+{1}),{0} is the ONLY SURVIVOR! (+{1})
+msg.mapFailed,"Changement de carte impossible, réessaie.","The map could not be changed, try again."
+msg.minPlayers.one,Il faut au moins {0} joueur pour lancer.,At least {0} player is needed to start.
+msg.minPlayers.other,Il faut au moins {0} joueurs pour lancer.,At least {0} players are needed to start.
+msg.mode,Mode : {0} — {1},Mode: {0} — {1}
+msg.notEnough,Plus assez de joueurs : retour au salon.,Not enough players left: back to the lobby.
+msg.occupied,Emplacement occupé !,This spot is taken!
+msg.patient,{0} est le patient zéro : fuyez !,{0} is patient zero: run!
+msg.splash,Pris dans le souffle (-{0}) : {1},Caught in the blast (-{0}): {1}
+msg.splashBack,Plouf ! La bombe te revient...,Splash! The bomb comes back to you...
+msg.touchThem,Touche les survivants avant l'explosion !,Touch the survivors before it blows up!
+msg.trapInfects,{0} s'est fait avoir par un piège : contaminé ! ({1}),{0} was caught by a trap: infected! ({1})
+msg.trapKill,{0} a eu {1} avec un piège !,{0} got {1} with a trap!
+msg.trapped,{0} s'est fait avoir...,{0} got caught...
+msg.water,{0} est tombé à l'eau !,{0} fell into the water!
+msg.youBomb,C'est TOI qui as la bombe !,YOU have the bomb!
+msg.youPatient,C'est TOI le patient zéro : contamine tout le monde !,YOU are patient zero: infect everybody!
+name.first,Capitaine|Moussaillon|Corsaire|Flibustier|Boucanier|Matelot,Captain|Deckhand|Corsair|Skipper|Buccaneer|Sailor
+name.second,Mèche|Poudre|Boulet|Tonneau|Perroquet|Sabre|Rhum|Ancre,Fuse|Powder|Cannon|Barrel|Parrot|Sabre|Rum|Anchor
+net.already,Déjà connecté.,Already connected.
+net.changingMap,Le salon change de carte : réessaie dans un instant.,The lobby is changing map: try again in a moment.
+net.clientFailed,Impossible de lancer le client.,The client could not be started.
+net.cloud,Projet non lié à Unity Cloud (Project Settings > Services).,Project not linked to Unity Cloud (Project Settings > Services).
+net.code,Entre un code de salon.,Enter a lobby code.
+net.hostFailed,Impossible de démarrer l'hôte (port {0} déjà utilisé ?).,The host could not be started (is port {0} already in use?).
+net.hostNotStarted,L'hôte n'a pas démarré.,The host did not start.
+net.hostStopped,L'hôte s'est arrêté.,The host has stopped.
+net.inGame,Partie en cours : réessaie à la fin de la partie.,A game is in progress: try again when it ends.
+net.lost,Connexion à l'hôte perdue.,Connection to the host lost.
+net.notFound,Salon introuvable (code expiré ?),Lobby not found (expired code?)
+net.transport,Erreur de transport réseau.,Network transport error.
+net.unknown,Erreur inconnue,Unknown error
+net.version,"Version différente (hôte {0}, toi {1}).","Different version (host {0}, you {1})."
+options.effects,Effets,Effects
+options.effects.value,Effets : {0},Effects: {0}
+options.fullscreen,Plein écran,Fullscreen
+options.language,Langue,Language
+options.music,Musique,Music
+options.music.value,Musique : {0},Music: {0}
+options.picture,Image,Display
+options.resolution,Résolution,Resolution
+options.resolution.value,Résolution : {0},Resolution: {0}
+options.shake,Tremblements,Screen shake
+options.shake.none,Aucun,None
+options.shake.normal,Normaux,Normal
+options.shake.value,Tremblements d'écran : {0},Screen shake: {0}
+options.sound,Son,Sound
+options.title,Options,Options
+options.window,Affichage,Window
+options.window.full,Affichage : plein écran,Window: fullscreen
+options.window.windowed,Affichage : fenêtré,Window: windowed
+options.windowed,Fenêtré,Windowed
+outfit.Classique,Classique,Classic
+outfit.Corsaire noir,Corsaire noir,Black corsair
+outfit.Fantôme,Fantôme,Ghost
+outfit.Givre,Givre,Frost
+outfit.Jungle,Jungle,Jungle
+outfit.Lave,Lave,Lava
+outfit.Océan,Océan,Ocean
+outfit.Or massif,Or massif,Solid gold
+outfit.Royal,Royal,Royal
+pause.bots,Bots : {0},Bots: {0}
+pause.copy,Copier le code,Copy the code
+pause.leave,Quitter le salon,Leave the lobby
+pause.map,Carte : {0},Map: {0}
+pause.maps,Changer de carte,Change map
+pause.mode,Mode : {0},Mode: {0}
+pause.resume,Reprendre,Resume
+pause.title,Pause,Paused
+pirate.games.one,{0} partie,{0} game
+pirate.games.other,{0} parties,{0} games
+pirate.name,Ton pseudo,Your name
+pirate.outfit,Tenue,Outfit
+pirate.outfit.locked,"{0}, au niveau {1}","{0}, at level {1}"
+pirate.rename,Clique pour changer de nom,Click to change your name
+pirate.rename.pad,A sur le nom pour le changer,A on the name to change it
+pirate.stats,{0} en {1},{0} in {1}
+pirate.stats.none,Aucune partie jouée,No game played yet
+pirate.wanted,Recherché,Wanted
+pirate.wanted.for,pour avoir refilé une bombe,for passing on a bomb
+pirate.wins.one,{0} victoire,{0} win
+pirate.wins.other,{0} victoires,{0} wins
+play.code,CODE,CODE
+play.connecting,Connexion...,Connecting...
+play.create,Créer le salon,Create lobby
+play.create.hint,Tu recevras un code à donner à tes amis. La carte et le mode se choisissent dans le salon.,You will get a code to give to your friends. The map and the mode are chosen in the lobby.
+play.create.title,Créer un salon,Create a lobby
+play.creating,Création du salon...,Creating the lobby...
+play.join,Rejoindre le salon,Join lobby
+play.join.hint,Entre le code donné par ton ami.,Enter the code your friend gave you.
+play.join.steam,"Entre le code de ton ami, ou accepte son invitation Steam avec Maj + Tab.","Enter your friend's code, or accept their Steam invite with Shift + Tab."
+play.join.title,Rejoindre un salon,Join a lobby
+play.joining,Connexion au salon...,Joining the lobby...
+play.lan,Réseau local,Local network
+play.lan.hint,"Pour jouer sur le même réseau ou par adresse IP, sans Steam","To play on the same network or by IP address, without Steam"
+play.lan.host,Héberger,Host
+play.lan.hosting,Démarrage de l'hôte...,Starting the host...
+play.lan.ip,"Adresse IP
+(port 7777)","IP address
+(port 7777)"
+play.lan.join,Rejoindre,Join
+relay.editor,Unity Relay est réservé à l'éditeur,Unity Relay is for the editor only
+relay.host,Impossible de démarrer l'hôte Relay.,The Relay host could not be started.
+relay.package,Package com.unity.services.multiplayer manquant,Package com.unity.services.multiplayer missing
+result.award,★ {0} : {1},★ {0}: {1}
+result.menu,Menu,Menu
+result.rematch,Revanche (retour au salon),Rematch (back to the lobby)
+result.stats,passes {0} · lancers {1} · pièges {2} · explosions {3},passes {0} · throws {1} · traps {2} · explosions {3}
+result.tie,ÉGALITÉ !,IT'S A TIE!
+result.tieFirst,ÉGALITÉ EN TÊTE !,TIED FOR FIRST!
+result.unlocked,DÉBLOQUÉ : {0},UNLOCKED: {0}
+result.waiting,En attente de l'hôte pour la revanche...,Waiting for the host for a rematch...
+result.win,VICTOIRE !,VICTORY!
+result.winOf,VICTOIRE DE {0} !,{0} WINS!
+skin.1-Player-Bomb Guy,Bomb Guy,Bomb Guy
+skin.2-Enemy-Bald Pirate,Pirate Chauve,Bald Pirate
+skin.3-Enemy-Cucumber,Concombre,Cucumber
+skin.4-Enemy-Big Guy,Gros Bras,Big Guy
+skin.5-Enemy-Captain,Capitaine,Captain
+skin.6-Enemy-Whale,Baleine,Whale
+steam.closed,Client Steam non lancé.,Steam is not running.
+steam.connect,Connexion Steam impossible.,Steam connection failed.
+steam.create,Création du salon Steam impossible ({0}).,The Steam lobby could not be created ({0}).
+steam.editor,"Steam non lancé, ou steam_appid.txt absent à la racine du projet.","Steam is not running, or steam_appid.txt is missing from the project folder."
+steam.host,Impossible de démarrer l'hôte Steam.,The Steam host could not be started.
+steam.join,Impossible de rejoindre le salon Steam ({0}).,The Steam lobby could not be joined ({0}).
+steam.launch,Lance le jeu depuis Steam.,Start the game from Steam.
+steam.library,Bibliothèque Steam introuvable.,Steam library not found.
+steam.network,Steam ne répond pas (erreur réseau).,Steam is not answering (network error).
+steam.noLobby,Aucun salon pour ce code.,No lobby for this code.
+steam.silent,Steam ne répond pas.,Steam is not answering.
+steam.transport,Transport Steam non installé.,Steam transport not installed.
+ui.back,Retour,Back
+ui.choose,Choisir,Select
+ui.close,Fermer,Close
+ui.confirm,Valider,Confirm
+ui.defaults,Par défaut,Defaults
+ui.level,Niveau {0},Level {0}
+ui.level.short,Niv. {0},Lv. {0}
+ui.page,Page,Page
+ui.percent,{0} %,{0}%
+unlock.character,Personnage : {0},Character: {0}
+unlock.outfit,Tenue : {0},Outfit: {0}

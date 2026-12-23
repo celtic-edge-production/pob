@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace PirateBomb
@@ -66,6 +67,14 @@ namespace PirateBomb
             BuildToast();
             Show(_home);
             AudioFx.Music(Db.sfx.music);
+
+            if (_backToOptions && _voyage != null)
+            {
+                _optionsPage.OpenPicture();
+                Travel(_options, MenuVoyage.Stop.Options);
+                _voyage.Skip();
+            }
+            _backToOptions = false;
 
             var b = NetBootstrap.I;
             if (b != null && !string.IsNullOrEmpty(b.PendingMessage))
@@ -184,6 +193,16 @@ namespace PirateBomb
             OptionsPanel.Open(_root, () => { if (_homePage != null) _homePage.gameObject.SetActive(true); });
         }
 
+        static bool _backToOptions;
+
+        /// <summary>Every text of the menu is written when it is built: it is built again, on the page where the player was.</summary>
+        void ChangeLanguage(string code)
+        {
+            Loc.Choose(code);
+            _backToOptions = true;
+            SceneManager.LoadScene(NetBootstrap.MenuScene);
+        }
+
         /// <summary>The credits are played over the menu, which waits under them.</summary>
         void OpenCredits()
         {
@@ -214,11 +233,11 @@ namespace PirateBomb
             if (!back)
             {
                 // without the islands there is no "Crédits" sign: they are written here
-                string credits = _voyage != null ? "" : "  ·  Sprites : Pixel Frog  ·  Police : Pixelify Sans (OFL)";
+                string credits = _voyage != null ? "" : "  ·  " + Loc.T("menu.credits.line");
                 UI.Text(bar, "v" + Application.version + credits, 22, UI.Muted, TextAnchor.MiddleRight, right, right, new Vector2(-48, 0), new Vector2(1000, 40), false, false);
                 return bar.gameObject;
             }
-            var b = MenuKit.Plank(bar, "Retour", Back, 0, 0, 240, 54, 30);
+            var b = MenuKit.Plank(bar, Loc.T("ui.back"), Back, 0, 0, 240, 54, 30);
             var rt = (RectTransform)b.transform;
             rt.anchorMin = rt.anchorMax = right;
             rt.anchoredPosition = new Vector2(-48 - 120, 0); // held by its middle, see MenuKit
@@ -331,7 +350,7 @@ namespace PirateBomb
             _signs = SignMenu.Create(_homeFocus, isle ? _voyage.HomeLand : stage);
             var entries = new (string label, System.Action action)[]
             {
-                ("Jouer", OpenPlay), ("Mon pirate", OpenPirate), ("Options", OpenOptions), ("Quitter", Quit),
+                (Loc.T("menu.play"), OpenPlay), (Loc.T("menu.pirate"), OpenPirate), (Loc.T("options.title"), OpenOptions), (Loc.T("menu.quit"), Quit),
             };
             float top = 384;
             for (int i = 0; i < entries.Length; i++)
@@ -341,7 +360,7 @@ namespace PirateBomb
                 _signs.Add(entries[i].label, entries[i].action, hold ? 960 - w * 0.5f : 96, top, w, h, big ? 64 : 42, big, !hold);
                 top += h + (hold ? 21 : 12);
             }
-            _homeBar = Bar(_homePage, false, new PromptBar.Prompt("key_up key_down", "pad_dpad", "Choisir"), new PromptBar.Prompt("key_enter", "pad_a", "Valider"));
+            _homeBar = Bar(_homePage, false, new PromptBar.Prompt("key_up key_down", "pad_dpad", Loc.T("ui.choose")), new PromptBar.Prompt("key_enter", "pad_a", Loc.T("ui.confirm")));
         }
 
         void RefreshTag()
@@ -363,7 +382,7 @@ namespace PirateBomb
             }
             _me.color = Db.Variant(p.variant).tint;
             _tagName.text = p.playerName;
-            _tagLevel.text = "Niv. " + p.level;
+            _tagLevel.text = Loc.T("ui.level.short", p.level);
             _tagXp.rectTransform.sizeDelta = new Vector2(132 * Profile.LevelProgress(p.xp), 12);
         }
 
@@ -375,54 +394,54 @@ namespace PirateBomb
             // the boat stays in sight on the left; without it, the scenery is darkened
             _play = NewScreen("play", _voyage == null);
             var stage = _playPage = MenuStage.Create(_play, "page");
-            MenuKit.Inked(MenuKit.Label(stage, "Jouer", 104, MenuKit.Cream, TextAnchor.MiddleLeft, 84, 44, 480, 104));
+            MenuKit.Inked(MenuKit.Label(stage, Loc.T("menu.play"), 104, MenuKit.Cream, TextAnchor.MiddleLeft, 84, 44, 480, 104));
             const float left = 606f, width = 1230f, pad = 42f, inner = width - pad * 2f;
 
             // create a room; it opens on the last map played, and the host changes it in the lobby
             var make = MenuKit.Frame(stage, "create", left, 150, width, 246);
-            MenuKit.Label(make, "Créer un salon", 48, MenuKit.Ink, TextAnchor.MiddleLeft, pad, 36, 600, 54);
+            MenuKit.Label(make, Loc.T("play.create.title"), 48, MenuKit.Ink, TextAnchor.MiddleLeft, pad, 36, 600, 54);
             _createHint = MenuKit.Label(make, "", 28, MenuKit.Brown, TextAnchor.UpperLeft, pad, 108, 640, 100, false);
-            _create = MenuKit.Plank(make, "Créer le salon", () => Create(b.Online, "Création du salon..."), width - pad - 440, 72, 440, 100, 46, true);
+            _create = MenuKit.Plank(make, Loc.T("play.create"), () => Create(b.Online, Loc.T("play.creating")), width - pad - 440, 72, 440, 100, 46, true);
             _buttons.Add(_create);
 
             // join a room by its code
             var join = MenuKit.Frame(stage, "join", left, 426, width, 338);
-            MenuKit.Label(join, "Rejoindre un salon", 48, MenuKit.Ink, TextAnchor.MiddleLeft, pad, 36, 500, 54);
+            MenuKit.Label(join, Loc.T("play.join.title"), 48, MenuKit.Ink, TextAnchor.MiddleLeft, pad, 36, 500, 54);
             // in the editor, Unity Relay too, to test without Steam
             _steamTab = Tab(join, "Steam", width - pad - 220, () => ChooseOnline(b.Steam));
             _relayTab = Tab(join, "Relay", width - pad - 106, () => ChooseOnline(b.Relay));
-            _code = MenuKit.Input(join, "CODE", Profile.Data.lastJoinCode, 12, pad, 116, 561, 108, 72, TextAnchor.MiddleCenter, true);
-            _join = MenuKit.Plank(join, "Rejoindre le salon", () =>
+            _code = MenuKit.Input(join, Loc.T("play.code"), Profile.Data.lastJoinCode, 12, pad, 116, 561, 108, 72, TextAnchor.MiddleCenter, true);
+            _join = MenuKit.Plank(join, Loc.T("play.join"), () =>
             {
-                if (_code.text.Trim().Length == 0) { SetStatus("Entre le code donné par ton ami.", true); return; }
+                if (_code.text.Trim().Length == 0) { SetStatus(Loc.T("play.join.hint"), true); return; }
                 Profile.Data.lastJoinCode = _code.text.Trim();
                 Profile.Save();
-                Join(b.Online, _code.text, "Connexion au salon...");
+                Join(b.Online, _code.text, Loc.T("play.joining"));
             }, pad + 585, 120, 561, 100, 46, true);
             _buttons.Add(_join);
             _joinHint = MenuKit.Label(join, "", 26, MenuKit.Brown, TextAnchor.MiddleLeft, pad, 246, inner, 50, false);
 
             // local network / IP address, folded: few players need it
             var strip = MenuKit.Block(stage, "lan", BarColor, left, 794, width, 88).transform;
-            _lanToggle = MenuKit.Plank(strip, "Réseau local", ToggleLan, 18, 12, 250, 64, 30);
+            _lanToggle = MenuKit.Plank(strip, Loc.T("play.lan"), ToggleLan, 18, 12, 250, 64, 30);
             _lanToggleText = _lanToggle.GetComponentInChildren<Text>();
-            _lanHint = MenuKit.Label(strip, "Pour jouer sur le même réseau ou par adresse IP, sans Steam", 26, UI.Muted, TextAnchor.MiddleLeft, 294, 0, 920, 88, false).gameObject;
+            _lanHint = MenuKit.Label(strip, Loc.T("play.lan.hint"), 26, UI.Muted, TextAnchor.MiddleLeft, 294, 0, 920, 88, false).gameObject;
             var lan = MenuKit.Group(strip, "lan-open", 290, 0, 940, 88);
             _lan = lan.gameObject;
-            var host = MenuKit.Plank(lan, "Héberger", () => Create(b.Direct, "Démarrage de l'hôte..."), 0, 12, 210, 64, 30);
-            MenuKit.Label(lan, "Adresse IP\n(port 7777)", 24, MenuKit.Cream, TextAnchor.MiddleRight, 226, 0, 190, 88, false);
+            var host = MenuKit.Plank(lan, Loc.T("play.lan.host"), () => Create(b.Direct, Loc.T("play.lan.hosting")), 0, 12, 210, 64, 30);
+            MenuKit.Label(lan, Loc.T("play.lan.ip"), 24, MenuKit.Cream, TextAnchor.MiddleRight, 226, 0, 190, 88, false);
             _ip = MenuKit.Input(lan, "127.0.0.1", Profile.Data.lastIp, 40, 432, 12, 254, 64, 28);
-            var joinIp = MenuKit.Plank(lan, "Rejoindre", () =>
+            var joinIp = MenuKit.Plank(lan, Loc.T("play.lan.join"), () =>
             {
                 Profile.Data.lastIp = _ip.text.Trim();
                 Profile.Save();
-                Join(b.Direct, _ip.text, "Connexion...");
+                Join(b.Direct, _ip.text, Loc.T("play.connecting"));
             }, 702, 12, 220, 64, 30);
             _buttons.Add(host);
             _buttons.Add(joinIp);
             _lan.SetActive(false);
 
-            _playBar = Bar(_play, true, new PromptBar.Prompt("", "pad_dpad", "Choisir"), new PromptBar.Prompt("mouse_left", "pad_a", "Valider"), new PromptBar.Prompt("key_esc", "pad_b", "Retour"));
+            _playBar = Bar(_play, true, new PromptBar.Prompt("", "pad_dpad", Loc.T("ui.choose")), new PromptBar.Prompt("mouse_left", "pad_a", Loc.T("ui.confirm")), new PromptBar.Prompt("key_esc", "pad_b", Loc.T("ui.back")));
             // the page goes up to let the boat cross the screen
             if (_voyage != null) _voyage.AddDrop(_playPage, MenuVoyage.Stop.Play, 1200, 0.8f, 0.6f);
         }
@@ -432,10 +451,10 @@ namespace PirateBomb
             if (_voyage == null) return;
             _options = NewScreen("options", false);
             var title = MenuKit.Group(MenuStage.Create(_options, "page"), "title", 84, 44, 480, 120);
-            MenuKit.Inked(MenuKit.Label(title, "Options", 104, MenuKit.Cream, TextAnchor.MiddleLeft, 0, 0, 480, 104));
+            MenuKit.Inked(MenuKit.Label(title, Loc.T("options.title"), 104, MenuKit.Cream, TextAnchor.MiddleLeft, 0, 0, 480, 104));
             _voyage.AddDrop(title, MenuVoyage.Stop.Options, 200, 0.62f, 0.45f);
-            _optionsPage = OptionsPage.Create(_voyage.OptionsLand, _root, OpenCredits);
-            _optionsBar = Bar(_options, true, new PromptBar.Prompt("", "pad_dpad", "Choisir"), new PromptBar.Prompt("mouse_left", "pad_a", "Valider"), new PromptBar.Prompt("key_esc", "pad_b", "Retour"));
+            _optionsPage = OptionsPage.Create(_voyage.OptionsLand, _root, OpenCredits, ChangeLanguage);
+            _optionsBar = Bar(_options, true, new PromptBar.Prompt("", "pad_dpad", Loc.T("ui.choose")), new PromptBar.Prompt("mouse_left", "pad_a", Loc.T("ui.confirm")), new PromptBar.Prompt("key_esc", "pad_b", Loc.T("ui.back")));
         }
 
         MenuKit.Card Tab(Transform parent, string label, float x, System.Action onClick)
@@ -451,7 +470,7 @@ namespace PirateBomb
             bool open = !_lan.activeSelf;
             _lan.SetActive(open);
             _lanHint.SetActive(!open);
-            _lanToggleText.text = open ? "Fermer" : "Réseau local";
+            _lanToggleText.text = open ? Loc.T("ui.close") : Loc.T("play.lan");
         }
 
         void ChooseOnline(IOnlineService service)
@@ -478,8 +497,8 @@ namespace PirateBomb
             SetAvailable(_relayTab.button, b.Relay.IsAvailable);
             SetAvailable(_create, ready);
             SetAvailable(_join, ready);
-            _createHint.text = ready ? "Tu recevras un code à donner à tes amis. La carte et le mode se choisissent dans le salon." : online.UnavailableReason;
-            _joinHint.text = !ready ? online.UnavailableReason : online == b.Steam ? "Entre le code de ton ami, ou accepte son invitation Steam avec Maj + Tab." : "Entre le code donné par ton ami.";
+            _createHint.text = ready ? Loc.T("play.create.hint") : online.UnavailableReason;
+            _joinHint.text = !ready ? online.UnavailableReason : online == b.Steam ? Loc.T("play.join.steam") : Loc.T("play.join.hint");
         }
 
         void BackToPlay()
@@ -539,7 +558,7 @@ namespace PirateBomb
                 await trip;
                 if (this == null || _refused) return;
             }
-            await LoadingCurtain.Close("Cap sur le lobby", pending);
+            await LoadingCurtain.Close(Loc.T("loading.lobby"), pending);
         }
 
         async void Run(System.Func<Task<string>> action)
@@ -607,9 +626,9 @@ namespace PirateBomb
             veil.color = new Color(MenuKit.Ink.r, MenuKit.Ink.g, MenuKit.Ink.b, 0.42f);
             veil.raycastTarget = false;
             var page = MenuStage.Create(_pirate, "page");
-            var prompts = new List<PromptBar.Prompt> { new PromptBar.Prompt("", "pad_dpad", "Choisir"), new PromptBar.Prompt("mouse_left", "pad_a", "Valider"), new PromptBar.Prompt("key_esc", "pad_b", "Retour") };
+            var prompts = new List<PromptBar.Prompt> { new PromptBar.Prompt("", "pad_dpad", Loc.T("ui.choose")), new PromptBar.Prompt("mouse_left", "pad_a", Loc.T("ui.confirm")), new PromptBar.Prompt("key_esc", "pad_b", Loc.T("ui.back")) };
             _piratePage = PiratePage.Create(page);
-            if (_piratePage.HasPages) prompts.Insert(1, new PromptBar.Prompt("", "pad_lb pad_rb", "Page"));
+            if (_piratePage.HasPages) prompts.Insert(1, new PromptBar.Prompt("", "pad_lb pad_rb", Loc.T("ui.page")));
             Bar(_pirate, true, prompts.ToArray());
             _piratePage.Prepare(_pirate, Decor == MenuDecor.Ile ? wall : null);
         }

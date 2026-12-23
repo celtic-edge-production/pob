@@ -38,7 +38,7 @@ namespace PirateBomb
                 _label.rectTransform.localScale = Vector3.one * 1.5f;
             }
             _fill.sizeDelta = new Vector2(_width * _progress, _fill.sizeDelta.y);
-            _label.text = $"Niveau {_level}";
+            _label.text = Loc.T("ui.level", _level);
             _label.rectTransform.localScale = Vector3.Lerp(_label.rectTransform.localScale, Vector3.one, Time.unscaledDeltaTime * 6f);
         }
     }

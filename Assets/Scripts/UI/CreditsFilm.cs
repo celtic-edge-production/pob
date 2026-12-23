@@ -335,10 +335,10 @@ namespace PirateBomb
             const float leading = 1.32f;
             var group = MenuKit.Group(_page, "card", 0, 0, SailWidth, SailHeight);
             var lines = new List<(string text, int size, bool name)>();
-            if (!string.IsNullOrEmpty(card.title)) lines.Add((card.title, 40, false));
+            if (!string.IsNullOrEmpty(card.title)) lines.Add((Loc.Or(card.title, card.title), 40, false));
             int count = card.names != null ? card.names.Length : 0;
-            for (int i = 0; i < count; i++) lines.Add((card.names[i], card.size > 0 ? card.size : count == 1 ? 72 : count == 2 ? 64 : 58, true));
-            if (!string.IsNullOrEmpty(card.note)) lines.Add((card.note, count > 0 && card.title == null ? 40 : 37, false));
+            for (int i = 0; i < count; i++) lines.Add((Loc.Or(card.names[i], card.names[i]), card.size > 0 ? card.size : count == 1 ? 72 : count == 2 ? 64 : 58, true));
+            if (!string.IsNullOrEmpty(card.note)) lines.Add((Loc.Or(card.note, card.note), count > 0 && card.title == null ? 40 : 37, false));
             float height = 0f;
             foreach (var l in lines) height += l.size * leading;
             float y = (SailHeight - height) * 0.5f;

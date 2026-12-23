@@ -83,7 +83,7 @@ namespace PirateBomb
             bool mine = p != null && p.IsMe;
             AudioFx.Play(Db.sfx.pickup, mine ? 1f : 0.45f, 0.05f, 1.4f);
             Fx.Burst(transform.position, new Color(1f, 0.85f, 0.25f), 12, 4f, 0.05f, 0.35f);
-            if (p != null) HudUI.FloatingText(p.BodyCenter + Vector2.up, $"+{C.coinReward} si tu survis !", new Color(1f, 0.85f, 0.3f), 0.8f);
+            if (p != null) HudUI.FloatingText(p.BodyCenter + Vector2.up, Loc.T("fx.coinPending", C.coinReward), new Color(1f, 0.85f, 0.3f), 0.8f);
         }
 
         // ================================================================ Server
@@ -143,7 +143,7 @@ namespace PirateBomb
                 {
                     int payout = CoinRules.Payout(kv.Value, C.coinReward);
                     p.ServerAddScore(payout);
-                    if (gm != null) gm.AnnounceRpc($"{p.Name} encaisse {kv.Value} pièce{(kv.Value > 1 ? "s" : "")} d'or (+{payout})");
+                    if (gm != null) gm.AnnounceRpc(Loc.PackN("msg.coins", kv.Value, p.Name, payout));
                 }
             // dropped coins nobody picked up: back to their place
             foreach (var c in AllCoins)

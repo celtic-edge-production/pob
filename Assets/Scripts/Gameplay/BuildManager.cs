@@ -339,7 +339,7 @@ namespace PirateBomb
         [Rpc(SendTo.ClientsAndHost)]
         void CrateOpenRpc()
         {
-            HudUI.Banner("CONSTRUCTION", new Color(1f, 0.8f, 0.35f), 1.3f, 1f);
+            HudUI.Banner(Loc.T("fx.build"), new Color(1f, 0.8f, 0.35f), 1.3f, 1f);
             AudioFx.Play(Db.sfx.whoosh, 0.8f);
         }
 
@@ -380,7 +380,7 @@ namespace PirateBomb
         void DeniedRpc(RpcParams rpcParams = default)
         {
             AudioFx.Play(Db.sfx.denied, 0.8f);
-            HudUI.Feed("Emplacement occupé !", new Color(1f, 0.5f, 0.4f));
+            HudUI.Feed(Loc.T("msg.occupied"), new Color(1f, 0.5f, 0.4f));
         }
     }
 }

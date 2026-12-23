@@ -194,6 +194,8 @@ namespace PirateBomb.EditorTools
                 ImportArt();
                 Step("Données du jeu", 0.35f);
                 var db = BuildDatabase();
+                Step("Textes", 0.5f);
+                TextTables.AddMissing();
                 Step("Prefabs réseau", 0.55f);
                 BuildPrefabs(db);
                 Step("Scènes", 0.75f);

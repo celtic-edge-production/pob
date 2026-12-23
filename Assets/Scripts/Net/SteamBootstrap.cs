@@ -19,7 +19,22 @@ namespace PirateBomb
         public static bool Initialized { get; private set; }
 
         /// <summary>Why Steam is not available, for the menu (null when it is).</summary>
-        public static string Error { get; private set; }
+        public static string Error => _error != null ? Loc.T(_error) : null;
+        // the key of the text: the language is not known yet when Steam starts
+        static string _error;
+
+        /// <summary>The player's language for this game in Steam ("french", "english"...); null without Steam.</summary>
+        public static string GameLanguage
+        {
+            get
+            {
+#if PB_STEAM
+                // Spacewar, the test game (480), does not have every language: the one of Steam itself says more
+                if (Initialized) return SteamUtils.GetAppID().m_AppId == 480 ? SteamUtils.GetSteamUILanguage() : SteamApps.GetCurrentGameLanguage();
+#endif
+                return null;
+            }
+        }
 
         const string ConnectLobbyArgument = "+connect_lobby";
 
@@ -44,21 +59,21 @@ namespace PirateBomb
             {
                 if (!SteamAPI.Init())
                 {
-                    Error = Application.isEditor
-                        ? "Steam non lancé, ou steam_appid.txt absent à la racine du projet."
-                        : "Lance le jeu depuis Steam.";
+                    _error = Application.isEditor
+                        ? "steam.editor"
+                        : "steam.launch";
                     return;
                 }
             }
             catch (DllNotFoundException e)
             {
-                Error = "Bibliothèque Steam introuvable.";
+                _error = "steam.library";
                 Debug.LogWarning("[PirateBomb] Steam : " + e.Message);
                 return;
             }
 
             Initialized = true;
-            Error = null;
+            _error = null;
             _joinRequested = Callback<GameLobbyJoinRequested_t>.Create(OnJoinRequested);
 
             if (TryGetLaunchLobby(Environment.GetCommandLineArgs(), out ulong lobbyId))

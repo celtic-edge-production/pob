@@ -90,7 +90,7 @@ namespace PirateBomb
             if (animator != null) animator.Play(Db.fx.whaleSwallow, true);
             AudioFx.Play(Db.sfx.gulp, big ? 1f : 0.7f, 0.08f, big ? 1f : 1.15f);
             Fx.Burst(MouthPosition, new Color(0.5f, 0.95f, 0.7f), big ? 6 : 4, 3f);
-            HudUI.FloatingText(MouthPosition + Vector2.up * 0.9f, big ? "GLOUP !" : "gloup", new Color(0.5f, 0.95f, 0.7f), big ? 1f : 0.7f);
+            HudUI.FloatingText(MouthPosition + Vector2.up * 0.9f, big ? Loc.T("fx.gulp") : Loc.T("fx.gulp.small"), new Color(0.5f, 0.95f, 0.7f), big ? 1f : 0.7f);
         }
 
         public void SpitFx(bool big)

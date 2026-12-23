@@ -96,7 +96,7 @@ namespace PirateBomb
             // a host that does not answer: the player is not stuck here until the network gives up
             var b = NetBootstrap.I;
             bool stoppable = _wait > CancelAfter && b != null && b.Net.IsListening && !b.Net.IsServer;
-            _detail.text = stoppable ? (MenuFocus.UsingGamepad ? "B : annuler" : "Échap : annuler") : _doing;
+            _detail.text = stoppable ? Loc.T("keys.cancel", MenuFocus.UsingGamepad ? "B" : Loc.T("key.escape")) : _doing;
             if (stoppable && CancelPressed()) b.Leave();
         }
 

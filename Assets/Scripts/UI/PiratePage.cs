@@ -105,10 +105,10 @@ namespace PirateBomb
             MenuKit.Block(paper, "fill", Paper, 6, 6, w - 12, h - 12);
             MenuKit.Block(paper, "line", PaperLine, 15, 15, w - 30, h - 30);
             MenuKit.Block(paper, "inside", Paper, 19, 19, w - 38, h - 38);
-            MenuKit.Label(paper, "Recherché", 100, MenuKit.Ink, TextAnchor.MiddleCenter, 20, 30, w - 40, 112);
+            MenuKit.Label(paper, Loc.T("pirate.wanted"), 100, MenuKit.Ink, TextAnchor.MiddleCenter, 20, 30, w - 40, 112);
             MenuKit.Block(paper, "nail", MenuKit.Ink, w * 0.5f - 9, 6, 18, 18);
             MenuKit.Block(paper, "nail-head", NailHead, w * 0.5f - 5, 10, 10, 10);
-            MenuKit.Label(paper, "pour avoir refilé une bombe", 28, MenuKit.Brown, TextAnchor.MiddleCenter, 20, 142, w - 40, 38, false);
+            MenuKit.Label(paper, Loc.T("pirate.wanted.for"), 28, MenuKit.Brown, TextAnchor.MiddleCenter, 20, 142, w - 40, 38, false);
 
             var picture = MenuKit.Block(paper, "picture", MenuKit.Ink, x - 6, 190, PictureWidth + 12, PictureHeight + 12).transform;
             MenuKit.Block(picture, "wall", PaperDark, 6, 6, PictureWidth, PictureHeight);
@@ -121,7 +121,7 @@ namespace PirateBomb
             _heroLock = locked.gameObject;
 
             _nameHint = MenuKit.Label(paper, "", 25, MenuKit.Brown, TextAnchor.MiddleCenter, 20, 666, w - 40, 32, false);
-            _name = MenuKit.Input(paper, "Ton pseudo", Profile.Data.playerName, NameRules.MaxLength, x, 700, inner, 76, 58, TextAnchor.MiddleCenter);
+            _name = MenuKit.Input(paper, Loc.T("pirate.name"), Profile.Data.playerName, NameRules.MaxLength, x, 700, inner, 76, 58, TextAnchor.MiddleCenter);
             // written on the paper itself, over a dashed line
             _name.GetComponent<Image>().color = Color.clear;
             _name.idleColor = Color.clear;
@@ -150,7 +150,7 @@ namespace PirateBomb
         void BuildCrew(Transform stage)
         {
             _head = MenuKit.Group(stage, "head", 0, 0, MenuStage.Width, 140);
-            MenuKit.Inked(MenuKit.Label(_head, "Mon pirate", 72, MenuKit.Cream, TextAnchor.MiddleLeft, Left, 38, 560, 80));
+            MenuKit.Inked(MenuKit.Label(_head, Loc.T("menu.pirate"), 72, MenuKit.Cream, TextAnchor.MiddleLeft, Left, 38, 560, 80));
             _crew = MakePager(_head, Left + Width - 270, 48, Db.skins.Length, PerPage);
             const float w = 302f, h = 296f;
             for (int i = 0; i < PerPage; i++)
@@ -196,7 +196,7 @@ namespace PirateBomb
         {
             _foot = MenuKit.Group(stage, "foot", 0, 0, MenuStage.Width, MenuStage.Height);
             var frame = MenuKit.Frame(_foot, "outfits", Left, 800, Width, 190);
-            MenuKit.Label(frame, "Tenue", 36, MenuKit.Ink, TextAnchor.MiddleLeft, 30, 18, 160, 46);
+            MenuKit.Label(frame, Loc.T("pirate.outfit"), 36, MenuKit.Ink, TextAnchor.MiddleLeft, 30, 18, 160, 46);
             _wardrobe = MakePager(frame, 180, 16, Db.variants.Length, OutfitsPerPage);
             _wardrobe.root.transform.localScale = Vector3.one * 0.8f;
             _wardrobe.label.color = MenuKit.Ink;
@@ -257,7 +257,7 @@ namespace PirateBomb
             // an outfit is always previewed in colour, even locked; a locked character stays a silhouette
             _hero.color = !skinOk ? Color.black : outfitOk ? variant.tint : variant.tint * new Color(0.75f, 0.75f, 0.75f, 0.85f);
             _heroLock.SetActive(!skinOk);
-            _heroLevel.text = "Niveau " + Db.Skin(_skin).unlockLevel;
+            _heroLevel.text = Loc.T("ui.level", Db.Skin(_skin).unlockLevel);
 
             for (int i = 0; i < _posters.Count; i++)
             {
@@ -270,8 +270,8 @@ namespace PirateBomb
                 c.card.fill.color = index == _skin ? MenuKit.Orange : Paper;
                 MenuUI.Dress(c.portrait, index, ok && index == _skin ? _variant : 0, 151, 238, Fit(index, 3, 282, 224));
                 c.portrait.color = ok ? Color.white : Color.black;
-                c.name.text = ok ? Db.Skin(index).displayName : "???";
-                c.level.text = "Niv. " + Db.Skin(index).unlockLevel;
+                c.name.text = ok ? Db.Skin(index).Name : "???";
+                c.level.text = Loc.T("ui.level.short", Db.Skin(index).unlockLevel);
                 c.badge.SetActive(!ok);
             }
 
@@ -294,14 +294,14 @@ namespace PirateBomb
                 }
                 c.padlock.enabled = !ok;
             }
-            _outfitName.text = outfitOk ? variant.name : $"{variant.name}, au niveau {variant.unlockLevel}";
+            _outfitName.text = outfitOk ? variant.Name : Loc.T("pirate.outfit.locked", variant.Name, variant.unlockLevel);
             _crew.label.text = $"{_crew.page + 1} / {_crew.count}";
             _wardrobe.label.text = $"{_wardrobe.page + 1} / {_wardrobe.count}";
 
             if (!_name.Focused) _name.text = p.playerName;
-            _level.text = "Niveau " + p.level;
+            _level.text = Loc.T("ui.level", p.level);
             _xp.rectTransform.sizeDelta = new Vector2((PictureWidth - 188) * Profile.LevelProgress(p.xp), 18);
-            _stats.text = p.gamesPlayed == 0 ? "Aucune partie jouée" : $"{p.wins} victoire{(p.wins > 1 ? "s" : "")} en {p.gamesPlayed} partie{(p.gamesPlayed > 1 ? "s" : "")}";
+            _stats.text = p.gamesPlayed == 0 ? Loc.T("pirate.stats.none") : Loc.T("pirate.stats", Loc.N("pirate.wins", p.wins), Loc.N("pirate.games", p.gamesPlayed));
         }
 
         /// <summary>The largest whole scale at which the character fits in that space (at least 1).</summary>
@@ -327,7 +327,7 @@ namespace PirateBomb
             var rt = _hero.rectTransform;
             rt.localScale = Vector3.Lerp(rt.localScale, new Vector3(Mathf.Sign(rt.localScale.x), 1f, 1f), 1f - Mathf.Exp(-10f * Time.unscaledDeltaTime));
 
-            string hint = _name.Focused ? $"{_name.text.Length} / {NameRules.MaxLength}" : MenuFocus.UsingGamepad ? "A sur le nom pour le changer" : "Clique pour changer de nom";
+            string hint = _name.Focused ? $"{_name.text.Length} / {NameRules.MaxLength}" : MenuFocus.UsingGamepad ? Loc.T("pirate.rename.pad") : Loc.T("pirate.rename");
             if (_nameHint.text != hint) _nameHint.text = hint;
 
             Move();

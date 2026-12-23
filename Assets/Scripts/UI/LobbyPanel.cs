@@ -60,7 +60,7 @@ namespace PirateBomb
             _codeLabel = MenuKit.Label(frame, "", 26, MenuKit.Brown, TextAnchor.MiddleLeft, 30, 18, 340, 34, false);
             // an IP address is longer than a room code
             _codeText = Fit(MenuKit.Label(frame, "", 64, MenuKit.Ink, TextAnchor.MiddleLeft, 30, 50, 348, 74), 26);
-            _copy = MenuKit.Plank(frame, "Copier", Once(copy), 396, 38, 234, 66, 32);
+            _copy = MenuKit.Plank(frame, Loc.T("lobby.copy"), Once(copy), 396, 38, 234, 66, 32);
             var who = UI.Rect(_root, "who", new Vector2(0, 1), new Vector2(0, 1), new Vector2(54, -210), new Vector2(660, 44));
             _who = MenuKit.Inked(MenuKit.Label(who, "", 32, MenuKit.Cream, TextAnchor.MiddleLeft, 0, 0, 660, 44));
         }
@@ -88,16 +88,16 @@ namespace PirateBomb
             _fill = MenuKit.Block(_line.transform, "fill", MenuKit.Parchment, 6, 6, Width - 12, OpenHeight - 12);
             _edge = MenuKit.Block(_line.transform, "edge", MenuKit.Edge, 6, OpenHeight - 15, Width - 12, 9);
             var t = _line.transform;
-            MenuKit.Label(t, "Réglages du salon", 42, MenuKit.Ink, TextAnchor.MiddleLeft, Pad, 26, 400, 52);
-            var fold = MenuKit.Plank(t, "Réduire", Once(() => { _folded = !_folded; Refresh(); }), Width - Pad - 150, 28, 150, 48, 24);
+            MenuKit.Label(t, Loc.T("lobby.settings"), 42, MenuKit.Ink, TextAnchor.MiddleLeft, Pad, 26, 400, 52);
+            var fold = MenuKit.Plank(t, Loc.T("lobby.fold"), Once(() => { _folded = !_folded; Refresh(); }), Width - Pad - 150, 28, 150, 48, 24);
             _fold = fold.GetComponentInChildren<Text>();
 
             _open = MenuKit.Group(t, "open", 0, 0, Width, OpenHeight);
-            MenuKit.Label(_open, "Carte", 30, MenuKit.Ink, TextAnchor.MiddleLeft, Pad, 92, 200, 36);
+            MenuKit.Label(_open, Loc.T("lobby.map"), 30, MenuKit.Ink, TextAnchor.MiddleLeft, Pad, 92, 200, 36);
             MapCards(_open, _maps, Pad, 134, Inner, 22);
             _desc = MenuKit.Label(_open, "", 23, MenuKit.Brown, TextAnchor.UpperLeft, Pad, 298, Inner, 90, false);
 
-            MenuKit.Label(_open, "Mode", 30, MenuKit.Ink, TextAnchor.MiddleLeft, Pad, 396, 116, 66);
+            MenuKit.Label(_open, Loc.T("lobby.mode"), 30, MenuKit.Ink, TextAnchor.MiddleLeft, Pad, 396, 116, 66);
             const float x = Pad + 120f, w = Inner - 120f;
             var modes = new[] { GameMode.Classic, GameMode.Infection };
             for (int i = 0; i < modes.Length; i++)
@@ -108,15 +108,15 @@ namespace PirateBomb
                 _modes.Add(card);
             }
 
-            MenuKit.Label(_open, "Bots", 30, MenuKit.Ink, TextAnchor.MiddleLeft, Pad, 480, 116, 66);
+            MenuKit.Label(_open, Loc.T("lobby.bots"), 30, MenuKit.Ink, TextAnchor.MiddleLeft, Pad, 480, 116, 66);
             _less = MenuKit.Knob(_open, "-", Once(() => Gm?.ServerRemoveBot()), x, 480, 66, 66, 40);
             _bots = MenuKit.Label(_open, "", 38, MenuKit.Ink, TextAnchor.MiddleCenter, x + 66, 480, 66, 66);
             _more = MenuKit.Knob(_open, "+", Once(() => Gm?.ServerAddBot()), x + 132, 480, 66, 66, 40);
-            var level = MenuKit.Plank(_open, "Niveau", Once(() => Gm?.ServerCycleBotLevel()), x + 210, 480, w - 210, 66, 28);
+            var level = MenuKit.Plank(_open, Loc.T("lobby.level"), Once(() => Gm?.ServerCycleBotLevel()), x + 210, 480, w - 210, 66, 28);
             _level = level.GetComponentInChildren<Text>();
 
             _summary = MenuKit.Label(t, "", 28, MenuKit.Brown, TextAnchor.MiddleLeft, Pad, 88, Inner, 50, false);
-            _start = MenuKit.Plank(t, "Lancer la partie", Once(() => Gm?.ServerTryStartGame()), Pad, 580, Inner, 96, 46, true);
+            _start = MenuKit.Plank(t, Loc.T("lobby.start"), Once(() => Gm?.ServerTryStartGame()), Pad, 580, Inner, 96, 46, true);
             Fold();
         }
 
@@ -130,7 +130,7 @@ namespace PirateBomb
                 int index = i;
                 var card = MenuKit.MakeCard(parent, "map-" + i, Once(() => Net?.ServerChangeMap(index)), x + i * (w + 12), y, w, picture + 12 + label);
                 MenuKit.Picture(card.Root, "picture", MenuKit.Art("map_" + NetBootstrap.Maps[i].scene), 6, 6, w - 12, picture);
-                MenuKit.Label(card.Root, NetBootstrap.Maps[i].name, fontSize, MenuKit.Ink, TextAnchor.MiddleCenter, 6, picture + 6, w - 12, label);
+                MenuKit.Label(card.Root, NetBootstrap.Maps[i].Name, fontSize, MenuKit.Ink, TextAnchor.MiddleCenter, 6, picture + 6, w - 12, label);
                 cards.Add(card);
             }
         }
@@ -142,7 +142,7 @@ namespace PirateBomb
             const float w = 510f, inner = w - 60f, picture = inner * 168f / 300f;
             _guest = UI.Rect(_root, "guest", new Vector2(1, 1), new Vector2(1, 1), new Vector2(-48, -48), new Vector2(w, picture + 196));
             var frame = MenuKit.Frame(_guest, "frame", 0, 0, w, picture + 196);
-            MenuKit.Label(frame, "En attente de l'hôte", 36, MenuKit.Ink, TextAnchor.MiddleLeft, 30, 22, inner, 46);
+            MenuKit.Label(frame, Loc.T("lobby.waiting"), 36, MenuKit.Ink, TextAnchor.MiddleLeft, 30, 22, inner, 46);
             _guestPicture = MenuKit.Picture(frame, "picture", null, 30, 80, inner, picture);
             _guestSummary = MenuKit.Label(frame, "", 28, MenuKit.Brown, TextAnchor.MiddleLeft, 30, picture + 90, inner, 80, false);
         }
@@ -167,11 +167,11 @@ namespace PirateBomb
             if (hasCode)
             {
                 Set(_codeText, info);
-                Set(_codeLabel, info.IndexOf(':') >= 0 ? "Adresse du salon" : "Code du salon" + (Net.Active != null ? " · " + Net.Active.DisplayName : ""));
+                Set(_codeLabel, info.IndexOf(':') >= 0 ? Loc.T("lobby.address") : Loc.T("lobby.code") + (Net.Active != null ? " · " + Net.Active.DisplayName : ""));
             }
             int players = PlayerState.ById.Count, bots = Gm.BotCount, min = GameDatabase.Config.minPlayersToStart;
-            Set(_who, $"{players} joueur{(players > 1 ? "s" : "")} à bord" + (bots > 0 ? $", dont {bots} bot{(bots > 1 ? "s" : "")}" : "")
-                      + (players < min ? $" (il en faut {min})" : ""));
+            Set(_who, Loc.N("lobby.players", players) + (bots > 0 ? Loc.N("lobby.ofBots", bots) : "")
+                      + (players < min ? Loc.T("lobby.needed", min) : ""));
 
             int map = NetBootstrap.CurrentMap;
             string mode = GameManager.ModeName(Gm.Mode.Value);
@@ -182,14 +182,14 @@ namespace PirateBomb
                 if (_open.gameObject.activeSelf == _folded || _wasFolded != _folded) Fold();
                 bool busy = Net.ChangingMap;
                 for (int i = 0; i < _maps.Count; i++) { _maps[i].SetOn(i == map); _maps[i].button.interactable = !busy; }
-                Set(_desc, NetBootstrap.Maps[map].desc);
+                Set(_desc, NetBootstrap.Maps[map].Description);
                 _modes[0].SetOn(Gm.Mode.Value == GameMode.Classic);
                 _modes[1].SetOn(Gm.Mode.Value == GameMode.Infection);
                 Set(_bots, bots.ToString());
                 _less.interactable = !busy && bots > 0;
                 _more.interactable = !busy && players < GameDatabase.Config.maxPlayers;
-                Set(_level, BotBrain.LevelNames[Mathf.Clamp(Gm.BotLevel.Value, 0, BotBrain.LevelNames.Length - 1)]);
-                Set(_summary, $"{NetBootstrap.Maps[map].name} · {mode} · {bots} bot{(bots > 1 ? "s" : "")}");
+                Set(_level, BotBrain.LevelName(Gm.BotLevel.Value));
+                Set(_summary, Loc.T("lobby.summary", NetBootstrap.Maps[map].Name, mode, Loc.N("lobby.nbots", bots)));
                 _start.interactable = !busy && players >= min;
             }
             else
@@ -200,7 +200,7 @@ namespace PirateBomb
                     _guestPicture.sprite = MenuKit.Art("map_" + NetBootstrap.Maps[map].scene);
                     _guestPicture.enabled = _guestPicture.sprite != null;
                 }
-                Set(_guestSummary, $"{NetBootstrap.Maps[map].name}\nMode {mode}");
+                Set(_guestSummary, Loc.T("lobby.guest", NetBootstrap.Maps[map].Name, mode));
             }
         }
 
@@ -209,7 +209,7 @@ namespace PirateBomb
             _wasFolded = _folded;
             _open.gameObject.SetActive(!_folded);
             _summary.gameObject.SetActive(_folded);
-            _fold.text = _folded ? "Ouvrir" : "Réduire";
+            _fold.text = _folded ? Loc.T("lobby.unfold") : Loc.T("lobby.fold");
             float h = _folded ? FoldedHeight : OpenHeight;
             _shadow.rectTransform.sizeDelta = _line.rectTransform.sizeDelta = new Vector2(Width, h);
             _fill.rectTransform.sizeDelta = new Vector2(Width - 12, h - 12);

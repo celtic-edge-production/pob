@@ -10,6 +10,9 @@ namespace PirateBomb
         public string id;
         public string displayName;
         [TextArea] public string description;
+        /// <summary>Shown to the player: the texts "item." + id, else the ones of this asset.</summary>
+        public string Name => Loc.Or("item." + id, displayName);
+        public string Description => Loc.Or("item." + id + ".desc", description);
         public ItemCategory category;
         public Sprite icon;
         public GameObject prefab;

@@ -17,7 +17,9 @@ namespace PirateBomb
     [DisallowMultipleComponent]
     public partial class BotBrain : MonoBehaviour
     {
-        public static readonly string[] LevelNames = { "Facile", "Normal", "Difficile" };
+        public const int Levels = 3;
+        public static string LevelKey(int level) => "bot.level" + Mathf.Clamp(level, 0, Levels - 1);
+        public static string LevelName(int level) => Loc.T(LevelKey(level));
 
         struct Skill
         {

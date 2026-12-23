@@ -29,27 +29,34 @@ namespace PirateBomb
         /// <param name="land">The island, a page of 1920 x 1080.</param>
         /// <param name="screen">The whole screen, for the "press a key" window.</param>
         /// <param name="credits">What the "Crédits" sign does.</param>
-        public static OptionsPage Create(RectTransform land, RectTransform screen, Action credits)
+        /// <param name="language">Changes the language: the menu has to be built again.</param>
+        public static OptionsPage Create(RectTransform land, RectTransform screen, Action credits, Action<string> language)
         {
             var p = land.gameObject.AddComponent<OptionsPage>();
+            p._language = language;
             p._screen = screen;
             MenuKit.Picture(land, "post", MenuKit.Art("post"), 264, 192, 36, 666);
             p._signs = SignMenu.Create(land, land);
             p._signs.tabs = true;
-            string[] names = { "Son", "Image", "Touches" };
+            string[] names = { Loc.T("options.sound"), Loc.T("options.picture"), Loc.T("keys.title") };
             for (int i = 0; i < names.Length; i++)
             {
                 int index = i;
                 p._signs.Add(names[i], () => p.Open(index), SignX, FirstY + i * SignStep, SignWidth, SignHeight, 42, false, true);
             }
             // not a setting: apart, near the ground (two empty places after the last one)
-            p._signs.Add("Crédits", credits, SignX, CreditsY, SignWidth, SignHeight, 42, false, true, false);
+            p._signs.Add(Loc.T("menu.credits"), credits, SignX, CreditsY, SignWidth, SignHeight, 42, false, true, false);
             p.BuildSound(land);
             p.BuildPicture(land);
             p.BuildKeys(land);
             p.Open(0);
             return p;
         }
+
+        Action<string> _language;
+
+        /// <summary>The sheet that holds the language, where the player was before the menu was built again.</summary>
+        public void OpenPicture() => _signs.Press(1);
 
         void Open(int index)
         {
@@ -97,10 +104,10 @@ namespace PirateBomb
 
         void BuildSound(Transform land)
         {
-            var sheet = Sheet(land, "Son", 432);
+            var sheet = Sheet(land, Loc.T("options.sound"), 432);
             var p = Profile.Data;
-            Volume(sheet, "Musique", 156, () => p.musicVolume, v => p.musicVolume = v, false);
-            Volume(sheet, "Effets", 282, () => p.sfxVolume, v => p.sfxVolume = v, true);
+            Volume(sheet, Loc.T("options.music"), 156, () => p.musicVolume, v => p.musicVolume = v, false);
+            Volume(sheet, Loc.T("options.effects"), 282, () => p.sfxVolume, v => p.sfxVolume = v, true);
         }
 
         void Volume(Transform sheet, string label, float y, Func<float> get, Action<float> set, bool example)
@@ -137,25 +144,30 @@ namespace PirateBomb
 
         void BuildPicture(Transform land)
         {
-            var sheet = Sheet(land, "Image", 570);
+            var sheet = Sheet(land, Loc.T("options.picture"), 702);
             var p = Profile.Data;
             var shakes = OptionsPanel.ShakeSteps;
             var names = new string[shakes.Length];
-            for (int i = 0; i < names.Length; i++) names[i] = shakes[i] >= 0.99f ? "Normaux" : shakes[i] <= 0.01f ? "Aucun" : OptionsPanel.Percent(shakes[i]);
-            Choices(sheet, "Tremblements", 156, names, () => OptionsPanel.ShakeIndex(p.screenShake), i => p.screenShake = shakes[i]);
-            Choices(sheet, "Affichage", 288, new[] { "Plein écran", "Fenêtré" }, () => _windowed ? 1 : 0, i =>
+            for (int i = 0; i < names.Length; i++) names[i] = shakes[i] >= 0.99f ? Loc.T("options.shake.normal") : shakes[i] <= 0.01f ? Loc.T("options.shake.none") : OptionsPanel.Percent(shakes[i]);
+            Choices(sheet, Loc.T("options.shake"), 156, names, () => OptionsPanel.ShakeIndex(p.screenShake), i => p.screenShake = shakes[i]);
+            Choices(sheet, Loc.T("options.window"), 288, new[] { Loc.T("options.fullscreen"), Loc.T("options.windowed") }, () => _windowed ? 1 : 0, i =>
             {
                 if (_windowed == (i == 1)) return;
                 OptionsPanel.ToggleFullScreen();
                 _windowed = i == 1;
             });
             const float y = 420f, x = 390f, end = SheetWidth - Margin - 6;
-            MenuKit.Label(sheet, "Résolution", 38, MenuKit.Ink, TextAnchor.MiddleLeft, Margin + 6, y, 330, 78);
+            MenuKit.Label(sheet, Loc.T("options.resolution"), 38, MenuKit.Ink, TextAnchor.MiddleLeft, Margin + 6, y, 330, 78);
             Small(sheet, "<", () => { OptionsPanel.StepResolution(-1); Changed(); }, x, y, 78);
             Small(sheet, ">", () => { OptionsPanel.StepResolution(1); Changed(); }, end - 78, y, 78);
             var box = MenuKit.Block(sheet, "resolution", MenuKit.SandLine, x + 90, y, end - x - 180, 78);
             MenuKit.Block(box.transform, "fill", MenuKit.Field, 6, 6, end - x - 192, 66);
             _resolution = MenuKit.Label(box.transform, "", 36, MenuKit.Ink, TextAnchor.MiddleCenter, 0, 0, end - x - 180, 78);
+            // each language under its own name: a player who cannot read this one still finds his
+            Choices(sheet, Loc.T("options.language"), 552, Array.ConvertAll(Loc.Languages, l => l.name), () => Loc.IndexOf(Loc.Language), i =>
+            {
+                if (Loc.Languages[i].code != Loc.Language) _language(Loc.Languages[i].code);
+            });
             _seenWindowed = _windowed = Screen.fullScreenMode == FullScreenMode.Windowed;
         }
 
@@ -193,12 +205,12 @@ namespace PirateBomb
         {
             const float keyX = 528f, padX = 876f, width = 324f, top = 114f, step = 54f;
             float under = top + step * InputBindings.Entries.Length;
-            var sheet = Sheet(land, "Touches", under + 108);
-            MenuKit.Label(sheet, "Clavier et souris", 28, MenuKit.Brown, TextAnchor.MiddleCenter, keyX, 66, width, 40, false);
-            MenuKit.Label(sheet, "Manette", 28, MenuKit.Brown, TextAnchor.MiddleCenter, padX, 66, width, 40, false);
+            var sheet = Sheet(land, Loc.T("keys.title"), under + 108);
+            MenuKit.Label(sheet, Loc.T("keys.keyboard"), 28, MenuKit.Brown, TextAnchor.MiddleCenter, keyX, 66, width, 40, false);
+            MenuKit.Label(sheet, Loc.T("keys.gamepad"), 28, MenuKit.Brown, TextAnchor.MiddleCenter, padX, 66, width, 40, false);
             var message = MenuKit.Label(sheet, "", 26, MenuKit.Alert, TextAnchor.MiddleLeft, Margin + 6, under + 14, 780, 66, false);
             var (_, refresh) = ControlsPanel.Rows(sheet, _screen, message, Margin + 6, keyX, width, padX, width, top, step);
-            MenuKit.Plank(sheet, "Par défaut", () => { InputBindings.ResetAll(); message.text = "Touches d'origine remises"; refresh(); }, 900, under + 14, 300, 66, 32);
+            MenuKit.Plank(sheet, Loc.T("ui.defaults"), () => { InputBindings.ResetAll(); message.text = Loc.T("keys.reset"); refresh(); }, 900, under + 14, 300, 66, 32);
             _refresh.Add(refresh);
         }
     }

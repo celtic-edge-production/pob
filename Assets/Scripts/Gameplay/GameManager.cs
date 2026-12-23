@@ -55,10 +55,9 @@ namespace PirateBomb
         public bool IsInfection => Mode.Value == GameMode.Infection;
         public double InfectionRemaining => InfectionEnd.Value > 0 ? Math.Max(0, InfectionEnd.Value - Now) : double.PositiveInfinity;
         public int SurvivorCount => Players.Count(p => !p.Infected.Value && !p.Dead.Value);
-        public static string ModeName(GameMode m) => m == GameMode.Infection ? "Infection" : "Classique";
-        public static string ModeDescription(GameMode m) => m == GameMode.Infection
-            ? "Chaque contact transforme un survivant en bombe (+temps). Survivants : tenez jusqu'à l'explosion !"
-            : "Une seule bombe à refiler avant qu'elle n'explose.";
+        public static string ModeName(GameMode m) => Loc.T(ModeKey(m));
+        public static string ModeDescription(GameMode m) => Loc.T(ModeKey(m) + ".desc");
+        static string ModeKey(GameMode m) => m == GameMode.Infection ? "mode.infection" : "mode.classic";
 
         public event Action<GamePhase, GamePhase> PhaseChanged;
         public ResultEntry[] LastResults { get; private set; }
@@ -71,11 +70,8 @@ namespace PirateBomb
         BuildManager _build;
         ulong _lastVictim = ulong.MaxValue;
         ulong _nextBotId = PlayerState.BotIdBase;
-        static readonly string[] BotNames =
-        {
-            "Barbe-Grise", "Jambe-de-Bois", "Crochet", "Mille-Sabords", "Calamar", "Sardine",
-            "Gouvernail", "Boussole", "Tonnerre", "Coquillage", "Vieux Loup", "Œil-de-Verre"
-        };
+        /// <summary>In the host's language: a name is the same for everybody.</summary>
+        static string[] BotNames => Loc.List("bot.names");
         bool _gameOverPending;
 
         void Awake()
@@ -151,12 +147,12 @@ namespace PirateBomb
         public void ServerAddBot()
         {
             if (!IsServer || Phase.Value != GamePhase.Lobby) return;
-            if (Players.Count() >= C.maxPlayers) { AnnounceRpc("Salon complet."); return; }
+            if (Players.Count() >= C.maxPlayers) { AnnounceRpc(Loc.Pack("msg.full")); return; }
             var used = new HashSet<string>(Players.Select(p => p.Name));
             var free = BotNames.Where(n => !used.Contains(n + " (bot)")).ToList();
-            string name = (free.Count > 0 ? free[UnityEngine.Random.Range(0, free.Count)] : "Matelot") + " (bot)";
+            string name = (free.Count > 0 ? free[UnityEngine.Random.Range(0, free.Count)] : Loc.T("bot.default")) + " (bot)";
             ServerSpawnBot(name, FreeSlot(), BotLevel.Value);
-            AnnounceRpc($"{name} monte à bord ({BotBrain.LevelNames[BotLevel.Value]}).");
+            AnnounceRpc(Loc.Pack("msg.botJoins", name, Loc.Key(BotBrain.LevelKey(BotLevel.Value))));
         }
 
         /// <param name="skin">-1: at random, like <paramref name="variant"/>.</param>
@@ -186,7 +182,7 @@ namespace PirateBomb
             ulong id = bot.PlayerId;
             Bomb.Instance?.ServerOnPlayerLeft(id);
             _build?.ServerOnPlayerLeft(id);
-            AnnounceRpc($"{bot.Name} quitte le navire.");
+            AnnounceRpc(Loc.Pack("msg.botLeaves", bot.Name));
             bot.NetworkObject.Despawn(true);
         }
 
@@ -194,7 +190,7 @@ namespace PirateBomb
         public void ServerCycleBotLevel()
         {
             if (!IsServer) return;
-            BotLevel.Value = (byte)((BotLevel.Value + 1) % BotBrain.LevelNames.Length);
+            BotLevel.Value = (byte)((BotLevel.Value + 1) % BotBrain.Levels);
             foreach (var p in Players)
             {
                 if (!p.IsBot) continue;
@@ -213,7 +209,7 @@ namespace PirateBomb
             int remaining = Players.Count(p => p.PlayerId != clientId);
             if (Phase.Value != GamePhase.Lobby && Phase.Value != GamePhase.Results && remaining < Mathf.Max(1, C.minPlayersToStart))
             {
-                AnnounceRpc("Plus assez de joueurs : retour au salon.");
+                AnnounceRpc(Loc.Pack("msg.notEnough"));
                 ServerEnterLobby();
             }
         }
@@ -249,7 +245,7 @@ namespace PirateBomb
             int count = Players.Count();
             if (count < C.minPlayersToStart)
             {
-                AnnounceRpc($"Il faut au moins {C.minPlayersToStart} joueurs pour lancer.");
+                AnnounceRpc(Loc.PackN("msg.minPlayers", C.minPlayersToStart));
                 return;
             }
             _lastVictim = ulong.MaxValue;
@@ -268,7 +264,7 @@ namespace PirateBomb
         {
             if (!IsServer || Phase.Value != GamePhase.Lobby) return;
             Mode.Value = Mode.Value == GameMode.Classic ? GameMode.Infection : GameMode.Classic;
-            AnnounceRpc($"Mode : {ModeName(Mode.Value)} — {ModeDescription(Mode.Value)}");
+            AnnounceRpc(Loc.Pack("msg.mode", Loc.Key(ModeKey(Mode.Value)), Loc.Key(ModeKey(Mode.Value) + ".desc")));
         }
 
         void ServerStartRound()
@@ -326,7 +322,7 @@ namespace PirateBomb
                     p.ServerAddScore(-C.explosionSplashPenalty);
                     hit.Add(p.Name);
                 }
-                if (hit.Count > 0) AnnounceRpc($"Pris dans le souffle (-{C.explosionSplashPenalty}) : {string.Join(", ", hit)}");
+                if (hit.Count > 0) AnnounceRpc(Loc.Pack("msg.splash", C.explosionSplashPenalty, string.Join(", ", hit)));
             }
             Coin.ServerRoundEnd(); // survivors cash in their coins
         }
@@ -401,12 +397,12 @@ namespace PirateBomb
         void RoundStartRpc(ulong holder, int round)
         {
             PlayerState.ById.TryGetValue(holder, out var h);
-            HudUI.Banner($"MANCHE {round}", Color.white, 1.4f, 0.9f);
+            HudUI.Banner(Loc.T("hud.round", round), Color.white, 1.4f, 0.9f);
             Prop.ResetAll();
             if (h != null)
             {
-                if (IsInfection) HudUI.Feed(h.IsMe ? "C'est TOI le patient zéro : contamine tout le monde !" : $"{h.Name} est le patient zéro : fuyez !", h.Color);
-                else HudUI.Feed(h.IsMe ? "C'est TOI qui as la bombe !" : $"{h.Name} a la bombe !", h.Color);
+                if (IsInfection) HudUI.Feed(h.IsMe ? Loc.T("msg.youPatient") : Loc.T("msg.patient", h.Name), h.Color);
+                else HudUI.Feed(h.IsMe ? Loc.T("msg.youBomb") : Loc.T("msg.bomb", h.Name), h.Color);
             }
             AudioFx.Play(GameDatabase.I.sfx.whoosh, 0.8f);
         }
@@ -415,20 +411,21 @@ namespace PirateBomb
         [Rpc(SendTo.ClientsAndHost)]
         public void MapChangingRpc(byte map)
         {
-            LoadingCurtain.Close("Cap sur " + NetBootstrap.Maps[Mathf.Min(map, NetBootstrap.Maps.Length - 1)].name, "Tout le salon suit, le code ne change pas");
+            LoadingCurtain.Close(Loc.T("loading.map", NetBootstrap.Maps[Mathf.Min(map, NetBootstrap.Maps.Length - 1)].Name), Loc.T("loading.map.hint"));
         }
 
         [Rpc(SendTo.ClientsAndHost)]
         public void MapChangeFailedRpc()
         {
             LoadingCurtain.Open();
-            HudUI.Feed("Changement de carte impossible, réessaie.", Color.white);
+            HudUI.Feed(Loc.T("msg.mapFailed"), Color.white);
         }
 
+        /// <param name="message">Made with <see cref="Loc.Pack"/>: everybody reads it in his own language.</param>
         [Rpc(SendTo.ClientsAndHost)]
         public void AnnounceRpc(string message)
         {
-            HudUI.Feed(message, Color.white);
+            HudUI.Feed(Loc.Unpack(message), Color.white);
         }
     }
 }

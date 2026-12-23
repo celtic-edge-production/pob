@@ -1,0 +1,1517 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Game_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 0831e84994c8c8841bd2762793b54af0, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 2098925568
+    m_Localized: Dance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2325417984
+    m_Localized: Dash
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2325417985
+    m_Localized: Down (drop through)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2325417986
+    m_Localized: Jump
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2329612288
+    m_Localized: Left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2329612289
+    m_Localized: Punch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2329612290
+    m_Localized: Right
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2329612291
+    m_Localized: Rotate an item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2329612292
+    m_Localized: Find me
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2329612293
+    m_Localized: Taunt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2329612294
+    m_Localized: Throw (hold)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2329612295
+    m_Localized: Up (aim)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806592
+    m_Localized: Architect of chaos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806593
+    m_Localized: most trap eliminations
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806594
+    m_Localized: Alchemist
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806595
+    m_Localized: most potions drunk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806596
+    m_Localized: Hot potato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806597
+    m_Localized: most passes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806598
+    m_Localized: Kamikaze
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806599
+    m_Localized: blew up the most
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806600
+    m_Localized: Sharpshooter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806601
+    m_Localized: most successful throws
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806602
+    m_Localized: Untouchable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806603
+    m_Localized: fewest hearts lost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806604
+    m_Localized: Sailor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806605
+    m_Localized: Easy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806606
+    m_Localized: Normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806607
+    m_Localized: Hard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806608
+    m_Localized: Greybeard|Peg Leg|Hook|Barnacle|Squid|Sardine|Rudder|Compass|Thunder|Seashell|Sea
+      Dog|Glass Eye
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806609
+    m_Localized: Art
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806610
+    m_Localized: Design and code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806611
+    m_Localized: Speed up (hold)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806612
+    m_Localized: 'Font: The Pixelify Sans Project Authors'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806613
+    m_Localized: Button icons
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806614
+    m_Localized: Music and sound
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806615
+    m_Localized: Pirate Bomb and Treasure Hunters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806616
+    m_Localized: based on sea shanties
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806617
+    m_Localized: Thanks for playing!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806618
+    m_Localized: BAM!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806619
+    m_Localized: THE BOMBS WIN!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806620
+    m_Localized: BOOM!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806621
+    m_Localized: BUILD TIME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806622
+    m_Localized: +{0} if you survive!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806623
+    m_Localized: FUSE AT ZERO!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806624
+    m_Localized: GULP!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806625
+    m_Localized: gulp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806626
+    m_Localized: RIGHT IN THE FACE!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806627
+    m_Localized: +1 LIFE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806628
+    m_Localized: INFECTED! +{0:0} s
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806629
+    m_Localized: 'OVERTIME: {0:0} s'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806630
+    m_Localized: YUCK!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806631
+    m_Localized: PONG!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806632
+    m_Localized: POW!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806633
+    m_Localized: SENT BACK!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806634
+    m_Localized: '{0} SENDS IT BACK!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806635
+    m_Localized: SPEED!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806636
+    m_Localized: '{0} SURVIVOR!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806637
+    m_Localized: '{0} SURVIVORS!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806638
+    m_Localized: TAG!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806639
+    m_Localized: YOU ARE A BOMB!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806640
+    m_Localized: BOMB
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806641
+    m_Localized: BOOM!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806642
+    m_Localized: Character
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806643
+    m_Localized: 'Copied: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806644
+    m_Localized: GO!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806645
+    m_Localized: "INFECTION \xB7 ROUND {0} \xB7 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806646
+    m_Localized: LOBBY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806647
+    m_Localized: Move
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806648
+    m_Localized: PICK AN ITEM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806649
+    m_Localized: Pick an item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806650
+    m_Localized: PLACE YOUR ITEM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806651
+    m_Localized: Items stay from one round to the next (unless they blow up!)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806652
+    m_Localized: Place
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806653
+    m_Localized: READY?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806654
+    m_Localized: Rotate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806655
+    m_Localized: ROUND {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806656
+    m_Localized: '{0} survivor'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806657
+    m_Localized: '{0} survivors'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806658
+    m_Localized: Waiting for the host...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806659
+    m_Localized: YOU
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806660
+    m_Localized: 'YOU ARE A BOMB: touch the survivors before it blows up!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806661
+    m_Localized: 'SURVIVOR: do not get touched, hold on until the explosion!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806662
+    m_Localized: Cannon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806663
+    m_Localized: 'Fires a cannonball regularly, sends the bomb back. R: 8 directions.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806664
+    m_Localized: Gold coin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806665
+    m_Localized: 'Pick it up and survive: +10 points (it is then used up). If you
+      die, it drops!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806666
+    m_Localized: Crate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806667
+    m_Localized: A solid block. Simple, effective.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806668
+    m_Localized: Demolition (1x1)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806669
+    m_Localized: Destroys the targeted item or block (and what is stuck to it). Not
+      the hull.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806670
+    m_Localized: Demolition (3x3)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806671
+    m_Localized: Destroys placed items and scenery blocks on 3x3 tiles (not the hull).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806672
+    m_Localized: Demolition (5x5)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806673
+    m_Localized: 'Big charge: destroys everything on 5x5 tiles (not the hull).'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806674
+    m_Localized: Magic door
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806675
+    m_Localized: 'Links to the next door. Open: players go in and come out of the
+      other one.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806676
+    m_Localized: Fan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806677
+    m_Localized: 'Blows players, bomb and cannonballs. R: rotate.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806678
+    m_Localized: Demolition bomb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806679
+    m_Localized: Destroys placed items AND scenery blocks around it (not the hull).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806680
+    m_Localized: Powder keg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806681
+    m_Localized: You can climb on it... it blows up soon after, then disappears!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806682
+    m_Localized: Wrecking ball
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806683
+    m_Localized: 'A beam with a ball swinging under it: hurts, sends back bomb and
+      cannonballs.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806684
+    m_Localized: Plank
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806685
+    m_Localized: 'A platform you can cross from one side. R: rotate.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806686
+    m_Localized: Plank (1)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806687
+    m_Localized: 'A platform you can cross from below, 1 tile. R: rotate.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806688
+    m_Localized: Plank (2)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806689
+    m_Localized: 'A platform you can cross from below, 2 tiles. R: rotate.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806690
+    m_Localized: Plank (3)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806691
+    m_Localized: 'A platform you can cross from below, 3 tiles. R: rotate.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806692
+    m_Localized: Plank (4)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806693
+    m_Localized: 'A platform you can cross from below, 4 tiles. R: rotate.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806694
+    m_Localized: Plank (5)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806695
+    m_Localized: 'A platform you can cross from below, 5 tiles. R: rotate.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806696
+    m_Localized: Plank (6)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806697
+    m_Localized: 'A platform you can cross from below, 6 tiles. R: rotate.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806698
+    m_Localized: Moving platform
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806699
+    m_Localized: 'Goes back and forth and carries what is stuck to it. R: horizontal
+      / vertical.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806700
+    m_Localized: Green vial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806701
+    m_Localized: Looks like a potion. It is poison.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806702
+    m_Localized: Life potion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806703
+    m_Localized: Gives back one heart. Comes back after a while.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806704
+    m_Localized: Speed potion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806705
+    m_Localized: Temporary speed boost.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806706
+    m_Localized: Rum honey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806707
+    m_Localized: 'Coats one side of a block (takes no tile): slows down whoever touches
+      it. Sticks items to moving platforms. R: side.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806708
+    m_Localized: Rail saw
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806709
+    m_Localized: 'A low bar of 3 tiles you can walk on; the blade goes back and forth
+      on it. R: rotate.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806710
+    m_Localized: Spikes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806711
+    m_Localized: '-1 heart on contact. Sticks to a surface (the arrow shows which
+      one). R: rotate.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806712
+    m_Localized: Spring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806713
+    m_Localized: 'Solid base, with a plate that launches players and bomb (not cannonballs).
+      R: rotate.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806714
+    m_Localized: Wall
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806715
+    m_Localized: 'Three blocks at once. R: rotate.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806716
+    m_Localized: Hungry whale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806717
+    m_Localized: 'Sucks in the bomb and cannonballs like a black hole, then spits
+      them out. R: 8 directions.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806718
+    m_Localized: Mouse back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806719
+    m_Localized: Backspace
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806720
+    m_Localized: Caps Lock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2333806721
+    m_Localized: Down arrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000896
+    m_Localized: Enter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000897
+    m_Localized: Esc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000898
+    m_Localized: Mouse forward
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000899
+    m_Localized: Left arrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000900
+    m_Localized: Left click
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000901
+    m_Localized: Shift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000902
+    m_Localized: Left stick (click)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000903
+    m_Localized: Middle click
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000904
+    m_Localized: Right arrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000905
+    m_Localized: Right click
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000906
+    m_Localized: Right Ctrl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000907
+    m_Localized: Right Shift
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000908
+    m_Localized: Right stick (click)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000909
+    m_Localized: Space
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000910
+    m_Localized: Up arrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000911
+    m_Localized: '{0}: cancel'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000912
+    m_Localized: Change canceled
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000913
+    m_Localized: Gamepad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000914
+    m_Localized: Keyboard and mouse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000915
+    m_Localized: Keyboard / mouse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000916
+    m_Localized: Keyboard only
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000917
+    m_Localized: Controls...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000918
+    m_Localized: Press a key or a mouse button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000919
+    m_Localized: Press a button on the gamepad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000920
+    m_Localized: '{0}: choose another one'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000921
+    m_Localized: '"{0}" is reserved (menus, lobby or moving)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000922
+    m_Localized: Default keys restored
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000923
+    m_Localized: stick / d-pad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000924
+    m_Localized: Controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000925
+    m_Localized: Unknown key
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000926
+    m_Localized: '"{0}" is already used for "{1}"'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000927
+    m_Localized: MIT License
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000928
+    m_Localized: by {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000929
+    m_Localized: Font
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000930
+    m_Localized: Images
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000931
+    m_Localized: Scroll
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000932
+    m_Localized: Licenses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000933
+    m_Localized: Setting sail for the lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000934
+    m_Localized: Setting sail for {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000935
+    m_Localized: The whole lobby follows, the code does not change
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000936
+    m_Localized: Lobby address
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000937
+    m_Localized: Bots
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000938
+    m_Localized: Lobby code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000939
+    m_Localized: Copy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000940
+    m_Localized: Minimize
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000941
+    m_Localized: '{0}
+
+      {1} mode'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000942
+    m_Localized: Level
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000943
+    m_Localized: Map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000944
+    m_Localized: Mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000945
+    m_Localized: '{0} bot'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000946
+    m_Localized: '{0} bots'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000947
+    m_Localized: ' ({0} needed)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000948
+    m_Localized: ', including {0} bot'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000949
+    m_Localized: ', including {0} bots'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000950
+    m_Localized: '{0} player on board'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000951
+    m_Localized: '{0} players on board'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000952
+    m_Localized: Lobby settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000953
+    m_Localized: Start the game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000954
+    m_Localized: "{0} \xB7 {1} \xB7 {2}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000955
+    m_Localized: Open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000956
+    m_Localized: Waiting for the host
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000957
+    m_Localized: The Ship
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000958
+    m_Localized: 'The classic arena: everything is open, each player has their own
+      starting point.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000959
+    m_Localized: The Fortress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000960
+    m_Localized: 'A big map: everybody starts together, closed rooms to open with
+      demolition bombs.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000961
+    m_Localized: Archipelago
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000962
+    m_Localized: Two islands face to face, half of the players on each. Water kills;
+      a bomb that falls in goes back to its owner.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000963
+    m_Localized: Credits
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000964
+    m_Localized: "Sprites: Pixel Frog  \xB7  Font: Pixelify Sans (OFL)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000965
+    m_Localized: My pirate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000966
+    m_Localized: Play
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000967
+    m_Localized: Quit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000968
+    m_Localized: Classic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000969
+    m_Localized: A single bomb to pass on before it blows up.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000970
+    m_Localized: Infection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000971
+    m_Localized: 'Each touch turns a survivor into a bomb (+time). Survivors: hold
+      on until the explosion!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000972
+    m_Localized: '{0} has the bomb!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000973
+    m_Localized: Each bomb loses {1} points ({0} survivor).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000974
+    m_Localized: Each bomb loses {1} points ({0} survivors).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000975
+    m_Localized: '{0} comes aboard ({1}).'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000976
+    m_Localized: '{0} leaves the ship.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000977
+    m_Localized: '{1} cashes in {0} gold coin (+{2})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000978
+    m_Localized: '{1} cashes in {0} gold coins (+{2})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000979
+    m_Localized: The lobby is full.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000980
+    m_Localized: '{0} infected {1}! ({2})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000981
+    m_Localized: '{0} is the ONLY SURVIVOR! (+{1})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000982
+    m_Localized: The map could not be changed, try again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000983
+    m_Localized: At least {0} player is needed to start.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000984
+    m_Localized: At least {0} players are needed to start.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000985
+    m_Localized: "Mode: {0} \u2014 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000986
+    m_Localized: 'Not enough players left: back to the lobby.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000987
+    m_Localized: This spot is taken!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000988
+    m_Localized: '{0} is patient zero: run!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000989
+    m_Localized: 'Caught in the blast (-{0}): {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000990
+    m_Localized: Splash! The bomb comes back to you...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000991
+    m_Localized: Touch the survivors before it blows up!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000992
+    m_Localized: '{0} was caught by a trap: infected! ({1})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000993
+    m_Localized: '{0} got {1} with a trap!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000994
+    m_Localized: '{0} got caught...'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000995
+    m_Localized: '{0} fell into the water!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000996
+    m_Localized: YOU have the bomb!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000997
+    m_Localized: 'YOU are patient zero: infect everybody!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000998
+    m_Localized: Captain|Deckhand|Corsair|Skipper|Buccaneer|Sailor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338000999
+    m_Localized: Fuse|Powder|Cannon|Barrel|Parrot|Sabre|Rum|Anchor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001000
+    m_Localized: Already connected.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001001
+    m_Localized: 'The lobby is changing map: try again in a moment.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001002
+    m_Localized: The client could not be started.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001003
+    m_Localized: Project not linked to Unity Cloud (Project Settings > Services).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001004
+    m_Localized: Enter a lobby code.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001005
+    m_Localized: The host could not be started (is port {0} already in use?).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001006
+    m_Localized: The host did not start.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001007
+    m_Localized: The host has stopped.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001008
+    m_Localized: 'A game is in progress: try again when it ends.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001009
+    m_Localized: Connection to the host lost.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001010
+    m_Localized: Lobby not found (expired code?)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001011
+    m_Localized: Network transport error.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001012
+    m_Localized: Unknown error
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001013
+    m_Localized: Different version (host {0}, you {1}).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001014
+    m_Localized: Effects
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001015
+    m_Localized: 'Effects: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001016
+    m_Localized: Fullscreen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001017
+    m_Localized: Language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001018
+    m_Localized: Music
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001019
+    m_Localized: 'Music: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001020
+    m_Localized: Display
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2338001021
+    m_Localized: Resolution
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195200
+    m_Localized: 'Resolution: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195201
+    m_Localized: Screen shake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195202
+    m_Localized: None
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195203
+    m_Localized: Normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195204
+    m_Localized: 'Screen shake: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195205
+    m_Localized: Sound
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195206
+    m_Localized: Options
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195207
+    m_Localized: Window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195208
+    m_Localized: 'Window: fullscreen'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195209
+    m_Localized: 'Window: windowed'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195210
+    m_Localized: Windowed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195211
+    m_Localized: Classic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195212
+    m_Localized: Black corsair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195213
+    m_Localized: Ghost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195214
+    m_Localized: Frost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195215
+    m_Localized: Jungle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195216
+    m_Localized: Lava
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195217
+    m_Localized: Ocean
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195218
+    m_Localized: Solid gold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195219
+    m_Localized: Royal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195220
+    m_Localized: 'Bots: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195221
+    m_Localized: Copy the code
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195222
+    m_Localized: Leave the lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195223
+    m_Localized: 'Map: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195224
+    m_Localized: Change map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195225
+    m_Localized: 'Mode: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195226
+    m_Localized: Resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195227
+    m_Localized: Paused
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195228
+    m_Localized: '{0} game'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195229
+    m_Localized: '{0} games'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195230
+    m_Localized: Your name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195231
+    m_Localized: Outfit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195232
+    m_Localized: '{0}, at level {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195233
+    m_Localized: Click to change your name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195234
+    m_Localized: A on the name to change it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195235
+    m_Localized: '{0} in {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195236
+    m_Localized: No game played yet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195237
+    m_Localized: Wanted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195238
+    m_Localized: for passing on a bomb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195239
+    m_Localized: '{0} win'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195240
+    m_Localized: '{0} wins'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195241
+    m_Localized: CODE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195242
+    m_Localized: Connecting...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195243
+    m_Localized: Create lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195244
+    m_Localized: You will get a code to give to your friends. The map and the mode
+      are chosen in the lobby.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195245
+    m_Localized: Create a lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195246
+    m_Localized: Creating the lobby...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195247
+    m_Localized: Join lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195248
+    m_Localized: Enter the code your friend gave you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195249
+    m_Localized: Enter your friend's code, or accept their Steam invite with Shift
+      + Tab.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195250
+    m_Localized: Join a lobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195251
+    m_Localized: Joining the lobby...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195252
+    m_Localized: Local network
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195253
+    m_Localized: To play on the same network or by IP address, without Steam
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195254
+    m_Localized: Host
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195255
+    m_Localized: Starting the host...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195256
+    m_Localized: 'IP address
+
+      (port 7777)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195257
+    m_Localized: Join
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195258
+    m_Localized: Unity Relay is for the editor only
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195259
+    m_Localized: The Relay host could not be started.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195260
+    m_Localized: Package com.unity.services.multiplayer missing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195261
+    m_Localized: "\u2605 {0}: {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195262
+    m_Localized: Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195263
+    m_Localized: Rematch (back to the lobby)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195264
+    m_Localized: "passes {0} \xB7 throws {1} \xB7 traps {2} \xB7 explosions {3}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195265
+    m_Localized: IT'S A TIE!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195266
+    m_Localized: TIED FOR FIRST!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195267
+    m_Localized: 'UNLOCKED: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195268
+    m_Localized: Waiting for the host for a rematch...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195269
+    m_Localized: VICTORY!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195270
+    m_Localized: '{0} WINS!'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2342195271
+    m_Localized: Bomb Guy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389504
+    m_Localized: Bald Pirate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389505
+    m_Localized: Cucumber
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389506
+    m_Localized: Big Guy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389507
+    m_Localized: Captain
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389508
+    m_Localized: Whale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389509
+    m_Localized: Steam is not running.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389510
+    m_Localized: Steam connection failed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389511
+    m_Localized: The Steam lobby could not be created ({0}).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389512
+    m_Localized: Steam is not running, or steam_appid.txt is missing from the project
+      folder.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389513
+    m_Localized: The Steam host could not be started.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389514
+    m_Localized: The Steam lobby could not be joined ({0}).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389515
+    m_Localized: Start the game from Steam.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389516
+    m_Localized: Steam library not found.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389517
+    m_Localized: Steam is not answering (network error).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389518
+    m_Localized: No lobby for this code.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389519
+    m_Localized: Steam is not answering.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389520
+    m_Localized: Steam transport not installed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389521
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389522
+    m_Localized: Select
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389523
+    m_Localized: Close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389524
+    m_Localized: Confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389525
+    m_Localized: Defaults
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389526
+    m_Localized: Level {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389527
+    m_Localized: Lv. {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389528
+    m_Localized: Page
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389529
+    m_Localized: '{0}%'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389530
+    m_Localized: 'Character: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2346389531
+    m_Localized: 'Outfit: {0}'
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

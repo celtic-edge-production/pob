@@ -52,12 +52,12 @@ namespace PirateBomb
             _session = await MultiplayerService.Instance.CreateSessionAsync(options);
             JoinInfo = _session.Code;
             // The package normally starts the host itself; safety net otherwise.
-            if (!b.Net.IsListening && !b.Net.StartHost()) throw new Exception("Impossible de démarrer l'hôte Relay.");
+            if (!b.Net.IsListening && !b.Net.StartHost()) throw new Exception(Loc.T("relay.host"));
         }
 
         public async Task JoinAsync(string code)
         {
-            if (string.IsNullOrWhiteSpace(code)) throw new Exception("Entre un code de salon.");
+            if (string.IsNullOrWhiteSpace(code)) throw new Exception(Loc.T("net.code"));
             await EnsureSignedIn();
             var b = NetBootstrap.I;
             b.UseTransport(b.Utp);
@@ -76,9 +76,9 @@ namespace PirateBomb
 #else
         public bool IsAvailable => false;
 #if PB_UGS
-        public string UnavailableReason => "Unity Relay est réservé à l'éditeur";
+        public string UnavailableReason => Loc.T("relay.editor");
 #else
-        public string UnavailableReason => "Package com.unity.services.multiplayer manquant";
+        public string UnavailableReason => Loc.T("relay.package");
 #endif
         public Task HostAsync() => throw new NotSupportedException(UnavailableReason);
         public Task JoinAsync(string code) => throw new NotSupportedException(UnavailableReason);

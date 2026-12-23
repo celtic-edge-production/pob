@@ -34,7 +34,7 @@ namespace PirateBomb
         SteamNetworkingSocketsTransport _transport;
 
         public bool IsAvailable => SteamBootstrap.Initialized;
-        public string UnavailableReason => SteamBootstrap.Error ?? "Client Steam non lancé.";
+        public string UnavailableReason => SteamBootstrap.Error ?? Loc.T("steam.closed");
 
         SteamNetworkingSocketsTransport Transport
         {
@@ -56,7 +56,7 @@ namespace PirateBomb
             var created = await Call<LobbyCreated_t>(
                 SteamMatchmaking.CreateLobby(ELobbyType.k_ELobbyTypePublic, GameDatabase.Config.maxPlayers));
             if (created.m_eResult != EResult.k_EResultOK)
-                throw new Exception("Création du salon Steam impossible (" + created.m_eResult + ").");
+                throw new Exception(Loc.T("steam.create", created.m_eResult));
 
             _lobby = new CSteamID(created.m_ulSteamIDLobby);
             string code = RoomCode.Generate();
@@ -65,14 +65,14 @@ namespace PirateBomb
             SteamMatchmaking.SetLobbyJoinable(_lobby, true);
 
             b.UseTransport(Transport);
-            if (!b.Net.StartHost()) throw new Exception("Impossible de démarrer l'hôte Steam.");
+            if (!b.Net.StartHost()) throw new Exception(Loc.T("steam.host"));
             JoinInfo = code;
         }
 
         /// <param name="target">A room code typed by the player, or a lobby id from a Steam invite.</param>
         public async Task JoinAsync(string target)
         {
-            if (string.IsNullOrWhiteSpace(target)) throw new Exception("Entre un code de salon.");
+            if (string.IsNullOrWhiteSpace(target)) throw new Exception(Loc.T("net.code"));
             var b = NetBootstrap.I;
 
             CSteamID lobby = IsLobbyId(target, out ulong lobbyId)
@@ -83,14 +83,14 @@ namespace PirateBomb
             var response = (EChatRoomEnterResponse)entered.m_EChatRoomEnterResponse;
             if (response != EChatRoomEnterResponse.k_EChatRoomEnterResponseSuccess)
                 throw new Exception(response == EChatRoomEnterResponse.k_EChatRoomEnterResponseFull
-                    ? "Salon complet."
-                    : "Impossible de rejoindre le salon Steam (" + response + ").");
+                    ? Loc.T("msg.full")
+                    : Loc.T("steam.join", response));
 
             _lobby = lobby;
             CSteamID host = SteamMatchmaking.GetLobbyOwner(lobby);
             Transport.ConnectToSteamID = host.m_SteamID;
             b.UseTransport(Transport);
-            if (!b.Net.StartClient()) throw new Exception("Connexion Steam impossible.");
+            if (!b.Net.StartClient()) throw new Exception(Loc.T("steam.connect"));
             JoinInfo = SteamMatchmaking.GetLobbyData(lobby, RoomCodeKey);
         }
 
@@ -114,7 +114,7 @@ namespace PirateBomb
             // Default search is limited to nearby regions: a friend abroad would never be found.
             SteamMatchmaking.AddRequestLobbyListDistanceFilter(ELobbyDistanceFilter.k_ELobbyDistanceFilterWorldwide);
             var list = await Call<LobbyMatchList_t>(SteamMatchmaking.RequestLobbyList());
-            if (list.m_nLobbiesMatching == 0) throw new Exception("Aucun salon pour ce code.");
+            if (list.m_nLobbiesMatching == 0) throw new Exception(Loc.T("steam.noLobby"));
             return SteamMatchmaking.GetLobbyByIndex(0);
         }
 
@@ -134,7 +134,7 @@ namespace PirateBomb
             callResult = CallResult<T>.Create((result, ioFailure) =>
             {
                 PendingCalls.Remove(callResult);
-                if (ioFailure) answer.TrySetException(new Exception("Steam ne répond pas (erreur réseau)."));
+                if (ioFailure) answer.TrySetException(new Exception(Loc.T("steam.network")));
                 else answer.TrySetResult(result);
             });
             PendingCalls.Add(callResult);
@@ -145,13 +145,13 @@ namespace PirateBomb
             {
                 PendingCalls.Remove(callResult);
                 callResult.Dispose();
-                throw new Exception("Steam ne répond pas.");
+                throw new Exception(Loc.T("steam.silent"));
             }
             return await answer.Task;
         }
 #else
         public bool IsAvailable => false;
-        public string UnavailableReason => "Transport Steam non installé.";
+        public string UnavailableReason => Loc.T("steam.transport");
         public Task HostAsync() => throw new NotSupportedException(UnavailableReason);
         public Task JoinAsync(string target) => throw new NotSupportedException(UnavailableReason);
         public void Leave() { }

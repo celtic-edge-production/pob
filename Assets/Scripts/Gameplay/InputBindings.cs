@@ -27,7 +27,9 @@ namespace PirateBomb
 
         public sealed class Entry
         {
-            public string id, label, action;
+            public string id, action;
+            /// <summary>Name of the action, in the player's language.</summary>
+            public string label => Loc.T("action." + id);
             /// <summary>Part of the movement composite (Up, Down, Left, Right), keyboard only; null for a button.</summary>
             public string part;
             public string keyboard, gamepad;
@@ -39,18 +41,18 @@ namespace PirateBomb
 
         public static readonly Entry[] Entries =
         {
-            new Entry { id = "left", label = "Gauche", action = "Move", part = "Left", keyboard = "<Keyboard>/a" },
-            new Entry { id = "right", label = "Droite", action = "Move", part = "Right", keyboard = "<Keyboard>/d" },
-            new Entry { id = "up", label = "Haut (viser)", action = "Move", part = "Up", keyboard = "<Keyboard>/w" },
-            new Entry { id = "down", label = "Bas (traverser)", action = "Move", part = "Down", keyboard = "<Keyboard>/s" },
-            new Entry { id = "jump", label = "Sauter", action = "Jump", keyboard = "<Keyboard>/space", gamepad = "<Gamepad>/buttonSouth" },
-            new Entry { id = "dash", label = "Dash", action = "Dash", keyboard = "<Keyboard>/leftShift", gamepad = "<Gamepad>/buttonEast" },
-            new Entry { id = "throw", label = "Lancer (maintenir)", action = "Throw", keyboard = "<Mouse>/leftButton", gamepad = "<Gamepad>/rightTrigger" },
-            new Entry { id = "punch", label = "Frapper", action = "Punch", keyboard = "<Mouse>/rightButton", gamepad = "<Gamepad>/buttonWest" },
-            new Entry { id = "taunt", label = "Provoquer", action = "Taunt", keyboard = "<Keyboard>/t", gamepad = "<Gamepad>/buttonNorth" },
-            new Entry { id = "dance", label = "Danser", action = "Dance", keyboard = "<Keyboard>/b", gamepad = "<Gamepad>/rightStickPress" },
-            new Entry { id = "spotlight", label = "Me repérer", action = "Spotlight", keyboard = "<Keyboard>/tab", gamepad = "<Gamepad>/leftStickPress" },
-            new Entry { id = "rotate", label = "Tourner un objet", action = "Rotate", group = Build, keyboard = "<Keyboard>/r", gamepad = "<Gamepad>/rightShoulder" },
+            new Entry { id = "left", action = "Move", part = "Left", keyboard = "<Keyboard>/a" },
+            new Entry { id = "right", action = "Move", part = "Right", keyboard = "<Keyboard>/d" },
+            new Entry { id = "up", action = "Move", part = "Up", keyboard = "<Keyboard>/w" },
+            new Entry { id = "down", action = "Move", part = "Down", keyboard = "<Keyboard>/s" },
+            new Entry { id = "jump", action = "Jump", keyboard = "<Keyboard>/space", gamepad = "<Gamepad>/buttonSouth" },
+            new Entry { id = "dash", action = "Dash", keyboard = "<Keyboard>/leftShift", gamepad = "<Gamepad>/buttonEast" },
+            new Entry { id = "throw", action = "Throw", keyboard = "<Mouse>/leftButton", gamepad = "<Gamepad>/rightTrigger" },
+            new Entry { id = "punch", action = "Punch", keyboard = "<Mouse>/rightButton", gamepad = "<Gamepad>/buttonWest" },
+            new Entry { id = "taunt", action = "Taunt", keyboard = "<Keyboard>/t", gamepad = "<Gamepad>/buttonNorth" },
+            new Entry { id = "dance", action = "Dance", keyboard = "<Keyboard>/b", gamepad = "<Gamepad>/rightStickPress" },
+            new Entry { id = "spotlight", action = "Spotlight", keyboard = "<Keyboard>/tab", gamepad = "<Gamepad>/leftStickPress" },
+            new Entry { id = "rotate", action = "Rotate", group = Build, keyboard = "<Keyboard>/r", gamepad = "<Gamepad>/rightShoulder" },
         };
 
         /// <summary>
@@ -109,9 +111,9 @@ namespace PirateBomb
         /// </summary>
         public static string Assign(Entry e, Device d, string path)
         {
-            if (string.IsNullOrEmpty(path)) return "Touche inconnue";
-            if (Reserved.Contains(path)) return "« " + Name(path) + " » est réservée (menus, salon ou déplacement)";
-            if (e.part != null && DeviceOf(path) != Device.Keyboard) return "Clavier seulement";
+            if (string.IsNullOrEmpty(path)) return Loc.T("keys.unknown");
+            if (Reserved.Contains(path)) return Loc.T("keys.reserved", Name(path));
+            if (e.part != null && DeviceOf(path) != Device.Keyboard) return Loc.T("keys.keyboardOnly");
             string previous = Current(e, d);
             if (previous == path) { Set(e, d, path); Done(); return null; }
             foreach (var other in Entries)
@@ -119,7 +121,7 @@ namespace PirateBomb
                 if (other == e || other.group != e.group) continue;
                 if (Current(other, d) == path)
                 {
-                    if (previous == null) return "« " + Name(path) + " » sert déjà à « " + other.label + " »";
+                    if (previous == null) return Loc.T("keys.used", Name(path), other.label);
                     Set(other, d, previous); // swap
                 }
             }
@@ -176,25 +178,26 @@ namespace PirateBomb
             return shown.Length == 1 && char.IsLetterOrDigit(shown[0]) ? shown.ToLowerInvariant() : null;
         }
 
+        // a key of the text tables, or the name itself when it is the same in every language
         static readonly Dictionary<string, string> Names = new Dictionary<string, string>
         {
-            { "<Keyboard>/space", "Espace" }, { "<Keyboard>/enter", "Entrée" }, { "<Keyboard>/tab", "Tab" }, { "<Keyboard>/escape", "Échap" },
-            { "<Keyboard>/leftShift", "Maj" }, { "<Keyboard>/rightShift", "Maj droite" }, { "<Keyboard>/leftCtrl", "Ctrl" }, { "<Keyboard>/rightCtrl", "Ctrl droit" },
-            { "<Keyboard>/leftAlt", "Alt" }, { "<Keyboard>/rightAlt", "Alt Gr" }, { "<Keyboard>/backspace", "Retour arrière" }, { "<Keyboard>/capsLock", "Verr. maj" },
-            { "<Keyboard>/upArrow", "Flèche haut" }, { "<Keyboard>/downArrow", "Flèche bas" }, { "<Keyboard>/leftArrow", "Flèche gauche" }, { "<Keyboard>/rightArrow", "Flèche droite" },
-            { "<Mouse>/leftButton", "Clic gauche" }, { "<Mouse>/rightButton", "Clic droit" }, { "<Mouse>/middleButton", "Clic molette" },
-            { "<Mouse>/forwardButton", "Souris avant" }, { "<Mouse>/backButton", "Souris arrière" },
+            { "<Keyboard>/space", "key.space" }, { "<Keyboard>/enter", "key.enter" }, { "<Keyboard>/tab", "Tab" }, { "<Keyboard>/escape", "key.escape" },
+            { "<Keyboard>/leftShift", "key.leftShift" }, { "<Keyboard>/rightShift", "key.rightShift" }, { "<Keyboard>/leftCtrl", "Ctrl" }, { "<Keyboard>/rightCtrl", "key.rightCtrl" },
+            { "<Keyboard>/leftAlt", "Alt" }, { "<Keyboard>/rightAlt", "Alt Gr" }, { "<Keyboard>/backspace", "key.backspace" }, { "<Keyboard>/capsLock", "key.capsLock" },
+            { "<Keyboard>/upArrow", "key.upArrow" }, { "<Keyboard>/downArrow", "key.downArrow" }, { "<Keyboard>/leftArrow", "key.leftArrow" }, { "<Keyboard>/rightArrow", "key.rightArrow" },
+            { "<Mouse>/leftButton", "key.leftButton" }, { "<Mouse>/rightButton", "key.rightButton" }, { "<Mouse>/middleButton", "key.middleButton" },
+            { "<Mouse>/forwardButton", "key.forwardButton" }, { "<Mouse>/backButton", "key.backButton" },
             { "<Gamepad>/buttonSouth", "A" }, { "<Gamepad>/buttonEast", "B" }, { "<Gamepad>/buttonWest", "X" }, { "<Gamepad>/buttonNorth", "Y" },
             { "<Gamepad>/leftShoulder", "LB" }, { "<Gamepad>/rightShoulder", "RB" }, { "<Gamepad>/leftTrigger", "LT" }, { "<Gamepad>/rightTrigger", "RT" },
-            { "<Gamepad>/leftStickPress", "Stick gauche (clic)" }, { "<Gamepad>/rightStickPress", "Stick droit (clic)" },
+            { "<Gamepad>/leftStickPress", "key.leftStickPress" }, { "<Gamepad>/rightStickPress", "key.rightStickPress" },
             { "<Gamepad>/start", "Start" }, { "<Gamepad>/select", "Select" },
         };
 
-        /// <summary>Name of a key or button for the player, in French.</summary>
+        /// <summary>Name of a key or button for the player, in his language.</summary>
         public static string Name(string path)
         {
             if (string.IsNullOrEmpty(path)) return "-";
-            if (Names.TryGetValue(path, out var n)) return n;
+            if (Names.TryGetValue(path, out var n)) return Loc.Or(n, n);
             string printed = Printed(path);
             if (printed != null) return printed.ToUpperInvariant();
             var c = Control(path);

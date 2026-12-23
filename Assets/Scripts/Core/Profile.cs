@@ -28,6 +28,8 @@ namespace PirateBomb
         public int map;
         /// <summary>Online service of the menu: -1 automatic (Steam if running), 0 Steam, 1 Unity Relay.</summary>
         public int onlineService = -1;
+        /// <summary>Language chosen in the options ("fr", "en"); empty: the one of Steam or of the computer.</summary>
+        public string language = "";
         /// <summary>Keys changed by the player (Options > Touches); see <see cref="InputBindings"/>.</summary>
         public List<BindingOverride> bindings = new List<BindingOverride>();
     }
@@ -84,13 +86,13 @@ namespace PirateBomb
             catch (Exception e) { Debug.LogWarning("[PirateBomb] Sauvegarde du profil impossible : " + e.Message); }
         }
 
-        static readonly string[] Adjectives = { "Capitaine", "Moussaillon", "Corsaire", "Flibustier", "Boucanier", "Matelot" };
-        static readonly string[] Nouns = { "Mèche", "Poudre", "Boulet", "Tonneau", "Perroquet", "Sabre", "Rhum", "Ancre" };
         public static string RandomName()
         {
-            string first = Adjectives[UnityEngine.Random.Range(0, Adjectives.Length)];
+            string[] starts = Loc.List("name.first"), nouns = Loc.List("name.second");
+            string first = starts[UnityEngine.Random.Range(0, starts.Length)];
             // only the ends that fit: "Moussaillon Perroquet" is too long
-            var ends = Array.FindAll(Nouns, n => first.Length + 1 + n.Length <= NameRules.MaxLength);
+            var ends = Array.FindAll(nouns, n => first.Length + 1 + n.Length <= NameRules.MaxLength);
+            if (ends.Length == 0) return first;
             return first + " " + ends[UnityEngine.Random.Range(0, ends.Length)];
         }
 
@@ -112,9 +114,9 @@ namespace PirateBomb
             if (r.newLevel > r.oldLevel)
             {
                 foreach (var s in db.skins)
-                    if (s.unlockLevel > r.oldLevel && s.unlockLevel <= r.newLevel) r.unlocks.Add("Personnage : " + s.displayName);
+                    if (s.unlockLevel > r.oldLevel && s.unlockLevel <= r.newLevel) r.unlocks.Add(Loc.T("unlock.character", s.Name));
                 foreach (var v in db.variants)
-                    if (v.unlockLevel > r.oldLevel && v.unlockLevel <= r.newLevel) r.unlocks.Add("Chroma : " + v.name);
+                    if (v.unlockLevel > r.oldLevel && v.unlockLevel <= r.newLevel) r.unlocks.Add(Loc.T("unlock.outfit", v.Name));
 
             }
             Save();

@@ -43,13 +43,13 @@ namespace PirateBomb
             _veil.raycastTarget = true;
             var stage = MenuStage.Create(_root, "stage");
             _page = MenuKit.Group(stage, "page", 0, 0, MenuStage.Width, MenuStage.Height);
-            MenuKit.Inked(MenuKit.Label(_page, "Licences", 96, MenuKit.Cream, TextAnchor.MiddleLeft, 84, 44, 480, 104), 6f);
+            MenuKit.Inked(MenuKit.Label(_page, Loc.T("licences.title"), 96, MenuKit.Cream, TextAnchor.MiddleLeft, 84, 44, 480, 104), 6f);
             _signs = SignMenu.Create(_root, _page);
             _signs.tabs = true;
             for (int i = 0; i < CreditsText.Licences.Length; i++)
             {
                 int index = i;
-                _signs.Add(CreditsText.Licences[i].sign, () => Show(index), 84, 222 + i * 96, 420, 78, 42, false, true);
+                _signs.Add(Loc.Or(CreditsText.Licences[i].sign, CreditsText.Licences[i].sign), () => Show(index), 84, 222 + i * 96, 420, 78, 42, false, true);
                 _sheets.Add(Sheet(CreditsText.Licences[i].file));
             }
 
@@ -58,9 +58,9 @@ namespace PirateBomb
             _bar.sizeDelta = new Vector2(0, BarHeight);
             _bar.gameObject.AddComponent<Image>().color = new Color(MenuKit.Ink.r, MenuKit.Ink.g, MenuKit.Ink.b, 0.92f);
             PromptBar.Create(_bar, new Vector2(0, 0.5f), new Vector2(48, 0), 26, MenuKit.Cream).Show(
-                new PromptBar.Prompt("key_left key_right", "pad_lb pad_rb", "Page"), new PromptBar.Prompt("key_up key_down", "pad_stick_r", "Défiler"),
-                new PromptBar.Prompt("key_esc", "pad_b", "Retour"));
-            var back = (RectTransform)MenuKit.Plank(_bar, "Retour", Close, 0, 0, 240, 54, 30).transform;
+                new PromptBar.Prompt("key_left key_right", "pad_lb pad_rb", Loc.T("ui.page")), new PromptBar.Prompt("key_up key_down", "pad_stick_r", Loc.T("licences.scroll")),
+                new PromptBar.Prompt("key_esc", "pad_b", Loc.T("ui.back")));
+            var back = (RectTransform)MenuKit.Plank(_bar, Loc.T("ui.back"), Close, 0, 0, 240, 54, 30).transform;
             back.anchorMin = back.anchorMax = new Vector2(1, 0.5f);
             back.anchoredPosition = new Vector2(-48 - 120, 0); // held by its middle, see MenuKit
 
@@ -122,7 +122,8 @@ namespace PirateBomb
         /// <summary>Lays the text of a file on the sheet. Returns its height.</summary>
         static float Write(RectTransform content, string file)
         {
-            var asset = Resources.Load<TextAsset>("Licences/" + file);
+            var asset = Resources.Load<TextAsset>("Licences/" + file + "_" + Loc.Language);
+            if (asset == null) asset = Resources.Load<TextAsset>("Licences/" + file);
             if (asset == null) { Debug.LogWarning("[PirateBomb] Licence introuvable : Resources/Licences/" + file); return 0f; }
             float y = 0f;
             var body = new StringBuilder();
@@ -145,8 +146,8 @@ namespace PirateBomb
 
             foreach (string raw in asset.text.Replace("\r", "").Split('\n'))
             {
-                if (raw.StartsWith("### ")) { EndBody(); y += 10f; Line(raw.Substring(4), 30, MenuKit.Ink, true, 16f); }
-                else if (raw.StartsWith("## ")) { EndBody(); Line(raw.Substring(3), 30, MenuKit.Brown, false, 0f); }
+                if (raw.StartsWith("### ")) { EndBody(); y += 10f; Line(Loc.Or("licence." + raw.Substring(4), raw.Substring(4)), 30, MenuKit.Ink, true, 16f); }
+                else if (raw.StartsWith("## ")) { EndBody(); Line(raw.StartsWith("## par ") ? Loc.T("licences.by", raw.Substring(7)) : raw.Substring(3), 30, MenuKit.Brown, false, 0f); }
                 else if (raw.StartsWith("# ")) { EndBody(); Line(raw.Substring(2), 48, MenuKit.Ink, true, 0f); }
                 else body.Append(raw).Append('\n');
             }

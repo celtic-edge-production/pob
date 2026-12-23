@@ -23,9 +23,9 @@ namespace PirateBomb
             float under = rowTop + rowStep * InputBindings.Entries.Length, height = under + 150f;
             var page = MenuStage.Create(root, "page", true);
             var panel = MenuKit.Frame(page, "panel", (MenuStage.Width - width) * 0.5f, Mathf.Max(20f, (MenuStage.Height - 60f - height) * 0.5f), width, height);
-            MenuKit.Label(panel, "Touches", 52, MenuKit.Ink, TextAnchor.MiddleCenter, 0, 18, width, 64);
-            MenuKit.Label(panel, "Clavier / souris", 24, MenuKit.Brown, TextAnchor.MiddleCenter, keyX, 84, keyWidth, 34, false);
-            MenuKit.Label(panel, "Manette", 24, MenuKit.Brown, TextAnchor.MiddleCenter, padX, 84, padWidth, 34, false);
+            MenuKit.Label(panel, Loc.T("keys.title"), 52, MenuKit.Ink, TextAnchor.MiddleCenter, 0, 18, width, 64);
+            MenuKit.Label(panel, Loc.T("keys.keyboard.short"), 24, MenuKit.Brown, TextAnchor.MiddleCenter, keyX, 84, keyWidth, 34, false);
+            MenuKit.Label(panel, Loc.T("keys.gamepad"), 24, MenuKit.Brown, TextAnchor.MiddleCenter, padX, 84, padWidth, 34, false);
             // feedback line under the last row, above the buttons
             var message = MenuKit.Label(panel, "", 24, MenuKit.Alert, TextAnchor.MiddleCenter, 40, under + 4, width - 80, 34, false);
 
@@ -38,8 +38,8 @@ namespace PirateBomb
                 UnityEngine.Object.Destroy(root.gameObject);
                 onClose?.Invoke();
             }
-            MenuKit.Plank(panel, "Par défaut", () => { InputBindings.ResetAll(); message.text = "Touches d'origine remises"; RefreshAll(); }, 160, under + 50, 300, 64, 30);
-            MenuKit.Plank(panel, "Retour", Close, 520, under + 50, 300, 64, 30, true);
+            MenuKit.Plank(panel, Loc.T("ui.defaults"), () => { InputBindings.ResetAll(); message.text = Loc.T("keys.reset"); RefreshAll(); }, 160, under + 50, 300, 64, 30);
+            MenuKit.Plank(panel, Loc.T("ui.back"), Close, 520, under + 50, 300, 64, 30, true);
             OptionsPanel.Prompts(root);
             MenuFocus.Push(root, Close, first);
             return root;
@@ -74,7 +74,7 @@ namespace PirateBomb
                     // always the stick and the d-pad: shown locked, not as a button
                     var cell = MenuKit.Block(panel, "locked", MenuKit.Sand, padX, y, padW, 48);
                     MenuKit.Picture(cell.transform, "lock", Db.lockIcon, 14, 10, 24, 27).color = MenuKit.Brown;
-                    MenuKit.Label(cell.transform, "stick / croix", 22, MenuKit.Brown, TextAnchor.MiddleCenter, 38, 0, padW - 44, 48, false);
+                    MenuKit.Label(cell.transform, Loc.T("keys.stick"), 22, MenuKit.Brown, TextAnchor.MiddleCenter, 38, 0, padW - 44, 48, false);
                 }
                 y += step;
             }
@@ -128,8 +128,8 @@ namespace PirateBomb
             const float width = 1040f, height = 330f;
             var box = MenuKit.Frame(MenuStage.Create(overlay, "page", true), "box", (MenuStage.Width - width) * 0.5f, (MenuStage.Height - height) * 0.5f, width, height);
             MenuKit.Label(box, e.label, 44, MenuKit.Ink, TextAnchor.MiddleCenter, 20, 34, width - 40, 60);
-            MenuKit.Label(box, pad ? "Appuie sur un bouton de la manette" : "Appuie sur une touche ou un bouton de la souris", 34, MenuKit.Ink, TextAnchor.MiddleCenter, 20, 110, width - 40, 50, false);
-            MenuKit.Label(box, (pad ? "Select" : "Échap") + " : annuler", 26, MenuKit.Brown, TextAnchor.MiddleCenter, 20, 170, width - 40, 40, false);
+            MenuKit.Label(box, pad ? Loc.T("keys.press.pad") : Loc.T("keys.press"), 34, MenuKit.Ink, TextAnchor.MiddleCenter, 20, 110, width - 40, 50, false);
+            MenuKit.Label(box, Loc.T("keys.cancel", pad ? "Select" : Loc.T("key.escape")), 26, MenuKit.Brown, TextAnchor.MiddleCenter, 20, 170, width - 40, 40, false);
             var refusal = MenuKit.Label(box, "", 28, MenuKit.Alert, TextAnchor.MiddleCenter, 20, 236, width - 40, 50, false);
             var listener = overlay.gameObject.AddComponent<KeyListener>();
             listener.entry = e;
@@ -169,7 +169,7 @@ namespace PirateBomb
                 bool cancel = device == InputBindings.Device.Keyboard
                     ? k != null && k.escapeKey.wasPressedThisFrame
                     : (g != null && g.selectButton.wasPressedThisFrame) || (k != null && k.escapeKey.wasPressedThisFrame);
-                if (cancel) { MenuFocus.MarkHandled(); message.text = "Changement annulé"; Close(); return; }
+                if (cancel) { MenuFocus.MarkHandled(); message.text = Loc.T("keys.cancelled"); Close(); return; }
                 string path = InputBindings.PressedThisFrame(device);
                 if (path == null) return;
                 string refused = InputBindings.Assign(entry, device, path);
@@ -177,7 +177,7 @@ namespace PirateBomb
                 if (refused != null)
                 {
                     // shown on the listening screen itself (the panel's own line is hidden behind it)
-                    refusal.text = refused + " : choisis-en une autre";
+                    refusal.text = Loc.T("keys.refused", refused);
                     AudioFx.Play(GameDatabase.I.sfx.denied, 0.6f);
                     return; // keep listening
                 }

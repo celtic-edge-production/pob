@@ -8,6 +8,9 @@
         "Unity.Networking.Transport",
         "Unity.Collections",
         "Unity.InputSystem",
+        "Unity.Localization",
+        "Unity.Addressables",
+        "Unity.ResourceManager",
         "Unity.RenderPipelines.Core.Runtime",
         "Unity.RenderPipelines.Universal.Runtime",
         "Unity.RenderPipelines.Universal.2D.Runtime",
@@ -25,7 +28,8 @@
     "autoReferenced": true,
     "defineConstraints": [
         "PB_NGO",
-        "PB_INPUT"
+        "PB_INPUT",
+        "PB_LOC"
     ],
     "versionDefines": [
         {
@@ -37,6 +41,11 @@
             "name": "com.unity.inputsystem",
             "expression": "1.7.0",
             "define": "PB_INPUT"
+        },
+        {
+            "name": "com.unity.localization",
+            "expression": "1.4.0",
+            "define": "PB_LOC"
         },
         {
             "name": "com.unity.render-pipelines.universal",

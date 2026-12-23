@@ -52,12 +52,12 @@ namespace PirateBomb
         {
             switch (a)
             {
-                case Award.HotPotato: return "Patate chaude";
-                case Award.Sniper: return "Tireur d'élite";
-                case Award.Architect: return "Architecte du chaos";
-                case Award.Kamikaze: return "Kamikaze";
-                case Award.Untouchable: return "Intouchable";
-                case Award.Collector: return "Alchimiste";
+                case Award.HotPotato: return Loc.T("award.hotPotato");
+                case Award.Sniper: return Loc.T("award.sniper");
+                case Award.Architect: return Loc.T("award.architect");
+                case Award.Kamikaze: return Loc.T("award.kamikaze");
+                case Award.Untouchable: return Loc.T("award.untouchable");
+                case Award.Collector: return Loc.T("award.collector");
                 default: return a.ToString();
             }
         }
@@ -66,12 +66,12 @@ namespace PirateBomb
         {
             switch (a)
             {
-                case Award.HotPotato: return "le plus de passes";
-                case Award.Sniper: return "le plus de lancers réussis";
-                case Award.Architect: return "le plus d'éliminations par piège";
-                case Award.Kamikaze: return "a explosé le plus souvent";
-                case Award.Untouchable: return "le moins de cœurs perdus";
-                case Award.Collector: return "le plus de potions bues";
+                case Award.HotPotato: return Loc.T("award.hotPotato.desc");
+                case Award.Sniper: return Loc.T("award.sniper.desc");
+                case Award.Architect: return Loc.T("award.architect.desc");
+                case Award.Kamikaze: return Loc.T("award.kamikaze.desc");
+                case Award.Untouchable: return Loc.T("award.untouchable.desc");
+                case Award.Collector: return Loc.T("award.collector.desc");
                 default: return "";
             }
         }

@@ -8,6 +8,8 @@ namespace PirateBomb
     public class SkinData : ScriptableObject
     {
         public string displayName = "Pirate";
+        /// <summary>Shown to the player: the text "skin." + the name of this asset, else <see cref="displayName"/>.</summary>
+        public string Name => Loc.Or("skin." + name, displayName);
         [Tooltip("Sens dans lequel regardent les sprites source.")]
         public bool facesRight = true;
         public int unlockLevel;

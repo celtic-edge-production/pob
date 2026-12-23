@@ -60,17 +60,17 @@ namespace PirateBomb
                 case PotionKind.Heal:
                     AudioFx.Play(Db.sfx.heal, mine ? 1f : 0.4f);
                     Fx.Burst(pos, new Color(1f, 0.4f, 0.45f), 14, 4f);
-                    if (p != null) { HudUI.FloatingText(p.BodyCenter + Vector2.up, "+1 VIE", new Color(1f, 0.45f, 0.5f)); Fx.Play(Db.fx.heartGain, p.BodyCenter + Vector2.up * 0.8f, 1.5f, false, 80); }
+                    if (p != null) { HudUI.FloatingText(p.BodyCenter + Vector2.up, Loc.T("fx.heart"), new Color(1f, 0.45f, 0.5f)); Fx.Play(Db.fx.heartGain, p.BodyCenter + Vector2.up * 0.8f, 1.5f, false, 80); }
                     break;
                 case PotionKind.Speed:
                     AudioFx.Play(Db.sfx.speed, mine ? 1f : 0.4f);
                     Fx.Burst(pos, new Color(0.4f, 0.7f, 1f), 14, 5f);
-                    if (p != null) HudUI.FloatingText(p.BodyCenter + Vector2.up, "VITESSE !", new Color(0.5f, 0.8f, 1f));
+                    if (p != null) HudUI.FloatingText(p.BodyCenter + Vector2.up, Loc.T("fx.speed"), new Color(0.5f, 0.8f, 1f));
                     break;
                 case PotionKind.Poison:
                     AudioFx.Play(Db.sfx.poison, mine ? 1f : 0.4f);
                     Fx.Burst(pos, new Color(0.5f, 0.9f, 0.3f), 18, 4f);
-                    if (p != null) HudUI.FloatingText(p.BodyCenter + Vector2.up, "BEURK !", new Color(0.55f, 0.95f, 0.35f));
+                    if (p != null) HudUI.FloatingText(p.BodyCenter + Vector2.up, Loc.T("fx.poison"), new Color(0.55f, 0.95f, 0.35f));
                     break;
             }
         }

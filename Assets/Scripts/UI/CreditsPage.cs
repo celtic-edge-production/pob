@@ -68,9 +68,9 @@ namespace PirateBomb
             var back = _bar.gameObject.AddComponent<Image>();
             back.color = new Color(MenuKit.Ink.r, MenuKit.Ink.g, MenuKit.Ink.b, 0.92f);
             PromptBar.Create(_bar, new Vector2(0, 0.5f), new Vector2(48, 0), 26, MenuKit.Cream).Show(
-                new PromptBar.Prompt("key_space", "pad_a", "Accélérer (maintenir)"), new PromptBar.Prompt("key_l", "pad_y", "Licences"),
-                new PromptBar.Prompt("key_esc", "pad_b", "Retour"));
-            _planks = new[] { Plank("Licences", OpenLicences, -48 - 240 - 16 - 120), Plank("Retour", Leave, -48 - 120) };
+                new PromptBar.Prompt("key_space", "pad_a", Loc.T("credits.fast")), new PromptBar.Prompt("key_l", "pad_y", Loc.T("licences.title")),
+                new PromptBar.Prompt("key_esc", "pad_b", Loc.T("ui.back")));
+            _planks = new[] { Plank(Loc.T("licences.title"), OpenLicences, -48 - 240 - 16 - 120), Plank(Loc.T("ui.back"), Leave, -48 - 120) };
 
             var corner = MenuStage.Create(_set, "corner");
             var box = MenuKit.Block(corner, "fast", new Color(MenuKit.Ink.r, MenuKit.Ink.g, MenuKit.Ink.b, 0.88f), 1664, 36, 220, 96);

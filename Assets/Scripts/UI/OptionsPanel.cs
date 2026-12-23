@@ -26,7 +26,7 @@ namespace PirateBomb
             const float width = 760f, height = 736f;
             var page = MenuStage.Create(root, "page", true);
             var panel = MenuKit.Frame(page, "panel", (MenuStage.Width - width) * 0.5f, (MenuStage.Height - height) * 0.5f, width, height);
-            MenuKit.Label(panel, "Options", 56, MenuKit.Ink, TextAnchor.MiddleCenter, 0, 26, width, 70);
+            MenuKit.Label(panel, Loc.T("options.title"), 56, MenuKit.Ink, TextAnchor.MiddleCenter, 0, 26, width, 70);
 
             var rows = new List<Action>();
             Button first = null;
@@ -48,21 +48,21 @@ namespace PirateBomb
             }
 
             var p = Profile.Data;
-            Row(() => $"Musique : {Percent(p.musicVolume)}",
+            Row(() => Loc.T("options.music.value", Percent(p.musicVolume)),
                 () => p.musicVolume = Step(p.musicVolume, -0.1f), () => p.musicVolume = Step(p.musicVolume, 0.1f));
-            Row(() => $"Effets : {Percent(p.sfxVolume)}",
+            Row(() => Loc.T("options.effects.value", Percent(p.sfxVolume)),
                 () => { p.sfxVolume = Step(p.sfxVolume, -0.1f); AudioFx.Play(Db.sfx.uiClick, 1f); },
                 () => { p.sfxVolume = Step(p.sfxVolume, 0.1f); AudioFx.Play(Db.sfx.uiClick, 1f); });
-            Row(() => "Tremblements d'écran : " + ShakeLabel(p.screenShake),
+            Row(() => Loc.T("options.shake.value", ShakeLabel(p.screenShake)),
                 () => { p.screenShake = NextShake(p.screenShake, 1); CameraRig.Shake(0.5f); },
                 () => { p.screenShake = NextShake(p.screenShake, -1); CameraRig.Shake(0.5f); }, "<", ">");
-            Row(() => "Affichage : " + (Screen.fullScreenMode == FullScreenMode.Windowed ? "fenêtré" : "plein écran"),
+            Row(() => Loc.T(Screen.fullScreenMode == FullScreenMode.Windowed ? "options.window.windowed" : "options.window.full"),
                 ToggleFullScreen, ToggleFullScreen, "<", ">");
-            Row(() => "Résolution : " + ResolutionLabel(), () => StepResolution(-1), () => StepResolution(1), "<", ">");
+            Row(() => Loc.T("options.resolution.value", ResolutionLabel()), () => StepResolution(-1), () => StepResolution(1), "<", ">");
             foreach (var r in rows) r();
             PromptBar prompts = null;
             // the Touches window replaces this one on screen (two windows stacked are unreadable), then gives it back
-            MenuKit.Plank(panel, "Touches...", () =>
+            MenuKit.Plank(panel, Loc.T("keys.open"), () =>
             {
                 page.gameObject.SetActive(false);
                 prompts.gameObject.SetActive(false);
@@ -81,7 +81,7 @@ namespace PirateBomb
                 UnityEngine.Object.Destroy(root.gameObject);
                 onClose?.Invoke();
             }
-            MenuKit.Plank(panel, "Retour", Close, (width - 320) * 0.5f, y + 94, 320, 66, 30, true);
+            MenuKit.Plank(panel, Loc.T("ui.back"), Close, (width - 320) * 0.5f, y + 94, 320, 66, 30, true);
             prompts = Prompts(root);
             MenuFocus.Push(root, Close, first);
             return root;
@@ -91,7 +91,7 @@ namespace PirateBomb
         public static PromptBar Prompts(Transform root)
         {
             var bar = PromptBar.Create(root, new Vector2(0.5f, 0), new Vector2(0, 40), 24);
-            bar.Show(new PromptBar.Prompt("", "pad_dpad", "Choisir"), new PromptBar.Prompt("mouse_left", "pad_a", "Valider"), new PromptBar.Prompt("key_esc", "pad_b", "Retour"));
+            bar.Show(new PromptBar.Prompt("", "pad_dpad", Loc.T("ui.choose")), new PromptBar.Prompt("mouse_left", "pad_a", Loc.T("ui.confirm")), new PromptBar.Prompt("key_esc", "pad_b", Loc.T("ui.back")));
             return bar;
         }
 
@@ -103,9 +103,9 @@ namespace PirateBomb
         }
 
         internal static float Step(float v, float d) => Mathf.Clamp01(Mathf.Round((v + d) * 10f) / 10f);
-        internal static string Percent(float v) => Mathf.RoundToInt(v * 100f) + " %";
+        internal static string Percent(float v) => Loc.T("ui.percent", Mathf.RoundToInt(v * 100f));
 
-        static string ShakeLabel(float s) => s >= 0.99f ? "normaux" : s <= 0.01f ? "aucun" : Percent(s);
+        static string ShakeLabel(float s) => s >= 0.99f ? Loc.T("options.shake.normal").ToLowerInvariant() : s <= 0.01f ? Loc.T("options.shake.none").ToLowerInvariant() : Percent(s);
 
         /// <summary>Next shake step; dir 1 = less shake.</summary>
         static float NextShake(float current, int dir) => ShakeSteps[Mathf.Clamp(ShakeIndex(current) + dir, 0, ShakeSteps.Length - 1)];

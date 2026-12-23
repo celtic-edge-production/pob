@@ -366,7 +366,7 @@ namespace PirateBomb
             Fx.Burst(surface, new Color(0.75f, 0.88f, 1f), 16, 7f);
             AudioFx.Play(db.sfx.whoosh, 0.9f, 0.1f, 0.7f);
             var gm = GameManager.Instance;
-            if (gm != null && gm.Phase.Value == GamePhase.Playing) HudUI.Feed($"{Name} est tombé à l'eau !", Color);
+            if (gm != null && gm.Phase.Value == GamePhase.Playing) HudUI.Feed(Loc.T("msg.water", Name), Color);
             if (IsMe) CameraRig.Shake(0.4f);
         }
 
@@ -442,7 +442,7 @@ namespace PirateBomb
             {
                 target.Visual.Squash(1.45f, 0.6f);
                 target.Visual.Flash(new Color(1f, 0.75f, 0.55f), 0.1f);
-                HudUI.FloatingText(target.BodyCenter + Vector2.up * 1.1f, UnityEngine.Random.value > 0.5f ? "POW !" : "BAM !", new Color(1f, 0.9f, 0.4f), 1.1f);
+                HudUI.FloatingText(target.BodyCenter + Vector2.up * 1.1f, UnityEngine.Random.value > 0.5f ? Loc.T("fx.pow") : Loc.T("fx.bam"), new Color(1f, 0.9f, 0.4f), 1.1f);
             }
             if (involved)
             {
@@ -498,7 +498,7 @@ namespace PirateBomb
             Fx.Play(db.fx.landDust, where, 1.6f);
             AudioFx.Play(db.sfx.respawn, 0.8f);
             string killerName = ById.TryGetValue(killer, out var k) && k != this ? k.Name : null;
-            HudUI.Feed(killerName != null ? $"{killerName} a eu {Name} avec un piège !" : $"{Name} s'est fait avoir...", Color);
+            HudUI.Feed(killerName != null ? Loc.T("msg.trapKill", killerName, Name) : Loc.T("msg.trapped", Name), Color);
             if (IsMe) CameraRig.Shake(0.5f);
         }
     }

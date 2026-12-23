@@ -151,7 +151,7 @@ namespace PirateBomb
                 _board.transform.position = arena.Center + new Vector2(0, 0.6f);
                 _board.transform.localScale = new Vector3(n * BuildManager.SlotSpacing + 1.2f, 3.6f, 1) * 8f; // white sprite of 8 px
                 _board.color = new Color(0.06f, 0.05f, 0.09f, 0.88f);
-                HudUI.WorldLabel("crate-title", arena.Center + new Vector2(0, 2.7f), "CHOISIS UN OBJET", Color.white, 1.3f);
+                HudUI.WorldLabel("crate-title", arena.Center + new Vector2(0, 2.7f), Loc.T("hud.pick"), Color.white, 1.3f);
             }
             while (_slotIcons.Count < n)
             {
@@ -182,8 +182,8 @@ namespace PirateBomb
                 Color fc = CategoryColor(item.category);
                 if (taken && PlayerState.ById.TryGetValue(taker, out var tp)) fc = tp.Color;
                 frame.color = fc;
-                HudUI.WorldLabel(("slot", i), pos + Vector2.down * 1.25f, taken && PlayerState.ById.TryGetValue(taker, out var t2) ? t2.Name : item.displayName, taken ? fc : Color.white, 0.75f);
-                if (i == hovered && !taken) HudUI.WorldLabel("slot-desc", arena.Center + new Vector2(0, -1.75f), item.description, new Color(1f, 0.9f, 0.7f), 0.7f);
+                HudUI.WorldLabel(("slot", i), pos + Vector2.down * 1.25f, taken && PlayerState.ById.TryGetValue(taker, out var t2) ? t2.Name : item.Name, taken ? fc : Color.white, 0.75f);
+                if (i == hovered && !taken) HudUI.WorldLabel("slot-desc", arena.Center + new Vector2(0, -1.75f), item.Description, new Color(1f, 0.9f, 0.7f), 0.7f);
             }
         }
 

@@ -37,6 +37,8 @@ namespace PirateBomb
     public class SkinVariant
     {
         public string name = "Classique";
+        /// <summary>Shown to the player: the text "outfit." + the French name, else this name.</summary>
+        public string Name => Loc.Or("outfit." + name, name);
         public Color[] targets = new Color[0];
         public Color tint = Color.white;
         public int unlockLevel;

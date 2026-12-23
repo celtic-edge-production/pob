@@ -21,5 +21,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Game_Isles.unity
     guid: 2d199090814f46948adc32fc3a2e079f
   m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: e5a9dc1491cca504ebee08a060455112, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+    com.unity.localization.settings: {fileID: 11400000, guid: e0fc0d0fa5a41814192f6bfbc8f09f61, type: 2}
   m_UseUCBPForAssetBundles: 0

@@ -76,7 +76,7 @@ namespace PirateBomb
             if (bonus > 0)
             {
                 survivors[0].ServerAddScore(bonus);
-                AnnounceRpc($"{survivors[0].Name} est le SEUL SURVIVANT ! (+{bonus})");
+                AnnounceRpc(Loc.Pack("msg.loneSurvivor", survivors[0].Name, bonus));
             }
             // survivors who stayed next to a bomb get the blast
             var splashed = new List<string>();
@@ -88,8 +88,8 @@ namespace PirateBomb
                 }
             Coin.ServerRoundEnd();
             InfectionEndRpc(positions, ids, false, survivors.Count);
-            if (bombers.Count > 0) AnnounceRpc($"Chaque bombe perd {penalty} points ({survivors.Count} survivant{(survivors.Count > 1 ? "s" : "")}).");
-            if (splashed.Count > 0) AnnounceRpc($"Pris dans le souffle (-{C.explosionSplashPenalty}) : {string.Join(", ", splashed)}");
+            if (bombers.Count > 0) AnnounceRpc(Loc.PackN("msg.bombsLose", survivors.Count, penalty));
+            if (splashed.Count > 0) AnnounceRpc(Loc.Pack("msg.splash", C.explosionSplashPenalty, string.Join(", ", splashed)));
         }
 
         /// <summary>No survivor left: the bombs win, the last one caught explodes.</summary>
@@ -124,13 +124,13 @@ namespace PirateBomb
             b.Visual.Squash(1.4f, 0.65f);
             b.Visual.ShowBubble(true);
             Fx.Burst(b.BodyCenter, new Color(1f, 0.45f, 0.2f), 16, 7f);
-            HudUI.FloatingText(b.BodyCenter + Vector2.up * 1.1f, $"CONTAMINÉ ! +{C.infectionTimeBonus:0} s", new Color(1f, 0.5f, 0.25f), 1.1f);
+            HudUI.FloatingText(b.BodyCenter + Vector2.up * 1.1f, Loc.T("fx.infected", C.infectionTimeBonus), new Color(1f, 0.5f, 0.25f), 1.1f);
             if (b.IsMe)
             {
-                HudUI.Banner("TU ES UNE BOMBE !", new Color(1f, 0.4f, 0.25f), 1.2f, 1f);
-                HudUI.Feed("Touche les survivants avant l'explosion !", b.Color);
+                HudUI.Banner(Loc.T("fx.youBomb"), new Color(1f, 0.4f, 0.25f), 1.2f, 1f);
+                HudUI.Feed(Loc.T("msg.touchThem"), b.Color);
             }
-            else HudUI.Feed(a != null ? $"{a.Name} a contaminé {b.Name} ! ({survivorsLeft} survivant{(survivorsLeft > 1 ? "s" : "")})" : $"{b.Name} s'est fait avoir par un piège : contaminé ! ({survivorsLeft} survivant{(survivorsLeft > 1 ? "s" : "")})", b.Color);
+            else HudUI.Feed(a != null ? Loc.T("msg.infects", a.Name, b.Name, Loc.N("hud.survivors", survivorsLeft)) : Loc.T("msg.trapInfects", b.Name, Loc.N("hud.survivors", survivorsLeft)), b.Color);
             if (involved) { TimeFx.Hitstop(0.06f); CameraRig.Shake(0.3f); CameraRig.Punch(0.35f); }
         }
 
@@ -159,7 +159,7 @@ namespace PirateBomb
                 HudUI.ScreenFlash(new Color(1f, 0.95f, 0.8f, 0.85f));
             }
             AudioFx.MusicPitch(1f);
-            HudUI.Banner(bombsWon ? "LES BOMBES GAGNENT !" : (survivors > 0 ? $"{survivors} SURVIVANT{(survivors > 1 ? "S" : "")} !" : "BOUM !"),
+            HudUI.Banner(bombsWon ? Loc.T("fx.bombsWin") : (survivors > 0 ? Loc.N("fx.survivors", survivors) : Loc.T("fx.boom")),
                 bombsWon ? new Color(1f, 0.45f, 0.25f) : new Color(0.5f, 1f, 0.6f), 1.4f, 1.2f);
 
             // knockback for the players simulated here (mine, and the bots on the host)

@@ -34,7 +34,7 @@ namespace PirateBomb
             var b = NetBootstrap.I;
             b.UseTransport(b.Utp);
             b.Utp.SetConnectionData("127.0.0.1", DefaultPort, "0.0.0.0");
-            if (!b.Net.StartHost()) throw new Exception("Impossible de démarrer l'hôte : voir la console (port " + DefaultPort + " occupé, ou Burst à recharger en redémarrant Unity).");
+            if (!b.Net.StartHost()) throw new Exception(Loc.T("net.hostFailed", DefaultPort));
             JoinInfo = LocalIPv4() + ":" + DefaultPort;
             return Task.CompletedTask;
         }
@@ -49,7 +49,7 @@ namespace PirateBomb
             if (ip == "localhost") ip = "127.0.0.1";
             b.UseTransport(b.Utp);
             b.Utp.SetConnectionData(ip, port);
-            if (!b.Net.StartClient()) throw new Exception("Impossible de lancer le client.");
+            if (!b.Net.StartClient()) throw new Exception(Loc.T("net.clientFailed"));
             JoinInfo = ip + ":" + port;
             return Task.CompletedTask;
         }

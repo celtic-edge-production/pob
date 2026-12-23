@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>What a player's name can be. The same rules for what is typed, pasted, read from the profile and sent to the others.</summary>
     public static class NameRules

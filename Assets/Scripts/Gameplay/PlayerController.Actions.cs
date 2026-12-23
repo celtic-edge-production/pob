@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// Actions with the bomb and the other players: charged throw, punch, pass on contact.

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// The options of the main menu, on their own island: three signs (sound, picture, keys) and the sheet of the chosen one,

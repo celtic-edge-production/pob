@@ -7,7 +7,7 @@ using Unity.Netcode.Transports.SinglePlayer;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>A way to connect (direct IP, Unity Relay, Steam...).</summary>
     public interface IOnlineService

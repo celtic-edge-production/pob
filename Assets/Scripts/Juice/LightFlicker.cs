@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 #endif
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>Flicker of a 2D light (candles) and an optional halo.</summary>
     public class LightFlicker : MonoBehaviour

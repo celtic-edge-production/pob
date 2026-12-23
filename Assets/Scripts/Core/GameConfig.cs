@@ -1,12 +1,12 @@
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>What is behind the main menu.</summary>
     public enum MenuDecor { Ile, Cale, SceneMenu }
 
     /// <summary>All the game's rules and tuning constants, editable in the inspector.</summary>
-    [CreateAssetMenu(menuName = "Pirate Bomb/Game Config", fileName = "GameConfig")]
+    [CreateAssetMenu(menuName = "Panic on Board/Game Config", fileName = "GameConfig")]
     public class GameConfig : ScriptableObject
     {
         [Header("Partie")]

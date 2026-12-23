@@ -1,17 +1,17 @@
 using UnityEditor;
 using UnityEngine;
 
-namespace PirateBomb.EditorTools
+namespace PanicOnBoard.EditorTools
 {
     /// <summary>
     /// Debug view of the bots, drawn as gizmos in Play mode (Scene view, and Game view with its Gizmos button on).
     /// Shows the navigation graph (nodes tinted by danger, edges by kind of move, penalized edges in red) and, for
     /// every bot, its path, the edge it is following, its goal, its mode and its last events (stuck, detour...).
-    /// Editor only and read only: it changes nothing in the game. Menu Pirate Bomb > Debug bots.
+    /// Editor only and read only: it changes nothing in the game. Menu Panic on Board > Debug bots.
     /// </summary>
     static class BotDebugView
     {
-        const string Root = "Pirate Bomb/Debug bots/";
+        const string Root = "Panic on Board/Debug bots/";
         const string PathsKey = "PB.BotDebug.Paths", NodesKey = "PB.BotDebug.Nodes", EdgesKey = "PB.BotDebug.Edges", LogKey = "PB.BotDebug.Log";
 
         static bool Paths => EditorPrefs.GetBool(PathsKey, false);

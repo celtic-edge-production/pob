@@ -8,14 +8,14 @@ Patate chaude explosive + phase de construction façon Ultimate Chicken Horse.
 1. Cloner le dépôt, puis l'ajouter dans Unity Hub (**Add > Add project from disk**).
 2. Ouvrir avec **6000.3.9f1** : les packages s'installent depuis `Packages/manifest.json`
    (Netcode for GameObjects, Multiplayer Services, Multiplayer Play Mode, Input System).
-   S'il en manque un : menu **Pirate Bomb > Installer les packages requis**.
+   S'il en manque un : menu **Panic on Board > Installer les packages requis**.
 3. Si Unity demande d'activer le nouveau Input System → **Yes** (redémarrage).
 4. Play depuis `Scenes/Bootstrap` (le jeu y repasse tout seul si on lance une autre scène).
 
 Les scènes, prefabs, données et sprites générés sont versionnés : ce sont eux qui font foi, et on peut les
-retoucher à la main. *Pirate Bomb > Setup complet du projet* ne crée que ce qui manque (import des sprites,
+retoucher à la main. *Panic on Board > Setup complet du projet* ne crée que ce qui manque (import des sprites,
 données, prefabs, scènes, build settings) et ne touche à rien de ce qui existe.
-Pour écraser volontairement, *Pirate Bomb > Régénérer* propose quatre menus, chacun avec une confirmation :
+Pour écraser volontairement, *Panic on Board > Régénérer* propose quatre menus, chacun avec une confirmation :
 *Données* (objets, skins, chromas, effets, sons ; pas `GameConfig`), *Prefabs*, *Scènes* et *Carte L'Archipel seulement*. Ils remettent ces
 éléments aux valeurs du code et effacent les retouches faites à la main.
 
@@ -53,9 +53,9 @@ L'historique de l'ancien projet (PanicOnBoard) est conservé sous le tag `legacy
 
 ## Ajouter un personnage
 1. Un dossier dans `Art/Pack`, avec un sous-dossier par animation (`1-Idle`, `2-Run`, `4-Jump`...) et une image par pose.
-2. Son nom dans `CharacterPivots` (`PirateBombTextureImporter`) : milieu du corps en largeur, pieds en bas. Sans cette ligne, il flotte et ses tenues ne se recolorent pas.
-3. Une ligne dans `BuildSkins` (nom, sens du regard, niveau, main) et ses couleurs de vêtements dans `Palette` (`PirateBombSetup`).
-4. *Pirate Bomb > Setup complet du projet* crée sa fiche dans `Data/Skins`. L'écran *Mon pirate* le montre tout seul, avec des pages au-delà de 6.
+2. Son nom dans `CharacterPivots` (`PanicOnBoardTextureImporter`) : milieu du corps en largeur, pieds en bas. Sans cette ligne, il flotte et ses tenues ne se recolorent pas.
+3. Une ligne dans `BuildSkins` (nom, sens du regard, niveau, main) et ses couleurs de vêtements dans `Palette` (`PanicOnBoardSetup`).
+4. *Panic on Board > Setup complet du projet* crée sa fiche dans `Data/Skins`. L'écran *Mon pirate* le montre tout seul, avec des pages au-delà de 6.
 
 Toujours ajouter à la **fin** de la liste : le profil des joueurs retient le numéro du personnage.
 
@@ -82,13 +82,13 @@ Scripts/
   Placeables/ Placeable (base), Spikes, Cannon(+CannonBall local), PowderKeg, Potion (soin/vitesse/poison)
   Juice/      CameraRig (shake/punch), TimeFx (hitstop/ralenti), Fx (particules), AudioFx, SpriteAnimator
   UI/         HudUI, LobbyPanel (salon : code ou places locales, carte, mode, bots), MenuUI, MenuVoyage (décor et trajets de caméra du menu), SeaBackdrop (ciel, nuages et mer animés), LoadingCurtain (écran noir vers le lobby), OptionsPage (options du menu), OptionsPanel (options de la pause), UI (fabrique uGUI en code), TextField
-Editor/       PirateBombSetup (génération), import des textures, installeur de packages
+Editor/       PanicOnBoardSetup (génération), import des textures, installeur de packages
 ```
 - Mouvement : autorité **propriétaire** (réactif), score/cœurs/bombe : autorité **serveur**.
 - Contacts avec les pièges détectés par le propriétaire du joueur puis validés par le serveur.
 - Boulets de canon simulés localement sur chaque pair (zéro objet réseau).
-- Ajouter un objet : un `ItemDef` dans `PirateBombSetup.ItemDefs` + un `case` dans `BuildPlaceable`, puis le setup complet (il crée l'asset et le prefab manquants). Ce que fait l'objet (règle de pose, ce qui le tient, aperçu, danger et choix de l'emplacement pour les bots) se décrit dans sa classe `Placeable` en surchargeant `PlacementAllowed`, `SupportSide`, `RidesPlatforms`, `DrawPreview`, `MarkDanger` et `BotPlacementScore`.
-- Modifier l'arène : tableau `Layout` dans `PirateBombSetup` (`#` bloc, `=` plateforme, `S` spawn, `B` bombe d'entraînement, `c w k t h b x` décor), puis *Régénérer > Scènes* (écrase les cinq scènes).
+- Ajouter un objet : un `ItemDef` dans `PanicOnBoardSetup.ItemDefs` + un `case` dans `BuildPlaceable`, puis le setup complet (il crée l'asset et le prefab manquants). Ce que fait l'objet (règle de pose, ce qui le tient, aperçu, danger et choix de l'emplacement pour les bots) se décrit dans sa classe `Placeable` en surchargeant `PlacementAllowed`, `SupportSide`, `RidesPlatforms`, `DrawPreview`, `MarkDanger` et `BotPlacementScore`.
+- Modifier l'arène : tableau `Layout` dans `PanicOnBoardSetup` (`#` bloc, `=` plateforme, `S` spawn, `B` bombe d'entraînement, `c w k t h b x` décor), puis *Régénérer > Scènes* (écrase les cinq scènes).
 
 ## Crédits
 Joués dans le jeu (Options > Crédits) : noms dans `Scripts/UI/CreditsText.cs`, licences dans `Resources/Licences/`.

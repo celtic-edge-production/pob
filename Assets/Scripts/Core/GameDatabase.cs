@@ -1,12 +1,12 @@
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
-    /// <summary>Single access point to the data (loaded from Resources/PirateBombDatabase).</summary>
-    [CreateAssetMenu(menuName = "Pirate Bomb/Database", fileName = "PirateBombDatabase")]
+    /// <summary>Single access point to the data (loaded from Resources/PanicOnBoardDatabase).</summary>
+    [CreateAssetMenu(menuName = "Panic on Board/Database", fileName = "PanicOnBoardDatabase")]
     public class GameDatabase : ScriptableObject
     {
-        public const string ResourcePath = "PirateBombDatabase";
+        public const string ResourcePath = "PanicOnBoardDatabase";
         static GameDatabase _instance;
 
         public static GameDatabase I
@@ -14,7 +14,7 @@ namespace PirateBomb
             get
             {
                 if (_instance == null) _instance = Resources.Load<GameDatabase>(ResourcePath);
-                if (_instance == null) Debug.LogError("[PirateBomb] Database introuvable : lance 'Pirate Bomb > Setup complet du projet'.");
+                if (_instance == null) Debug.LogError("[PanicOnBoard] Database introuvable : lance 'Panic on Board > Setup complet du projet'.");
                 return _instance;
             }
         }

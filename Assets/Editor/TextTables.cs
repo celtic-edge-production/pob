@@ -10,7 +10,7 @@ using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 using UnityEngine.Localization.Tables;
 
-namespace PirateBomb.EditorTools
+namespace PanicOnBoard.EditorTools
 {
     /// <summary>
     /// Fills the tables of Unity's Localization package from Assets/Localization/Textes.csv: a "Key" column, then one column
@@ -20,14 +20,38 @@ namespace PirateBomb.EditorTools
     {
         const string Folder = "Assets/Localization", Csv = Folder + "/Textes.csv";
 
-        [MenuItem("Pirate Bomb/Textes/Ajouter ce qui manque", priority = 30)]
+        [MenuItem("Panic on Board/Textes/Ajouter ce qui manque", priority = 30)]
         static void MenuAdd() => EditorUtility.DisplayDialog("Textes du jeu", AddMissing(), "OK");
 
-        [MenuItem("Pirate Bomb/Textes/Reprendre tout depuis Textes.csv", priority = 31)]
+        [MenuItem("Panic on Board/Textes/Reprendre tout depuis Textes.csv", priority = 31)]
         static void MenuReplace()
         {
             if (EditorUtility.DisplayDialog("Textes du jeu", "Les tables vont redevenir identiques à Textes.csv.\nCe qui a été changé à la main dans la fenêtre Localization Tables sera perdu.", "Reprendre", "Annuler"))
                 EditorUtility.DisplayDialog("Textes du jeu", Fill(true), "OK");
+        }
+
+        /// <summary>A new line in Textes.csv goes to the tables by itself: when Unity opens or compiles, and when the file changes.</summary>
+        [InitializeOnLoadMethod]
+        static void Watch() => EditorApplication.delayCall += Sync;
+
+        class CsvChanged : AssetPostprocessor
+        {
+            static void OnPostprocessAllAssets(string[] imported, string[] deleted, string[] moved, string[] movedFrom)
+            {
+                if (Array.IndexOf(imported, Csv) >= 0) EditorApplication.delayCall += Sync;
+            }
+        }
+
+        static void Sync()
+        {
+            // the virtual players of Multiplayer Play Mode share these files: only the main editor writes them
+            if (Application.isBatchMode || EditorApplication.isPlayingOrWillChangePlaymode || Application.dataPath.Contains("/VP/") || !File.Exists(Csv)) return;
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating) { EditorApplication.delayCall += Sync; return; }
+            // no tables at all: creating them stays a choice (the menu, or the setup)
+            var collection = LocalizationEditorSettings.GetStringTableCollection(Loc.Table);
+            if (collection == null) return;
+            var rows = Read(File.ReadAllText(Csv, Encoding.UTF8));
+            if (rows.Skip(1).Any(r => r[0].Length > 0 && collection.SharedData.GetEntry(r[0]) == null)) AddMissing();
         }
 
         /// <summary>Creates what does not exist yet; a text already in the tables is left as it is.</summary>
@@ -53,11 +77,11 @@ namespace PirateBomb.EditorTools
             {
                 string key = rows[r][0];
                 if (key.Length == 0) continue;
-                if (!keys.Add(key)) Debug.LogWarning("[PirateBomb] Textes.csv : la clé « " + key + " » est là deux fois.");
+                if (!keys.Add(key)) Debug.LogWarning("[PanicOnBoard] Textes.csv : la clé « " + key + " » est là deux fois.");
                 for (int c = 0; c < codes.Length; c++)
                 {
                     string text = c + 1 < rows[r].Count ? rows[r][c + 1] : "";
-                    if (text.Length == 0) { Debug.LogWarning("[PirateBomb] Textes.csv : « " + key + " » n'est pas traduit en " + codes[c] + "."); continue; }
+                    if (text.Length == 0) { Debug.LogWarning("[PanicOnBoard] Textes.csv : « " + key + " » n'est pas traduit en " + codes[c] + "."); continue; }
                     var table = (StringTable)collection.GetTable(locales[c].Identifier);
                     var entry = table.GetEntry(key);
                     if (entry == null || string.IsNullOrEmpty(entry.Value)) { table.AddEntry(key, text); added++; }
@@ -75,7 +99,7 @@ namespace PirateBomb.EditorTools
             foreach (var table in collection.StringTables) EditorUtility.SetDirty(table);
             AssetDatabase.SaveAssets();
             string report = $"{keys.Count} textes, en {string.Join(", ", codes)}.\n{added} ajouté(s), {changed} changé(s), {removed} retiré(s).";
-            Debug.Log("[PirateBomb] Textes du jeu : " + report.Replace('\n', ' '));
+            Debug.Log("[PanicOnBoard] Textes du jeu : " + report.Replace('\n', ' '));
             return report;
         }
 

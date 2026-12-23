@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// The scenery of the main menu with the islands: one wide place, and a camera that travels between its three stops. The options are on an

@@ -3,7 +3,7 @@ using System.Linq;
 using Unity.Netcode;
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>Infection mode: every survivor touched by a bomb becomes one; the survivors win if they last until the fuse is out.</summary>
     public partial class GameManager

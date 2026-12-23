@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>Spikes: -1 heart and knockback on contact. The placer gets the points if it is the killing blow.</summary>
     public class Spikes : Placeable

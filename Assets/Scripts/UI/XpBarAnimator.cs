@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>Animates the results screen's XP bar, with level ups.</summary>
     public class XpBarAnimator : MonoBehaviour

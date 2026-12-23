@@ -6,7 +6,7 @@ using Unity.Netcode.Transports.UTP;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// Persistent (Bootstrap scene): holds the NetworkManager, registers the network prefabs,
@@ -260,7 +260,7 @@ namespace PirateBomb
             SelectedMap = map;
             var status = Net.SceneManager.LoadScene(Maps[map].scene, LoadSceneMode.Single);
             if (status == SceneEventProgressStatus.Started) yield break; // continues in OnLoadEventCompleted
-            Debug.LogWarning("[PirateBomb] Changement de carte refusé : " + status);
+            Debug.LogWarning("[PanicOnBoard] Changement de carte refusé : " + status);
             SelectedMap = before;
             LobbyMemory.Clear();
             ChangingMap = false;

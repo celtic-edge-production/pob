@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>Following the path: walk, jump, double jump, wall climb, drop through, and unsticking.</summary>
     public partial class BotBrain

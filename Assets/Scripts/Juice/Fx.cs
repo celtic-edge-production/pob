@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>Pooled local visual effects (not networked): one-shot animations, ghosts, debris.</summary>
     public class Fx : MonoBehaviour

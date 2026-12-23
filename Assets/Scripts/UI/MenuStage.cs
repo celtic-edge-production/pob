@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// A 1920 x 1080 page laid on the bottom of its parent (or in its middle, for a window) and scaled to fit in it, whatever the shape of the screen

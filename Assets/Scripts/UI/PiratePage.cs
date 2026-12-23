@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// The "Mon pirate" screen of <see cref="MenuUI"/>: the player's wanted poster (character, name, level), the crew's posters to choose a character, and the outfits.

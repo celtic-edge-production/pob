@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// Chromas: exact swap of the clothing palette (the pack uses only about ten colours),
@@ -85,7 +85,7 @@ namespace PirateBomb
             var tex = sprite.texture;
             if (!tex.isReadable)
             {
-                if (!_warned) { _warned = true; Debug.LogWarning("[PirateBomb] Textures des personnages non lisibles : relance le setup (Read/Write) pour activer les chromas."); }
+                if (!_warned) { _warned = true; Debug.LogWarning("[PanicOnBoard] Textures des personnages non lisibles : relance le setup (Read/Write) pour activer les chromas."); }
                 return sprite;
             }
             Rect r = sprite.textureRect;

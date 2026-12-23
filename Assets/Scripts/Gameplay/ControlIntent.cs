@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>One frame of commands: read from keyboard / gamepad for a human, produced by <see cref="BotBrain"/> for a bot.</summary>
     public struct ControlIntent

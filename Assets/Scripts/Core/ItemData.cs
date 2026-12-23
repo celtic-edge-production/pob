@@ -1,10 +1,10 @@
 using System;
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>Crate item (obstacle, trap, bonus or tool).</summary>
-    [CreateAssetMenu(menuName = "Pirate Bomb/Item", fileName = "Item")]
+    [CreateAssetMenu(menuName = "Panic on Board/Item", fileName = "Item")]
     public class ItemData : ScriptableObject
     {
         public string id;

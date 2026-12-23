@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// A row of input prompts: icons of the keys or buttons, then what they do ("[A] Poser   [RB] Tourner").

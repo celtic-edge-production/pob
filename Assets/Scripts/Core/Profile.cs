@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>Persistent local profile: name, skin, XP, unlocks, career stats.</summary>
     [Serializable]
@@ -82,7 +82,7 @@ namespace PirateBomb
                 string old = System.IO.Path.Combine(root, "DefaultCompany", game, FileName);
                 if (!File.Exists(old)) continue;
                 File.Copy(old, PathOnDisk);
-                Debug.Log("[PirateBomb] Profil repris depuis " + old);
+                Debug.Log("[PanicOnBoard] Profil repris depuis " + old);
                 return;
             }
         }
@@ -90,12 +90,12 @@ namespace PirateBomb
         public static void Load()
         {
             try { BringOldProfile(); }
-            catch (Exception e) { Debug.LogWarning("[PirateBomb] Ancien profil non repris : " + e.Message); }
+            catch (Exception e) { Debug.LogWarning("[PanicOnBoard] Ancien profil non repris : " + e.Message); }
             try
             {
                 if (File.Exists(PathOnDisk)) _data = JsonUtility.FromJson<ProfileData>(File.ReadAllText(PathOnDisk));
             }
-            catch (Exception e) { Debug.LogWarning("[PirateBomb] Profil illisible, réinitialisé : " + e.Message); }
+            catch (Exception e) { Debug.LogWarning("[PanicOnBoard] Profil illisible, réinitialisé : " + e.Message); }
             if (_data == null) _data = new ProfileData();
             _data.playerName = NameRules.Clean(_data.playerName);
             if (_data.playerName.Length == 0) _data.playerName = RandomName();
@@ -105,7 +105,7 @@ namespace PirateBomb
         public static void Save()
         {
             try { File.WriteAllText(PathOnDisk, JsonUtility.ToJson(_data, true)); }
-            catch (Exception e) { Debug.LogWarning("[PirateBomb] Sauvegarde du profil impossible : " + e.Message); }
+            catch (Exception e) { Debug.LogWarning("[PanicOnBoard] Sauvegarde du profil impossible : " + e.Message); }
         }
 
         public static string RandomName()

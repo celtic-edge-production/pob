@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// Building blocks of the main menu: parchment frames, wooden planks, cards, and the pictures of
@@ -36,7 +36,7 @@ namespace PirateBomb
             // the frames are created while playing: they can be gone when the menu opens again
             if (_sheets.TryGetValue(name, out var known) && known.frames[0] != null) return known;
             var tex = Resources.Load<Texture2D>("Menu/" + name);
-            if (tex == null) { Debug.LogWarning("[PirateBomb] Image de menu introuvable : Resources/Menu/" + name); return null; }
+            if (tex == null) { Debug.LogWarning("[PanicOnBoard] Image de menu introuvable : Resources/Menu/" + name); return null; }
             float w = tex.width / (float)count;
             var frames = new Sprite[count];
             for (int i = 0; i < count; i++)

@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// What the debug view of the bots reads (Editor/BotDebugView.cs): mode, target, path, the edge being
@@ -47,7 +47,7 @@ namespace PirateBomb
             _lastNoteAt = Time.time;
             _events.Enqueue(new DebugEvent { time = Time.time, text = text });
             while (_events.Count > MaxEvents) _events.Dequeue();
-            if (BotDebugLog) UnityEngine.Debug.Log($"[PirateBomb] Bot {(_me != null ? _me.Name : name)} : {text}", this);
+            if (BotDebugLog) UnityEngine.Debug.Log($"[PanicOnBoard] Bot {(_me != null ? _me.Name : name)} : {text}", this);
 #endif
         }
 

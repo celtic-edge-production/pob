@@ -1,7 +1,7 @@
 using System;
 using System.Text;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>The short code players share to join a Steam lobby (no 0/O or 1/I mix-ups).</summary>
     public static class RoomCode

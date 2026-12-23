@@ -239,7 +239,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 009ebdb74b8037a41ad166d40487c078, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PirateBomb.Runtime::PirateBomb.MenuUI
+  m_EditorClassIdentifier: PanicOnBoard.Runtime::PanicOnBoard.MenuUI
 --- !u!4 &2063142005
 Transform:
   m_ObjectHideFlags: 0

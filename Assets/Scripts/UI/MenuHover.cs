@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// The main menu's version of <see cref="UIHoverPop"/>: a small grow under the mouse, and with a gamepad a bright

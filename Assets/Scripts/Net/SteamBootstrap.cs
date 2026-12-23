@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 using Steamworks;
 #endif
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// Starts the Steam API once for the whole game, runs its callbacks, and joins the lobby of a
@@ -68,7 +68,7 @@ namespace PirateBomb
             catch (DllNotFoundException e)
             {
                 _error = "steam.library";
-                Debug.LogWarning("[PirateBomb] Steam : " + e.Message);
+                Debug.LogWarning("[PanicOnBoard] Steam : " + e.Message);
                 return;
             }
 

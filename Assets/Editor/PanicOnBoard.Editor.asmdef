@@ -1,8 +1,8 @@
 {
-    "name": "PirateBomb.Editor",
-    "rootNamespace": "PirateBomb.EditorTools",
+    "name": "PanicOnBoard.Editor",
+    "rootNamespace": "PanicOnBoard.EditorTools",
     "references": [
-        "PirateBomb.Runtime",
+        "PanicOnBoard.Runtime",
         "Unity.Netcode.Runtime",
         "Unity.Netcode.Components",
         "Unity.Networking.Transport",

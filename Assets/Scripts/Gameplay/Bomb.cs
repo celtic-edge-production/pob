@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     public enum BombState : byte { Hidden, Held, Thrown, Loose, Swallowed }
 

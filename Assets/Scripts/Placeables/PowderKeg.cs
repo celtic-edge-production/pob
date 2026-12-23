@@ -1,7 +1,7 @@
 using Unity.Netcode;
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>Powder keg: you can stand on it... but it explodes soon after the first touch, then is gone for good.</summary>
     public class PowderKeg : Placeable

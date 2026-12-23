@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0bc941e934e53904eb2ac5dd525bdb29, type: 3}
   m_Name: coin
-  m_EditorClassIdentifier: PirateBomb.Runtime::PirateBomb.ItemData
+  m_EditorClassIdentifier: PanicOnBoard.Runtime::PanicOnBoard.ItemData
   id: coin
   displayName: "Pi\xE8ce d'or"
   description: "Ramasse-la et survis : +10 points (elle est alors consomm\xE9e).

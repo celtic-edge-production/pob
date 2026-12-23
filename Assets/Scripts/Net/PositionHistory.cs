@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// Where something was lately, on the server clock: lets the server judge a contact as a client saw it

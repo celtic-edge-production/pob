@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 130107b220f58c341a382e3f0ad4e7d6, type: 3}
   m_Name: GameConfig
-  m_EditorClassIdentifier: PirateBomb.Runtime::PirateBomb.GameConfig
+  m_EditorClassIdentifier: PanicOnBoard.Runtime::PanicOnBoard.GameConfig
   minPlayersToStart: 2
   maxPlayers: 8
   startScore: 100

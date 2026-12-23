@@ -72,7 +72,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5bac8070ac20a9543aaebb6e91f84761, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PirateBomb.Runtime::PirateBomb.Spikes
+  m_EditorClassIdentifier: PanicOnBoard.Runtime::PanicOnBoard.Spikes
   ShowTopMostFoldoutHeaderGroup: 1
   visualRoot: {fileID: 7359880175163529486}
 --- !u!1 &7782463811431379531

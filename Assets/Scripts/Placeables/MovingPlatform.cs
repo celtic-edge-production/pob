@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// Moving platform (passable from below): back and forth horizontally (rotation 0/2) or vertically (1/3),

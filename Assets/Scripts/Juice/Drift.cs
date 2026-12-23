@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>Scenery drifting slowly (clouds), coming back from the other side once off the map (inside its parent, which can move too).</summary>
     public class Drift : MonoBehaviour

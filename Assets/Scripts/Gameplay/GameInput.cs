@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Utilities;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// Input actions created in code (no asset to set up).

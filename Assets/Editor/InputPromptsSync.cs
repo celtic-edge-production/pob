@@ -2,7 +2,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
-namespace PirateBomb.EditorTools
+namespace PanicOnBoard.EditorTools
 {
     /// <summary>
     /// Keeps <see cref="GameDatabase.inputPrompts"/> equal to the content of the Input Prompts folder: an icon added,
@@ -39,7 +39,7 @@ namespace PirateBomb.EditorTools
             if (touched) EditorApplication.delayCall += Sync;
         }
 
-        [MenuItem("Pirate Bomb/Régénérer/Icônes de touches")]
+        [MenuItem("Panic on Board/Régénérer/Icônes de touches")]
         static void Sync()
         {
             var sprites = Collect();
@@ -51,7 +51,7 @@ namespace PirateBomb.EditorTools
                 db.inputPrompts = sprites;
                 db.RefreshPrompts();
                 EditorUtility.SetDirty(db);
-                Debug.Log($"[PirateBomb] {sprites.Length} icônes de touches dans {db.name}");
+                Debug.Log($"[PanicOnBoard] {sprites.Length} icônes de touches dans {db.name}");
             }
             AssetDatabase.SaveAssets();
         }

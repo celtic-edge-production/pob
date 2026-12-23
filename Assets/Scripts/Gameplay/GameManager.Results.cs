@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Unity.Netcode;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>End of game: results, ranks (ties share a rank) and titles.</summary>
     public partial class GameManager

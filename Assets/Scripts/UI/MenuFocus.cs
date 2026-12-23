@@ -7,7 +7,7 @@ using UnityEngine.InputSystem.UI;
 using UnityEngine.InputSystem.Utilities;
 using UnityEngine.UI;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// Menus with a gamepad. Knows which device the player uses last (gamepad, or keyboard and mouse), keeps a

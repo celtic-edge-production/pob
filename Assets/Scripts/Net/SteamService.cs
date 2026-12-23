@@ -7,7 +7,7 @@ using Netcode.Transports;
 using Steamworks;
 #endif
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// Steam lobby with a room code, through Steamworks.NET and the SteamNetworkingSockets transport

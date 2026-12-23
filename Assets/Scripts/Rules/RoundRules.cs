@@ -1,6 +1,6 @@
 using System;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>Points at the end of an Infection round.</summary>
     public static class InfectionRules

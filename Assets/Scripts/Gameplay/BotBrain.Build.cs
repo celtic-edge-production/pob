@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>Build phase: pick an item from the crate, then place it where players pass.</summary>
     public partial class BotBrain

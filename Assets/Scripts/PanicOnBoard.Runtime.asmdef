@@ -1,8 +1,8 @@
 {
-    "name": "PirateBomb.Runtime",
-    "rootNamespace": "PirateBomb",
+    "name": "PanicOnBoard.Runtime",
+    "rootNamespace": "PanicOnBoard",
     "references": [
-        "PirateBomb.Rules",
+        "PanicOnBoard.Rules",
         "Unity.Netcode.Runtime",
         "Unity.Netcode.Components",
         "Unity.Networking.Transport",

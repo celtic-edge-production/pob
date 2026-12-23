@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// Local game: up to four players on this screen, each with his own device (the keyboard and mouse, or one gamepad). Pressing Space or A

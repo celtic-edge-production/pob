@@ -72,7 +72,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2336158683c7f5a499d4ebf0ca2645a5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PirateBomb.Runtime::PirateBomb.GameManager
+  m_EditorClassIdentifier: PanicOnBoard.Runtime::PanicOnBoard.GameManager
   ShowTopMostFoldoutHeaderGroup: 1
 --- !u!114 &5122147325650800306
 MonoBehaviour:
@@ -85,7 +85,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2ffb37a5be7fbdf43a829fc01868b18d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PirateBomb.Runtime::PirateBomb.BuildManager
+  m_EditorClassIdentifier: PanicOnBoard.Runtime::PanicOnBoard.BuildManager
   ShowTopMostFoldoutHeaderGroup: 1
   CrateItems:
     UpdateTraits:

@@ -4,7 +4,7 @@ using System.Linq;
 using Unity.Netcode;
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     public enum GamePhase : byte { Lobby, Countdown, Playing, Explosion, Pick, Place, Results }
 

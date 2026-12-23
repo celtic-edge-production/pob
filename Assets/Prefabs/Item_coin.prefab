@@ -171,7 +171,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dfa7948dfe3def749914144afa12cfe0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PirateBomb.Runtime::PirateBomb.SpriteAnimator
+  m_EditorClassIdentifier: PanicOnBoard.Runtime::PanicOnBoard.SpriteAnimator
   spriteRenderer: {fileID: 2889110657643912341}
   image: {fileID: 0}
   speed: 1
@@ -254,7 +254,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a757876b391740247b0c5f8eaf642f16, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PirateBomb.Runtime::PirateBomb.Coin
+  m_EditorClassIdentifier: PanicOnBoard.Runtime::PanicOnBoard.Coin
   ShowTopMostFoldoutHeaderGroup: 1
   visualRoot: {fileID: 4543754283739655556}
   animator: {fileID: 9117821752092336616}

@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0bc941e934e53904eb2ac5dd525bdb29, type: 3}
   m_Name: keg
-  m_EditorClassIdentifier: PirateBomb.Runtime::PirateBomb.ItemData
+  m_EditorClassIdentifier: PanicOnBoard.Runtime::PanicOnBoard.ItemData
   id: keg
   displayName: Tonneau de poudre
   description: "On peut monter dessus... il explose peu apr\xE8s, puis dispara\xEEt

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// Saw on a rail: a low 3-cell bar (half height) you can walk on, with a blade

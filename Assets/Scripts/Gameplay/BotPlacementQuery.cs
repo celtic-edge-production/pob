@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// What a bot can ask about a spot while choosing where to place its item. Each item scores the spot for

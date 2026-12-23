@@ -1,6 +1,6 @@
 using System;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// The bomb's fuse once it gets short. Under the final-phase threshold, every pass resets the fuse:

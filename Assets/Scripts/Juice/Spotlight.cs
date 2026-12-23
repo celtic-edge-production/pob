@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// Spotlight (held key, Tab / Select): the scene darkens, we glow white, and so does our bomb;

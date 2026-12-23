@@ -162,6 +162,6 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5c4044a4602714a478632fdda8c7199e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PirateBomb.Runtime::PirateBomb.RumPuddle
+  m_EditorClassIdentifier: PanicOnBoard.Runtime::PanicOnBoard.RumPuddle
   ShowTopMostFoldoutHeaderGroup: 1
   visualRoot: {fileID: 5180324958899145941}

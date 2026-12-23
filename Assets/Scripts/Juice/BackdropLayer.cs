@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// A plane of a map's distant scenery: it follows the camera a little, so that it seems far away (the farther, the more), and can be

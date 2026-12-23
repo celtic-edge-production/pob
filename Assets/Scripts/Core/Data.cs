@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>Frame by frame animation (no Mecanim: simpler to sync).</summary>
     [Serializable]

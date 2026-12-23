@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// What the bomb looks like on this screen: where it is drawn (in the holder's hand, or ahead of the network

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// Movement physics, run by the owner: run, jump with coyote time and buffer, double jump, wall-slide / wall-jump,

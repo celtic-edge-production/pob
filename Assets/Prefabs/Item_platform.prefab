@@ -104,7 +104,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a5d552b1324fcf041868d8bea7f8ec6f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PirateBomb.Runtime::PirateBomb.MovingPlatform
+  m_EditorClassIdentifier: PanicOnBoard.Runtime::PanicOnBoard.MovingPlatform
   ShowTopMostFoldoutHeaderGroup: 1
   visualRoot: {fileID: 2781905929761973786}
   mover: {fileID: 931261893855743810}

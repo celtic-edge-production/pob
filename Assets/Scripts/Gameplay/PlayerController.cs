@@ -3,7 +3,7 @@ using Unity.Netcode.Components;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// Platformer run by the owner (client authority on movement). Split in three files:

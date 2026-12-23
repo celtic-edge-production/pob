@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// Pendulum: thin beam (passable from below, you can stand on it) with a ball on a chain swinging below

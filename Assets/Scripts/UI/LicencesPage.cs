@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// The licences of what the game uses and did not make: one sign for each file of Resources/Licences (list in <see cref="CreditsText"/>).
@@ -124,7 +124,7 @@ namespace PirateBomb
         {
             var asset = Resources.Load<TextAsset>("Licences/" + file + "_" + Loc.Language);
             if (asset == null) asset = Resources.Load<TextAsset>("Licences/" + file);
-            if (asset == null) { Debug.LogWarning("[PirateBomb] Licence introuvable : Resources/Licences/" + file); return 0f; }
+            if (asset == null) { Debug.LogWarning("[PanicOnBoard] Licence introuvable : Resources/Licences/" + file); return 0f; }
             float y = 0f;
             var body = new StringBuilder();
 

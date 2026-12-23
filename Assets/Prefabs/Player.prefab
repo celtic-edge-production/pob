@@ -134,7 +134,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dfa7948dfe3def749914144afa12cfe0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PirateBomb.Runtime::PirateBomb.SpriteAnimator
+  m_EditorClassIdentifier: PanicOnBoard.Runtime::PanicOnBoard.SpriteAnimator
   spriteRenderer: {fileID: 4923853341249697691}
   image: {fileID: 0}
   speed: 1
@@ -299,7 +299,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 684b30e1a1a9cea4d81ebf57521be9bc, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PirateBomb.Runtime::PirateBomb.OwnerNetworkTransform
+  m_EditorClassIdentifier: PanicOnBoard.Runtime::PanicOnBoard.OwnerNetworkTransform
   ShowTopMostFoldoutHeaderGroup: 1
   NetworkTransformExpanded: 0
   AutoOwnerAuthorityTickOffset: 1
@@ -362,7 +362,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c4f1913b3bac1cc4c8341ec9faea1e47, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PirateBomb.Runtime::PirateBomb.PlayerState
+  m_EditorClassIdentifier: PanicOnBoard.Runtime::PanicOnBoard.PlayerState
   ShowTopMostFoldoutHeaderGroup: 1
 --- !u!114 &4742035250682577474
 MonoBehaviour:
@@ -375,7 +375,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c92afaa623253104196738f43345b93d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PirateBomb.Runtime::PirateBomb.PlayerController
+  m_EditorClassIdentifier: PanicOnBoard.Runtime::PanicOnBoard.PlayerController
   ShowTopMostFoldoutHeaderGroup: 1
 --- !u!114 &1107423613430240248
 MonoBehaviour:
@@ -388,7 +388,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7fbfbc7fc870525439b5ed137be509ec, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PirateBomb.Runtime::PirateBomb.PlayerVisual
+  m_EditorClassIdentifier: PanicOnBoard.Runtime::PanicOnBoard.PlayerVisual
   squashRoot: {fileID: 5888338570768359718}
   body: {fileID: 4923853341249697691}
   animator: {fileID: 5989387600375389955}
@@ -497,7 +497,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dfa7948dfe3def749914144afa12cfe0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PirateBomb.Runtime::PirateBomb.SpriteAnimator
+  m_EditorClassIdentifier: PanicOnBoard.Runtime::PanicOnBoard.SpriteAnimator
   spriteRenderer: {fileID: 8211559741024016864}
   image: {fileID: 0}
   speed: 1

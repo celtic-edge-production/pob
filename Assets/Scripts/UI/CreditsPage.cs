@@ -4,7 +4,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// The credits, over the main menu: the screen closes in a round on the sign, the scene is played (<see cref="CreditsFilm"/>), then the menu

@@ -320,7 +320,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e607654fc3430de48b92857fa351c128, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PirateBomb.Runtime::PirateBomb.Pendulum
+  m_EditorClassIdentifier: PanicOnBoard.Runtime::PanicOnBoard.Pendulum
   ShowTopMostFoldoutHeaderGroup: 1
   visualRoot: {fileID: 1037431651087549674}
   ball: {fileID: 3877885283497093856}

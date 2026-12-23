@@ -1,14 +1,16 @@
 {
-    "name": "PirateBomb.Rules",
-    "rootNamespace": "PirateBomb",
+    "name": "PanicOnBoard.Installer",
+    "rootNamespace": "PanicOnBoard.EditorTools",
     "references": [],
-    "includePlatforms": [],
+    "includePlatforms": [
+        "Editor"
+    ],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
     "overrideReferences": false,
     "precompiledReferences": [],
-    "autoReferenced": true,
+    "autoReferenced": false,
     "defineConstraints": [],
     "versionDefines": [],
-    "noEngineReferences": true
+    "noEngineReferences": false
 }

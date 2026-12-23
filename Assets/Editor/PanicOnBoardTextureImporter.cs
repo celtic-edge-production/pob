@@ -2,10 +2,10 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
-namespace PirateBomb.EditorTools
+namespace PanicOnBoard.EditorTools
 {
     /// <summary>Automatic import settings for the game's sprites: pixel art, 64 PPU, suitable pivots.</summary>
-    public class PirateBombTextureImporter : AssetPostprocessor
+    public class PanicOnBoardTextureImporter : AssetPostprocessor
     {
         /// <summary>Game sprites: everything under an Art/Pack or Art/Generated folder, and the pictures of the main menu.</summary>
         public static bool IsGameArt(string path) => path.Contains("/Art/Pack/") || path.Contains("/Art/Generated/") || path.Contains("/Resources/Menu/");

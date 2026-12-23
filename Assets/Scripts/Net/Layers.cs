@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>Physics layers (created by the setup) and collision matrix applied at start.</summary>
     public static class Layers
@@ -44,7 +44,7 @@ namespace PirateBomb
             int l = LayerMask.NameToLayer(name);
             if (l < 0)
             {
-                Debug.LogWarning($"[PirateBomb] Couche '{name}' absente, utilisation de {fallback}. Relance le setup.");
+                Debug.LogWarning($"[PanicOnBoard] Couche '{name}' absente, utilisation de {fallback}. Relance le setup.");
                 return fallback;
             }
             return l;

@@ -5,12 +5,12 @@ using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// The texts of the game, from the "Game" table of Unity's Localization package (Window > Asset Management > Localization Tables).
     /// The whole table of the language is read once into a dictionary: a text can be asked for at each image at no cost.
-    /// A new text: add its key to Assets/Localization/Textes.csv, then Pirate Bomb > Textes > Ajouter ce qui manque.
+    /// A new text: add its key to Assets/Localization/Textes.csv, and it goes to the table by itself (else: Panic on Board > Textes > Ajouter ce qui manque).
     /// </summary>
     public static class Loc
     {
@@ -71,7 +71,7 @@ namespace PirateBomb
             Texts.Clear();
             if (!LocalizationSettings.HasSettings)
             {
-                Debug.LogError("[PirateBomb] Textes introuvables : lance « Pirate Bomb > Textes > Ajouter ce qui manque ».");
+                Debug.LogError("[PanicOnBoard] Textes introuvables : lance « Panic on Board > Textes > Ajouter ce qui manque ».");
                 return;
             }
             LocalizationSettings.InitializationOperation.WaitForCompletion();
@@ -85,7 +85,7 @@ namespace PirateBomb
         {
             var locale = LocalizationSettings.AvailableLocales.GetLocale(new LocaleIdentifier(code));
             var table = locale != null ? LocalizationSettings.StringDatabase.GetTable(Table, locale) : null;
-            if (table == null) { Debug.LogError("[PirateBomb] Pas de table de textes « " + Table + " » en " + code + "."); return; }
+            if (table == null) { Debug.LogError("[PanicOnBoard] Pas de table de textes « " + Table + " » en " + code + "."); return; }
             foreach (var entry in table.Values)
                 if (entry.Key != null && !string.IsNullOrEmpty(entry.LocalizedValue)) Texts[entry.Key] = entry.LocalizedValue;
         }
@@ -110,7 +110,7 @@ namespace PirateBomb
         {
             string text = T(key);
             try { return string.Format(text, values); }
-            catch (FormatException) { Debug.LogError("[PirateBomb] Texte mal écrit (accolades) : " + key + " en " + _language); return text; }
+            catch (FormatException) { Debug.LogError("[PanicOnBoard] Texte mal écrit (accolades) : " + key + " en " + _language); return text; }
         }
 
         /// <summary>

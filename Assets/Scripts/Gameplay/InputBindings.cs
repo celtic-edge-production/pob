@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>Saved custom key of one action (empty: the default).</summary>
     [Serializable]

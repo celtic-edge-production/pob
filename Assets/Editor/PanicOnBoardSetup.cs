@@ -16,13 +16,13 @@ using UnityEngine.Rendering.Universal;
 #endif
 using Object = UnityEngine.Object;
 
-namespace PirateBomb.EditorTools
+namespace PanicOnBoard.EditorTools
 {
     /// <summary>
     /// Generates all the game content from the sprites: data, skins, items, network prefabs,
     /// tiles, scenes and project settings. Safe to run again (GUIDs are kept).
     /// </summary>
-    public static class PirateBombSetup
+    public static class PanicOnBoardSetup
     {
         // Root found automatically: the folder can be copied anywhere under Assets/
         static readonly string Root = FindRoot();
@@ -46,7 +46,7 @@ namespace PirateBomb.EditorTools
                 if (p.EndsWith("/Art/Generated") && File.Exists(p + "/white.png"))
                     return p.Substring(0, p.Length - "/Art/Generated".Length);
             }
-            return "Assets/PirateBomb";
+            return "Assets/PanicOnBoard";
         }
 
         /// <summary>
@@ -180,7 +180,7 @@ namespace PirateBomb.EditorTools
         static bool _overwrite;
         static int _created, _kept;
 
-        [MenuItem("Pirate Bomb/Setup complet du projet", priority = 0)]
+        [MenuItem("Panic on Board/Setup complet du projet", priority = 0)]
         public static void SetupAll()
         {
             _overwrite = false;
@@ -206,20 +206,20 @@ namespace PirateBomb.EditorTools
                 AssetDatabase.Refresh();
                 EditorUtility.ClearProgressBar();
                 EditorSceneManager.OpenScene(SceneDir + "/Bootstrap.unity");
-                EditorUtility.DisplayDialog("Pirate Bomb Party",
+                EditorUtility.DisplayDialog("Panic on Board!",
                     $"Setup terminé : {_created} élément(s) créé(s), {_kept} existant(s) laissé(s) tels quels.\n\n" +
-                    "Le setup ne crée que ce qui manque. Pour écraser des données, des prefabs ou des scènes, utilise Pirate Bomb > Régénérer.\n\n" +
+                    "Le setup ne crée que ce qui manque. Pour écraser des données, des prefabs ou des scènes, utilise Panic on Board > Régénérer.\n\n" +
                     "• Appuie sur Play (scène Bootstrap).\n• « Héberger » en LAN pour tester seul (mets minPlayersToStart à 1 dans Data/GameConfig).\n• Window > Multiplayer > Multiplayer Play Mode pour lancer jusqu'à 4 joueurs dans l'éditeur.\n• Relay : lie le projet à Unity Cloud (Project Settings > Services).", "En avant !");
             }
             catch (Exception e)
             {
                 EditorUtility.ClearProgressBar();
                 Debug.LogException(e);
-                EditorUtility.DisplayDialog("Pirate Bomb Party", "Le setup a échoué : " + e.Message + "\nVoir la console.", "OK");
+                EditorUtility.DisplayDialog("Panic on Board!", "Le setup a échoué : " + e.Message + "\nVoir la console.", "OK");
             }
         }
 
-        [MenuItem("Pirate Bomb/Régénérer/Données (objets, skins, effets, sons)", priority = 20)]
+        [MenuItem("Panic on Board/Régénérer/Données (objets, skins, effets, sons)", priority = 20)]
         public static void RegenerateData()
         {
             if (!Confirm("Régénérer les données ?",
@@ -228,7 +228,7 @@ namespace PirateBomb.EditorTools
             RunOverwrite(() => { EnsureLayers(); EnsureFolders(); BuildDatabase(); });
         }
 
-        [MenuItem("Pirate Bomb/Régénérer/Prefabs (joueur, bombe, objets)", priority = 21)]
+        [MenuItem("Panic on Board/Régénérer/Prefabs (joueur, bombe, objets)", priority = 21)]
         public static void RegeneratePrefabs()
         {
             if (!Confirm("Régénérer les prefabs ?",
@@ -236,13 +236,13 @@ namespace PirateBomb.EditorTools
             RunOverwrite(() =>
             {
                 EnsureLayers();
-                var db = AssetDatabase.LoadAssetAtPath<GameDatabase>(ResDir + "/PirateBombDatabase.asset");
-                if (db == null) { Debug.LogWarning("[PirateBomb] Base de données introuvable : lance d'abord le setup complet."); return; }
+                var db = AssetDatabase.LoadAssetAtPath<GameDatabase>(ResDir + "/PanicOnBoardDatabase.asset");
+                if (db == null) { Debug.LogWarning("[PanicOnBoard] Base de données introuvable : lance d'abord le setup complet."); return; }
                 BuildPrefabs(db);
             });
         }
 
-        [MenuItem("Pirate Bomb/Régénérer/Scènes (Bootstrap, menu, cartes)", priority = 22)]
+        [MenuItem("Panic on Board/Régénérer/Scènes (Bootstrap, menu, cartes)", priority = 22)]
         public static void RebuildScenesOnly()
         {
             if (!Confirm("Régénérer les scènes ?",
@@ -250,13 +250,13 @@ namespace PirateBomb.EditorTools
             RunOverwrite(() =>
             {
                 EnsureLayers();
-                var db = AssetDatabase.LoadAssetAtPath<GameDatabase>(ResDir + "/PirateBombDatabase.asset");
-                if (db == null) { Debug.LogWarning("[PirateBomb] Base de données introuvable : lance d'abord le setup complet."); return; }
+                var db = AssetDatabase.LoadAssetAtPath<GameDatabase>(ResDir + "/PanicOnBoardDatabase.asset");
+                if (db == null) { Debug.LogWarning("[PanicOnBoard] Base de données introuvable : lance d'abord le setup complet."); return; }
                 BuildScenes(db);
             });
         }
 
-        [MenuItem("Pirate Bomb/Régénérer/Carte L'Archipel seulement", priority = 23)]
+        [MenuItem("Panic on Board/Régénérer/Carte L'Archipel seulement", priority = 23)]
         public static void RebuildIslesOnly()
         {
             // the open scene could be this one, or have changes to keep
@@ -266,8 +266,8 @@ namespace PirateBomb.EditorTools
             RunOverwrite(() =>
             {
                 EnsureLayers();
-                var db = AssetDatabase.LoadAssetAtPath<GameDatabase>(ResDir + "/PirateBombDatabase.asset");
-                if (db == null) { Debug.LogWarning("[PirateBomb] Base de données introuvable : lance d'abord le setup complet."); return; }
+                var db = AssetDatabase.LoadAssetAtPath<GameDatabase>(ResDir + "/PanicOnBoardDatabase.asset");
+                if (db == null) { Debug.LogWarning("[PanicOnBoard] Base de données introuvable : lance d'abord le setup complet."); return; }
                 BuildIslesScene(db);
             });
         }
@@ -290,12 +290,12 @@ namespace PirateBomb.EditorTools
             catch (Exception e)
             {
                 Debug.LogException(e);
-                EditorUtility.DisplayDialog("Pirate Bomb Party", "La régénération a échoué : " + e.Message + "\nVoir la console.", "OK");
+                EditorUtility.DisplayDialog("Panic on Board!", "La régénération a échoué : " + e.Message + "\nVoir la console.", "OK");
             }
             finally { _overwrite = false; }
         }
 
-        static void Step(string msg, float p) => EditorUtility.DisplayProgressBar("Pirate Bomb Party", msg, p);
+        static void Step(string msg, float p) => EditorUtility.DisplayProgressBar("Panic on Board!", msg, p);
 
         // ================================================================ Project
 
@@ -353,8 +353,8 @@ namespace PirateBomb.EditorTools
                 var s = new TextureImporterSettings();
                 ti.ReadTextureSettings(s);
                 if (ti.textureType != TextureImporterType.Sprite || Math.Abs(ti.spritePixelsPerUnit - 64) > 0.01f || ti.filterMode != FilterMode.Point
-                    || (s.spritePivot - PirateBombTextureImporter.PivotFor(p)).sqrMagnitude > 0.0001f
-                    || ti.isReadable != PirateBombTextureImporter.IsCharacter(p))
+                    || (s.spritePivot - PanicOnBoardTextureImporter.PivotFor(p)).sqrMagnitude > 0.0001f
+                    || ti.isReadable != PanicOnBoardTextureImporter.IsCharacter(p))
                     toFix.Add(p);
             }
             if (toFix.Count == 0) return;
@@ -426,13 +426,13 @@ namespace PirateBomb.EditorTools
         static Sprite S(string path)
         {
             var s = AssetDatabase.LoadAssetAtPath<Sprite>(path);
-            if (s == null) Debug.LogWarning("[PirateBomb] Sprite introuvable : " + path);
+            if (s == null) Debug.LogWarning("[PanicOnBoard] Sprite introuvable : " + path);
             return s;
         }
 
         static Sprite[] Frames(string folder)
         {
-            if (!Directory.Exists(folder)) { Debug.LogWarning("[PirateBomb] Dossier introuvable : " + folder); return new Sprite[0]; }
+            if (!Directory.Exists(folder)) { Debug.LogWarning("[PanicOnBoard] Dossier introuvable : " + folder); return new Sprite[0]; }
             return Directory.GetFiles(folder, "*.png")
                 .Select(f => f.Replace('\\', '/'))
                 .OrderBy(f => int.TryParse(Path.GetFileNameWithoutExtension(f), out int n) ? n : 0)
@@ -447,7 +447,7 @@ namespace PirateBomb.EditorTools
         static AudioClip Clip(string name)
         {
             var c = AssetDatabase.LoadAssetAtPath<AudioClip>(AudioDir + "/" + name + ".wav");
-            if (c == null) Debug.LogWarning("[PirateBomb] Son introuvable : " + name);
+            if (c == null) Debug.LogWarning("[PanicOnBoard] Son introuvable : " + name);
             return c;
         }
 
@@ -456,7 +456,7 @@ namespace PirateBomb.EditorTools
         static GameDatabase BuildDatabase()
         {
             var config = LoadOrCreate<GameConfig>(DataDir + "/GameConfig.asset");
-            var db = LoadOrCreate<GameDatabase>(ResDir + "/PirateBombDatabase.asset");
+            var db = LoadOrCreate<GameDatabase>(ResDir + "/PanicOnBoardDatabase.asset");
             db.config = config;
             db.font = Fill(db.font, () => AssetDatabase.LoadAssetAtPath<Font>(Root + "/Fonts/PixelifySans-400.ttf"));
             db.fontBold = Fill(db.fontBold, () => AssetDatabase.LoadAssetAtPath<Font>(Root + "/Fonts/PixelifySans-700.ttf"));
@@ -775,7 +775,7 @@ namespace PirateBomb.EditorTools
             {
                 var m = typeof(NetworkObject).GetMethod("OnValidate", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
                 try { m?.Invoke(no, null); }
-                catch (Exception e) { Debug.LogWarning("[PirateBomb] OnValidate NetworkObject : " + e.Message); }
+                catch (Exception e) { Debug.LogWarning("[PanicOnBoard] OnValidate NetworkObject : " + e.Message); }
                 EditorUtility.SetDirty(prefab);
                 AssetDatabase.SaveAssetIfDirty(prefab);
             }
@@ -1773,7 +1773,7 @@ namespace PirateBomb.EditorTools
             rb.sleepMode = RigidbodySleepMode2D.StartAsleep;
             var col = go.AddComponent<BoxCollider2D>();
             col.size = (Vector2)sprite.bounds.size * 0.92f;
-            var prop = go.AddComponent<PirateBomb.Prop>();
+            var prop = go.AddComponent<PanicOnBoard.Prop>();
             prop.breakable = breakable;
             prop.shardColor = shards;
             prop.nudge = breakable ? 0.6f : 1f;

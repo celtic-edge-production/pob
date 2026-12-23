@@ -1,7 +1,7 @@
 using Unity.Netcode;
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// Changes of holder, judged by the server: pass on contact, throw, pick up, punch, overtime.
@@ -204,7 +204,7 @@ namespace PirateBomb
             float now = Vector2.Distance(passer, to.BodyCenter);
             bool counts = ContactRules.PassCounts(seen, now, C.tagServerRange, C.tagFleeMargin);
             if (NetTuning.LogContacts)
-                Debug.Log($"[PirateBomb] Contact {from.Name} -> {to.Name}: {(counts ? "accepted" : "refused")} (seen {seen:0.00}, now {now:0.00}, range {C.tagServerRange:0.00} + {C.tagFleeMargin:0.00})");
+                Debug.Log($"[PanicOnBoard] Contact {from.Name} -> {to.Name}: {(counts ? "accepted" : "refused")} (seen {seen:0.00}, now {now:0.00}, range {C.tagServerRange:0.00} + {C.tagFleeMargin:0.00})");
             return counts;
         }
 
@@ -218,7 +218,7 @@ namespace PirateBomb
             float own = Vector2.Distance(body.position, target.BodyCenterOnOwnScreen());
             bool counts = ContactRules.ThrowHitCounts(own, C.throwHitRadius, BodyRadius, C.tagFleeMargin);
             if (!counts && NetTuning.LogContacts)
-                Debug.Log($"[PirateBomb] Throw missed {target.Name} on his screen ({own:0.00})");
+                Debug.Log($"[PanicOnBoard] Throw missed {target.Name} on his screen ({own:0.00})");
             return counts;
         }
     }

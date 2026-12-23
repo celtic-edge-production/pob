@@ -1,8 +1,8 @@
 {
-    "name": "PirateBomb.Tests.EditMode",
-    "rootNamespace": "PirateBomb.Tests",
+    "name": "PanicOnBoard.Tests.EditMode",
+    "rootNamespace": "PanicOnBoard.Tests",
     "references": [
-        "PirateBomb.Rules",
+        "PanicOnBoard.Rules",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

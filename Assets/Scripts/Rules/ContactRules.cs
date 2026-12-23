@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// Who gets the bomb on a contact, a throw or a pick-up, and who may start a round with it.

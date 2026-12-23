@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// The cloth of the sail of the credits. It hangs lower in the middle and breathes: each column of the picture goes down by a whole number

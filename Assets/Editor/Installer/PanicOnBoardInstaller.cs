@@ -5,14 +5,14 @@ using UnityEditor.PackageManager;
 using UnityEditor.PackageManager.Requests;
 using UnityEngine;
 
-namespace PirateBomb.EditorTools
+namespace PanicOnBoard.EditorTools
 {
     /// <summary>
     /// Installs the required packages automatically when the project opens (assembly without dependencies,
     /// so it compiles even while the game code still waits for Netcode).
     /// </summary>
     [InitializeOnLoad]
-    public static class PirateBombInstaller
+    public static class PanicOnBoardInstaller
     {
         static readonly string[] Required =
         {
@@ -27,14 +27,14 @@ namespace PirateBomb.EditorTools
         static ListRequest _list;
         static AddAndRemoveRequest _add;
 
-        static PirateBombInstaller()
+        static PanicOnBoardInstaller()
         {
-            if (SessionState.GetBool("PirateBomb.PackagesChecked", false)) return;
-            SessionState.SetBool("PirateBomb.PackagesChecked", true);
+            if (SessionState.GetBool("PanicOnBoard.PackagesChecked", false)) return;
+            SessionState.SetBool("PanicOnBoard.PackagesChecked", true);
             Check();
         }
 
-        [MenuItem("Pirate Bomb/Installer les packages requis", priority = 100)]
+        [MenuItem("Panic on Board/Installer les packages requis", priority = 100)]
         public static void Check()
         {
             if (_list != null || _add != null) return;
@@ -56,7 +56,7 @@ namespace PirateBomb.EditorTools
                     EditorApplication.update -= Poll;
                     return;
                 }
-                Debug.Log("[PirateBomb] Installation des packages : " + string.Join(", ", missing));
+                Debug.Log("[PanicOnBoard] Installation des packages : " + string.Join(", ", missing));
                 _add = Client.AddAndRemove(missing, null);
             }
             if (_add != null && _add.IsCompleted)
@@ -65,12 +65,12 @@ namespace PirateBomb.EditorTools
                 {
                     // New packages often bump the Burst version: its native compiler,
                     // already loaded by the editor, cannot be replaced while running.
-                    Debug.LogWarning("[PirateBomb] Packages installés. REDÉMARRE UNITY, puis lance « Pirate Bomb > Setup complet du projet ».");
-                    EditorUtility.DisplayDialog("Pirate Bomb Party",
-                        "Packages installés.\n\nRedémarre Unity maintenant : Burst a pu être mis à jour et son compilateur ne se recharge qu'au redémarrage (sinon le réseau ne démarre pas).\n\nEnsuite : Pirate Bomb > Setup complet du projet.", "OK");
+                    Debug.LogWarning("[PanicOnBoard] Packages installés. REDÉMARRE UNITY, puis lance « Panic on Board > Setup complet du projet ».");
+                    EditorUtility.DisplayDialog("Panic on Board!",
+                        "Packages installés.\n\nRedémarre Unity maintenant : Burst a pu être mis à jour et son compilateur ne se recharge qu'au redémarrage (sinon le réseau ne démarre pas).\n\nEnsuite : Panic on Board > Setup complet du projet.", "OK");
                 }
                 else
-                    Debug.LogError("[PirateBomb] Échec d'installation : " + _add.Error?.message + "\nInstalle-les via Window > Package Manager > + > Install package by name.");
+                    Debug.LogError("[PanicOnBoard] Échec d'installation : " + _add.Error?.message + "\nInstalle-les via Window > Package Manager > + > Install package by name.");
                 _add = null;
                 EditorApplication.update -= Poll;
             }

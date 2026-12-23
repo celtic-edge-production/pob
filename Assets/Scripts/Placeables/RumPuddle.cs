@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// Rum honey (like Ultimate Chicken Horse's honey): coats one face of a block (4 orientations),

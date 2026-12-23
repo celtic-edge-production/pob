@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// Host only: what a room keeps when it moves to another map (mode, bots and local guests with their looks, everyone's colour), since the

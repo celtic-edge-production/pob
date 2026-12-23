@@ -1,6 +1,6 @@
 using NUnit.Framework;
 
-namespace PirateBomb.Tests
+namespace PanicOnBoard.Tests
 {
     public class ProgressionRulesTests
     {

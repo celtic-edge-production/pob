@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>Frame by frame animation player for a SpriteRenderer or a UI Image.</summary>
     public class SpriteAnimator : MonoBehaviour

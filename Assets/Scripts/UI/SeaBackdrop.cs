@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// The distance behind the islands of the menu: sky, clouds blown by the wind (the small ones pass in front of the bank on the horizon, and

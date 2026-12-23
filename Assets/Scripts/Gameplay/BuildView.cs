@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// The build phase on this screen: the cursor and keys of the local player (of each one, in a local game) (pick, rotate, place), the crate board,

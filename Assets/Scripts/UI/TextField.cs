@@ -7,7 +7,7 @@ using UnityEngine.UI;
 using Steamworks;
 #endif
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// Minimal text field driven by the Input System (the legacy InputField depends on the old

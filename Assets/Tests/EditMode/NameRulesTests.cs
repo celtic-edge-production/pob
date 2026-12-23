@@ -1,7 +1,7 @@
 using System.Text;
 using NUnit.Framework;
 
-namespace PirateBomb.Tests
+namespace PanicOnBoard.Tests
 {
     public class NameRulesTests
     {

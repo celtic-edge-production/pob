@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// Scenery planted in a block (palm, flag, grass): it goes away with the block when it is dug out, and comes back with it in the next game.

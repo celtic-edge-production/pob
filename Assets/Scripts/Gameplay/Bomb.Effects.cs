@@ -1,7 +1,7 @@
 using Unity.Netcode;
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>Effects of the bomb, sent by the server and played on every peer. Nothing here changes the game.</summary>
     public partial class Bomb

@@ -209,7 +209,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 964676b24a1eb4f4c9563202bfaddf57, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PirateBomb.Runtime::PirateBomb.Saw
+  m_EditorClassIdentifier: PanicOnBoard.Runtime::PanicOnBoard.Saw
   ShowTopMostFoldoutHeaderGroup: 1
   visualRoot: {fileID: 4143138089409061917}
   blade: {fileID: 896993664600255657}

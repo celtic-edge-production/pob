@@ -1,6 +1,6 @@
 using System;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>Player levels: level n to n+1 costs 120 + 60 × (n − 1) XP, up to level 99.</summary>
     public static class ProgressionRules

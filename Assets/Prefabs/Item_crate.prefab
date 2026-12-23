@@ -209,6 +209,6 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: db026b8d3d1ed85458c67cb24afb1355, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PirateBomb.Runtime::PirateBomb.Placeable
+  m_EditorClassIdentifier: PanicOnBoard.Runtime::PanicOnBoard.Placeable
   ShowTopMostFoldoutHeaderGroup: 1
   visualRoot: {fileID: 5219069395451545618}

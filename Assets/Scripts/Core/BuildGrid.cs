@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// Build grid, finer than the scenery tiles: <see cref="Sub"/> × <see cref="Sub"/> build cells per tile,

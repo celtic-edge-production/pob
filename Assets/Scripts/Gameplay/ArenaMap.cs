@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// Logical grid of the arena (same on every peer, serialized in the scene).
@@ -183,7 +183,7 @@ namespace PirateBomb
                     boxes++;
                 }
             }
-            Debug.Log($"[PirateBomb] Arène : {boxes} colliders générés.");
+            Debug.Log($"[PanicOnBoard] Arène : {boxes} colliders générés.");
         }
 
         // ================================================================ Destructible scenery

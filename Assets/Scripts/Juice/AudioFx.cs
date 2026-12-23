@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>Pooled 2D sounds + music (kept between scenes).</summary>
     public class AudioFx : MonoBehaviour

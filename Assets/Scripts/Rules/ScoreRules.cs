@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// Scores, end of the game, ranking, titles and XP. Pure rules, tested in EditMode; GameManager and the

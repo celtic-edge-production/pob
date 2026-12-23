@@ -5,7 +5,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// Main menu, three screens over a scenery: the title (<see cref="SignMenu"/>), "Jouer" (create or join a room, by Steam code,

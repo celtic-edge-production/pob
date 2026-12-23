@@ -151,7 +151,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 931250f3fffac114da3aff3416e767c0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PirateBomb.Runtime::PirateBomb.PowderKeg
+  m_EditorClassIdentifier: PanicOnBoard.Runtime::PanicOnBoard.PowderKeg
   ShowTopMostFoldoutHeaderGroup: 1
   visualRoot: {fileID: 1593017951087223833}
   sprite: {fileID: 864714229388149485}

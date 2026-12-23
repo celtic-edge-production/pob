@@ -7,7 +7,7 @@ using Unity.Services.Core;
 using Unity.Services.Multiplayer;
 #endif
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// Online lobby through Unity Multiplayer Services (Relay + session code).
@@ -71,7 +71,7 @@ namespace PirateBomb
             var s = _session;
             _session = null;
             try { _ = s.LeaveAsync(); }
-            catch (Exception e) { Debug.LogWarning("[PirateBomb] LeaveAsync : " + e.Message); }
+            catch (Exception e) { Debug.LogWarning("[PanicOnBoard] LeaveAsync : " + e.Message); }
         }
 #else
         public bool IsAvailable => false;

@@ -1,4 +1,4 @@
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// What is written on the sail during the credits. THIS IS THE FILE TO EDIT to change a name: nothing else depends on it.

@@ -1,10 +1,10 @@
 using System;
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>Un personnage jouable (skin).</summary>
-    [CreateAssetMenu(menuName = "Pirate Bomb/Skin", fileName = "Skin")]
+    [CreateAssetMenu(menuName = "Panic on Board/Skin", fileName = "Skin")]
     public class SkinData : ScriptableObject
     {
         public string displayName = "Pirate";

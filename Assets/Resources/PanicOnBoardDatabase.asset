@@ -10,8 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fc5b163f4ee7d2a4ca87f970746a7f7b, type: 3}
-  m_Name: PirateBombDatabase
-  m_EditorClassIdentifier: PirateBomb.Runtime::PirateBomb.GameDatabase
+  m_Name: PanicOnBoardDatabase
+  m_EditorClassIdentifier: PanicOnBoard.Runtime::PanicOnBoard.GameDatabase
   config: {fileID: 11400000, guid: d741aec2e72ef374782b9266d839a4c5, type: 2}
   skins:
   - {fileID: 11400000, guid: c9c7cc931e331e0499cd80a37c21b874, type: 2}

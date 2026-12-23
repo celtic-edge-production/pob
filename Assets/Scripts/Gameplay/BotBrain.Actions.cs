@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>Actions: punch, dash, charged throw with ballistics, dodging or sending back a throw, taunts.</summary>
     public partial class BotBrain

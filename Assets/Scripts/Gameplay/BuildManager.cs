@@ -3,7 +3,7 @@ using System.Linq;
 using Unity.Netcode;
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// Build phase, Ultimate Chicken Horse style: a crate of N+1 items, everyone takes one (first come, first

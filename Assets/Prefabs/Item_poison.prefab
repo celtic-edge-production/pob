@@ -232,7 +232,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7996251b8d9fe85459882c4d74dcd063, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: PirateBomb.Runtime::PirateBomb.Potion
+  m_EditorClassIdentifier: PanicOnBoard.Runtime::PanicOnBoard.Potion
   ShowTopMostFoldoutHeaderGroup: 1
   visualRoot: {fileID: 1213084987736049246}
   kind: 2

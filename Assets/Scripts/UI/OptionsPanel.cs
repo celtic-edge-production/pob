@@ -4,7 +4,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// Options window of the pause menu (the main menu has its own page, <see cref="OptionsPage"/>, with the same settings): volumes, screen shake, display mode,

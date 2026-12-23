@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>Fan: blows players, the bomb and props in its direction over a few cells (walls cut the wind).</summary>
     public class Fan : Placeable

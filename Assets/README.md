@@ -1,4 +1,4 @@
-# Pirate Bomb Party
+# Panic on Board!
 
 Party game 2D en réseau (2 à 8 joueurs), Unity 6000.2, Netcode for GameObjects.
 Patate chaude explosive + phase de construction façon Ultimate Chicken Horse.
@@ -6,12 +6,12 @@ Patate chaude explosive + phase de construction façon Ultimate Chicken Horse.
 ## Installation (5 min)
 
 1. Unity Hub → **New project** → Unity 6000.2.x → template **Universal 2D**.
-2. Copie le dossier `Assets/PirateBomb` dans le dossier `Assets/` du projet.
+2. Copie le dossier `Assets/PanicOnBoard` dans le dossier `Assets/` du projet.
 3. Ouvre le projet : les packages manquants s'installent tout seuls
    (Netcode for GameObjects, Multiplayer Services, Multiplayer Play Mode, Input System).
-   Sinon : menu **Pirate Bomb > Installer les packages requis**.
+   Sinon : menu **Panic on Board > Installer les packages requis**.
 4. Si Unity demande d'activer le nouveau Input System → **Yes** (redémarrage).
-5. Menu **Pirate Bomb > Setup complet du projet** : import des sprites, skins, objets,
+5. Menu **Panic on Board > Setup complet du projet** : import des sprites, skins, objets,
    prefabs réseau, tuiles, scènes Bootstrap/Menu/Game, build settings.
 6. Play depuis `Scenes/Bootstrap`.
 
@@ -63,13 +63,13 @@ Scripts/
   Placeables/ Placeable (base), Spikes, Cannon(+CannonBall local), PowderKeg, Potion (soin/vitesse/poison)
   Juice/      CameraRig (shake/punch), TimeFx (hitstop/ralenti), Fx (particules), AudioFx, SpriteAnimator
   UI/         HudUI, MenuUI, UI (fabrique uGUI en code), TextField
-Editor/       PirateBombSetup (génération), import des textures, installeur de packages
+Editor/       PanicOnBoardSetup (génération), import des textures, installeur de packages
 ```
 - Mouvement : autorité **propriétaire** (réactif), score/cœurs/bombe : autorité **serveur**.
 - Contacts avec les pièges détectés par le propriétaire du joueur puis validés par le serveur.
 - Boulets de canon simulés localement sur chaque pair (zéro objet réseau).
-- Ajouter un objet : un `ItemDef` dans `PirateBombSetup.ItemDefs` + un `case` dans `BuildPlaceable`.
-- Modifier l'arène : tableau `Layout` dans `PirateBombSetup` (`#` bloc, `=` plateforme, `S` spawn, `B` bombe d'entraînement, `c w k t h b x` décor), puis *Reconstruire uniquement les scènes*.
+- Ajouter un objet : un `ItemDef` dans `PanicOnBoardSetup.ItemDefs` + un `case` dans `BuildPlaceable`.
+- Modifier l'arène : tableau `Layout` dans `PanicOnBoardSetup` (`#` bloc, `=` plateforme, `S` spawn, `B` bombe d'entraînement, `c w k t h b x` décor), puis *Reconstruire uniquement les scènes*.
 
 ## Crédits
 Joués dans le jeu (Options > Crédits) : noms dans `Scripts/UI/CreditsText.cs`, licences dans `Resources/Licences/`.

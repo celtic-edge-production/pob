@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace PirateBomb
+namespace PanicOnBoard
 {
     /// <summary>
     /// Boat on the Archipelago's water: a platform fixed in x that rises and falls with the tide

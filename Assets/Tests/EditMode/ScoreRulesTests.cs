@@ -14,6 +14,15 @@ namespace PanicOnBoard.Tests
         }
 
         [Test]
+        public void OneBombFromTheEnd_WhenALostBombWouldEndTheGame()
+        {
+            Assert.IsTrue(ScoreRules.OneBombFromTheEnd(20, 20));
+            Assert.IsTrue(ScoreRules.OneBombFromTheEnd(10, 20));
+            Assert.IsFalse(ScoreRules.OneBombFromTheEnd(30, 20));
+            Assert.IsFalse(ScoreRules.OneBombFromTheEnd(0, 20));
+        }
+
+        [Test]
         public void Ranks_TiesShareARankAndTheNextOneSkips()
         {
             CollectionAssert.AreEqual(new[] { 1, 2, 2, 4 }, ScoreRules.CompetitionRanks(new[] { 50, 30, 30, 10 }));

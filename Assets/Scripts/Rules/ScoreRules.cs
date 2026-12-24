@@ -17,6 +17,9 @@ namespace PanicOnBoard
             return false;
         }
 
+        /// <summary>Can one lost bomb leave this player without any points? The round about to start may then be the last one.</summary>
+        public static bool OneBombFromTheEnd(int score, int bombPenalty) => score > 0 && score <= bombPenalty;
+
         /// <summary>
         /// Ranks of scores sorted from best to worst, ties sharing a rank and the next rank skipping
         /// (competition ranking): 50, 30, 30, 10 → 1, 2, 2, 4.

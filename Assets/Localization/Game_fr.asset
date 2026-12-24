@@ -1900,6 +1900,14 @@ MonoBehaviour:
     m_Localized: '{0} !'
     m_Metadata:
       m_Items: []
+  - m_Id: 366438826840064
+    m_Localized: "DERNI\xC8RE MANCHE ?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 366438843617280
+    m_Localized: "\xC0 une bombe de la fin : {0}"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -150,6 +150,7 @@ hud.character,Personnage,Character
 hud.copied,Copié : {0},Copied: {0}
 hud.go,GO !,GO!
 hud.infection,INFECTION · MANCHE {0} · {1},INFECTION · ROUND {0} · {1}
+hud.lastRound,DERNIÈRE MANCHE ?,LAST ROUND?
 hud.lobby,SALON,LOBBY
 hud.move,Bouger,Move
 hud.pick,CHOISIS UN OBJET,PICK AN ITEM
@@ -320,6 +321,7 @@ msg.minPlayers.other,Il faut au moins {0} joueurs pour lancer.,At least {0} play
 msg.mode,Mode : {0} — {1},Mode: {0} — {1}
 msg.notEnough,Plus assez de joueurs : retour au salon.,Not enough players left: back to the lobby.
 msg.occupied,Emplacement occupé !,This spot is taken!
+msg.oneBombLeft,À une bombe de la fin : {0},One bomb from the end: {0}
 msg.patient,{0} est le patient zéro : fuyez !,{0} is patient zero: run!
 msg.splash,Pris dans le souffle (-{0}) : {1},Caught in the blast (-{0}): {1}
 msg.splashBack,Plouf ! La bombe te revient...,Splash! The bomb comes back to you...

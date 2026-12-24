@@ -342,7 +342,10 @@ namespace PanicOnBoard
             if (grace > 0f)
                 foreach (var p in players)
                     if (p != holder) p.ImmuneUntil.Value = Now + C.roundCountdown + grace;
-            RoundStartRpc(holder.PlayerId, Round.Value);
+            // not in Infection: what a bomb loses there depends on the survivors, nobody knows it at the start
+            var danger = players.Where(p => !IsInfection && ScoreRules.OneBombFromTheEnd(p.Score.Value, C.bombDeathPenalty)).Select(p => p.Name).ToList();
+            RoundStartRpc(holder.PlayerId, Round.Value, danger.Count > 0);
+            if (danger.Count > 0) AnnounceRpc(Loc.Pack("msg.oneBombLeft", string.Join(", ", danger)));
             SetPhase(GamePhase.Countdown, C.roundCountdown);
         }
 
@@ -447,10 +450,11 @@ namespace PanicOnBoard
         // ================================================================ Effects (every peer)
 
         [Rpc(SendTo.ClientsAndHost)]
-        void RoundStartRpc(ulong holder, int round)
+        void RoundStartRpc(ulong holder, int round, bool mayBeLast)
         {
             PlayerState.ById.TryGetValue(holder, out var h);
-            HudUI.Banner(Loc.T("hud.round", round), Color.white, 1.4f, 0.9f);
+            if (mayBeLast) HudUI.Banner(Loc.T("hud.lastRound"), new Color(1f, 0.55f, 0.2f), 1.2f, 1.6f);
+            else HudUI.Banner(Loc.T("hud.round", round), Color.white, 1.4f, 0.9f);
             Prop.ResetAll();
             if (h != null)
             {

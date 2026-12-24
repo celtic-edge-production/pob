@@ -672,7 +672,7 @@ namespace PanicOnBoard
             {
                 (1.45f, s => s.jump, 0.4f, 1f), (1.98f, s => s.land, 0.7f, 1f), (3.35f, s => s.pick, 0.3f, 1f), (4.1f, s => s.swing, 0.4f, 1f),
                 (4.17f, s => s.punch, 0.6f, 1f), (4.85f, s => s.pickup, 0.5f, 1f), (5.2f, s => s.denied, 0.35f, 1f), (7.25f, s => s.throwBomb, 0.5f, 1f),
-                (7.95f, s => s.land, 0.7f, 1f), (8.25f, s => s.land, 0.4f, 1f), (8.8f, s => s.dash, 0.3f, 0.8f), (8.97f, s => s.pass, 0.3f, 1f),
+                (7.95f, s => s.land, 0.7f, 1f), (8.25f, s => s.land, 0.4f, 1f), (8.8f, s => s.dash, 0.3f, 0.8f),
                 (9.35f, s => s.heal, 0.35f, 1f), (10.3f, s => s.charge, 0.5f, 1f), (10.4f, s => s.denied, 0.4f, 1f), (11.05f, s => s.taunt, 0.5f, 1f),
                 (11.6f, s => s.whoosh, 0.35f, 1f), (14.48f, s => s.gulp, 0.9f, 1f), (15f, s => s.tick, 0.5f, 1f), (15.6f, s => s.tick, 0.5f, 1f),
                 (Boom, s => s.explosion, 1f, 1f), (17f, s => s.land, 0.35f, 0.8f), (17.3f, s => s.land, 0.6f, 1f), (17.45f, s => s.land, 0.45f, 0.7f),

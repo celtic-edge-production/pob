@@ -160,8 +160,19 @@ namespace PanicOnBoard
             PlayerState.Added += OnPlayerAdded;
             PlayerState.Removed += OnPlayerRemoved;
             foreach (var p in PlayerState.ById.Values) OnPlayerAdded(p);
-            AudioFx.Music(Db.sfx.MusicOf(NetBootstrap.Maps[NetBootstrap.CurrentMap].scene));
+            PlayMapMusic();
             StartCoroutine(WarmUpResults());
+        }
+
+        /// <summary>
+        /// The music of the scene this interface belongs to. Not <see cref="NetBootstrap.CurrentMap"/>: while a scene loads, the active one can still
+        /// be the one before, and the map would be the last one chosen by this player.
+        /// </summary>
+        void PlayMapMusic()
+        {
+            // Play pressed in the editor with an arena open: it only lives until Bootstrap takes over, without a room
+            if (NetBootstrap.I == null || !NetBootstrap.I.Net.IsListening) return;
+            AudioFx.Music(Db.sfx.MusicOf(gameObject.scene.name));
         }
 
         /// <summary>Text sizes of the results screen (size, bold), the only big texts not seen before the end of a game.</summary>
@@ -309,7 +320,7 @@ namespace PanicOnBoard
             if (to == GamePhase.Explosion) Banner(Loc.T("hud.boom"), new Color(1f, 0.55f, 0.2f), 1.6f, 1.6f);
             if (to == GamePhase.Place) Banner(Loc.T("hud.place"), new Color(0.6f, 0.9f, 1f), 1.1f, 0.9f);
             if (to != GamePhase.Results && _results != null) { Destroy(_results.gameObject); _results = null; }
-            if (from == GamePhase.Results) AudioFx.Music(Db.sfx.MusicOf(NetBootstrap.Maps[NetBootstrap.CurrentMap].scene));
+            if (from == GamePhase.Results) PlayMapMusic();
             if (to == GamePhase.Lobby) Banner(Loc.T("hud.lobby"), UI.Paper, 1f, 0.8f);
         }
 

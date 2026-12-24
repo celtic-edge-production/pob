@@ -11,13 +11,16 @@ namespace PanicOnBoard
         float _width;
         int _level, _targetLevel;
         float _progress, _targetProgress;
-        float _delay = 0.8f;
+        float _delay;
+        string _format;
 
-        public void Init(RectTransform fill, Text label, float from, XpResult res, float width)
+        public void Init(RectTransform fill, Text label, float from, XpResult res, float width, string format, float delay)
         {
             _fill = fill;
             _label = label;
             _width = width;
+            _format = format;
+            _delay = delay;
             _progress = from;
             _level = res.oldLevel;
             _targetLevel = res.newLevel;
@@ -38,7 +41,7 @@ namespace PanicOnBoard
                 _label.rectTransform.localScale = Vector3.one * 1.5f;
             }
             _fill.sizeDelta = new Vector2(_width * _progress, _fill.sizeDelta.y);
-            _label.text = Loc.T("ui.level", _level);
+            _label.text = Loc.T(_format, _level);
             _label.rectTransform.localScale = Vector3.Lerp(_label.rectTransform.localScale, Vector3.one, Time.unscaledDeltaTime * 6f);
         }
     }

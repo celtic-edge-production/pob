@@ -1859,6 +1859,14 @@ MonoBehaviour:
     m_Key: lobby.up
     m_Metadata:
       m_Items: []
+  - m_Id: 364480745377792
+    m_Key: result.and
+    m_Metadata:
+      m_Items: []
+  - m_Id: 364480841846784
+    m_Key: result.winner
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

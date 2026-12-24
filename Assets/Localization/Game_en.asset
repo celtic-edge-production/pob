@@ -1886,6 +1886,14 @@ MonoBehaviour:
     m_Localized: Pull up
     m_Metadata:
       m_Items: []
+  - m_Id: 364480745377792
+    m_Localized: And the winner is
+    m_Metadata:
+      m_Items: []
+  - m_Id: 364480841846784
+    m_Localized: '{0}!'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -57,6 +57,16 @@ namespace PanicOnBoard
             _shown = p.Score.Value;
         }
 
+        /// <summary>Only the face in its ring, 88 units wide, around this place of its parent.</summary>
+        public static void Small(Transform parent, int skin, int variant, Color color, float x, float y)
+        {
+            const float px = 2f, half = 22f * px;
+            MenuKit.Picture(parent, "ink", Art("rond_encre"), x - half, y - half, half * 2f, half * 2f);
+            MenuKit.Picture(parent, "ring", Art("rond_couleur"), x - half, y - half, half * 2f, half * 2f).color = color;
+            MenuKit.Picture(parent, "light", Art("rond_lumiere"), x - half, y - half, half * 2f, half * 2f);
+            MenuKit.Picture(parent, "face", MedalFace.Of(skin, variant), x - 30f * px, y - 30f * px, MedalFace.Width * px, MedalFace.Height * px).color = GameDatabase.I.Variant(variant).tint;
+        }
+
         static Sprite Art(string name) => MenuKit.Art("Hud/" + name);
 
         /// <summary>Held by its middle, to grow and to turn in place.</summary>

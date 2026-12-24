@@ -167,8 +167,7 @@ namespace PanicOnBoard
         /// <summary>Text sizes of the results screen (size, bold), the only big texts not seen before the end of a game.</summary>
         static readonly (int size, bool bold)[] ResultsTextSizes =
         {
-            (88, true), (56, true), (44, true), (40, true), (34, true), (30, true), (24, true),
-            (28, false), (24, false), (20, false), (18, false),
+            (150, true), (92, true), (70, true), (52, true), (44, true), (36, true), (34, true), (32, true), (28, true), (24, true),
         };
 
         const string WarmChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
@@ -310,6 +309,7 @@ namespace PanicOnBoard
             if (to == GamePhase.Explosion) Banner(Loc.T("hud.boom"), new Color(1f, 0.55f, 0.2f), 1.6f, 1.6f);
             if (to == GamePhase.Place) Banner(Loc.T("hud.place"), new Color(0.6f, 0.9f, 1f), 1.1f, 0.9f);
             if (to != GamePhase.Results && _results != null) { Destroy(_results.gameObject); _results = null; }
+            if (from == GamePhase.Results) AudioFx.Music(Db.sfx.MusicOf(NetBootstrap.Maps[NetBootstrap.CurrentMap].scene));
             if (to == GamePhase.Lobby) Banner(Loc.T("hud.lobby"), UI.Paper, 1f, 0.8f);
         }
 
@@ -706,94 +706,32 @@ namespace PanicOnBoard
         {
             if (_results != null) Destroy(_results.gameObject);
             _results = UI.Stretch(_root, "results");
-            UI.Image(_results, "dim", Db.white, new Color(0.03f, 0.02f, 0.05f, 0.82f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(4000, 3000));
-
-            var winners = results.Where(r => r.rank == 1).ToList();
             var local = PlayerState.Local;
-            // on a shared screen, somebody here has always won: say who
-            bool localWon = !Couch.Active && local != null && winners.Any(w => w.clientId == local.PlayerId);
-            bool party = localWon || (Couch.Active && winners.Any(w => PlayerState.ById.TryGetValue(w.clientId, out var h) && !h.IsBot));
-            string title;
-            Color titleColor = UI.Accent;
-            if (winners.Count == 1 && PlayerState.ById.TryGetValue(winners[0].clientId, out var wp))
-            {
-                title = localWon ? Loc.T("result.win") : Loc.T("result.winOf", wp.Name.ToUpperInvariant());
-                titleColor = wp.Color;
-            }
-            else title = localWon ? Loc.T("result.tieFirst") : Loc.T("result.tie");
-            var t = UI.Text(_results, title, 88, titleColor, TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -60), new Vector2(1800, 120), true);
-            t.GetComponent<Outline>().effectDistance = new Vector2(5, -5);
-            AudioFx.Play(party ? Db.sfx.win : Db.sfx.scoreDown, 1f, 0f);
-            if (party) { CameraRig.Punch(1f); for (int i = 0; i < 4; i++) Fx.Burst(CameraRig.Cam.transform.position + new Vector3(Random.Range(-8f, 8f), Random.Range(-3f, 4f)), Color.HSVToRGB(Random.value, 0.6f, 1f), 20, 9f); }
-
-            // ranking
-            for (int i = 0; i < results.Length; i++)
-            {
-                var r = results[i];
-                PlayerState.ById.TryGetValue(r.clientId, out var p);
-                float y = -200 - i * 84;
-                var row = UI.Panel(_results, "row", p != null && p.IsYou ? new Color(0.2f, 0.15f, 0.25f, 0.95f) : UI.Ink, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(-260, y), new Vector2(1000, 76)).transform;
-                Color medal = r.rank == 1 ? new Color(1f, 0.82f, 0.3f) : r.rank == 2 ? new Color(0.8f, 0.85f, 0.9f) : r.rank == 3 ? new Color(0.85f, 0.55f, 0.3f) : UI.Muted;
-                UI.Text(row, "#" + r.rank, 40, medal, TextAnchor.MiddleCenter, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(10, 0), new Vector2(80, 70), true);
-                if (p != null) UI.Image(row, "portrait", SkinPalette.Portrait(p.Skin.Value, p.Variant.Value), Db.Variant(p.Variant.Value).tint, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(96, 0), new Vector2(64, 64));
-                UI.Text(row, p != null ? p.Name : "?", 30, p != null ? p.Color : Color.white, TextAnchor.MiddleLeft, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(176, 12), new Vector2(360, 40), true);
-                var awards = new List<string>();
-                for (int a = 0; a < 6; a++) if ((r.awards & (1 << a)) != 0) awards.Add(GameManager.AwardName((Award)a));
-                string stats = Loc.T("result.stats", r.passes, r.throwHits, r.trapKills, r.bombDeaths);
-                var line = UI.Text(row, stats + (awards.Count > 0 ? "   <color=#ffcc55>★ " + string.Join(" ★ ", awards) + "</color>" : ""), 23, UI.Muted, TextAnchor.MiddleLeft, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(176, -20), new Vector2(690, 32), false);
-                // as big as the titles leave room for: the Steam Deck's screen is small
-                line.verticalOverflow = VerticalWrapMode.Truncate;
-                line.resizeTextForBestFit = true;
-                line.resizeTextMinSize = 12;
-                line.resizeTextMaxSize = 23;
-                UI.Text(row, r.score.ToString(), 44, UI.Paper, TextAnchor.MiddleRight, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-20, 0), new Vector2(140, 70), true);
-            }
-
-            // local progression
-            var mine = results.FirstOrDefault(r => local != null && r.clientId == local.PlayerId);
+            // local progression (local game: only player 1 has a profile here)
+            ResultsShow.Reward reward = null;
             if (local != null && results.Any(r => r.clientId == local.PlayerId))
             {
+                var mine = results.First(r => r.clientId == local.PlayerId);
                 var rewards = new ScoreRules.XpRewards(C.xpParticipation, C.xpWin, C.xpPerPass, C.xpPerTrapKill, C.xpPerAward);
-                int awardsCount = ScoreRules.TitleCount(mine.awards);
-                int xp = ScoreRules.XpForGame(mine.rank, mine.passes, mine.trapKills, awardsCount, rewards);
-                float before = Profile.LevelProgress(Profile.Data.xp);
-                var d = Profile.Data;
-                d.gamesPlayed++;
-                if (mine.rank == 1) d.wins++;
-                var res = Profile.AddXp(xp);
+                int xp = ScoreRules.XpForGame(mine.rank, mine.passes, mine.trapKills, ScoreRules.TitleCount(mine.awards), rewards);
+                reward = new ResultsShow.Reward { xp = xp, before = Profile.LevelProgress(Profile.Data.xp) };
+                Profile.Data.gamesPlayed++;
+                if (mine.rank == 1) Profile.Data.wins++;
+                reward.result = Profile.AddXp(xp);
                 int here = 1;
                 foreach (var other in PlayerState.ById.Values) if (other != null && other.IsGuest) here++;
                 Achievements.GameEnded(mine.rank == 1, NetBootstrap.CurrentMap, results.Length, here);
-                var panel = UI.Panel(_results, "xp", UI.Ink, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(560, -200), new Vector2(440, 400)).transform;
-                // local game: only player 1 has a profile here
-                UI.Text(panel, Couch.Active ? Loc.T("couch.xp", local.Name, xp) : $"+{xp} XP", Couch.Active ? 30 : 56, new Color(0.6f, 1f, 0.5f), TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -20), new Vector2(420, 70), true);
-                var lvl = UI.Text(panel, Loc.T("ui.level", res.oldLevel), 34, UI.Paper, TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -100), new Vector2(420, 50), true);
-                UI.Panel(panel, "bar-bg", new Color(0.25f, 0.22f, 0.3f), new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -160), new Vector2(380, 26));
-                var fill = UI.Panel(panel, "bar", new Color(0.6f, 1f, 0.5f), new Vector2(0.5f, 1), new Vector2(0, 1), new Vector2(-190, -160), new Vector2(380 * before, 26));
-                var anim = panel.gameObject.AddComponent<XpBarAnimator>();
-                anim.Init(fill.rectTransform, lvl, before, res, 380f);
-                float uy = -210;
-                foreach (var u in res.unlocks)
-                {
-                    UI.Text(panel, Loc.T("result.unlocked", u), 24, new Color(1f, 0.82f, 0.3f), TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, uy), new Vector2(420, 34), true);
-                    uy -= 36;
-                }
-                if (awardsCount > 0)
-                {
-                    for (int a = 0; a < 6; a++)
-                        if ((mine.awards & (1 << a)) != 0)
-                        {
-                            UI.Text(panel, Loc.T("result.award", GameManager.AwardName((Award)a), GameManager.AwardDescription((Award)a)), 20, UI.Accent, TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, uy), new Vector2(420, 30), false);
-                            uy -= 30;
-                        }
-                }
             }
 
+            var bar = UI.Image(_results, "bar", Db.white, new Color(MenuKit.Ink.r, MenuKit.Ink.g, MenuKit.Ink.b, 0.9f), Vector2.zero, Vector2.zero, Vector2.zero, new Vector2(0, 66));
+            bar.rectTransform.anchorMax = new Vector2(1, 0);
             bool host = NetBootstrap.I != null && NetBootstrap.I.Net.IsServer;
-            var footer = PromptBar.Create(_results, new Vector2(0.5f, 0), new Vector2(0, 70), 28);
+            var footer = PromptBar.Create(bar.transform, new Vector2(0.5f, 0), new Vector2(0, 13), 26);
             if (Couch.Active) footer.Shown = Couch.Icons;
             if (host) footer.Show(new PromptBar.Prompt("key_enter", "pad_start", "<color=#ffb050>" + Loc.T("result.rematch") + "</color>"), new PromptBar.Prompt("key_esc", "pad_select", Loc.T("result.menu")));
             else footer.Show(new PromptBar.Prompt("", "", Loc.T("result.waiting")), new PromptBar.Prompt("key_esc", "pad_select", Loc.T("result.menu")));
+            ResultsShow.Create(_results, results, reward, bar.gameObject);
+            bar.transform.SetAsLastSibling();
         }
     }
 }

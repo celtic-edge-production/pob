@@ -414,16 +414,13 @@ play.lan.join,Rejoindre,Join
 relay.editor,Unity Relay est réservé à l'éditeur,Unity Relay is for the editor only
 relay.host,Impossible de démarrer l'hôte Relay.,The Relay host could not be started.
 relay.package,Package com.unity.services.multiplayer manquant,Package com.unity.services.multiplayer missing
-result.award,★ {0} : {1},★ {0}: {1}
+result.and,Et le gagnant est,And the winner is
 result.menu,Menu,Menu
 result.rematch,Revanche (retour au salon),Rematch (back to the lobby)
-result.stats,passes {0} · lancers {1} · pièges {2} · explosions {3},passes {0} · throws {1} · traps {2} · explosions {3}
 result.tie,ÉGALITÉ !,IT'S A TIE!
-result.tieFirst,ÉGALITÉ EN TÊTE !,TIED FOR FIRST!
 result.unlocked,DÉBLOQUÉ : {0},UNLOCKED: {0}
 result.waiting,En attente de l'hôte pour la revanche...,Waiting for the host for a rematch...
-result.win,VICTOIRE !,VICTORY!
-result.winOf,VICTOIRE DE {0} !,{0} WINS!
+result.winner,{0} !,{0}!
 skin.1-Player-Bomb Guy,Bomb Guy,Bomb Guy
 skin.2-Enemy-Bald Pirate,Pirate Chauve,Bald Pirate
 skin.3-Enemy-Cucumber,Concombre,Cucumber

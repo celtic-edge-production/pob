@@ -75,6 +75,8 @@ namespace PanicOnBoard
         public AudioClip music;
         /// <summary>The Archipelago has its own tune.</summary>
         public AudioClip musicIsles;
+        /// <summary>The winner on his crate (<see cref="ResultsShow"/>).</summary>
+        public AudioClip musicWin;
 
         /// <summary>The music of a map (name of its scene).</summary>
         public AudioClip MusicOf(string scene) => scene == "Game_Isles" && musicIsles != null ? musicIsles : music;

@@ -196,7 +196,7 @@ namespace PanicOnBoard
                 if (_input.AddBot.WasPressedThisFrame()) GameManager.Instance?.ServerAddBot();
                 if (_input.RemoveBot.WasPressedThisFrame()) GameManager.Instance?.ServerRemoveBot();
             }
-            if (phase == GamePhase.Results && IsServer && _input.StartGame.WasPressedThisFrame())
+            if (phase == GamePhase.Results && IsServer && !ResultsShow.Playing && _input.StartGame.WasPressedThisFrame())
                 GameManager.Instance?.ServerBackToLobby();
         }
 

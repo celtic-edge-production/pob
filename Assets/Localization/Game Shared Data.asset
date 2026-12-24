@@ -1847,6 +1847,18 @@ MonoBehaviour:
     m_Key: options.muted
     m_Metadata:
       m_Items: []
+  - m_Id: 343118521765888
+    m_Key: lobby.panel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 343118655983616
+    m_Key: lobby.pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 343118655983617
+    m_Key: lobby.up
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

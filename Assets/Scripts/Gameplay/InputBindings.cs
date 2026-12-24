@@ -238,6 +238,15 @@ namespace PanicOnBoard
             return new PromptBar.Prompt(kb != null ? Icon(kb) : "", pad != null ? Icon(pad) : "", label);
         }
 
+        /// <summary>The player also gave this key to a move (allowed: placing objects and playing never happen at the same time).</summary>
+        public static bool UsedInPlay(string id, Device d)
+        {
+            string key = Current(Find(id), d);
+            if (key == null) return true;
+            foreach (var e in Entries) if (e.group == Play && Current(e, d) == key) return true;
+            return false;
+        }
+
         /// <summary>Key name of an action for the device in use ("Espace", "A"), for the help texts.</summary>
         public static string Keys(string id)
         {

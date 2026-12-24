@@ -13,6 +13,8 @@ namespace PanicOnBoard
 
         [Tooltip("Taille sous la souris (1 = pas de changement).")]
         public float grow = 1.03f;
+        /// <summary>Part of the picture, on the right and at the bottom, that is only its shadow: outside of the bright frame.</summary>
+        public float shadow;
         bool _hovered, _selected;
         GameObject _frame;
 
@@ -50,7 +52,7 @@ namespace PanicOnBoard
         GameObject MakeFrame()
         {
             var size = ((RectTransform)transform).sizeDelta;
-            float w = size.x + Thick * 2f, h = size.y + Thick * 2f;
+            float w = size.x - shadow + Thick * 2f, h = size.y - shadow + Thick * 2f;
             var root = MenuKit.Group(transform, "focus", -Thick, -Thick, w, h);
             MenuKit.Block(root, "top", MenuKit.Focus, 0, 0, w, Thick);
             MenuKit.Block(root, "bottom", MenuKit.Focus, 0, h - Thick, w, Thick);

@@ -106,7 +106,6 @@ couch.player,Joueur {0},Player {0}
 couch.press,Appuie sur Espace ou A,Press Space or A
 couch.pressA,Appuie sur A,Press A
 couch.quit,Quitter la partie,Leave the game
-couch.settings,Réglages et manettes,Settings and gamepads
 couch.someone,Un joueur,A player
 couch.throw,Lancer,Throw
 couch.title,Partie locale,Local game
@@ -272,24 +271,22 @@ lobby.address,Adresse du salon,Lobby address
 lobby.bots,Bots,Bots
 lobby.code,Code du salon,Lobby code
 lobby.copy,Copier,Copy
-lobby.fold,Réduire,Minimize
 lobby.guest,"{0}
 Mode {1}","{0}
 {1} mode"
 lobby.level,Niveau,Level
 lobby.map,Carte,Map
 lobby.mode,Mode,Mode
-lobby.nbots.one,{0} bot,{0} bot
-lobby.nbots.other,{0} bots,{0} bots
 lobby.needed, (il en faut {0}), ({0} needed)
 lobby.ofBots.one,", dont {0} bot",", including {0} bot"
 lobby.ofBots.other,", dont {0} bots",", including {0} bots"
+lobby.panel,Réglages,Settings
+lobby.pause,Pause,Pause
 lobby.players.one,{0} joueur à bord,{0} player on board
 lobby.players.other,{0} joueurs à bord,{0} players on board
 lobby.settings,Réglages du salon,Lobby settings
 lobby.start,Lancer la partie,Start the game
-lobby.summary,{0} · {1} · {2},{0} · {1} · {2}
-lobby.unfold,Ouvrir,Open
+lobby.up,Remonter,Pull up
 lobby.waiting,En attente de l'hôte,Waiting for the host
 map.Game,Le Navire,The Ship
 map.Game.desc,"L'arène classique : tout est ouvert, chacun son point de départ.","The classic arena: everything is open, each player has their own starting point."
@@ -379,12 +376,7 @@ outfit.Lave,Lave,Lava
 outfit.Océan,Océan,Ocean
 outfit.Or massif,Or massif,Solid gold
 outfit.Royal,Royal,Royal
-pause.bots,Bots : {0},Bots: {0}
-pause.copy,Copier le code,Copy the code
 pause.leave,Quitter le salon,Leave the lobby
-pause.map,Carte : {0},Map: {0}
-pause.maps,Changer de carte,Change map
-pause.mode,Mode : {0},Mode: {0}
 pause.resume,Reprendre,Resume
 pause.title,Pause,Paused
 pirate.games.one,{0} partie,{0} game

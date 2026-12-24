@@ -1880,6 +1880,18 @@ MonoBehaviour:
     m_Localized: "Coup\xE9"
     m_Metadata:
       m_Items: []
+  - m_Id: 343118521765888
+    m_Localized: "R\xE9glages"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 343118655983616
+    m_Localized: Pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 343118655983617
+    m_Localized: Remonter
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

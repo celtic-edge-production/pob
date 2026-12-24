@@ -2,20 +2,26 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace PanicOnBoard
 {
     /// <summary>
-    /// The lobby's interface over the arena: the room code on the left; on the right the host's settings (map, mode, bots, start), or what he
-    /// chose for the others. With a gamepad the stick moves the pirate: the same settings are in the pause menu.
+    /// The lobby's interface over the arena, hung from the top of the screen: the room code on the left; on the right what the host chose, for the
+    /// others, and for him the button to start and a board of settings (map, mode, bots) that falls when he asks for it and goes back up.
+    /// It is up by default, to leave the arena to the players. With a gamepad, the pirate stops moving while the board is down.
     /// </summary>
     public class LobbyPanel : MonoBehaviour
     {
-        const float Width = 636f, Pad = 33f, Inner = Width - Pad * 2f;
+        // pictures of Resources/Menu/Salon: one pixel is this many units
+        const float Px = 4f;
+        // the board, in pixels: when it is up, nothing of it (nor of its shadow) is left on screen
+        const float BoardWidth = 168f, Up = -142f, Down = 8f, Fall = 0.5f, Rise = 0.35f;
 
-        // kept from one map to the next: a panel folded by the host stays folded
-        static bool _folded;
+        // kept from one map to the next: the host who changes the map finds his settings as he left them
+        static bool _open;
+        static InputDevice _owner; // local game: who opened it
 
         static GameManager Gm => GameManager.Instance;
         static NetBootstrap Net => NetBootstrap.I;
@@ -27,18 +33,49 @@ namespace PanicOnBoard
             public Text name, detail;
         }
 
+        /// <summary>A plank or a map: orange when it is the current choice.</summary>
+        class Choice
+        {
+            public Button button;
+            public Image fill;
+            public Sprite off, on;
+            public Text label;
+            public InkOutline outline;
+
+            public void SetOn(bool chosen)
+            {
+                if (on != null) fill.sprite = chosen ? on : off;
+                else fill.color = chosen ? MenuKit.Orange : MapWood;
+                label.color = chosen ? MenuKit.Ink : MenuKit.Cream;
+                outline.enabled = !chosen;
+            }
+        }
+
+        static readonly Color MapWood = new Color(150f / 255f, 108f / 255f, 86f / 255f);
+
         readonly List<SeatRow> _seats = new List<SeatRow>();
-        RectTransform _root, _code, _host, _open, _guest;
-        Text _codeText, _codeLabel, _who, _desc, _bots, _level, _fold, _summary, _guestSummary;
+        RectTransform _root, _code, _host, _board, _guest;
+        Text _codeText, _codeLabel, _who, _desc, _bots, _level, _handleText, _guestSummary;
         Image _guestPicture;
-        Button _start, _less, _more, _copy;
-        readonly List<MenuKit.Card> _maps = new List<MenuKit.Card>(), _modes = new List<MenuKit.Card>();
-        Image _shadow, _line, _fill, _edge;
+        Button _start, _handle, _less, _more;
+        readonly List<Choice> _maps = new List<Choice>(), _modes = new List<Choice>();
         int _shownMap = -1;
-        bool _wasFolded;
+        float _moved = 99f; // seconds since the board began to fall or to rise
 
         /// <summary>Width taken on the right of the screen (0: nothing), for what the HUD shows there.</summary>
-        public float RightWidth => !gameObject.activeSelf ? 0f : _host.gameObject.activeSelf || _guest.gameObject.activeSelf ? Width + 60f : 0f;
+        public float RightWidth => !gameObject.activeSelf ? 0f : _guest.gameObject.activeSelf || _open ? BoardWidth * Px + 48f : 0f;
+
+        /// <summary>How far from the top a line as wide as what is left can be written without passing over the panels.</summary>
+        public float MessagesTop => !_open ? 264f : _seats.Count > 0 ? 700f : 310f;
+
+        /// <summary>The settings are down.</summary>
+        public bool Open => _open && gameObject.activeSelf;
+
+        /// <summary>Settings chosen with a gamepad: its stick must not move the pirate at the same time.</summary>
+        public bool TakesInput => Open && MenuFocus.UsingGamepad;
+
+        /// <summary>Local game: is the open board his?</summary>
+        public bool IsOwner(InputDevice device) => _owner == null || _owner == device;
 
         public static LobbyPanel Create(RectTransform hud, Action copy)
         {
@@ -53,25 +90,71 @@ namespace PanicOnBoard
             return p;
         }
 
+        void OnDestroy()
+        {
+            if (!_open) return;
+            if (Couch.Active) MenuFocus.OnlyFor(null);
+            if (Net == null || !Net.ChangingMap) Forget();
+        }
+
+        static void Forget()
+        {
+            _open = false;
+            _owner = null;
+        }
+
         /// <summary>A click must not leave the button selected: Enter, which starts the game, would press it again.</summary>
         static Action Once(Action action) => () =>
         {
             action();
-            if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+            if (!MenuFocus.UsingGamepad && EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
         };
 
-        // ---------------------------------------------------------------- Room code
+        // ---------------------------------------------------------------- Pieces
 
-        void BuildCode(Action copy)
+        public static Image Piece(Transform parent, string art, float x, float y)
         {
-            _code = UI.Rect(_root, "code", new Vector2(0, 1), new Vector2(0, 1), new Vector2(48, -48), new Vector2(660, 144));
-            var frame = MenuKit.Frame(_code, "frame", 0, 0, 660, 144);
-            _codeLabel = MenuKit.Label(frame, "", 26, MenuKit.Brown, TextAnchor.MiddleLeft, 30, 18, 340, 34, false);
-            // an IP address is longer than a room code
-            _codeText = Fit(MenuKit.Label(frame, "", 64, MenuKit.Ink, TextAnchor.MiddleLeft, 30, 50, 348, 74), 26);
-            _copy = MenuKit.Plank(frame, Loc.T("lobby.copy"), Once(copy), 396, 38, 234, 66, 32);
-            var who = UI.Rect(_root, "who", new Vector2(0, 1), new Vector2(0, 1), new Vector2(54, -210), new Vector2(660, 44));
-            _who = MenuKit.Inked(MenuKit.Label(who, "", 32, MenuKit.Cream, TextAnchor.MiddleLeft, 0, 0, 660, 44));
+            var sprite = MenuKit.Art("Salon/" + art);
+            var size = sprite != null ? sprite.rect.size * Px : Vector2.zero;
+            return MenuKit.Picture(parent, art, sprite, x * Px, y * Px, size.x, size.y);
+        }
+
+        /// <summary>A rope from <paramref name="top"/> to <paramref name="bottom"/>, longer than any screen when it comes from above.</summary>
+        public static void Rope(Transform parent, float x, float bottom, float length = 200f)
+        {
+            var sprite = MenuKit.Art("Salon/corde");
+            if (sprite == null) return;
+            var box = MenuKit.Group(parent, "rope", (x - 1f) * Px, (bottom - length) * Px, sprite.rect.width * Px, length * Px);
+            // cut rather than squeezed
+            if (length < sprite.rect.height) box.gameObject.AddComponent<RectMask2D>();
+            MenuKit.Picture(box, "strands", sprite, 0, 0, sprite.rect.width * Px, sprite.rect.height * Px);
+        }
+
+        /// <summary>A wooden plank with its text. The picture holds a shadow of 3 pixels on the right and at the bottom.</summary>
+        public static Button Plank(Transform parent, string art, string label, Action onClick, float x, float y, int fontSize, bool orange = false)
+        {
+            const float shadow = 3f * Px;
+            var sprite = MenuKit.Art("Salon/" + art);
+            var size = sprite != null ? sprite.rect.size * Px : new Vector2(200, 80);
+            var b = MenuKit.PictureButton(parent, "plank-" + label, sprite, onClick, x * Px, y * Px, size.x, size.y);
+            b.GetComponent<MenuHover>().shadow = shadow;
+            // greyed, but not transparent: the ropes behind must not show
+            var colors = b.colors;
+            colors.disabledColor = new Color(0.55f, 0.55f, 0.55f, 1f);
+            b.colors = colors;
+            // one line: a long text is written smaller, not on two lines
+            float face = size.y - shadow - 4f, line = Mathf.Min(face, fontSize * 1.3f);
+            var text = Fit(MenuKit.Label(b.transform, label, fontSize, orange ? MenuKit.Ink : MenuKit.Cream, TextAnchor.MiddleCenter, 12, (face - line) * 0.5f, size.x - shadow - 24, line), 16);
+            var outline = MenuKit.Inked(text).GetComponent<InkOutline>();
+            outline.enabled = !orange;
+            return b;
+        }
+
+        Choice PlankChoice(Transform parent, string art, string label, Action onClick, float x, float y, int fontSize)
+        {
+            var b = Plank(parent, art, label, onClick, x, y, fontSize);
+            var text = b.GetComponentInChildren<Text>();
+            return new Choice { button = b, fill = (Image)b.targetGraphic, off = MenuKit.Art("Salon/" + art), on = MenuKit.Art("Salon/" + art + "_on"), label = text, outline = text.GetComponent<InkOutline>() };
         }
 
         static Text Fit(Text t, int min)
@@ -83,31 +166,53 @@ namespace PanicOnBoard
             return t;
         }
 
+        /// <summary>Text on a board, its middle given in pixels like the rest.</summary>
+        static Text Write(Transform parent, string text, int size, Color color, float x, float middle, float w, float h, bool bold = true, TextAnchor align = TextAnchor.MiddleLeft)
+            => MenuKit.Label(parent, text, size, color, align, x * Px, (middle - h * 0.5f) * Px, w * Px, h * Px, bold);
+
+        // ---------------------------------------------------------------- Room code
+
+        void BuildCode(Action copy)
+        {
+            _code = UI.Rect(_root, "code", new Vector2(0, 1), new Vector2(0, 1), new Vector2(40, -32), new Vector2(172 * Px, 50 * Px));
+            Rope(_code, 14, 4);
+            Rope(_code, 140, 4);
+            Piece(_code, "code", 0, 0);
+            _codeLabel = Fit(Write(_code, "", 26, MenuKit.Brown, 15, 15, 82, 9, false), 16);
+            // an IP address is longer than a room code
+            _codeText = Fit(Write(_code, "", 58, MenuKit.Ink, 15, 31, 82, 18), 22);
+            Plank(_code, "copier", Loc.T("lobby.copy"), Once(copy), 100, 16, 34);
+            var who = UI.Rect(_root, "who", new Vector2(0, 1), new Vector2(0, 1), new Vector2(56, -258), new Vector2(660, 44));
+            _who = MenuKit.Inked(MenuKit.Label(who, "", 32, MenuKit.Cream, TextAnchor.MiddleLeft, 0, 0, 660, 44));
+        }
+
         // ---------------------------------------------------------------- Seats (local game)
 
-        const float SeatsWidth = 560f, SeatStep = 88f;
+        const float SeatStep = 25f;
 
         void BuildSeats()
         {
-            float height = 96f + SeatStep * Couch.MaxSeats + 14f;
-            var box = UI.Rect(_root, "seats", new Vector2(0, 1), new Vector2(0, 1), new Vector2(48, -48), new Vector2(SeatsWidth, height));
-            var frame = MenuKit.Frame(box, "frame", 0, 0, SeatsWidth, height);
-            MenuKit.Label(frame, Loc.T("couch.aboard"), 42, MenuKit.Ink, TextAnchor.MiddleLeft, 30, 24, SeatsWidth - 60, 52);
+            const float width = 148f, height = 136f, left = 12f;
+            var box = UI.Rect(_root, "seats", new Vector2(0, 1), new Vector2(0, 1), new Vector2(40, -32), new Vector2(width * Px, height * Px));
+            Rope(box, 14, 4);
+            Rope(box, 133, 4);
+            Piece(box, "places", 0, 0);
+            Write(box, Loc.T("couch.aboard"), 40, MenuKit.Ink, left, 18, 120, 12);
             for (int i = 0; i < Couch.MaxSeats; i++)
             {
-                float y = 92f + i * SeatStep;
-                var row = new SeatRow
+                float y = (27f + i * SeatStep) * Px;
+                const float x = left * Px;
+                _seats.Add(new SeatRow
                 {
-                    stripe = MenuKit.Block(frame, "stripe", MenuKit.Edge, 30, y, 10, SeatStep - 12),
-                    portrait = MenuKit.Picture(frame, "portrait", null, 50, y + 4, 68, 68),
-                    name = Fit(MenuKit.Label(frame, "", 32, MenuKit.Ink, TextAnchor.MiddleLeft, 130, y, 330, 40), 20),
-                    detail = MenuKit.Label(frame, "", 24, MenuKit.Brown, TextAnchor.MiddleLeft, 130, y + 40, 340, 34, false),
-                    icon = MenuKit.Picture(frame, "icon", null, SeatsWidth - 88, y + 10, 56, 56),
-                };
-                row.icon.preserveAspect = row.portrait.preserveAspect = true;
-                _seats.Add(row);
+                    stripe = MenuKit.Block(box, "stripe", MenuKit.Edge, x, y, 8, (SeatStep - 4) * Px),
+                    portrait = MenuKit.Picture(box, "portrait", null, x + 16, y + 6, 72, 72),
+                    name = Fit(MenuKit.Label(box, "", 32, MenuKit.Ink, TextAnchor.MiddleLeft, x + 100, y + 2, 326, 40), 20),
+                    detail = Fit(MenuKit.Label(box, "", 24, MenuKit.Brown, TextAnchor.MiddleLeft, x + 100, y + 42, 326, 34, false), 16),
+                    icon = MenuKit.Picture(box, "icon", null, (width - left) * Px - 60, y + 14, 56, 56),
+                });
+                _seats[i].icon.preserveAspect = _seats[i].portrait.preserveAspect = true;
             }
-            _who.rectTransform.parent.GetComponent<RectTransform>().anchoredPosition = new Vector2(54, -(48 + height + 14));
+            ((RectTransform)_who.transform.parent).anchoredPosition = new Vector2(56, -(32 + height * Px + 26));
         }
 
         void RefreshSeats()
@@ -141,75 +246,120 @@ namespace PanicOnBoard
 
         // ---------------------------------------------------------------- Host
 
-        const float OpenHeight = 716f, FoldedHeight = 272f;
-
         void BuildHost()
         {
-            _host = UI.Rect(_root, "host", new Vector2(1, 1), new Vector2(1, 1), new Vector2(-48, -48), new Vector2(Width, OpenHeight));
-            // the frame by hand: its height changes when it is folded
-            _shadow = MenuKit.Block(_host, "shadow", new Color(MenuKit.Ink.r, MenuKit.Ink.g, MenuKit.Ink.b, 0.5f), 0, 12, Width, OpenHeight);
-            _line = MenuKit.Block(_host, "line", MenuKit.Ink, 0, 0, Width, OpenHeight);
-            _line.raycastTarget = true;
-            _fill = MenuKit.Block(_line.transform, "fill", MenuKit.Parchment, 6, 6, Width - 12, OpenHeight - 12);
-            _edge = MenuKit.Block(_line.transform, "edge", MenuKit.Edge, 6, OpenHeight - 15, Width - 12, 9);
-            var t = _line.transform;
-            MenuKit.Label(t, Loc.T("lobby.settings"), 42, MenuKit.Ink, TextAnchor.MiddleLeft, Pad, 26, 400, 52);
-            var fold = MenuKit.Plank(t, Loc.T("lobby.fold"), Once(() => { _folded = !_folded; Refresh(); }), Width - Pad - 150, 28, 150, 48, 24);
-            _fold = fold.GetComponentInChildren<Text>();
+            _host = UI.Rect(_root, "host", new Vector2(1, 1), new Vector2(1, 1), Vector2.zero, new Vector2(BoardWidth * Px, 200 * Px));
+            Rope(_host, 14, 4);
+            Rope(_host, BoardWidth - 15, 4);
+            // under the board: always on screen
+            Rope(_host, 30, 150, 16);
+            Rope(_host, BoardWidth - 31, 150, 16);
+            Rope(_host, 38, 184, 14);
+            Rope(_host, BoardWidth - 39, 184, 14);
 
-            _open = MenuKit.Group(t, "open", 0, 0, Width, OpenHeight);
-            MenuKit.Label(_open, Loc.T("lobby.map"), 30, MenuKit.Ink, TextAnchor.MiddleLeft, Pad, 92, 200, 36);
-            MapCards(_open, _maps, Pad, 134, Inner, 22);
-            _desc = MenuKit.Label(_open, "", 23, MenuKit.Brown, TextAnchor.UpperLeft, Pad, 298, Inner, 90, false);
+            _board = MenuKit.Group(_host, "board", 0, 0, BoardWidth * Px, 138 * Px);
+            Piece(_board, "reglages", 0, 0).raycastTarget = true;
+            Fit(Write(_board, Loc.T("lobby.settings"), 42, MenuKit.Ink, 18, 19, 132, 13), 24);
+            for (int i = 0; i < NetBootstrap.Maps.Length; i++) _maps.Add(Map(i, NetBootstrap.Maps.Length));
+            _desc = Fit(Write(_board, "", 22, MenuKit.Brown, 18, 75, 132, 15, false), 14);
 
-            MenuKit.Label(_open, Loc.T("lobby.mode"), 30, MenuKit.Ink, TextAnchor.MiddleLeft, Pad, 396, 116, 66);
-            const float x = Pad + 120f, w = Inner - 120f;
+            Write(_board, Loc.T("lobby.mode"), 30, MenuKit.Ink, 18, 91.6f, 31, 18);
             var modes = new[] { GameMode.Classic, GameMode.Infection };
             for (int i = 0; i < modes.Length; i++)
             {
                 var mode = modes[i];
-                var card = MenuKit.MakeCard(_open, "mode-" + mode, Once(() => { if (Gm != null && Gm.Mode.Value != mode) Gm.ServerCycleMode(); }), x + i * (w + 12) * 0.5f, 396, (w - 12) * 0.5f, 66);
-                MenuKit.Label(card.Root, GameManager.ModeName(mode), 28, MenuKit.Ink, TextAnchor.MiddleCenter, 0, 0, (w - 12) * 0.5f, 64);
-                _modes.Add(card);
+                _modes.Add(PlankChoice(_board, "mode", GameManager.ModeName(mode), Once(() => { if (Gm != null && Gm.Mode.Value != mode) Gm.ServerCycleMode(); }), 50 + i * 52, 83, 28));
             }
 
-            MenuKit.Label(_open, Loc.T("lobby.bots"), 30, MenuKit.Ink, TextAnchor.MiddleLeft, Pad, 480, 116, 66);
-            _less = MenuKit.Knob(_open, "-", Once(() => Gm?.ServerRemoveBot()), x, 480, 66, 66, 40);
-            _bots = MenuKit.Label(_open, "", 38, MenuKit.Ink, TextAnchor.MiddleCenter, x + 66, 480, 66, 66);
-            _more = MenuKit.Knob(_open, "+", Once(() => Gm?.ServerAddBot()), x + 132, 480, 66, 66, 40);
-            var level = MenuKit.Plank(_open, Loc.T("lobby.level"), Once(() => Gm?.ServerCycleBotLevel()), x + 210, 480, w - 210, 66, 28);
-            _level = level.GetComponentInChildren<Text>();
+            Write(_board, Loc.T("lobby.bots"), 30, MenuKit.Ink, 18, 115.6f, 31, 18);
+            _less = Plank(_board, "carre", "-", Once(() => Gm?.ServerRemoveBot()), 50, 107, 40);
+            _bots = Write(_board, "", 40, MenuKit.Ink, 68, 115.6f, 16, 18, true, TextAnchor.MiddleCenter);
+            _more = Plank(_board, "carre", "+", Once(() => Gm?.ServerAddBot()), 84, 107, 40);
+            _level = Plank(_board, "niveau", " ", Once(() => Gm?.ServerCycleBotLevel()), 106, 107, 28).GetComponentInChildren<Text>();
 
-            _summary = MenuKit.Label(t, "", 28, MenuKit.Brown, TextAnchor.MiddleLeft, Pad, 88, Inner, 50, false);
-            _start = MenuKit.Plank(t, Loc.T("lobby.start"), Once(() => Gm?.ServerTryStartGame()), Pad, 580, Inner, 96, 46, true);
-            Fold();
+            _start = Plank(_host, "lancer", Loc.T("lobby.start"), Once(() => Gm?.ServerTryStartGame()), 18, 146, 46, true);
+            _handle = Plank(_host, "poignee", Loc.T("lobby.panel"), Once(() => SetOpen(!_open, MouseOwner)), 28, 181, 32);
+            _handleText = _handle.GetComponentInChildren<Text>();
+            Place();
         }
 
-        /// <summary>The maps side by side; a click moves the whole room there. Shared with the pause menu.</summary>
-        public static void MapCards(Transform parent, List<MenuKit.Card> cards, float x, float y, float width, int fontSize)
+        /// <summary>A map to choose: its picture and its name. The whole room moves there.</summary>
+        Choice Map(int index, int count)
         {
-            int n = NetBootstrap.Maps.Length;
-            float w = (width - 12f * (n - 1)) / n, picture = (w - 12f) * 168f / 300f, label = fontSize * 1.9f;
-            for (int i = 0; i < n; i++)
+            // the three of them as wide as the plank under the board
+            float w = (132f - 3f * (count - 1)) / count, picture = (w - 4f) * 168f / 300f;
+            var frame = MenuKit.PictureButton(_board, "map-" + index, GameDatabase.I.white, Once(() => Net?.ServerChangeMap(index)), (18f + index * (w + 3f)) * Px, 28 * Px, w * Px, 37 * Px);
+            frame.targetGraphic.color = MenuKit.Ink;
+            var fill = MenuKit.Block(frame.transform, "fill", MapWood, Px, Px, (w - 2f) * Px, 35 * Px);
+            MenuKit.Picture(frame.transform, "picture", MenuKit.Art("map_" + NetBootstrap.Maps[index].scene), 2 * Px, 2 * Px, (w - 4f) * Px, picture * Px);
+            float under = 2f + picture;
+            var name = Fit(MenuKit.Label(frame.transform, NetBootstrap.Maps[index].Name, 22, MenuKit.Cream, TextAnchor.MiddleCenter, 2 * Px, under * Px, (w - 4f) * Px, (36f - under) * Px), 14);
+            return new Choice { button = frame, fill = fill, label = name, outline = MenuKit.Inked(name, 3f).GetComponent<InkOutline>() };
+        }
+
+        /// <summary>Local game, a click: the mouse goes with the keyboard.</summary>
+        static InputDevice MouseOwner => !Couch.Active ? null : MenuFocus.UsingGamepad && _owner != null ? _owner : Keyboard.current != null ? (InputDevice)Keyboard.current : Mouse.current;
+
+        /// <summary>The board falls, or goes back up.</summary>
+        /// <param name="owner">Local game: the keyboard or the gamepad that asks; the others do not press its buttons.</param>
+        public void SetOpen(bool open, InputDevice owner = null)
+        {
+            if (open == _open) return;
+            // a change of mind on the way: it leaves from where it is
+            float shown = Shown;
+            _open = open;
+            _owner = open ? owner : null;
+            _moved = open ? (shown > 0f ? Fall * 0.5f : 0f) : Rise * Mathf.Sqrt(1f - Mathf.Clamp01(shown));
+            AudioFx.Play(GameDatabase.I.sfx.uiClick, 0.5f);
+            Place();
+            if (open) TakeFocus();
+            else
             {
-                int index = i;
-                var card = MenuKit.MakeCard(parent, "map-" + i, Once(() => Net?.ServerChangeMap(index)), x + i * (w + 12), y, w, picture + 12 + label);
-                MenuKit.Picture(card.Root, "picture", MenuKit.Art("map_" + NetBootstrap.Maps[i].scene), 6, 6, w - 12, picture);
-                MenuKit.Label(card.Root, NetBootstrap.Maps[i].Name, fontSize, MenuKit.Ink, TextAnchor.MiddleCenter, 6, picture + 6, w - 12, label);
-                cards.Add(card);
+                MenuFocus.Pop(_root);
+                if (Couch.Active) MenuFocus.OnlyFor(null);
+                if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
             }
+        }
+
+        void TakeFocus()
+        {
+            if (Couch.Active) MenuFocus.OnlyFor(_owner);
+            // everything hung here can be reached with a gamepad, the code too
+            MenuFocus.Push(_root, () => SetOpen(false), _maps[NetBootstrap.CurrentMap].button);
+        }
+
+        /// <summary>0: up, 1: down; a little more when it bounces at the end of its ropes.</summary>
+        float Shown
+        {
+            get
+            {
+                float t = Mathf.Clamp01(_moved / (_open ? Fall : Rise));
+                if (!_open) return 1f - t * t;
+                float q = t - 1f;
+                return 1f + 1.9f * q * q * q + 0.9f * q * q;
+            }
+        }
+
+        void Place()
+        {
+            float shown = Shown;
+            _host.anchoredPosition = new Vector2(-8 * Px, -Mathf.LerpUnclamped(Up, Down, shown) * Px);
+            bool seen = _open || shown > 0.001f;
+            if (_board.gameObject.activeSelf != seen) _board.gameObject.SetActive(seen);
+            Set(_handleText, Loc.T(_open ? "lobby.up" : "lobby.panel"));
         }
 
         // ---------------------------------------------------------------- Guests
 
         void BuildGuest()
         {
-            const float w = 510f, inner = w - 60f, picture = inner * 168f / 300f;
-            _guest = UI.Rect(_root, "guest", new Vector2(1, 1), new Vector2(1, 1), new Vector2(-48, -48), new Vector2(w, picture + 196));
-            var frame = MenuKit.Frame(_guest, "frame", 0, 0, w, picture + 196);
-            MenuKit.Label(frame, Loc.T("lobby.waiting"), 36, MenuKit.Ink, TextAnchor.MiddleLeft, 30, 22, inner, 46);
-            _guestPicture = MenuKit.Picture(frame, "picture", null, 30, 80, inner, picture);
-            _guestSummary = MenuKit.Label(frame, "", 28, MenuKit.Brown, TextAnchor.MiddleLeft, 30, picture + 90, inner, 80, false);
+            _guest = UI.Rect(_root, "guest", new Vector2(1, 1), new Vector2(1, 1), new Vector2(-32, -32), new Vector2(172 * Px, 50 * Px));
+            Rope(_guest, 14, 4);
+            Rope(_guest, 157, 4);
+            Piece(_guest, "code", 0, 0);
+            _guestPicture = MenuKit.Picture(_guest, "picture", null, 12 * Px, 10 * Px, 54 * Px, 30 * Px);
+            Fit(Write(_guest, Loc.T("lobby.waiting"), 30, MenuKit.Ink, 72, 15, 88, 11), 18);
+            _guestSummary = Fit(Write(_guest, "", 26, MenuKit.Brown, 72, 31, 88, 20, false), 16);
         }
 
         // ---------------------------------------------------------------- Every image
@@ -218,8 +368,34 @@ namespace PanicOnBoard
         public void Show(bool lobby)
         {
             lobby &= Gm != null && Net != null;
-            if (gameObject.activeSelf != lobby) gameObject.SetActive(lobby);
+            // the game starts: the board is up when the room comes back here. Another map: it stays down
+            if (!lobby && gameObject.activeSelf && _open && (Net == null || !Net.ChangingMap)) SetOpen(false);
+            if (gameObject.activeSelf != lobby)
+            {
+                gameObject.SetActive(lobby);
+                _moved = 99f;
+                // another map: the board is still down
+                if (lobby && _open) TakeFocus();
+            }
             if (lobby) Refresh();
+        }
+
+        /// <summary>The key of the settings (the one that turns objects during a game), for the host.</summary>
+        public void Listen()
+        {
+            if (!gameObject.activeSelf || !Net.Net.IsServer) return;
+            // his gamepad is gone
+            if (_open && Couch.Active && _owner is Gamepad && !_owner.added) SetOpen(false);
+            foreach (var p in PlayerState.Simulated)
+            {
+                var input = p != null && p.IsHere ? p.Controller.Input : null;
+                if (input == null || !input.Rotate.WasPressedThisFrame()) continue;
+                var device = Couch.Active ? Couch.SeatOf(p)?.device : null;
+                bool pad = Couch.Active ? device is Gamepad : MenuFocus.UsingGamepad;
+                if (InputBindings.UsedInPlay("rotate", pad ? InputBindings.Device.Gamepad : InputBindings.Device.Keyboard)) continue;
+                if (!_open || IsOwner(device)) SetOpen(!_open, device);
+                return;
+            }
         }
 
         void Refresh()
@@ -241,13 +417,18 @@ namespace PanicOnBoard
             if (_seats.Count > 0) RefreshSeats();
 
             int map = NetBootstrap.CurrentMap;
-            string mode = GameManager.ModeName(Gm.Mode.Value);
             if (_host.gameObject.activeSelf != host) _host.gameObject.SetActive(host);
             if (_guest.gameObject.activeSelf == host) _guest.gameObject.SetActive(!host);
             if (host)
             {
-                if (_open.gameObject.activeSelf == _folded || _wasFolded != _folded) Fold();
+                if (_moved < 1f)
+                {
+                    _moved += Time.unscaledDeltaTime;
+                    Place();
+                }
                 bool busy = Net.ChangingMap;
+                _start.interactable = !busy && players >= min && Couch.Missing == null;
+                if (!_board.gameObject.activeSelf) return;
                 for (int i = 0; i < _maps.Count; i++) { _maps[i].SetOn(i == map); _maps[i].button.interactable = !busy; }
                 Set(_desc, NetBootstrap.Maps[map].Description);
                 _modes[0].SetOn(Gm.Mode.Value == GameMode.Classic);
@@ -256,8 +437,6 @@ namespace PanicOnBoard
                 _less.interactable = !busy && bots > 0;
                 _more.interactable = !busy && players < GameDatabase.Config.maxPlayers;
                 Set(_level, BotBrain.LevelName(Gm.BotLevel.Value));
-                Set(_summary, Loc.T("lobby.summary", NetBootstrap.Maps[map].Name, mode, Loc.N("lobby.nbots", bots)));
-                _start.interactable = !busy && players >= min && Couch.Missing == null;
             }
             else
             {
@@ -267,22 +446,8 @@ namespace PanicOnBoard
                     _guestPicture.sprite = MenuKit.Art("map_" + NetBootstrap.Maps[map].scene);
                     _guestPicture.enabled = _guestPicture.sprite != null;
                 }
-                Set(_guestSummary, Loc.T("lobby.guest", NetBootstrap.Maps[map].Name, mode));
+                Set(_guestSummary, Loc.T("lobby.guest", NetBootstrap.Maps[map].Name, GameManager.ModeName(Gm.Mode.Value)));
             }
-        }
-
-        void Fold()
-        {
-            _wasFolded = _folded;
-            _open.gameObject.SetActive(!_folded);
-            _summary.gameObject.SetActive(_folded);
-            _fold.text = _folded ? Loc.T("lobby.unfold") : Loc.T("lobby.fold");
-            float h = _folded ? FoldedHeight : OpenHeight;
-            _shadow.rectTransform.sizeDelta = _line.rectTransform.sizeDelta = new Vector2(Width, h);
-            _fill.rectTransform.sizeDelta = new Vector2(Width - 12, h - 12);
-            _edge.rectTransform.anchoredPosition = new Vector2(6, -(h - 15));
-            // buttons are held by their middle
-            _start.GetComponent<RectTransform>().anchoredPosition = new Vector2(Width * 0.5f, -(h - 136 + 48));
         }
 
         /// <summary>Only when it changed: a text redraws the whole canvas.</summary>

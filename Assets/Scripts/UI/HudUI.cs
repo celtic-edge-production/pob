@@ -7,7 +7,7 @@ using UnityEngine.UI;
 namespace PanicOnBoard
 {
     /// <summary>
-    /// HUD of the game scene: player cards, phases, banners, floating texts, world labels,
+    /// HUD of the game scene: players, phases, banners, floating texts, world labels,
     /// danger vignette, results screen (XP, titles, unlocks) and pause menu.
     /// </summary>
     public class HudUI : MonoBehaviour
@@ -15,7 +15,7 @@ namespace PanicOnBoard
         static HudUI _i;
 
         Canvas _canvas;
-        RectTransform _root, _cardsRoot, _worldRoot, _feedRoot;
+        RectTransform _root, _medalsRoot, _worldRoot, _feedRoot;
         Text _phaseLabel, _phaseTimer, _banner, _hint, _big;
         Image _flash, _vignette;
         LobbyPanel _lobby;
@@ -33,25 +33,17 @@ namespace PanicOnBoard
         // labels of the pause menu that follow the game (lobby settings), refreshed while it is open
         readonly System.Collections.Generic.List<System.Action> _pauseRefresh = new System.Collections.Generic.List<System.Action>();
 
-        class Card
-        {
-            public PlayerState p;
-            public RectTransform rt;
-            public Image bg, stripe, portrait, bomb, crown;
-            public Text name, score;
-            public Image[] hearts;
-            public float shownScore, punch, heartPunch;
-            public int lastScore = int.MinValue;
-        }
-
         class Label { public Text t; public bool used; }
         class Floater { public Text t; public Vector2 world; public float life, max, scale; }
         class FeedLine { public Text t; public float until; }
 
-        readonly List<Card> _cards = new List<Card>();
+        readonly List<PlayerMedal> _medals = new List<PlayerMedal>();
         readonly Dictionary<object, Label> _labels = new Dictionary<object, Label>();
         readonly List<Floater> _floaters = new List<Floater>();
         readonly List<FeedLine> _feed = new List<FeedLine>();
+
+        // the players at the top of the screen, then the round and the timer
+        const float MedalsTop = 6f, UnderMedals = MedalsTop + PlayerMedal.Height + 4f;
 
         float _bannerUntil, _bannerStart, _bannerScale = 1f;
         float _bigUntil, _bigStart;
@@ -108,8 +100,7 @@ namespace PanicOnBoard
         public static void HeartPop(PlayerState p, int hearts)
         {
             if (_i == null) return;
-            var c = _i._cards.FirstOrDefault(x => x.p == p);
-            if (c != null) c.heartPunch = 1f;
+            _i._medals.FirstOrDefault(m => m.p == p)?.HeartPop();
         }
 
         /// <summary>Immediate mode label: call again every frame, hidden otherwise.</summary>
@@ -145,10 +136,10 @@ namespace PanicOnBoard
             _vignette.rectTransform.sizeDelta = Vector2.zero;
             _vignette.preserveAspect = false;
 
-            _cardsRoot = UI.Rect(_root, "cards", new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -12), new Vector2(1800, 110));
-            _phaseLabel = UI.Text(_root, "", 30, UI.Paper, TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -128), new Vector2(900, 40), true);
-            _phaseTimer = UI.Text(_root, "", 44, UI.Accent, TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -170), new Vector2(300, 50), true);
-            _feedRoot = UI.Rect(_root, "feed", new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -190), new Vector2(900, 300));
+            _medalsRoot = UI.Rect(_root, "medals", new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -MedalsTop), new Vector2(1800, PlayerMedal.Height));
+            _phaseLabel = UI.Text(_root, "", 30, UI.Paper, TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -UnderMedals), new Vector2(900, 40), true);
+            _phaseTimer = UI.Text(_root, "", 44, UI.Accent, TextAnchor.MiddleCenter, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -UnderMedals - 42), new Vector2(300, 50), true);
+            _feedRoot = UI.Rect(_root, "feed", new Vector2(1, 1), new Vector2(1, 1), new Vector2(-24, -UnderMedals), new Vector2(900, 300));
             _banner = UI.Text(_root, "", 96, Color.white, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 160), new Vector2(1800, 140), true);
             _banner.GetComponent<Outline>().effectDistance = new Vector2(5, -5);
             _big = UI.Text(_root, "", 220, Color.white, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 40), new Vector2(800, 300), true);
@@ -230,83 +221,39 @@ namespace PanicOnBoard
             return local;
         }
 
-        // ================================================================ Player cards
+        // ================================================================ Players
 
         void OnPlayerAdded(PlayerState p)
         {
-            if (p == null || _cards.Any(c => c.p == p)) return;
-            var c = new Card { p = p };
-            c.rt = UI.Rect(_cardsRoot, "card", new Vector2(0.5f, 1), new Vector2(0.5f, 1), Vector2.zero, new Vector2(210, 104));
-            c.bg = UI.Panel(c.rt, "bg", UI.Ink, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(210, 104));
-            c.stripe = UI.Panel(c.rt, "stripe", p.Color, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(0, 0), new Vector2(10, 104));
-            c.portrait = UI.Image(c.rt, "portrait", null, Color.white, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(14, 6), new Vector2(64, 64));
-            c.name = UI.Text(c.rt, "", 20, p.Color, TextAnchor.UpperLeft, new Vector2(0, 1), new Vector2(0, 1), new Vector2(84, -8), new Vector2(122, 26), true);
-            c.name.horizontalOverflow = HorizontalWrapMode.Overflow;
-            c.score = UI.Text(c.rt, "100", 40, UI.Paper, TextAnchor.MiddleLeft, new Vector2(0, 0.5f), new Vector2(0, 0.5f), new Vector2(84, 2), new Vector2(110, 44), true);
-            c.hearts = new Image[C.startHearts];
-            for (int i = 0; i < c.hearts.Length; i++)
-                c.hearts[i] = UI.Image(c.rt, "heart", Db.heart, Color.white, new Vector2(0, 0), new Vector2(0, 0), new Vector2(86 + i * 26, 8), new Vector2(22, 20));
-            c.bomb = UI.Image(c.rt, "bomb", Db.fx.bombOff != null && Db.fx.bombOff.IsValid ? Db.fx.bombOff.frames[0] : null, Color.white, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(6, 0), new Vector2(72, 80));
-            c.crown = UI.Image(c.rt, "crown", Db.crown, Color.white, new Vector2(0, 1), new Vector2(0.5f, 0.5f), new Vector2(46, -6), new Vector2(34, 24));
-            c.shownScore = p.Score.Value;
-            _cards.Add(c);
-            LayoutCards();
+            if (p == null || _medals.Any(m => m.p == p)) return;
+            _medals.Add(new PlayerMedal(_medalsRoot, p, C.startHearts, Db.fx.bombOff));
+            LayoutMedals();
         }
 
         void OnPlayerRemoved(PlayerState p)
         {
-            var c = _cards.FirstOrDefault(x => x.p == p);
-            if (c == null) return;
-            Destroy(c.rt.gameObject);
-            _cards.Remove(c);
-            LayoutCards();
+            var m = _medals.FirstOrDefault(x => x.p == p);
+            if (m == null) return;
+            Destroy(m.rt.gameObject);
+            _medals.Remove(m);
+            LayoutMedals();
         }
 
-        void LayoutCards()
+        void LayoutMedals()
         {
-            var ordered = _cards.OrderBy(c => c.p != null ? c.p.Slot.Value : 99).ToList();
-            float w = 222f;
-            float x0 = -(ordered.Count - 1) * w * 0.5f;
-            for (int i = 0; i < ordered.Count; i++) ordered[i].rt.anchoredPosition = new Vector2(x0 + i * w, 0);
+            var ordered = _medals.OrderBy(m => m.p != null ? m.p.Slot.Value : 99).ToList();
+            float x0 = -(ordered.Count - 1) * PlayerMedal.Step * 0.5f, room = _root.rect.width;
+            // eight players on a 4:3 screen
+            _medalsRoot.localScale = Vector3.one * (room > 1f ? Mathf.Min(1f, room / (ordered.Count * PlayerMedal.Step)) : 1f);
+            for (int i = 0; i < ordered.Count; i++) ordered[i].rt.anchoredPosition = new Vector2(x0 + i * PlayerMedal.Step, 0);
         }
 
-        void UpdateCards(bool hideHearts)
+        void UpdateMedals()
         {
-            int best = _cards.Count > 0 ? _cards.Where(c => c.p != null).Select(c => c.p.Score.Value).DefaultIfEmpty(0).Max() : 0;
-            bool anyBelow = _cards.Any(c => c.p != null && c.p.Score.Value < best);
-            foreach (var c in _cards)
-            {
-                var p = c.p;
-                if (p == null) continue;
-                c.name.text = p.Name;
-                c.name.color = p.Color;
-                c.stripe.color = p.Color;
-                c.portrait.sprite = SkinPalette.Portrait(p.Skin.Value, p.Variant.Value);
-                c.portrait.color = Db.Variant(p.Variant.Value).tint;
-                int score = p.Score.Value;
-                if (c.lastScore != int.MinValue && score != c.lastScore) c.punch = 1f;
-                c.lastScore = score;
-                c.shownScore = Mathf.MoveTowards(c.shownScore, score, Time.unscaledDeltaTime * 40f);
-                c.score.text = Mathf.RoundToInt(c.shownScore).ToString();
-                c.score.color = score <= 20 ? Color.Lerp(UI.Paper, new Color(1f, 0.3f, 0.3f), Mathf.PingPong(Time.unscaledTime * 3f, 1f)) : UI.Paper;
-                c.punch = Mathf.MoveTowards(c.punch, 0, Time.unscaledDeltaTime * 3f);
-                c.score.rectTransform.localScale = Vector3.one * (1f + c.punch * 0.4f);
-                c.heartPunch = Mathf.MoveTowards(c.heartPunch, 0, Time.unscaledDeltaTime * 3f);
-                for (int i = 0; i < c.hearts.Length; i++)
-                {
-                    bool full = i < p.Hearts.Value;
-                    c.hearts[i].enabled = !hideHearts;
-                    c.hearts[i].color = full ? Color.white : new Color(0.25f, 0.2f, 0.3f, 0.8f);
-                    c.hearts[i].rectTransform.localScale = Vector3.one * (1f + c.heartPunch * 0.5f);
-                }
-                bool owner = p.IsBombOwner;
-                bool holder = p.IsHolder || owner;
-                c.bomb.enabled = holder;
-                c.bomb.color = owner ? new Color(1f, 1f, 1f, 0.45f + 0.55f * Mathf.PingPong(Time.unscaledTime * 3f, 1f)) : Color.white;
-                if (holder) c.bomb.rectTransform.localRotation = Quaternion.Euler(0, 0, Mathf.Sin(Time.unscaledTime * 12f) * 10f);
-                c.crown.enabled = anyBelow && score == best;
-                c.bg.color = p.IsYou ? new Color(0.16f, 0.12f, 0.2f, 0.95f) : UI.Ink;
-            }
+            int best = _medals.Where(m => m.p != null).Select(m => m.p.Score.Value).DefaultIfEmpty(0).Max();
+            bool anyBelow = _medals.Any(m => m.p != null && m.p.Score.Value < best);
+            foreach (var m in _medals)
+                if (m.p != null) m.Update(anyBelow && m.p.Score.Value == best);
         }
 
         // ================================================================ Loop
@@ -339,7 +286,7 @@ namespace PanicOnBoard
             bool spot = Couch.Active ? Time.unscaledTime < _spotUntil && _spotWho != null : _spotOn;
             Spotlight.Tick(spot && spotPhase, _spotWho);
 
-            UpdateCards(phase == GamePhase.Lobby);
+            if (phase != GamePhase.Lobby) UpdateMedals();
             UpdatePhaseTexts(gm, phase);
             UpdateWorld(phase);
             UpdateTransient();
@@ -353,7 +300,7 @@ namespace PanicOnBoard
         {
             _lastPhase = to;
             _lastCount = -1;
-            LayoutCards(); // a player gets his place just after he appears
+            LayoutMedals(); // a player gets his place just after he appears
             if (to == GamePhase.Playing && from == GamePhase.Countdown)
             {
                 ShowBig(Loc.T("hud.go"), new Color(1f, 0.85f, 0.3f));
@@ -453,31 +400,38 @@ namespace PanicOnBoard
             _lobby.Show(lobby);
             if (_lobbyBar.activeSelf != lobby) _lobbyBar.SetActive(lobby);
             // scores mean nothing yet, and the panels take their place: the names are above the heads
-            if (_cardsRoot.gameObject.activeSelf == lobby) _cardsRoot.gameObject.SetActive(!lobby);
-            _feedRoot.anchoredPosition = lobby ? new Vector2(-24 - _lobby.RightWidth, -264) : new Vector2(-24, -190);
+            if (_medalsRoot.gameObject.activeSelf == lobby) _medalsRoot.gameObject.SetActive(!lobby);
+            _feedRoot.anchoredPosition = lobby ? new Vector2(-24 - _lobby.RightWidth, -_lobby.MessagesTop) : new Vector2(-24, -UnderMedals);
         }
 
         /// <summary>Icon of the player's key for an action on keyboard / mouse (Options > Touches).</summary>
         static string KeyIcon(string id) => InputBindings.Icon(InputBindings.Current(InputBindings.Find(id), InputBindings.Device.Keyboard));
 
-        /// <summary>Lobby: starting and bots (host), character and outfit (fixed keys), then a taunt to try.</summary>
-        static PromptBar.Prompt[] LobbyPrompts(bool host)
+        /// <summary>Lobby: starting and the settings (host), character and outfit (fixed keys), the pause. While a gamepad is in the settings, how to use them.</summary>
+        PromptBar.Prompt[] LobbyPrompts(bool host)
         {
-            var list = new System.Collections.Generic.List<PromptBar.Prompt>();
+            if (_lobby.TakesInput) return new[]
+            {
+                new PromptBar.Prompt("", "pad_a", Loc.T("ui.choose")),
+                new PromptBar.Prompt("", "pad_b", Loc.T("lobby.up")),
+            };
+            var list = new List<PromptBar.Prompt>();
             if (host)
             {
                 list.Add(new PromptBar.Prompt("key_enter", "pad_start", "<color=#ffb050>" + Loc.T("lobby.start") + "</color>"));
-                if (Couch.Active) list.Add(new PromptBar.Prompt("key_esc", "pad_select", Loc.T("couch.settings")));
-                else
+                bool key = !InputBindings.UsedInPlay("rotate", InputBindings.Device.Keyboard), pad = !InputBindings.UsedInPlay("rotate", InputBindings.Device.Gamepad);
+                if (key || pad)
                 {
-                    list.Add(new PromptBar.Prompt("#+ #-", "", Loc.T("lobby.bots"))); // keyboard only; with a gamepad, in the pause menu
-                    list.Add(new PromptBar.Prompt("", "pad_select", Loc.T("lobby.settings")));
+                    var settings = InputBindings.Prompt("rotate", Loc.T("lobby.panel"));
+                    if (!key) settings.keyboard = new string[0];
+                    if (!pad) settings.gamepad = new string[0];
+                    list.Add(settings);
                 }
             }
             else list.Add(new PromptBar.Prompt("", "", Loc.T("hud.waiting")));
             list.Add(new PromptBar.Prompt(InputBindings.Icon("<Keyboard>/c"), "pad_lb", Loc.T("hud.character")));
             list.Add(new PromptBar.Prompt(InputBindings.Icon("<Keyboard>/v"), "pad_lt", Loc.T("pirate.outfit")));
-            list.Add(InputBindings.Prompt("taunt", Loc.T("action.taunt")));
+            list.Add(new PromptBar.Prompt("key_esc", "pad_select", Loc.T("lobby.pause")));
             return list.ToArray();
         }
 
@@ -632,9 +586,18 @@ namespace PanicOnBoard
             PlayerState asking = null;
             foreach (var p in PlayerState.Simulated)
                 if (p != null && p.IsHere && p.Controller.Input != null && p.Controller.Input.Pause.WasPressedThisFrame()) asking = p;
+            if (!_paused) _lobby.Listen();
+            // the lobby's settings are under everything: the same keys send them back up first
+            bool lobbyOpen = !_paused && _lobby.Open;
+            if (lobbyOpen || (!_paused && MenuFocus.HandledThisFrame))
+            {
+                if (lobbyOpen && asking != null && (!Couch.Active || _lobby.IsOwner(Couch.SeatOf(asking)?.device))) _lobby.SetOpen(false);
+                asking = null;
+                overPause = true;
+            }
             if (Couch.Active) UpdateCouchPause(asking, overPause);
             else if (asking != null && !overPause) SetPaused(!_paused);
-            PlayerController.UiBlocksInput = _paused;
+            PlayerController.UiBlocksInput = _paused || _lobby.TakesInput;
             if (_pause != null) foreach (var r in _pauseRefresh) r();
         }
 
@@ -646,7 +609,7 @@ namespace PanicOnBoard
             var seat = Couch.SeatOf(asking);
             // Escape always works, even if nobody plays on the keyboard
             var k = UnityEngine.InputSystem.Keyboard.current;
-            bool escape = k != null && k.escapeKey.wasPressedThisFrame && !Couch.KeyboardTaken;
+            bool escape = k != null && k.escapeKey.wasPressedThisFrame && !Couch.KeyboardTaken && (_paused || !overPause);
             if (_paused && _pausedBy != null && !_pausedBy.Ready) { _pausedBy = null; MenuFocus.OnlyFor(null); } // his gamepad is gone: the menu is everyone's
             if (!_paused)
             {
@@ -668,34 +631,61 @@ namespace PanicOnBoard
             _pause = UI.Stretch(_root, "pause");
             UI.Image(_pause, "dim", Db.white, new Color(0, 0, 0, 0.6f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(4000, 3000));
             _pauseRefresh.Clear();
-            var gm = GameManager.Instance;
-            bool lobby = gm != null && gm.Phase.Value == GamePhase.Lobby;
+            var phase = GameManager.Instance != null ? GameManager.Instance.Phase.Value : GamePhase.Lobby;
+            bool lobby = phase == GamePhase.Lobby;
             bool host = NetBootstrap.I != null && NetBootstrap.I.Net.IsServer;
-            bool hasCode = lobby && NetBootstrap.I != null && !string.IsNullOrEmpty(NetBootstrap.I.JoinInfo);
-
-            const float width = 620f, rowWidth = 420f, rowStep = 84f;
             var seat = lobby ? _pausedBy : null; // local game, in the lobby: his own device and seat
-            int rowCount = 3 + (lobby && host ? 4 : 0) + (hasCode ? 1 : 0) + (seat != null ? seat.index > 0 ? 2 : 1 : 0);
+
+            // planks hung under each other, in the middle of the page: places in pixels of the pictures, of 4 units
+            var rows = new List<(string label, System.Action act)> { (Loc.T("pause.resume"), () => SetPaused(false)) };
+            // his key for the settings is taken by a move: they are here
+            if (lobby && host && InputBindings.UsedInPlay("rotate", MenuFocus.UsingGamepad ? InputBindings.Device.Gamepad : InputBindings.Device.Keyboard))
+            {
+                var device = seat?.device;
+                rows.Add((Loc.T("lobby.settings"), () => { SetPaused(false); _lobby.SetOpen(true, device); }));
+            }
+            if (seat != null)
+            {
+                rows.Add((Loc.T("couch.change"), () => { Couch.Release(seat); SetPaused(false); }));
+                if (seat.index > 0) rows.Add((Loc.T("couch.leave"), () => { SetPaused(false); Couch.Leave(seat); }));
+            }
+            RectTransform page = null;
+            rows.Add((Loc.T("options.title"), () =>
+            {
+                // one window at a time: the pause comes back when the options close
+                page.gameObject.SetActive(false);
+                OptionsPanel.Open(_pause, () => { if (page != null) page.gameObject.SetActive(true); });
+            }));
+            rows.Add((Couch.Active ? Loc.T("couch.quit") : Loc.T("pause.leave"), () => NetBootstrap.I.Leave()));
+
+            page = MenuStage.Create(_pause, "page", true);
             bool warning = Couch.Active && !lobby;
-            float height = 136f + rowStep * rowCount + (warning ? 116f : 0f), x = (width - rowWidth) * 0.5f, y = 116f + (warning ? 116f : 0f);
-            var page = MenuStage.Create(_pause, "page", true);
-            var panel = MenuKit.Frame(page, "panel", (MenuStage.Width - width) * 0.5f, (MenuStage.Height - height) * 0.5f, width, height);
+            float step = warning ? 36f : rows.Count > 4 ? 35f : 38f, top = warning ? 126f : rows.Count > 3 ? 74f : 80f;
+            const float middle = MenuStage.Width * 0.5f / 4f;
+            foreach (float x in new[] { middle - 46f, middle + 45f })
+            {
+                LobbyPanel.Rope(page, x, 40f);
+                LobbyPanel.Rope(page, x, top + step * (rows.Count - 1) + 4f, top + step * (rows.Count - 1) - 52f);
+            }
+            var sign = MenuKit.Art("Salon/pause");
+            if (sign != null) MenuKit.Picture(page, "title", sign, (middle - 56f) * 4f, 32f * 4f, sign.rect.width * 4f, sign.rect.height * 4f);
             string title = seat != null && seat.Player != null ? seat.Player.Name : Loc.T("pause.title");
-            var titleText = MenuKit.Label(panel, title, 60, MenuKit.Ink, TextAnchor.MiddleCenter, 30, 24, width - 60, 76);
+            var titleText = MenuKit.Inked(MenuKit.Label(page, title, 72, MenuKit.Cream, TextAnchor.MiddleCenter, (middle - 52f) * 4f, 32f * 4f, 104f * 4f, 29f * 4f), 6f);
             titleText.verticalOverflow = VerticalWrapMode.Truncate;
             titleText.resizeTextForBestFit = true;
             titleText.resizeTextMinSize = 30;
-            titleText.resizeTextMaxSize = 60;
-            Button Row(string label, System.Action onClick, bool primary = false)
+            titleText.resizeTextMaxSize = 72;
+            Button resume = null;
+            for (int i = 0; i < rows.Count; i++)
             {
-                var b = MenuKit.Plank(panel, label, onClick, x, y, rowWidth, 64, 30, primary);
-                y += rowStep;
-                return b;
+                bool first = i == 0;
+                var b = LobbyPanel.Plank(page, first ? "pause_0" : i % 2 == 1 ? "pause_1" : "pause_2", rows[i].label, rows[i].act, middle - (first ? 64f : 59f), top + i * step, first ? 52 : 46, first);
+                if (first) resume = b;
             }
-            var resume = Row(Loc.T("pause.resume"), () => SetPaused(false), true);
             if (warning)
             {
-                var state = MenuKit.Label(panel, "", 28, MenuKit.Brown, TextAnchor.MiddleCenter, 40, 104, width - 80, 104, false);
+                LobbyPanel.Piece(page, "code", middle - 86f, 70f);
+                var state = MenuKit.Label(page, "", 30, MenuKit.Ink, TextAnchor.MiddleCenter, (middle - 74f) * 4f, 78f * 4f, 148f * 4f, 34f * 4f, false);
                 _pauseRefresh.Add(() =>
                 {
                     var missing = Couch.Missing;
@@ -705,75 +695,9 @@ namespace PanicOnBoard
                         : Loc.T("couch.paused");
                 });
             }
-            if (seat != null)
-            {
-                Row(Loc.T("couch.change"), () => { Couch.Release(seat); SetPaused(false); });
-                if (seat.index > 0) Row(Loc.T("couch.leave"), () => { SetPaused(false); Couch.Leave(seat); });
-            }
-
-            // lobby: the settings of the buttons on screen, reachable with a gamepad (the stick moves the pirate there)
-            if (lobby && host)
-            {
-                Row(Loc.T("pause.map", NetBootstrap.Maps[NetBootstrap.CurrentMap].Name), () =>
-                {
-                    page.gameObject.SetActive(false);
-                    OpenMaps(() => { if (page != null) page.gameObject.SetActive(true); });
-                });
-                var mode = Row("", () => GameManager.Instance?.ServerCycleMode());
-                var modeText = mode.GetComponentInChildren<Text>();
-                _pauseRefresh.Add(() => { if (GameManager.Instance != null) modeText.text = Loc.T("pause.mode", GameManager.ModeName(GameManager.Instance.Mode.Value)); });
-
-                var less = MenuKit.Plank(panel, "- Bot", () => GameManager.Instance?.ServerRemoveBot(), x, y, 204, 64, 30);
-                MenuKit.Plank(panel, "+ Bot", () => GameManager.Instance?.ServerAddBot(), x + rowWidth - 204, y, 204, 64, 30);
-                y += rowStep;
-                _pauseRefresh.Add(() => less.interactable = GameManager.Instance != null && GameManager.Instance.BotCount > 0);
-
-                var level = Row("", () => GameManager.Instance?.ServerCycleBotLevel());
-                var levelText = level.GetComponentInChildren<Text>();
-                _pauseRefresh.Add(() =>
-                {
-                    if (GameManager.Instance == null) return;
-                    levelText.text = Loc.T("pause.bots", BotBrain.LevelName(GameManager.Instance.BotLevel.Value));
-                });
-            }
-            if (hasCode) Row(Loc.T("pause.copy"), CopyJoinInfo);
-
-            Row(Loc.T("options.title"), () =>
-            {
-                // one window at a time: the pause comes back when the options close
-                page.gameObject.SetActive(false);
-                OptionsPanel.Open(_pause, () => { if (page != null) page.gameObject.SetActive(true); });
-            });
-            Row(Couch.Active ? Loc.T("couch.quit") : Loc.T("pause.leave"), () => NetBootstrap.I.Leave());
-            foreach (var r in _pauseRefresh) r();
+            foreach (var refresh in _pauseRefresh) refresh();
             // B resumes (Escape already toggles the pause)
             MenuFocus.Push(_pause, () => SetPaused(false), resume, escapeCloses: false);
-        }
-
-        /// <summary>Host, from the pause menu (gamepad): the maps, one press away.</summary>
-        void OpenMaps(System.Action onClose)
-        {
-            const float width = 1010f, height = 470f;
-            var root = UI.Stretch(_pause, "maps");
-            var panel = MenuKit.Frame(MenuStage.Create(root, "page", true), "panel", (MenuStage.Width - width) * 0.5f, (MenuStage.Height - height) * 0.5f, width, height);
-            MenuKit.Label(panel, Loc.T("pause.maps"), 52, MenuKit.Ink, TextAnchor.MiddleCenter, 0, 24, width, 66);
-            var cards = new List<MenuKit.Card>();
-            LobbyPanel.MapCards(panel, cards, 48, 108, width - 96, 30);
-            void Close()
-            {
-                if (root == null) return;
-                MenuFocus.Pop(root);
-                Destroy(root.gameObject);
-                onClose();
-            }
-            for (int i = 0; i < cards.Count; i++)
-            {
-                cards[i].SetOn(i == NetBootstrap.CurrentMap);
-                // the room moves: the pause has no reason to stay
-                if (i != NetBootstrap.CurrentMap) cards[i].button.onClick.AddListener(() => SetPaused(false));
-            }
-            MenuKit.Plank(panel, Loc.T("ui.back"), Close, (width - 320) * 0.5f, 374, 320, 64, 30, true);
-            MenuFocus.Push(root, Close, cards[NetBootstrap.CurrentMap].button);
         }
 
         // ================================================================ Results

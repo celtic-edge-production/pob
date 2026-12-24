@@ -352,9 +352,11 @@ net.version,"Version différente (hôte {0}, toi {1}).","Different version (host
 options.effects,Effets,Effects
 options.effects.value,Effets : {0},Effects: {0}
 options.fullscreen,Plein écran,Fullscreen
+options.general,Général,General
 options.language,Langue,Language
 options.music,Musique,Music
 options.music.value,Musique : {0},Music: {0}
+options.muted,Coupé,Muted
 options.picture,Image,Display
 options.resolution,Résolution,Resolution
 options.resolution.value,Résolution : {0},Resolution: {0}

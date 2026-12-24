@@ -110,6 +110,8 @@ namespace PanicOnBoard
         const float Again = 1.5f;
         /// <summary>Further than the edge of any screen.</summary>
         const float Out = 1700f;
+        /// <summary>From there, what comes from the bottom is under the edge of the page.</summary>
+        const float Low = 540f;
         /// <summary>What a tall screen (16:10, 4:3) shows above the page.</summary>
         const float Above = 380f;
 
@@ -249,6 +251,9 @@ namespace PanicOnBoard
             return Mathf.Round(height * up / Pixel) * Pixel;
         }
 
+        /// <summary>There is a big poster, and it is not the one of another page.</summary>
+        bool HasSheet => Sheet != null && Sheet.gameObject.activeSelf;
+
         /// <summary>Everything where it must be now.</summary>
         void Place()
         {
@@ -261,10 +266,10 @@ namespace PanicOnBoard
                 sheet = Out * (1f - MenuVoyage.Accelerate((_t - WallDown + 0.04f) / (SheetDown - WallDown - 0.04f)));
                 if (_t >= SheetDown && SheetTouched < 0f) SheetTouched = now;
                 head = 1f - MenuVoyage.Land((_t - 0.56f) / 0.34f);
-                foot = 420f * (1f - MenuVoyage.Land((_t - 0.95f) / 0.36f));
-                if (_t >= (Sheet != null ? FirstNail : FirstNailAlone) && _nails[0].nailed == float.MaxValue) NailAll(now, NailStep / _speed);
+                foot = Low * (1f - MenuVoyage.Land((_t - 0.95f) / 0.36f));
+                if (_t >= (HasSheet ? FirstNail : FirstNailAlone) && _nails[0].nailed == float.MaxValue) NailAll(now, NailStep / _speed);
                 if (_wall != null) Hear(1, WallDown, Db.sfx.land, 0.9f, 0.7f);
-                if (Sheet != null) Hear(2, SheetDown, Db.sfx.place, 0.9f, 0.75f);
+                if (HasSheet) Hear(2, SheetDown, Db.sfx.place, 0.9f, 0.75f);
             }
             else if (_motion == Motion.Leave)
             {
@@ -272,7 +277,7 @@ namespace PanicOnBoard
                 if (_t >= WallUp - 0.05f) Cover();
                 wall = Out * MenuVoyage.Accelerate((_t - WallUp) / (LeaveTime - WallUp));
                 head = MenuVoyage.Accelerate(_t / 0.24f);
-                foot = 420f * MenuVoyage.Accelerate(_t / 0.3f);
+                foot = Low * MenuVoyage.Accelerate(_t / 0.3f);
                 sheet = -Out * MenuVoyage.Accelerate(_t / 0.46f);
                 Hear(1, 0f, Db.sfx.whoosh, 0.5f, 1f);
             }

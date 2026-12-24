@@ -1872,6 +1872,14 @@ MonoBehaviour:
     m_Localized: "troph\xE9es \xE0 bord"
     m_Metadata:
       m_Items: []
+  - m_Id: 150455214346240
+    m_Localized: "G\xE9n\xE9ral"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 150455327592448
+    m_Localized: "Coup\xE9"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

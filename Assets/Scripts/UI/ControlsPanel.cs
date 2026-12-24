@@ -45,12 +45,22 @@ namespace PanicOnBoard
             return root;
         }
 
+        /// <summary>Colours of the rows, and the size of their names.</summary>
+        internal struct Look
+        {
+            public Color text, line, fill, locked;
+            public int size;
+        }
+
+        static readonly Look OnPaper = new Look { text = MenuKit.Ink, line = MenuKit.SandLine, fill = MenuKit.Field, locked = MenuKit.Brown, size = 26 };
+
         /// <summary>
         /// One row per action in <paramref name="panel"/>. <paramref name="screen"/>: what the "press a key" window covers.
         /// Returns the first key's button, and what shows every key again.
         /// </summary>
-        internal static (Button first, Action refresh) Rows(Transform panel, RectTransform screen, Text message, float labelX, float keyX, float keyW, float padX, float padW, float top, float step)
+        internal static (Button first, Action refresh) Rows(Transform panel, RectTransform screen, Text message, float labelX, float keyX, float keyW, float padX, float padW, float top, float step, Look? style = null)
         {
+            var look = style ?? OnPaper;
             var refreshers = new List<Action>();
             void RefreshAll() { foreach (var r in refreshers) r(); }
             Button first = null;
@@ -58,23 +68,23 @@ namespace PanicOnBoard
             foreach (var entry in InputBindings.Entries)
             {
                 var e = entry;
-                MenuKit.Label(panel, e.label, 26, MenuKit.Ink, TextAnchor.MiddleLeft, labelX, y, keyX - labelX - 16, 48);
-                var kb = KeyButton(panel, keyX, y, keyW);
+                MenuKit.Label(panel, e.label, look.size, look.text, TextAnchor.MiddleLeft, labelX, y, keyX - labelX - 16, 48);
+                var kb = KeyButton(panel, keyX, y, keyW, look);
                 kb.button.onClick.AddListener(() => Listen(screen, e, InputBindings.Device.Keyboard, message, RefreshAll));
                 refreshers.Add(() => Show(kb, InputBindings.Current(e, InputBindings.Device.Keyboard)));
                 if (first == null) first = kb.button;
                 if (e.part == null)
                 {
-                    var pad = KeyButton(panel, padX, y, padW);
+                    var pad = KeyButton(panel, padX, y, padW, look);
                     pad.button.onClick.AddListener(() => Listen(screen, e, InputBindings.Device.Gamepad, message, RefreshAll));
                     refreshers.Add(() => Show(pad, InputBindings.Current(e, InputBindings.Device.Gamepad)));
                 }
                 else
                 {
                     // always the stick and the d-pad: shown locked, not as a button
-                    var cell = MenuKit.Block(panel, "locked", MenuKit.Sand, padX, y, padW, 48);
-                    MenuKit.Picture(cell.transform, "lock", Db.lockIcon, 14, 10, 24, 27).color = MenuKit.Brown;
-                    MenuKit.Label(cell.transform, Loc.T("keys.stick"), 22, MenuKit.Brown, TextAnchor.MiddleCenter, 38, 0, padW - 44, 48, false);
+                    var cell = MenuKit.Block(panel, "locked", style != null ? look.fill : MenuKit.Sand, padX, y, padW, 48);
+                    MenuKit.Picture(cell.transform, "lock", Db.lockIcon, 14, 10, 24, 27).color = look.locked;
+                    MenuKit.Label(cell.transform, Loc.T("keys.stick"), 22, look.locked, TextAnchor.MiddleCenter, 38, 0, padW - 44, 48, false);
                 }
                 y += step;
             }
@@ -89,11 +99,12 @@ namespace PanicOnBoard
             public Text text;
         }
 
-        static KeyCell KeyButton(Transform panel, float x, float y, float width)
+        static KeyCell KeyButton(Transform panel, float x, float y, float width, Look look)
         {
             var card = MenuKit.MakeCard(panel, "key", null, x, y, width, 48);
-            card.fill.color = MenuKit.Field;
-            var cell = new KeyCell { button = card.button, text = MenuKit.Label(card.Root, "", 24, MenuKit.Ink, TextAnchor.MiddleCenter, 0, 0, width, 48) };
+            card.line.color = look.line;
+            card.fill.color = look.fill;
+            var cell = new KeyCell { button = card.button, text = MenuKit.Label(card.Root, "", 24, look.text, TextAnchor.MiddleCenter, 0, 0, width, 48) };
             cell.icon = UI.Image(card.Root, "icon", null, Color.white, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(36, 36));
             cell.icon.preserveAspect = true;
             cell.icon.raycastTarget = false;

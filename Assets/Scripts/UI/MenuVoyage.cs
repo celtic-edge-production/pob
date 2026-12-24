@@ -8,17 +8,17 @@ using UnityEngine.UI;
 namespace PanicOnBoard
 {
     /// <summary>
-    /// The scenery of the main menu with the islands: one wide place, and a camera that travels between its three stops. The options are on an
-    /// island on the left, the title in the middle, the open sea on the right. For "Jouer" the player's pirate jumps in
+    /// The scenery of the main menu with the islands: one wide place, and a camera that travels between its two stops: the title on its
+    /// island, and the open sea on the right. For "Jouer" the player's pirate jumps in
     /// his boat and leaves the island; the boat stays on the left of the page, and crosses the screen when a room is chosen (<see cref="Depart"/>). Far things move less than near ones. Pressing a
     /// key, a button or the mouse during a trip ends it at once.
     /// Everything is computed from the time since the trip began (<see cref="Evaluate"/>): skipping is only jumping to the end.
     /// </summary>
     public class MenuVoyage : MonoBehaviour
     {
-        public enum Stop { Options = -1, Home = 0, Play = 1 }
+        public enum Stop { Home = 0, Play = 1 }
 
-        enum Trip { None, HomeToOptions, OptionsToHome, HomeToPlay, PlayToHome, Depart, ComeBack }
+        enum Trip { None, HomeToPlay, PlayToHome, Depart, ComeBack }
 
         /// <summary>Distance between two stops, in units of the page.</summary>
         const float Leg = 2100f;
@@ -27,7 +27,7 @@ namespace PanicOnBoard
         const float BoatX = 1412f, BoatY = 843f, BoatWidth = 480f, BoatHeight = 156f, OtherX = -920f;
 
         // how long each trip lasts, titles and pages included
-        const float OptionsTime = 0.85f, JumpTime = 0.42f, GoTime = 1.47f, BackTime = 1.42f, DepartTime = 1.7f, ComeBackTime = 1.3f;
+        const float JumpTime = 0.42f, GoTime = 1.47f, BackTime = 1.42f, DepartTime = 1.7f, ComeBackTime = 1.3f;
 
         /// <summary>Something that comes down from the top of the screen when the camera arrives at its stop, and goes back up when it leaves.</summary>
         class Drop
@@ -64,9 +64,6 @@ namespace PanicOnBoard
         /// <summary>Where the title's signs are planted (moves with the island).</summary>
         public RectTransform HomeLand { get; private set; }
 
-        /// <summary>Where the options' signs and sheet are (moves with their island).</summary>
-        public RectTransform OptionsLand { get; private set; }
-
         /// <summary>The pirate; his parent is placed at his feet, for the name above his head.</summary>
         public Image Pirate => _pirate;
         public RectTransform PirateSpot => _carrier;
@@ -90,12 +87,10 @@ namespace PanicOnBoard
             _backdrop = SeaBackdrop.Create(_world);
 
             var land = Layer("land", 1f);
-            // another boat, off the options' island
+            // another boat, far on the left (only very wide screens see it)
             var other = _other = MenuKit.Group(land, "other-boat", OtherX, BoatY, BoatWidth, BoatHeight);
             MenuKit.Animated(other, MenuKit.Sheet("sail", 8, 9f), 174, -282);
             MenuKit.Animated(other, MenuKit.Sheet("boat", 6, 8f), 0, 0);
-            MenuKit.Picture(land, "options-island", MenuKit.Art("isle_options"), -Leg, 0, 1920, 1080);
-            MenuKit.Animated(land, MenuKit.Sheet("palm", 4, 6f), 36 - Leg, 344);
             MenuKit.Animated(land, MenuKit.Sheet("flag", 9, 10f), 858, 93);
             MenuKit.Picture(land, "home-island", MenuKit.Art("isle_home"), 0, 0, 1920, 1080);
             HomeLand = MenuKit.Group(land, "home-land", 0, 0, MenuStage.Width, MenuStage.Height);
@@ -121,8 +116,6 @@ namespace PanicOnBoard
                 MenuKit.Block(wake, "foam", MenuKit.Field, -42, 129, 60, 6),
             };
             _hulls = new[] { mast, hull, wake };
-
-            OptionsLand = MenuKit.Group(Layer("options", 1f), "options-land", -Leg, 0, MenuStage.Width, MenuStage.Height);
 
             Blocker = UI.Stretch(_root, "blocker");
             var glass = Blocker.gameObject.AddComponent<Image>();
@@ -196,7 +189,7 @@ namespace PanicOnBoard
         /// <summary>Travels to a stop next to the current one; <paramref name="arrived"/> runs at the end.</summary>
         public void Go(Stop to, Action arrived)
         {
-            var trip = to == Stop.Options ? Trip.HomeToOptions : to == Stop.Play ? Trip.HomeToPlay : _stop == Stop.Play ? Trip.PlayToHome : Trip.OptionsToHome;
+            var trip = to == Stop.Play ? Trip.HomeToPlay : Trip.PlayToHome;
             _stop = to;
             Begin(trip, arrived);
         }
@@ -241,8 +234,7 @@ namespace PanicOnBoard
                 case Trip.HomeToPlay: return GoTime;
                 case Trip.PlayToHome: return BackTime;
                 case Trip.Depart: return DepartTime;
-                case Trip.ComeBack: return ComeBackTime;
-                default: return OptionsTime;
+                default: return ComeBackTime;
             }
         }
 
@@ -304,8 +296,6 @@ namespace PanicOnBoard
             var pose = _idle;
             switch (_trip)
             {
-                case Trip.HomeToOptions: _camera = -Leg * Curve(t / OptionsTime); break;
-                case Trip.OptionsToHome: _camera = -Leg * (1f - Curve(t / OptionsTime)); break;
                 case Trip.HomeToPlay:
                 {
                     float jump = Mathf.Clamp01((t - 0.08f) / JumpTime), trip = Curve((t - 0.42f) / 1.05f);
@@ -410,7 +400,6 @@ namespace PanicOnBoard
         {
             switch (_trip)
             {
-                case Trip.OptionsToHome: return Stop.Options;
                 case Trip.PlayToHome: case Trip.Depart: return Stop.Play;
                 default: return Stop.Home;
             }

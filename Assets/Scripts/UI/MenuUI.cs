@@ -8,21 +8,20 @@ using UnityEngine.UI;
 namespace PanicOnBoard
 {
     /// <summary>
-    /// Main menu, three screens over a scenery: the title (<see cref="SignMenu"/>), "Jouer" (create or join a room, by Steam code,
-    /// Relay in the editor, or IP address; or a local game on this screen) and "Mon pirate" (name, character, outfit, level). The scenery is chosen in GameConfig. With
-    /// the islands, the camera travels from the title to "Jouer" and to the options (<see cref="MenuVoyage"/>).
+    /// Main menu, over a scenery: the title (<see cref="SignMenu"/>), "Jouer" (create or join a room, by Steam code,
+    /// Relay in the editor, or IP address; or a local game on this screen) "Mon pirate" (name, character, outfit, level), "Succès" and the options. The scenery is chosen in GameConfig. With
+    /// the islands, the camera travels from the title to "Jouer" (<see cref="MenuVoyage"/>). The other pages are in the hold (<see cref="WallPage"/>).
     /// </summary>
     public class MenuUI : MonoBehaviour
     {
         const float BarHeight = 66f;
         static readonly Color BarColor = new Color(MenuKit.Ink.r, MenuKit.Ink.g, MenuKit.Ink.b, 0.9f);
 
-        RectTransform _root, _home, _homePage, _play, _pirate, _achievements, _homeDecor, _toast, _homeFocus, _playPage;
+        RectTransform _root, _home, _homePage, _play, _pirate, _achievements, _options, _homeDecor, _toast, _homeFocus, _playPage;
         MenuVoyage _voyage;
-        RectTransform _options; // only with the islands: elsewhere, the options are a window
         OptionsPage _optionsPage;
         CreditsPage _credits;
-        GameObject _homeBar, _playBar, _optionsBar;
+        GameObject _homeBar, _playBar;
         SignMenu _signs;
         Text _toastText;
 
@@ -70,11 +69,11 @@ namespace PanicOnBoard
             Show(_home);
             AudioFx.Music(Db.sfx.music);
 
-            if (_backToOptions && _voyage != null)
+            if (_backToOptions)
             {
-                _optionsPage.OpenPicture();
-                Travel(_options, MenuVoyage.Stop.Options);
-                _voyage.Skip();
+                OpenWall(_options);
+                _optionsPage.Skip();
+                _optionsPage.StartOnLanguage();
             }
             _backToOptions = false;
 
@@ -95,23 +94,18 @@ namespace PanicOnBoard
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
             _home.gameObject.SetActive(screen == _home);
             _play.gameObject.SetActive(screen == _play);
-            if (_options != null) _options.gameObject.SetActive(screen == _options);
-            if (_voyage != null)
-            {
-                // the buttons of the places out of sight must not be reachable with the arrows or a gamepad
-                _voyage.HomeLand.gameObject.SetActive(screen == _home);
-                _voyage.OptionsLand.gameObject.SetActive(screen == _options);
-            }
+            // the buttons of the places out of sight must not be reachable with the arrows or a gamepad
+            if (_voyage != null) _voyage.HomeLand.gameObject.SetActive(screen == _home);
+            _options.gameObject.SetActive(screen == _options);
             _pirate.gameObject.SetActive(screen == _pirate);
             _achievements.gameObject.SetActive(screen == _achievements);
-            _homeDecor.gameObject.SetActive(screen != _pirate && screen != _achievements);
-            foreach (var bar in new[] { _homeBar, _playBar, _optionsBar }) if (bar != null) bar.SetActive(true);
+            _homeDecor.gameObject.SetActive(screen == _home || screen == _play);
+            foreach (var bar in new[] { _homeBar, _playBar }) bar.SetActive(true);
             if (screen == _home)
             {
                 RefreshTag();
                 MenuFocus.Push(_homeFocus, null, _signs.Current);
             }
-            else if (screen == _options) MenuFocus.Push(_voyage.OptionsLand, Back, _optionsPage.Current);
             else if (screen == _play)
             {
                 RefreshOnline();
@@ -127,6 +121,7 @@ namespace PanicOnBoard
             if (_busy) return;
             if (_pirate.gameObject.activeSelf) CloseWall(_pirate);
             else if (_achievements.gameObject.activeSelf) CloseWall(_achievements);
+            else if (_options.gameObject.activeSelf) CloseWall(_options);
             else if (_voyage != null) Travel(_home, MenuVoyage.Stop.Home);
             else Show(_home);
         }
@@ -157,7 +152,7 @@ namespace PanicOnBoard
             MenuFocus.Push(page.Blocker, page.Skip);
         }
 
-        WallPage PageOf(RectTransform screen) => screen == _pirate ? (WallPage)_piratePage : _achievementsPage;
+        WallPage PageOf(RectTransform screen) => screen == _pirate ? (WallPage)_piratePage : screen == _options ? (WallPage)_optionsPage : _achievementsPage;
 
         /// <summary>The title behind the wall: only there while some of it can be seen.</summary>
         void ShowHome(bool there)
@@ -180,25 +175,12 @@ namespace PanicOnBoard
             SetStatus(null);
             if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
             if (screen == _play) RefreshOnline();
-            if (screen == _options) _optionsPage.Refresh();
             screen.gameObject.SetActive(true);
             _homeBar.SetActive(screen == _home);
             _playBar.SetActive(screen == _play);
-            _optionsBar.SetActive(screen == _options);
             if (screen == _home) _voyage.HomeLand.gameObject.SetActive(true);
-            if (screen == _options) _voyage.OptionsLand.gameObject.SetActive(true);
             _voyage.Go(stop, () => Show(screen));
             MenuFocus.Push(_voyage.Blocker, _voyage.Skip);
-        }
-
-        void OpenOptions()
-        {
-            if (_voyage != null) { Travel(_options, MenuVoyage.Stop.Options); return; }
-            // no sign stays selected behind the window: Enter would press it again
-            if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
-            // the title and the signs make room for the window; the scenery and the pirate stay
-            _homePage.gameObject.SetActive(false);
-            OptionsPanel.Open(_root, () => { if (_homePage != null) _homePage.gameObject.SetActive(true); });
         }
 
         static bool _backToOptions;
@@ -240,9 +222,7 @@ namespace PanicOnBoard
             var right = new Vector2(1, 0.5f);
             if (!back)
             {
-                // without the islands there is no "Crédits" sign: they are written here
-                string credits = _voyage != null ? "" : "  ·  " + Loc.T("menu.credits.line");
-                UI.Text(bar, "v" + Application.version + credits, 22, UI.Muted, TextAnchor.MiddleRight, right, right, new Vector2(-48, 0), new Vector2(1000, 40), false, false);
+                UI.Text(bar, "v" + Application.version, 22, UI.Muted, TextAnchor.MiddleRight, right, right, new Vector2(-48, 0), new Vector2(1000, 40), false, false);
                 return bar.gameObject;
             }
             var b = MenuKit.Plank(bar, Loc.T("ui.back"), Back, 0, 0, 240, 54, 30);
@@ -358,7 +338,7 @@ namespace PanicOnBoard
             _signs = SignMenu.Create(_homeFocus, isle ? _voyage.HomeLand : stage);
             var entries = new (string label, System.Action action)[]
             {
-                (Loc.T("menu.play"), OpenPlay), (Loc.T("menu.pirate"), () => OpenWall(_pirate)), (Loc.T("menu.achievements"), () => OpenWall(_achievements)), (Loc.T("options.title"), OpenOptions), (Loc.T("menu.quit"), Quit),
+                (Loc.T("menu.play"), OpenPlay), (Loc.T("menu.pirate"), () => OpenWall(_pirate)), (Loc.T("menu.achievements"), () => OpenWall(_achievements)), (Loc.T("options.title"), () => OpenWall(_options)), (Loc.T("menu.quit"), Quit),
             };
             float top = hold ? 384 : 365;
             for (int i = 0; i < entries.Length; i++)
@@ -458,17 +438,6 @@ namespace PanicOnBoard
             _playBar = Bar(_play, true, new PromptBar.Prompt("", "pad_dpad", Loc.T("ui.choose")), new PromptBar.Prompt("mouse_left", "pad_a", Loc.T("ui.confirm")), new PromptBar.Prompt("key_esc", "pad_b", Loc.T("ui.back")));
             // the page goes up to let the boat cross the screen
             if (_voyage != null) _voyage.AddDrop(_playPage, MenuVoyage.Stop.Play, 1200, 0.8f, 0.6f);
-        }
-
-        void BuildOptions()
-        {
-            if (_voyage == null) return;
-            _options = NewScreen("options", false);
-            var title = MenuKit.Group(MenuStage.Create(_options, "page"), "title", 84, 44, 480, 120);
-            MenuKit.Inked(MenuKit.Label(title, Loc.T("options.title"), 104, MenuKit.Cream, TextAnchor.MiddleLeft, 0, 0, 480, 104));
-            _voyage.AddDrop(title, MenuVoyage.Stop.Options, 200, 0.62f, 0.45f);
-            _optionsPage = OptionsPage.Create(_voyage.OptionsLand, _root, OpenCredits, ChangeLanguage);
-            _optionsBar = Bar(_options, true, new PromptBar.Prompt("", "pad_dpad", Loc.T("ui.choose")), new PromptBar.Prompt("mouse_left", "pad_a", Loc.T("ui.confirm")), new PromptBar.Prompt("key_esc", "pad_b", Loc.T("ui.back")));
         }
 
         MenuKit.Card Tab(Transform parent, string label, float x, System.Action onClick)
@@ -622,7 +591,7 @@ namespace PanicOnBoard
             _toastText.color = error ? new Color(1f, 0.65f, 0.55f) : MenuKit.Cream;
         }
 
-        // ---------------------------------------------------------------- "Mon pirate" and "Succès"
+        // ---------------------------------------------------------------- In the hold: "Mon pirate", "Succès" and the options
 
         void BuildPirate()
         {
@@ -638,6 +607,14 @@ namespace PanicOnBoard
             var page = Wall(_achievements, "mur_succes", out var wall, out var decor);
             var prompts = new List<PromptBar.Prompt> { new PromptBar.Prompt("mouse_left", "pad_dpad", Loc.T("ui.choose")), new PromptBar.Prompt("key_esc", "pad_b", Loc.T("ui.back")) };
             FinishWall(_achievements, wall, _achievementsPage = AchievementsPage.Create(page, decor), prompts);
+        }
+
+        void BuildOptions()
+        {
+            _options = NewScreen("options", false);
+            var page = Wall(_options, "mur_options", out var wall, out var decor);
+            var prompts = new List<PromptBar.Prompt> { new PromptBar.Prompt("", "pad_dpad", Loc.T("ui.choose")), new PromptBar.Prompt("mouse_left", "pad_a", Loc.T("ui.confirm")), new PromptBar.Prompt("key_esc", "pad_b", Loc.T("ui.back")) };
+            FinishWall(_options, wall, _optionsPage = OptionsPage.Create(page, decor, _options, OpenCredits, ChangeLanguage), prompts);
         }
 
         /// <summary>The wall of a <see cref="WallPage"/>: the hold of the ship. Returns where what hangs on it goes.</summary>

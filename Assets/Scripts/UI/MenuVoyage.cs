@@ -1,8 +1,5 @@
-using System;
 using System.Collections.Generic;
-using System.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace PanicOnBoard
@@ -12,14 +9,10 @@ namespace PanicOnBoard
     /// island, and the open sea on the right. For "Jouer" the player's pirate jumps in
     /// his boat and leaves the island; the boat stays on the left of the page, and crosses the screen when a room is chosen (<see cref="Depart"/>). Far things move less than near ones. Pressing a
     /// key, a button or the mouse during a trip ends it at once.
-    /// Everything is computed from the time since the trip began (<see cref="Evaluate"/>): skipping is only jumping to the end.
+    /// The trips themselves: <see cref="MenuTrip"/>.
     /// </summary>
-    public class MenuVoyage : MonoBehaviour
+    public class MenuVoyage : MenuTrip
     {
-        public enum Stop { Home = 0, Play = 1 }
-
-        enum Trip { None, HomeToPlay, PlayToHome, Depart, ComeBack }
-
         /// <summary>Distance between two stops, in units of the page.</summary>
         const float Leg = 2100f;
         // the pirate on his island (feet), how far the boat's deck is from there, and how far the boat sails in the world
@@ -29,19 +22,7 @@ namespace PanicOnBoard
         // how long each trip lasts, titles and pages included
         const float JumpTime = 0.42f, GoTime = 1.47f, BackTime = 1.42f, DepartTime = 1.7f, ComeBackTime = 1.3f;
 
-        /// <summary>Something that comes down from the top of the screen when the camera arrives at its stop, and goes back up when it leaves.</summary>
-        class Drop
-        {
-            public RectTransform rect;
-            public Vector2 rest;
-            public Stop stop;
-            public float height, delay, duration;
-            public Image veil;
-            public float veilAlpha, shown;
-        }
-
         readonly List<(RectTransform rect, float factor)> _layers = new List<(RectTransform, float)>();
-        readonly List<Drop> _drops = new List<Drop>();
         RectTransform _root, _world, _other, _ship, _foamShip, _carrier;
         RectTransform[] _hulls;
         SeaBackdrop _backdrop;
@@ -50,25 +31,11 @@ namespace PanicOnBoard
         SpriteAnim _idle, _jump, _fall;
         float _look = 1f;
 
-        Trip _trip;
-        Stop _stop;
-        float _t, _camera, _away;
-        int _frame;
-        bool _ending, _jumped, _landed;
-        Action _arrived;
-        TaskCompletionSource<bool> _departed;
+        float _camera, _away;
+        bool _jumped, _landed;
 
-        /// <summary>Covers the screen during a trip: nothing can be clicked under it.</summary>
-        public RectTransform Blocker { get; private set; }
-
-        /// <summary>Where the title's signs are planted (moves with the island).</summary>
-        public RectTransform HomeLand { get; private set; }
-
-        /// <summary>The pirate; his parent is placed at his feet, for the name above his head.</summary>
-        public Image Pirate => _pirate;
-        public RectTransform PirateSpot => _carrier;
-
-        public bool Moving => _trip != Trip.None;
+        public override Image Pirate => _pirate;
+        public override RectTransform PirateSpot => _carrier;
 
         // ---------------------------------------------------------------- Scenery
 
@@ -117,11 +84,7 @@ namespace PanicOnBoard
             };
             _hulls = new[] { mast, hull, wake };
 
-            Blocker = UI.Stretch(_root, "blocker");
-            var glass = Blocker.gameObject.AddComponent<Image>();
-            glass.color = new Color(0, 0, 0, 0);
-            glass.raycastTarget = true;
-            Blocker.gameObject.SetActive(false);
+            MakeBlocker(_root);
             Evaluate();
         }
 
@@ -142,7 +105,7 @@ namespace PanicOnBoard
         }
 
         /// <summary>The player's character and outfit.</summary>
-        public void Dress(int skin, int variant)
+        public override void Dress(int skin, int variant)
         {
             _look = GameDatabase.I.Skin(skin).facesRight ? 1f : -1f;
             _idle = SkinPalette.Get(skin, variant, AnimKey.Idle);
@@ -163,71 +126,9 @@ namespace PanicOnBoard
             MenuKit.Animate(_pirate, anim);
         }
 
-        /// <summary>
-        /// Makes a title or a page come down when the camera arrives at <paramref name="stop"/>. <paramref name="veil"/>: what darkens the scenery behind it.
-        /// </summary>
-        public void AddDrop(RectTransform rect, Stop stop, float height, float delay, float duration, Image veil = null)
-        {
-            var d = new Drop { rect = rect, rest = rect.anchoredPosition, stop = stop, height = height, delay = delay, duration = duration, veil = veil };
-            if (veil != null) d.veilAlpha = veil.color.a;
-            _drops.Add(d);
-            Place(d, stop == _stop ? 1f : 0f);
-        }
+        protected override void Started() => _jumped = _landed = false;
 
-        static void Place(Drop d, float shown)
-        {
-            d.shown = shown;
-            d.rect.anchoredPosition = d.rest + new Vector2(0, d.height * (1f - shown));
-            if (d.veil == null) return;
-            var c = d.veil.color;
-            c.a = d.veilAlpha * Mathf.Clamp01(shown);
-            d.veil.color = c;
-        }
-
-        // ---------------------------------------------------------------- Trips
-
-        /// <summary>Travels to a stop next to the current one; <paramref name="arrived"/> runs at the end.</summary>
-        public void Go(Stop to, Action arrived)
-        {
-            var trip = to == Stop.Play ? Trip.HomeToPlay : Trip.PlayToHome;
-            _stop = to;
-            Begin(trip, arrived);
-        }
-
-        /// <summary>The page goes up and the pirate sails away. The task ends when he is out of sight (or when the menu is gone).</summary>
-        public Task Depart()
-        {
-            _departed = new TaskCompletionSource<bool>();
-            Begin(Trip.Depart, null);
-            return _departed.Task;
-        }
-
-        /// <summary>The room could not be reached: the pirate and the page come back.</summary>
-        public void ComeBack(Action arrived) => Begin(Trip.ComeBack, arrived);
-
-        /// <summary>Ends the trip at once.</summary>
-        public void Skip()
-        {
-            if (!Moving || _ending) return;
-            _t = Length(_trip);
-            Evaluate();
-            // the stop's buttons only come back on the next image: the key that skips must not press one of them
-            _ending = true;
-            _frame = Time.frameCount;
-        }
-
-        void Begin(Trip trip, Action arrived)
-        {
-            _trip = trip;
-            _arrived = arrived;
-            _t = 0f;
-            _frame = Time.frameCount;
-            _ending = _jumped = _landed = false;
-            Blocker.gameObject.SetActive(true);
-            Evaluate();
-        }
-
-        static float Length(Trip trip)
+        protected override float Length(Trip trip)
         {
             switch (trip)
             {
@@ -238,58 +139,10 @@ namespace PanicOnBoard
             }
         }
 
-        void Update()
-        {
-            if (_trip == Trip.None) { Apply(); return; }
-            if (_ending)
-            {
-                if (Time.frameCount > _frame) End();
-                return;
-            }
-            // a slow image (a loading) must not eat the trip
-            _t += Mathf.Min(Time.unscaledDeltaTime, 0.05f);
-            Evaluate();
-            bool last = _t >= Length(_trip) && DropsArrived();
-            if (last) End();
-            else if (Time.frameCount > _frame && SkipPressed()) Skip();
-        }
-
-        void End()
-        {
-            var trip = _trip;
-            _t = 100f;
-            Evaluate();
-            _trip = Trip.None;
-            _ending = false;
-            // gone: the screen stays covered until the arena is loaded, or until he comes back
-            if (trip == Trip.Depart)
-            {
-                _departed?.TrySetResult(true);
-                return;
-            }
-            Blocker.gameObject.SetActive(false);
-            var done = _arrived;
-            _arrived = null;
-            done?.Invoke();
-        }
-
-        // nobody waits forever for a boat that no longer exists
-        void OnDestroy() => _departed?.TrySetResult(false);
-
-        internal static bool SkipPressed()
-        {
-            var m = Mouse.current;
-            if (m != null && m.leftButton.wasPressedThisFrame) return true;
-            var k = Keyboard.current;
-            if (k != null && (k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame || k.spaceKey.wasPressedThisFrame)) return true;
-            var g = Gamepad.current;
-            return g != null && g.buttonSouth.wasPressedThisFrame;
-        }
-
         // ---------------------------------------------------------------- Movement
 
         /// <summary>Places everything for the time <see cref="_t"/> of the current trip.</summary>
-        void Evaluate()
+        protected override void Evaluate()
         {
             float t = _t, sail = 0f, onBoard = 0f, rise = 0f, hullLook = 1f, look = 1f, dip = 0f, foam = 0f;
             _away = 0f;
@@ -364,7 +217,7 @@ namespace PanicOnBoard
         Vector2 _carrierAt = new Vector2(PirateX, -PirateFeet);
 
         /// <summary>Puts the planes, the boat and the pirate where they are now; the boat always rocks a little.</summary>
-        void Apply()
+        protected override void Apply()
         {
             _backdrop.Camera = _camera;
             foreach (var (rect, factor) in _layers) rect.anchoredPosition = new Vector2(-_camera * factor, 0);
@@ -384,8 +237,7 @@ namespace PanicOnBoard
             return MenuStage.Width * 0.5f + _root.rect.width / scale * 0.5f - (BoatX + Sail - Leg) + 130f; // and the name with it
         }
 
-        // Title or page: 0 above the screen, 1 in place.
-        float DropAt(Drop d, float t)
+        protected override float DropAt(Drop d, float t)
         {
             bool leaves = _trip == Trip.Depart || d.stop != _stop;
             // what was not there stays away
@@ -394,23 +246,7 @@ namespace PanicOnBoard
         }
 
         // on the way back from the sea, the title waits for the flag to have passed
-        float DropDelay(Drop d) => _trip == Trip.PlayToHome ? d.delay + 0.28f : _trip == Trip.ComeBack ? 0.3f : d.delay;
-
-        Stop From()
-        {
-            switch (_trip)
-            {
-                case Trip.PlayToHome: case Trip.Depart: return Stop.Play;
-                default: return Stop.Home;
-            }
-        }
-
-        bool DropsArrived()
-        {
-            if (_trip == Trip.Depart) return true;
-            foreach (var d in _drops) if (d.stop == _stop && _t < DropDelay(d) + d.duration) return false;
-            return true;
-        }
+        protected override float DropDelay(Drop d) => _trip == Trip.PlayToHome ? d.delay + 0.28f : _trip == Trip.ComeBack ? 0.3f : d.delay;
 
         void Sounds(bool jumped, bool landed)
         {
@@ -422,30 +258,6 @@ namespace PanicOnBoard
         }
 
         // ---------------------------------------------------------------- Curves, all from 0 to 1
-
-        /// <summary>The camera: a gentle start, a long slowing down (cubic-bezier .6, 0, .2, 1).</summary>
-        static float Curve(float x)
-        {
-            x = Mathf.Clamp01(x);
-            if (x <= 0f || x >= 1f) return x;
-            float low = 0f, high = 1f;
-            for (int i = 0; i < 16; i++)
-            {
-                float s = (low + high) * 0.5f, r = 1f - s;
-                if (3f * r * r * s * 0.6f + 3f * r * s * s * 0.2f + s * s * s < x) low = s; else high = s;
-            }
-            float u = (low + high) * 0.5f;
-            return 3f * (1f - u) * u * u + u * u * u;
-        }
-
-        internal static float Accelerate(float x) { x = Mathf.Clamp01(x); return x * x; }
-
-        /// <summary>Comes down fast, goes a hair too far and settles.</summary>
-        internal static float Land(float x)
-        {
-            x = Mathf.Clamp01(x) - 1f;
-            return 1f + 1.9f * x * x * x + 0.9f * x * x;
-        }
 
         /// <summary>Height during a jump that peaks at <paramref name="top"/> (0-1) and goes from one ground to another.</summary>
         static float Jump(float x, float top, float height, float from, float to)

@@ -9,7 +9,7 @@ namespace PanicOnBoard
     /// <summary>
     /// The title screen's menu: wooden signs, one of them always selected and marked by a lit bomb. The mouse,
     /// the arrow keys and a gamepad all move the same selection. With <see cref="tabs"/>, the signs of the options: the orange one
-    /// is the open page and only changes with a click; the bomb shows the gamepad's selection.
+    /// is the open page and only changes with a click; the bomb shows the gamepad's selection. On the ship (<see cref="AddHung"/>), no bomb: orange and moved to the right is enough.
     /// </summary>
     public class SignMenu : MonoBehaviour
     {
@@ -49,7 +49,27 @@ namespace PanicOnBoard
         public void Add(string label, Action onClick, float x, float y, float w, float h, int fontSize, bool big, bool arrow, bool page = true)
         {
             string art = (arrow ? "sign_" : "plank") + (arrow ? (big ? "big" : "mid") : (big ? "_big" : ""));
-            var s = new Sign { off = MenuKit.Art(art), on = MenuKit.Art(art + "_on"), pos = new Vector2(x, -y), shift = arrow ? 24f : 0f };
+            var s = Make(label, onClick, art, x, y, w, h, arrow ? 24f : 0f, page);
+            Write(s, label, fontSize, arrow ? TextAnchor.MiddleLeft : TextAnchor.MiddleCenter, arrow ? 48 : 0, arrow ? w - 48 : w, h - 6);
+            // the bomb's body, in the lower part of its picture, is level with the middle of the sign
+            s.bomb = MenuKit.Animated(s.image.transform, MenuKit.Sheet("bomb", 10, 16f), arrow ? w + 16 : -96, h * 0.5f - 75f, 2f);
+            s.bomb.gameObject.SetActive(false);
+            Added(s);
+        }
+
+        /// <summary>A plank hung under the others. Its picture, in pixels of the ship, has its shadow (3 pixels) on the right and below.</summary>
+        public void AddHung(string label, Action onClick, string art, float x, float y, int fontSize)
+        {
+            var sprite = MenuKit.Art(art);
+            var size = sprite != null ? sprite.rect.size * MenuShip.Px : new Vector2(484, 124);
+            var s = Make(label, onClick, art, x, y, size.x, size.y, 24f, true);
+            Write(s, label, fontSize, TextAnchor.MiddleLeft, 56, size.x - 80, size.y - 16);
+            Added(s);
+        }
+
+        Sign Make(string label, Action onClick, string art, float x, float y, float w, float h, float shift, bool page)
+        {
+            var s = new Sign { off = MenuKit.Art(art), on = MenuKit.Art(art + "_on"), pos = new Vector2(x, -y), shift = shift };
             s.image = MenuKit.Picture(transform, "sign-" + label, s.off, x, y, w, h);
             s.image.raycastTarget = true;
             s.button = s.image.gameObject.AddComponent<Button>();
@@ -62,18 +82,24 @@ namespace PanicOnBoard
                 AudioFx.Play(GameDatabase.I.sfx.uiClick, 0.8f);
                 onClick?.Invoke();
             });
-            s.text = MenuKit.Label(s.image.transform, label, fontSize, MenuKit.Cream, arrow ? TextAnchor.MiddleLeft : TextAnchor.MiddleCenter, arrow ? 48 : 0, 0, arrow ? w - 48 : w, h - 6);
-            MenuKit.Inked(s.text);
-            s.outline = s.text.GetComponent<InkOutline>();
-            // the bomb's body, in the lower part of its picture, is level with the middle of the sign
-            s.bomb = MenuKit.Animated(s.image.transform, MenuKit.Sheet("bomb", 10, 16f), arrow ? w + 16 : -96, h * 0.5f - 75f, 2f);
-            s.bomb.gameObject.SetActive(false);
             var target = s.image.gameObject.AddComponent<SignTarget>();
             target.selectOnHover = !tabs;
             target.selected = () => { if (!tabs) SetCurrent(index); };
             target.hovered = on => _hovered = on ? index : _hovered == index ? -1 : _hovered;
+            return s;
+        }
+
+        static void Write(Sign s, string label, int fontSize, TextAnchor align, float x, float w, float h)
+        {
+            s.text = MenuKit.Label(s.image.transform, label, fontSize, MenuKit.Cream, align, x, 0, w, h);
+            MenuKit.Inked(s.text);
+            s.outline = s.text.GetComponent<InkOutline>();
+        }
+
+        void Added(Sign s)
+        {
             _signs.Add(s);
-            if (index == 0) SetCurrent(0);
+            if (_signs.Count == 1) SetCurrent(0);
         }
 
         /// <summary>As if this sign was clicked.</summary>
@@ -91,7 +117,7 @@ namespace PanicOnBoard
                 s.image.sprite = on ? s.on : s.off;
                 s.text.color = on ? MenuKit.Ink : MenuKit.Cream;
                 s.outline.enabled = !on;
-                s.bomb.gameObject.SetActive(on && !tabs);
+                if (s.bomb != null) s.bomb.gameObject.SetActive(on && !tabs);
             }
         }
 
@@ -102,7 +128,7 @@ namespace PanicOnBoard
             {
                 var s = _signs[i];
                 bool aimed = tabs && MenuFocus.UsingGamepad && es != null && es.currentSelectedGameObject == s.button.gameObject;
-                if (tabs && s.bomb.gameObject.activeSelf != aimed) s.bomb.gameObject.SetActive(aimed);
+                if (tabs && s.bomb != null && s.bomb.gameObject.activeSelf != aimed) s.bomb.gameObject.SetActive(aimed);
                 var goal = s.pos + new Vector2(i == _current ? s.shift : aimed || (tabs && i == _hovered) ? s.shift * 0.5f : 0f, 0f);
                 var rt = s.image.rectTransform;
                 rt.anchoredPosition = Vector2.Lerp(rt.anchoredPosition, goal, 1f - Mathf.Exp(-22f * Time.unscaledDeltaTime));

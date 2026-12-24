@@ -120,14 +120,17 @@ namespace PanicOnBoard
         int _frame, _heard;
         bool _ending, _seen, _covered;
         Action _cover, _arrived;
+        Action<float> _sink;
 
         /// <summary>Covers the screen while it moves: nothing can be clicked under it.</summary>
         public RectTransform Blocker { get; private set; }
 
         /// <param name="wall">What comes down first (null: it does not move).</param>
-        public void Prepare(RectTransform screen, RectTransform wall)
+        /// <param name="sink">The wall comes from below, because the camera goes down: told how far it is, from 0 to 1.</param>
+        public void Prepare(RectTransform screen, RectTransform wall, Action<float> sink = null)
         {
             _wall = wall;
+            _sink = sink;
             if (Sheet != null) _sheetRest = Sheet.anchoredPosition;
             Blocker = UI.Stretch(screen, "blocker");
             var glass = Blocker.gameObject.AddComponent<Image>();
@@ -229,6 +232,7 @@ namespace PanicOnBoard
             }
             _motion = Motion.None;
             _ending = false;
+            if (leaving) _sink?.Invoke(0f);
             Blocker.gameObject.SetActive(false);
             var done = _arrived;
             _arrived = _cover = null;
@@ -280,6 +284,14 @@ namespace PanicOnBoard
                 foot = Low * MenuVoyage.Accelerate(_t / 0.3f);
                 sheet = -Out * MenuVoyage.Accelerate(_t / 0.46f);
                 Hear(1, 0f, Db.sfx.whoosh, 0.5f, 1f);
+            }
+            if (_sink != null)
+            {
+                // starts and stops gently, instead of falling
+                float low = _motion == Motion.Enter ? 1f - Mathf.Clamp01(_t / WallDown) : wall / Out;
+                if (_motion == Motion.Enter) low = low * low * (3f - 2f * low);
+                wall = -Out * low;
+                if (_motion != Motion.None) _sink(1f - low);
             }
             if (_wall != null) _wall.anchoredPosition = new Vector2(0, wall);
             if (Head != null) Head.anchoredPosition = new Vector2(0, head * (Head.sizeDelta.y + Above));

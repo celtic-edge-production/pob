@@ -124,7 +124,7 @@ MonoBehaviour:
   wallJumpY: 15
   wallJumpLock: 0.16
   wallCoyote: 0.12
-  menuDecor: 0
+  menuDecor: 3
   unlockAllCosmetics: 0
   xpParticipation: 50
   xpWin: 100

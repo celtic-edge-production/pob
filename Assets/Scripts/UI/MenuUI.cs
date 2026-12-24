@@ -9,8 +9,8 @@ namespace PanicOnBoard
 {
     /// <summary>
     /// Main menu, over a scenery: the title (<see cref="SignMenu"/>), "Jouer" (create or join a room, by Steam code,
-    /// Relay in the editor, or IP address; or a local game on this screen) "Mon pirate" (name, character, outfit, level), "Succès" and the options. The scenery is chosen in GameConfig. With
-    /// the islands, the camera travels from the title to "Jouer" (<see cref="MenuVoyage"/>). The other pages are in the hold (<see cref="WallPage"/>).
+    /// Relay in the editor, or IP address; or a local game on this screen) "Mon pirate" (name, character, outfit, level), "Succès" and the options. The scenery is chosen in GameConfig. On
+    /// the ship (<see cref="MenuShip"/>) and with the islands (<see cref="MenuVoyage"/>), the camera travels from the title to "Jouer". The other pages are in the hold (<see cref="WallPage"/>).
     /// </summary>
     public class MenuUI : MonoBehaviour
     {
@@ -18,7 +18,8 @@ namespace PanicOnBoard
         static readonly Color BarColor = new Color(MenuKit.Ink.r, MenuKit.Ink.g, MenuKit.Ink.b, 0.9f);
 
         RectTransform _root, _home, _homePage, _play, _pirate, _achievements, _options, _homeDecor, _toast, _homeFocus, _playPage;
-        MenuVoyage _voyage;
+        MenuTrip _voyage;
+        MenuShip _ship;
         OptionsPage _optionsPage;
         CreditsPage _credits;
         GameObject _homeBar, _playBar;
@@ -241,12 +242,17 @@ namespace PanicOnBoard
             {
                 // the colour above the scenery, on screens taller than it
                 var sky = all.gameObject.AddComponent<Image>();
-                sky.color = Decor == MenuDecor.Ile ? new Color(222 / 255f, 198 / 255f, 160 / 255f) : new Color(94 / 255f, 76 / 255f, 88 / 255f);
+                sky.color = Decor == MenuDecor.Ile || Decor == MenuDecor.Bateau ? new Color(222 / 255f, 198 / 255f, 160 / 255f) : new Color(94 / 255f, 76 / 255f, 88 / 255f);
                 sky.raycastTarget = false;
             }
             if (Decor == MenuDecor.Ile)
             {
                 _voyage = MenuVoyage.Create(all);
+                _homeDecor = (RectTransform)_voyage.transform;
+            }
+            else if (Decor == MenuDecor.Bateau)
+            {
+                _voyage = _ship = MenuShip.Create(all);
                 _homeDecor = (RectTransform)_voyage.transform;
             }
             else _homeDecor = MenuStage.Create(all, "home");
@@ -319,6 +325,12 @@ namespace PanicOnBoard
                 _tagXp = MenuKit.Block(_tag, "xp", new Color(0.61f, 0.88f, 0.44f), 290, 65, 0, 12);
             }
 
+            if (_ship != null)
+            {
+                BuildShipHome();
+                return;
+            }
+
             if (hold)
                 foreach (float x in new[] { 759f, 1134f })
                     for (float y = -420; y < 780; y += 300) MenuKit.Picture(stage, "chain", MenuKit.Art("chain"), x, y, 27, 300);
@@ -336,10 +348,7 @@ namespace PanicOnBoard
             // on the islands, the signs are planted in the ground: they are not in this screen, but it is theirs
             _homeFocus = isle ? _voyage.HomeLand : _home;
             _signs = SignMenu.Create(_homeFocus, isle ? _voyage.HomeLand : stage);
-            var entries = new (string label, System.Action action)[]
-            {
-                (Loc.T("menu.play"), OpenPlay), (Loc.T("menu.pirate"), () => OpenWall(_pirate)), (Loc.T("menu.achievements"), () => OpenWall(_achievements)), (Loc.T("options.title"), () => OpenWall(_options)), (Loc.T("menu.quit"), Quit),
-            };
+            var entries = Entries();
             float top = hold ? 384 : 365;
             for (int i = 0; i < entries.Length; i++)
             {
@@ -348,8 +357,27 @@ namespace PanicOnBoard
                 _signs.Add(entries[i].label, entries[i].action, hold ? 960 - w * 0.5f : 96, top, w, h, big ? 64 : 42, big, !hold);
                 top += h + (hold ? 21 : big ? 12 : 10);
             }
-            _homeBar = Bar(_homePage, false, new PromptBar.Prompt("key_up key_down", "pad_dpad", Loc.T("ui.choose")), new PromptBar.Prompt("key_enter", "pad_a", Loc.T("ui.confirm")));
+            BuildHomeBar();
         }
+
+        void BuildHomeBar() => _homeBar = Bar(_homePage, false, new PromptBar.Prompt("key_up key_down", "pad_dpad", Loc.T("ui.choose")), new PromptBar.Prompt("key_enter", "pad_a", Loc.T("ui.confirm")));
+
+        /// <summary>On the ship, the title is on the sail, and the signs hang under each other.</summary>
+        void BuildShipHome()
+        {
+            _homeFocus = _ship.HomeLand;
+            _signs = SignMenu.Create(_homeFocus, _ship.HomeLand);
+            var tops = new[] { 120f, 288f, 432f, 576f, 720f };
+            var entries = Entries();
+            for (int i = 0; i < entries.Length; i++) _signs.AddHung(entries[i].label, entries[i].action, "Bateau/planche_" + i, 56, tops[i], i == 0 ? 80 : 56);
+            BuildHomeBar();
+        }
+
+        (string label, System.Action action)[] Entries() => new (string, System.Action)[]
+        {
+            (Loc.T("menu.play"), OpenPlay), (Loc.T("menu.pirate"), () => OpenWall(_pirate)), (Loc.T("menu.achievements"), () => OpenWall(_achievements)),
+            (Loc.T("options.title"), () => OpenWall(_options)), (Loc.T("menu.quit"), Quit),
+        };
 
         void RefreshTag()
         {
@@ -378,10 +406,107 @@ namespace PanicOnBoard
 
         void BuildPlay()
         {
-            var b = NetBootstrap.I;
             // the boat stays in sight on the left; without it, the scenery is darkened
             _play = NewScreen("play", _voyage == null);
             var stage = _playPage = MenuStage.Create(_play, "page");
+            if (_ship != null) BuildShipPanels(stage);
+            else BuildPanels(stage);
+            _lan.SetActive(false);
+            _playBar = Bar(_play, true, new PromptBar.Prompt("", "pad_dpad", Loc.T("ui.choose")), new PromptBar.Prompt("mouse_left", "pad_a", Loc.T("ui.confirm")), new PromptBar.Prompt("key_esc", "pad_b", Loc.T("ui.back")));
+            // the page goes up to let the boat cross the screen; on the ship, it hangs from the mast
+            if (_ship != null) _ship.Carry(_playPage);
+            else if (_voyage != null) _voyage.AddDrop(_playPage, MenuVoyage.Stop.Play, 1200, 0.8f, 0.6f);
+        }
+
+        void CreateRoom() => Create(NetBootstrap.I.Online, Loc.T("play.creating"));
+
+        void CreateLocal() => Create(NetBootstrap.I.Local, Loc.T("couch.title"));
+
+        void HostLan() => Create(NetBootstrap.I.Direct, Loc.T("play.lan.hosting"));
+
+        void JoinRoom()
+        {
+            if (_code.text.Trim().Length == 0) { SetStatus(Loc.T("play.join.hint"), true); return; }
+            Profile.Data.lastJoinCode = _code.text.Trim();
+            Profile.Save();
+            Join(NetBootstrap.I.Online, _code.text, Loc.T("play.joining"));
+        }
+
+        void JoinLan()
+        {
+            Profile.Data.lastIp = _ip.text.Trim();
+            Profile.Save();
+            Join(NetBootstrap.I.Direct, _ip.text, Loc.T("play.connecting"));
+        }
+
+        /// <summary>On the ship: three framed parchments and a plank, hung under each other from the foremast.</summary>
+        void BuildShipPanels(RectTransform stage)
+        {
+            var b = NetBootstrap.I;
+            // screens taller than the page see where the ropes come from
+            foreach (float x in new[] { 92f, 380f, 628f, 1724f }) MenuShip.Piece(stage, "corde", x, -360);
+            MenuShip.Piece(stage, "panneaux", 0, 0);
+            MenuKit.Inked(MenuKit.Label(stage, Loc.T("menu.play"), 76, MenuKit.Cream, TextAnchor.MiddleCenter, 56, 134, 392, 104), 5f);
+            const float left = 592f, width = 1200f, pad = 40f, right = 696f;
+
+            var make = MenuKit.Group(stage, "create", left, 144, width, 144);
+            MenuKit.Label(make, Loc.T("play.create.title"), 48, MenuKit.Ink, TextAnchor.MiddleLeft, pad, 6, 620, 56);
+            _createHint = ShipHint(MenuKit.Label(make, "", 26, MenuKit.Brown, TextAnchor.UpperLeft, pad, 64, 630, 72, false));
+            _create = ShipPlank(make, Loc.T("play.create"), CreateRoom, right, 24, true);
+
+            var join = MenuKit.Group(stage, "join", left, 368, width, 184);
+            MenuKit.Label(join, Loc.T("play.join.title"), 48, MenuKit.Ink, TextAnchor.MiddleLeft, pad, 4, 480, 56);
+            // in the editor, Unity Relay too, to test without Steam
+            _steamTab = Tab(join, "Steam", width - pad - 220, () => ChooseOnline(b.Steam), 8);
+            _relayTab = Tab(join, "Relay", width - pad - 106, () => ChooseOnline(b.Relay), 8);
+            _joinHint = ShipHint(MenuKit.Label(join, "", 22, MenuKit.Brown, TextAnchor.MiddleLeft, 540, 10, b.Relay.IsAvailable ? 390 : 620, 56, false));
+            _code = MenuKit.Input(join, Loc.T("play.code"), Profile.Data.lastJoinCode, 12, pad, 72, 608, 92, 64, TextAnchor.MiddleCenter, true);
+            _join = ShipPlank(join, Loc.T("play.join"), JoinRoom, right, 70, false);
+
+            // everyone in front of this screen
+            var local = MenuKit.Group(stage, "local", left, 632, width, 144);
+            MenuKit.Label(local, Loc.T("couch.title"), 48, MenuKit.Ink, TextAnchor.MiddleLeft, pad, 6, 620, 56);
+            ShipHint(MenuKit.Label(local, Loc.T("couch.hint"), 26, MenuKit.Brown, TextAnchor.UpperLeft, pad, 64, 630, 72, false));
+            _buttons.Add(ShipPlank(local, Loc.T("couch.play"), CreateLocal, right, 24, false));
+            _buttons.Add(_create);
+            _buttons.Add(_join);
+
+            // local network / IP address, folded: few players need it
+            var strip = MenuKit.Group(stage, "lan", 576, 824, 1232, 80);
+            _lanToggle = MenuKit.Knob(strip, Loc.T("play.lan"), ToggleLan, 40, 12, 240, 56, 30);
+            _lanToggleText = _lanToggle.GetComponentInChildren<Text>();
+            _lanHint = MenuKit.Label(strip, Loc.T("play.lan.hint"), 26, UI.Muted, TextAnchor.MiddleLeft, 306, 0, 890, 80, false).gameObject;
+            var lan = MenuKit.Group(strip, "lan-open", 296, 0, 910, 80);
+            _lan = lan.gameObject;
+            _buttons.Add(MenuKit.Knob(lan, Loc.T("play.lan.host"), HostLan, 0, 12, 200, 56, 28));
+            MenuKit.Label(lan, Loc.T("play.lan.ip"), 22, MenuKit.Cream, TextAnchor.MiddleRight, 206, 0, 186, 80, false);
+            _ip = MenuKit.Input(lan, "127.0.0.1", Profile.Data.lastIp, 40, 406, 12, 254, 56, 28);
+            _buttons.Add(MenuKit.Knob(lan, Loc.T("play.lan.join"), JoinLan, 676, 12, 210, 56, 28));
+        }
+
+        /// <summary>A long text (Steam is missing, another language) gets smaller instead of leaving its parchment.</summary>
+        static Text ShipHint(Text text)
+        {
+            text.horizontalOverflow = HorizontalWrapMode.Wrap;
+            text.verticalOverflow = VerticalWrapMode.Truncate;
+            text.resizeTextForBestFit = true;
+            text.resizeTextMinSize = 16;
+            text.resizeTextMaxSize = text.fontSize;
+            return text;
+        }
+
+        /// <summary>A plank of the ship, with its shadow (12 units) on the right and below.</summary>
+        static Button ShipPlank(Transform parent, string label, System.Action onClick, float x, float y, bool primary)
+        {
+            var b = MenuKit.PictureButton(parent, "plank-" + label, MenuKit.Art(primary ? "Bateau/bouton_on" : "Bateau/bouton"), onClick, x, y, 484, 108);
+            var text = MenuKit.Label(b.transform, label, 46, primary ? MenuKit.Ink : MenuKit.Cream, TextAnchor.MiddleCenter, 0, 0, 472, 92);
+            if (!primary) MenuKit.Inked(text);
+            return b;
+        }
+
+        void BuildPanels(RectTransform stage)
+        {
+            var b = NetBootstrap.I;
             MenuKit.Inked(MenuKit.Label(stage, Loc.T("menu.play"), 104, MenuKit.Cream, TextAnchor.MiddleLeft, 84, 44, 480, 104));
             const float left = 606f, width = 1230f, pad = 42f, inner = width - pad * 2f;
 
@@ -389,7 +514,7 @@ namespace PanicOnBoard
             var make = MenuKit.Frame(stage, "create", left, 60, width, 200);
             MenuKit.Label(make, Loc.T("play.create.title"), 48, MenuKit.Ink, TextAnchor.MiddleLeft, pad, 26, 600, 54);
             _createHint = MenuKit.Label(make, "", 26, MenuKit.Brown, TextAnchor.UpperLeft, pad, 88, 660, 96, false);
-            _create = MenuKit.Plank(make, Loc.T("play.create"), () => Create(b.Online, Loc.T("play.creating")), width - pad - 440, 50, 440, 100, 46, true);
+            _create = MenuKit.Plank(make, Loc.T("play.create"), CreateRoom, width - pad - 440, 50, 440, 100, 46, true);
             _buttons.Add(_create);
 
             // join a room by its code
@@ -399,13 +524,7 @@ namespace PanicOnBoard
             _steamTab = Tab(join, "Steam", width - pad - 220, () => ChooseOnline(b.Steam));
             _relayTab = Tab(join, "Relay", width - pad - 106, () => ChooseOnline(b.Relay));
             _code = MenuKit.Input(join, Loc.T("play.code"), Profile.Data.lastJoinCode, 12, pad, 98, 561, 108, 72, TextAnchor.MiddleCenter, true);
-            _join = MenuKit.Plank(join, Loc.T("play.join"), () =>
-            {
-                if (_code.text.Trim().Length == 0) { SetStatus(Loc.T("play.join.hint"), true); return; }
-                Profile.Data.lastJoinCode = _code.text.Trim();
-                Profile.Save();
-                Join(b.Online, _code.text, Loc.T("play.joining"));
-            }, pad + 585, 102, 561, 100, 46, true);
+            _join = MenuKit.Plank(join, Loc.T("play.join"), JoinRoom, pad + 585, 102, 561, 100, 46, true);
             _buttons.Add(_join);
             _joinHint = MenuKit.Label(join, "", 26, MenuKit.Brown, TextAnchor.MiddleLeft, pad, 222, inner, 50, false);
 
@@ -413,7 +532,7 @@ namespace PanicOnBoard
             var local = MenuKit.Frame(stage, "local", left, 612, width, 184);
             MenuKit.Label(local, Loc.T("couch.title"), 48, MenuKit.Ink, TextAnchor.MiddleLeft, pad, 26, 600, 54);
             MenuKit.Label(local, Loc.T("couch.hint"), 26, MenuKit.Brown, TextAnchor.UpperLeft, pad, 86, 660, 80, false);
-            _buttons.Add(MenuKit.Plank(local, Loc.T("couch.play"), () => Create(b.Local, Loc.T("couch.title")), width - pad - 440, 42, 440, 100, 46, true));
+            _buttons.Add(MenuKit.Plank(local, Loc.T("couch.play"), CreateLocal, width - pad - 440, 42, 440, 100, 46, true));
 
             // local network / IP address, folded: few players need it
             var strip = MenuKit.Block(stage, "lan", BarColor, left, 820, width, 88).transform;
@@ -422,27 +541,17 @@ namespace PanicOnBoard
             _lanHint = MenuKit.Label(strip, Loc.T("play.lan.hint"), 26, UI.Muted, TextAnchor.MiddleLeft, 294, 0, 920, 88, false).gameObject;
             var lan = MenuKit.Group(strip, "lan-open", 290, 0, 940, 88);
             _lan = lan.gameObject;
-            var host = MenuKit.Plank(lan, Loc.T("play.lan.host"), () => Create(b.Direct, Loc.T("play.lan.hosting")), 0, 12, 210, 64, 30);
+            var host = MenuKit.Plank(lan, Loc.T("play.lan.host"), HostLan, 0, 12, 210, 64, 30);
             MenuKit.Label(lan, Loc.T("play.lan.ip"), 24, MenuKit.Cream, TextAnchor.MiddleRight, 226, 0, 190, 88, false);
             _ip = MenuKit.Input(lan, "127.0.0.1", Profile.Data.lastIp, 40, 432, 12, 254, 64, 28);
-            var joinIp = MenuKit.Plank(lan, Loc.T("play.lan.join"), () =>
-            {
-                Profile.Data.lastIp = _ip.text.Trim();
-                Profile.Save();
-                Join(b.Direct, _ip.text, Loc.T("play.connecting"));
-            }, 702, 12, 220, 64, 30);
+            var joinIp = MenuKit.Plank(lan, Loc.T("play.lan.join"), JoinLan, 702, 12, 220, 64, 30);
             _buttons.Add(host);
             _buttons.Add(joinIp);
-            _lan.SetActive(false);
-
-            _playBar = Bar(_play, true, new PromptBar.Prompt("", "pad_dpad", Loc.T("ui.choose")), new PromptBar.Prompt("mouse_left", "pad_a", Loc.T("ui.confirm")), new PromptBar.Prompt("key_esc", "pad_b", Loc.T("ui.back")));
-            // the page goes up to let the boat cross the screen
-            if (_voyage != null) _voyage.AddDrop(_playPage, MenuVoyage.Stop.Play, 1200, 0.8f, 0.6f);
         }
 
-        MenuKit.Card Tab(Transform parent, string label, float x, System.Action onClick)
+        MenuKit.Card Tab(Transform parent, string label, float x, System.Action onClick, float y = 28)
         {
-            var card = MenuKit.MakeCard(parent, "tab-" + label, onClick, x, 28, 106, 50);
+            var card = MenuKit.MakeCard(parent, "tab-" + label, onClick, x, y, 106, 50);
             MenuKit.Label(card.Root, label, 24, MenuKit.Ink, TextAnchor.MiddleCenter, 0, 0, 106, 50);
             _buttons.Add(card.button);
             return card;
@@ -584,7 +693,7 @@ namespace PanicOnBoard
             // "Jouer" has its panels on the right: the message goes under the title, beside them
             bool beside = _play != null && _play.gameObject.activeSelf;
             var size = beside ? new Vector2(480, 240) : new Vector2(1076, 96);
-            _toast.anchoredPosition = beside ? new Vector2(84, -190) : new Vector2(760, -36);
+            _toast.anchoredPosition = beside ? (_ship != null ? new Vector2(56, -270) : new Vector2(84, -190)) : new Vector2(760, -36);
             _toast.sizeDelta = size;
             _toastText.rectTransform.sizeDelta = size - new Vector2(48, 12);
             _toastText.text = text ?? "";
@@ -635,7 +744,8 @@ namespace PanicOnBoard
         {
             if (page.HasPages) prompts.Insert(1, new PromptBar.Prompt("", "pad_lb pad_rb", Loc.T("ui.page")));
             Bar(screen, true, prompts.ToArray());
-            page.Prepare(screen, Decor == MenuDecor.Ile ? wall : null);
+            // on the ship, the hold is under the deck: the camera goes down to it
+            page.Prepare(screen, _voyage != null ? wall : null, _ship != null ? _ship.Sink : (System.Action<float>)null);
         }
 
         /// <summary>Leaving a screen keeps the name being typed.</summary>

@@ -69,7 +69,7 @@ namespace PanicOnBoard
         }
 
         /// <summary>The same animation, started later: the glints do not blink together.</summary>
-        static SpriteAnim Shifted(SpriteAnim anim, int by)
+        internal static SpriteAnim Shifted(SpriteAnim anim, int by)
         {
             if (anim == null || !anim.IsValid || by == 0) return anim;
             var frames = new Sprite[anim.frames.Length];

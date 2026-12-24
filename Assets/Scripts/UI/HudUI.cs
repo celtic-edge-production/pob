@@ -160,7 +160,7 @@ namespace PanicOnBoard
             PlayerState.Added += OnPlayerAdded;
             PlayerState.Removed += OnPlayerRemoved;
             foreach (var p in PlayerState.ById.Values) OnPlayerAdded(p);
-            AudioFx.Music(Db.sfx.music);
+            AudioFx.Music(Db.sfx.MusicOf(NetBootstrap.Maps[NetBootstrap.CurrentMap].scene));
             StartCoroutine(WarmUpResults());
         }
 

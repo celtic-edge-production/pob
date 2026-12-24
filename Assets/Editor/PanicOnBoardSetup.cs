@@ -538,7 +538,7 @@ namespace PanicOnBoard.EditorTools
             sfx.countdown = Fill(sfx.countdown, () => Clip("countdown")); sfx.go = Fill(sfx.go, () => Clip("go")); sfx.uiClick = Fill(sfx.uiClick, () => Clip("ui_click")); sfx.uiHover = Fill(sfx.uiHover, () => Clip("ui_hover"));
             sfx.place = Fill(sfx.place, () => Clip("place")); sfx.pick = Fill(sfx.pick, () => Clip("pick")); sfx.denied = Fill(sfx.denied, () => Clip("denied")); sfx.scoreDown = Fill(sfx.scoreDown, () => Clip("score_down"));
             sfx.scoreUp = Fill(sfx.scoreUp, () => Clip("score_up")); sfx.taunt = Fill(sfx.taunt, () => Clip("taunt")); sfx.respawn = Fill(sfx.respawn, () => Clip("respawn")); sfx.shield = Fill(sfx.shield, () => Clip("shield"));
-            sfx.win = Fill(sfx.win, () => Clip("win")); sfx.whoosh = Fill(sfx.whoosh, () => Clip("whoosh")); sfx.music = Fill(sfx.music, () => Clip("music_loop"));
+            sfx.win = Fill(sfx.win, () => Clip("win")); sfx.whoosh = Fill(sfx.whoosh, () => Clip("whoosh")); sfx.music = Fill(sfx.music, () => Clip("music_main")); sfx.musicIsles = Fill(sfx.musicIsles, () => Clip("music_isles")); sfx.achievement = Fill(sfx.achievement, () => Clip("achievement"));
             sfx.punch = Fill(sfx.punch, () => Clip("punch")); sfx.swing = Fill(sfx.swing, () => Clip("swing")); sfx.glass = Fill(sfx.glass, () => Clip("glass")); sfx.boing = Fill(sfx.boing, () => Clip("boing"));
             sfx.gulp = Fill(sfx.gulp, () => Clip("gulp")); sfx.spit = Fill(sfx.spit, () => Clip("spit")); sfx.wallJump = Fill(sfx.wallJump, () => Clip("walljump")); sfx.charge = Fill(sfx.charge, () => Clip("charge"));
             db.sfx = sfx;

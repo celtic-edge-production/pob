@@ -71,7 +71,12 @@ namespace PanicOnBoard
     {
         public AudioClip jump, doubleJump, land, dash, throwBomb, bounce, pickup, pass, tick, tickHot, explosion, keg, cannon, hit,
             heal, speed, poison, countdown, go, uiClick, uiHover, place, pick, denied, scoreDown, scoreUp, taunt, respawn, shield, win, whoosh,
-            punch, swing, glass, boing, gulp, spit, wallJump, charge;
+            punch, swing, glass, boing, gulp, spit, wallJump, charge, achievement;
         public AudioClip music;
+        /// <summary>The Archipelago has its own tune.</summary>
+        public AudioClip musicIsles;
+
+        /// <summary>The music of a map (name of its scene).</summary>
+        public AudioClip MusicOf(string scene) => scene == "Game_Isles" && musicIsles != null ? musicIsles : music;
     }
 }

@@ -510,7 +510,9 @@ MonoBehaviour:
     spit: {fileID: 8300000, guid: 93979d50eba3ef947bf19071569d692c, type: 3}
     wallJump: {fileID: 8300000, guid: cb37f653669082542b61180be8cf1fff, type: 3}
     charge: {fileID: 8300000, guid: 0f7c88173d8f4874785b58e98e306426, type: 3}
-    music: {fileID: 8300000, guid: 8ab498abfc1da5f41a6ee4b0739f29b6, type: 3}
+    achievement: {fileID: 8300000, guid: e2152563101b5320852f3b1980939d40, type: 3}
+    music: {fileID: 8300000, guid: de2ac1b7620d570a9dfdab98e67f0861, type: 3}
+    musicIsles: {fileID: 8300000, guid: 236ddcbbf5995d8bb4dc8844034a9ea0, type: 3}
   white: {fileID: 21300000, guid: d439820d83b3b5b4bac3cc1f2a6e8bf6, type: 3}
   circle: {fileID: 21300000, guid: 00a6fe276fa2c1a4aa1559ed1f2ab1b5, type: 3}
   ring: {fileID: 21300000, guid: 08b6eb4c7a23855459252cfa076364a0, type: 3}

@@ -71,7 +71,7 @@ namespace PanicOnBoard
                 _name.text = a.Name;
                 AchievementsPage.Fit(_icon, AchievementsPage.Icon(a), 66, 66, 80, 80, 3);
                 _strip.gameObject.SetActive(true);
-                AudioFx.Play(GameDatabase.I.sfx.scoreUp, 0.8f);
+                AudioFx.Play(GameDatabase.I.sfx.achievement, 0.8f, 0f);
                 _t = 0f;
             }
             else _t += Mathf.Min(Time.unscaledDeltaTime, 0.05f);

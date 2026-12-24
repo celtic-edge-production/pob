@@ -452,7 +452,7 @@ namespace PanicOnBoard
             if (a.crown == null || !a.crown.enabled || pose == null) return;
             var head = HeadOf(pose);
             float falls = dances ? 0f : Mathf.Clamp01((_crown - _t) / 0.3f) * 360f;
-            a.crown.rectTransform.anchoredPosition = new Vector2(a.x + (a.right ? head.x : -head.x) * Px, -(a.feet - up) + head.y * Px - 3f * Px + falls);
+            a.crown.rectTransform.anchoredPosition = new Vector2(a.x + (a.right ? head.x : -head.x) * Px, -(a.feet - up) + head.y * Px - 4f * Px + falls);
         }
 
         /// <summary>The picture of an animation at this time; a character without it keeps his idle one.</summary>

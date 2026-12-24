@@ -714,7 +714,7 @@ namespace PanicOnBoard
                 var mine = results.First(r => r.clientId == local.PlayerId);
                 var rewards = new ScoreRules.XpRewards(C.xpParticipation, C.xpWin, C.xpPerPass, C.xpPerTrapKill, C.xpPerAward);
                 int xp = ScoreRules.XpForGame(mine.rank, mine.passes, mine.trapKills, ScoreRules.TitleCount(mine.awards), rewards);
-                reward = new ResultsShow.Reward { xp = xp, before = Profile.LevelProgress(Profile.Data.xp) };
+                reward = new ResultsShow.Reward { xp = xp, awards = mine.awards, before = Profile.LevelProgress(Profile.Data.xp) };
                 Profile.Data.gamesPlayed++;
                 if (mine.rank == 1) Profile.Data.wins++;
                 reward.result = Profile.AddXp(xp);

@@ -18,7 +18,7 @@ namespace PanicOnBoard
         /// <summary>What this player has won, for the plank under the scores (null: he was not in the game).</summary>
         public class Reward
         {
-            public int xp;
+            public int xp, awards;
             public float before;
             public XpResult result;
         }
@@ -61,6 +61,8 @@ namespace PanicOnBoard
         // the line under a name that is too long: it waits, goes by slowly (units per second), waits, fades out and in again at its beginning. All of them together
         const float ScrollWait = 2f, ScrollSpeed = 50f, ScrollEnd = 1.5f, ScrollFade = 0.3f;
         const float Wide = 1150f;
+        const float NewsTime = 3.5f;
+        static readonly Color NewsColor = new Color(1f, 0.82f, 0.3f);
         const int Papers = 80, TitleSize = 84; // sixteen letters fit in the sail
 
         static readonly float[] Heights = { 40f, 28f, 18f };
@@ -71,11 +73,12 @@ namespace PanicOnBoard
         static ResultsShow _current;
 
         readonly List<Actor> _actors = new List<Actor>();
+        readonly List<string> _messages = new List<string>();
         readonly List<Row> _rows = new List<Row>();
         readonly List<Paper> _papers = new List<Paper>();
         readonly List<(float at, Action play)> _sounds = new List<(float, Action)>();
         RectTransform _world, _ship, _far, _bank, _sea, _title, _board, _plank, _fill;
-        Text _wait, _winner, _names, _unlocked, _level;
+        Text _wait, _winner, _names, _news, _level;
         GameObject _footer;
         CreditsIris _iris;
         Reward _reward;
@@ -263,7 +266,7 @@ namespace PanicOnBoard
             LobbyPanel.Rope(_board, BoardWidth - 35, height + 10, 16);
             Piece(_board, "scores_" + size, 0, 0);
             for (int i = 0; i < count; i++) BuildRow(_actors[i], i, count, step);
-            if (_reward != null) BuildReward(height + 7f);
+            if (_reward != null) BuildReward(height + (size == 8 ? 3f : 7f)); // the line under it stays above the bar of keys
         }
 
         static Image Piece(Transform parent, string art, float x, float y)
@@ -318,7 +321,12 @@ namespace PanicOnBoard
             // local game: only player 1 has a profile here
             string gain = Couch.Active && PlayerState.Local != null ? Loc.T("couch.xp", PlayerState.Local.Name, _reward.xp) : "+" + _reward.xp + " XP";
             Fit(MenuKit.Inked(MenuKit.Label(_plank, gain, 32, new Color(190 / 255f, 250 / 255f, 140 / 255f), TextAnchor.MiddleLeft, x + width + 24, 30, 206, 56), 4f), 14);
-            _unlocked = Fit(MenuKit.Inked(MenuKit.Label(_board, "", 28, new Color(1f, 0.82f, 0.3f), TextAnchor.MiddleCenter, 0, (y + 32f) * Px, BoardWidth * Px, 40), 4f), 16);
+            // under it, one after the other: what he unlocked, then why he has his titles
+            _news = Fit(MenuKit.Inked(MenuKit.Label(_board, "", 28, NewsColor, TextAnchor.MiddleCenter, 0, (y + 32f) * Px, BoardWidth * Px, 40), 4f), 16);
+            if (_reward.result.unlocks != null)
+                foreach (string unlocked in _reward.result.unlocks) _messages.Add(Loc.T("result.unlocked", unlocked));
+            for (int t = 0; t < 6; t++)
+                if ((_reward.awards & (1 << t)) != 0) _messages.Add(Loc.T("result.why", GameManager.AwardName((Award)t), GameManager.AwardDescription((Award)t)));
             _fill = fill;
             _level = level;
             _barWidth = width;
@@ -547,8 +555,17 @@ namespace PanicOnBoard
                 row.line.rectTransform.anchoredPosition = new Vector2(-Mathf.Round(Mathf.Clamp((turn - ScrollWait) * ScrollSpeed, 0f, row.hidden)), 0f);
                 row.line.color = new Color(MenuKit.Brown.r, MenuKit.Brown.g, MenuKit.Brown.b, clear);
             }
-            if (_unlocked == null || _reward.result.unlocks == null || _reward.result.unlocks.Count == 0 || _t < _xp + 0.8f) return;
-            Set(_unlocked, Loc.T("result.unlocked", _reward.result.unlocks[(int)((_t - _xp - 0.8f) / 2.5f) % _reward.result.unlocks.Count]));
+            PlaceNews();
+        }
+
+        void PlaceNews()
+        {
+            float t = _t - _xp - 0.8f;
+            if (_news == null || _messages.Count == 0 || t < 0f) return;
+            Set(_news, _messages[(int)(t / NewsTime) % _messages.Count]);
+            // a fade between two of them; alone, it stays
+            float turn = t % NewsTime, clear = _messages.Count == 1 ? Mathf.Clamp01(t / ScrollFade) : Mathf.Clamp01(Mathf.Min(turn, NewsTime - turn) / ScrollFade);
+            _news.color = new Color(NewsColor.r, NewsColor.g, NewsColor.b, clear);
         }
 
         static void Set(Text t, string s) { if (t.text != s) t.text = s; }

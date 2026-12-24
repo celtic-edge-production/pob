@@ -422,6 +422,7 @@ result.rematch,Revanche (retour au salon),Rematch (back to the lobby)
 result.tie,ÉGALITÉ !,IT'S A TIE!
 result.unlocked,DÉBLOQUÉ : {0},UNLOCKED: {0}
 result.waiting,En attente de l'hôte pour la revanche...,Waiting for the host for a rematch...
+result.why,{0} : {1},{0}: {1}
 result.winner,{0} !,{0}!
 skin.1-Player-Bomb Guy,Bomb Guy,Bomb Guy
 skin.2-Enemy-Bald Pirate,Pirate Chauve,Bald Pirate

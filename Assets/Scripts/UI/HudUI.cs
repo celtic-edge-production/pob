@@ -385,14 +385,14 @@ namespace PanicOnBoard
                 case GamePhase.Pick:
                     label = Loc.T("hud.pick");
                     timer = remaining.ToString();
-                    prompts = new[] { new PromptBar.Prompt("mouse_left", "pad_stick_l pad_a", Loc.T("hud.pick.prompt")) };
+                    prompts = new[] { new PromptBar.Prompt("mouse_left", "pad_stick_l pad_ok", Loc.T("hud.pick.prompt")) };
                     break;
                 case GamePhase.Place:
                     label = Loc.T("hud.place");
                     timer = remaining.ToString();
                     prompts = new[]
                     {
-                        new PromptBar.Prompt("mouse_left", "pad_a", Loc.T("hud.place.prompt")),
+                        new PromptBar.Prompt("mouse_left", "pad_ok", Loc.T("hud.place.prompt")),
                         InputBindings.Prompt("rotate", Loc.T("hud.rotate")),
                         new PromptBar.Prompt("", "", Loc.T("hud.place.hint")),
                     };
@@ -423,8 +423,8 @@ namespace PanicOnBoard
         {
             if (_lobby.TakesInput) return new[]
             {
-                new PromptBar.Prompt("", "pad_a", Loc.T("ui.choose")),
-                new PromptBar.Prompt("", "pad_b", Loc.T("lobby.up")),
+                new PromptBar.Prompt("", "pad_ok", Loc.T("ui.choose")),
+                new PromptBar.Prompt("", "pad_back", Loc.T("lobby.up")),
             };
             var list = new List<PromptBar.Prompt>();
             if (host)
@@ -477,7 +477,7 @@ namespace PanicOnBoard
                     if (p == null || !p.IsSpawned) continue;
                     float head = p.Visual != null && p.Visual.body != null && p.Visual.body.sprite != null ? p.Visual.body.sprite.bounds.max.y : 1f;
                     var seat = Couch.Active ? Couch.SeatOf(p) : null;
-                    string shown = p.IsYou ? Loc.T("hud.you") : seat != null && !seat.Ready ? Loc.T("couch.join") : p.Name;
+                    string shown = p.IsYou ? Loc.T("hud.you") : seat != null && !seat.Ready ? Loc.T("couch.joinWith", PadStyle.ConfirmName) : p.Name;
                     WorldLabel(("name", p.PlayerId), (Vector2)p.transform.position + new Vector2(0, head + 0.75f), shown, p.Color, p.IsHere ? 0.6f : 0.55f);
                 }
             }
@@ -702,7 +702,7 @@ namespace PanicOnBoard
                     var missing = Couch.Missing;
                     resume.interactable = missing == null;
                     state.text = missing != null
-                        ? Loc.T("couch.lost", missing.Player != null ? missing.Player.Name : Loc.T("couch.someone"))
+                        ? Loc.T("couch.lostPad", missing.Player != null ? missing.Player.Name : Loc.T("couch.someone"), PadStyle.ConfirmName)
                         : Loc.T("couch.paused");
                 });
             }

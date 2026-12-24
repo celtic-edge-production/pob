@@ -52,7 +52,7 @@ namespace PanicOnBoard
         void OnValidate() => _prompts = null;
         public void RefreshPrompts() => _prompts = null;
 
-        /// <summary>Input prompt icon by name (null if missing).</summary>
+        /// <summary>Input prompt icon by name (null if missing). The buttons of a gamepad are those of the one in use (<see cref="PadStyle"/>).</summary>
         public Sprite Prompt(string name)
         {
             if (_prompts == null)
@@ -61,7 +61,7 @@ namespace PanicOnBoard
                 if (inputPrompts != null)
                     foreach (var s in inputPrompts) if (s != null) _prompts[s.name] = s;
             }
-            return _prompts.TryGetValue(name, out var sprite) ? sprite : null;
+            return _prompts.TryGetValue(PadStyle.Icon(name), out var sprite) || _prompts.TryGetValue(name, out sprite) ? sprite : null;
         }
 
         public Color PlayerColor(int slot) => playerColors[Mathf.Abs(slot) % playerColors.Length];

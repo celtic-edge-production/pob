@@ -1906,6 +1906,47 @@ MonoBehaviour:
     m_Localized: '{0}: {1}'
     m_Metadata:
       m_Items: []
+  - m_Id: 398051044429824
+    m_Localized: Space or {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 398051166064640
+    m_Localized: '{0} has lost their gamepad: plug it back in, or press {1} (Space
+      on the keyboard) to take a free one.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 398051166064641
+    m_Localized: '{0} must press Space or {1}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 398051166064642
+    m_Localized: Press Space or {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 398051166064643
+    m_Localized: Press {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 398051170258944
+    m_Localized: Circle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 398051170258945
+    m_Localized: Cross
+    m_Metadata:
+      m_Items: []
+  - m_Id: 398051170258946
+    m_Localized: Square
+    m_Metadata:
+      m_Items: []
+  - m_Id: 398051170258947
+    m_Localized: Triangle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 404662819426304
+    m_Localized: '{0} on the name to change it'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

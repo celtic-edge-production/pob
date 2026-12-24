@@ -382,7 +382,7 @@ namespace PanicOnBoard
             if (k != null && (k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame || k.spaceKey.wasPressedThisFrame)) return true;
             var m = Mouse.current;
             if (m != null && m.leftButton.wasPressedThisFrame) return true;
-            foreach (var g in Gamepad.all) if (g.buttonSouth.wasPressedThisFrame || g.startButton.wasPressedThisFrame) return true;
+            foreach (var g in Gamepad.all) if (PadStyle.Confirm(g).wasPressedThisFrame || g.startButton.wasPressedThisFrame) return true;
             return false;
         }
 

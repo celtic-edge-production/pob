@@ -287,7 +287,7 @@ namespace PanicOnBoard
             if (!IsServer || Phase.Value != GamePhase.Lobby || (NetBootstrap.I != null && NetBootstrap.I.ChangingMap)) return;
             if (Couch.Missing != null)
             {
-                AnnounceRpc(Loc.Pack("couch.mustPress", Couch.Missing.Player?.Name ?? Loc.T("couch.player", 1)));
+                AnnounceRpc(Loc.Pack("couch.mustJoin", Couch.Missing.Player?.Name ?? Loc.T("couch.player", 1), PadStyle.ConfirmName));
                 return;
             }
             int count = Players.Count();

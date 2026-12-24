@@ -106,7 +106,7 @@ namespace PanicOnBoard
             if (gm != null && gm.IsSpawned && net != null && !net.ChangingMap && Time.frameCount > _ignoreUntil)
             {
                 foreach (var pad in Gamepad.all)
-                    if (pad.buttonSouth.wasPressedThisFrame && Holder(pad) == null) Board(pad, gm);
+                    if (PadStyle.Confirm(pad).wasPressedThisFrame && Holder(pad) == null) Board(pad, gm);
                 var k = Keyboard.current;
                 if (k != null && k.spaceKey.wasPressedThisFrame && Holder(k) == null) Board(k, gm);
             }

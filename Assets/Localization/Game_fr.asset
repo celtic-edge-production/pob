@@ -1912,6 +1912,47 @@ MonoBehaviour:
     m_Localized: '{0} : {1}'
     m_Metadata:
       m_Items: []
+  - m_Id: 398051044429824
+    m_Localized: Espace ou {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 398051166064640
+    m_Localized: '{0} n''a plus sa manette : rebranche-la, ou appuie sur {1} (Espace
+      au clavier) pour en prendre une libre.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 398051166064641
+    m_Localized: '{0} doit appuyer sur Espace ou {1}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 398051166064642
+    m_Localized: Appuie sur Espace ou {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 398051166064643
+    m_Localized: Appuie sur {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 398051170258944
+    m_Localized: Rond
+    m_Metadata:
+      m_Items: []
+  - m_Id: 398051170258945
+    m_Localized: Croix
+    m_Metadata:
+      m_Items: []
+  - m_Id: 398051170258946
+    m_Localized: "Carr\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 398051170258947
+    m_Localized: Triangle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 404662819426304
+    m_Localized: '{0} sur le nom pour le changer'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

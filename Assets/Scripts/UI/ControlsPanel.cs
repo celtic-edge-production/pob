@@ -89,7 +89,18 @@ namespace PanicOnBoard
                 y += step;
             }
             RefreshAll();
+            // another gamepad: other buttons
+            screen.gameObject.AddComponent<FollowsDevice>().refresh = RefreshAll;
             return (first, RefreshAll);
+        }
+
+        /// <summary>Shows the keys again when the gamepad changes, while the page is on screen and when it comes back.</summary>
+        class FollowsDevice : MonoBehaviour
+        {
+            public Action refresh;
+            void OnEnable() { MenuFocus.DeviceChanged += Refresh; Refresh(); }
+            void OnDisable() => MenuFocus.DeviceChanged -= Refresh;
+            void Refresh() => refresh?.Invoke();
         }
 
         struct KeyCell
@@ -140,7 +151,7 @@ namespace PanicOnBoard
             var box = MenuKit.Frame(MenuStage.Create(overlay, "page", true), "box", (MenuStage.Width - width) * 0.5f, (MenuStage.Height - height) * 0.5f, width, height);
             MenuKit.Label(box, e.label, 44, MenuKit.Ink, TextAnchor.MiddleCenter, 20, 34, width - 40, 60);
             MenuKit.Label(box, pad ? Loc.T("keys.press.pad") : Loc.T("keys.press"), 34, MenuKit.Ink, TextAnchor.MiddleCenter, 20, 110, width - 40, 50, false);
-            MenuKit.Label(box, Loc.T("keys.cancel", pad ? "Select" : Loc.T("key.escape")), 26, MenuKit.Brown, TextAnchor.MiddleCenter, 20, 170, width - 40, 40, false);
+            MenuKit.Label(box, Loc.T("keys.cancel", pad ? PadStyle.Button("Select") : Loc.T("key.escape")), 26, MenuKit.Brown, TextAnchor.MiddleCenter, 20, 170, width - 40, 40, false);
             var refusal = MenuKit.Label(box, "", 28, MenuKit.Alert, TextAnchor.MiddleCenter, 20, 236, width - 40, 50, false);
             var listener = overlay.gameObject.AddComponent<KeyListener>();
             listener.entry = e;

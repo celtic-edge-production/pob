@@ -194,7 +194,7 @@ namespace PanicOnBoard
             var k = Keyboard.current;
             if (k != null && (k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame || k.spaceKey.wasPressedThisFrame)) return true;
             var g = Gamepad.current;
-            return g != null && g.buttonSouth.wasPressedThisFrame;
+            return g != null && PadStyle.Confirm(g).wasPressedThisFrame;
         }
 
         // ---------------------------------------------------------------- Curves, all from 0 to 1

@@ -44,6 +44,7 @@ namespace PanicOnBoard
         Color _color = Color.white;
         readonly List<Prompt> _prompts = new List<Prompt>();
         bool _builtForGamepad;
+        PadKind _builtKind;
         string _signature;
 
         /// <summary>Creates an empty bar centred at <paramref name="pos"/> (anchor and pivot at <paramref name="anchor"/>).</summary>
@@ -79,14 +80,21 @@ namespace PanicOnBoard
 
         public void Clear() => Show();
 
-        void OnEnable() => MenuFocus.DeviceChanged += OnDeviceChanged;
+        void OnEnable()
+        {
+            MenuFocus.DeviceChanged += OnDeviceChanged;
+            // the player took another device while this page was closed
+            if (_prompts.Count > 0 && (_builtForGamepad != ForGamepad || _builtKind != PadStyle.Shown)) Rebuild();
+        }
+
         void OnDisable() => MenuFocus.DeviceChanged -= OnDeviceChanged;
-        void OnDeviceChanged() { if (_icons == Icons.InUse) Rebuild(); }
+        void OnDeviceChanged() { if (_icons != Icons.Keyboard) Rebuild(); }
 
         void Rebuild()
         {
             for (int i = transform.childCount - 1; i >= 0; i--) Destroy(transform.GetChild(i).gameObject);
             _builtForGamepad = ForGamepad;
+            _builtKind = PadStyle.Shown;
             var db = GameDatabase.I;
             bool any = false;
             foreach (var p in _prompts)

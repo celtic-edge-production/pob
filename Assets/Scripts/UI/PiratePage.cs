@@ -142,6 +142,7 @@ namespace PanicOnBoard
                 var root = Hang(stage, c, "wanted-" + i, (196 + i % Columns * 90) * Pixel, (14 + i / Columns * 81) * Pixel, PosterWidth, PosterHeight);
                 // the picture has the shadow of the paper on its right and under it
                 c.button = MenuKit.PictureButton(root, "skin-" + i, null, () => ChooseSkin(_crew.page * PerPage + slot), 0, 0, PosterWidth + 12, PosterHeight + 12);
+                c.button.GetComponent<MenuHover>().shadow = 12f;
                 c.paper = (Image)c.button.targetGraphic;
                 c.portrait = MenuKit.Picture(Window(c.paper.transform, "picture", 24, 20, WindowWidth, WindowHeight), "portrait", null, 0, 0, 0, 0);
                 c.name = AchievementsPage.Fitted(MenuKit.Label(c.paper.transform, "", 28, MenuKit.Ink, TextAnchor.MiddleCenter, 16, 238, PosterWidth - 32, 44), 16);
@@ -300,7 +301,7 @@ namespace PanicOnBoard
             var rt = _hero.rectTransform;
             rt.localScale = Vector3.Lerp(rt.localScale, new Vector3(Mathf.Sign(rt.localScale.x), 1f, 1f), 1f - Mathf.Exp(-10f * Time.unscaledDeltaTime));
 
-            string hint = _name.Focused ? $"{_name.text.Length} / {NameRules.MaxLength}" : MenuFocus.UsingGamepad ? Loc.T("pirate.rename.pad") : Loc.T("pirate.rename");
+            string hint = _name.Focused ? $"{_name.text.Length} / {NameRules.MaxLength}" : MenuFocus.UsingGamepad ? Loc.T("pirate.rename.button", PadStyle.ConfirmName) : Loc.T("pirate.rename");
             if (_nameHint.text != hint) _nameHint.text = hint;
 
             Move();

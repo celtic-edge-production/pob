@@ -37,6 +37,7 @@ namespace PanicOnBoard
             if (EventSystem.current != null || UnityEngine.Object.FindAnyObjectByType<EventSystem>() != null) return;
             var go = new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule), typeof(MenuFocus));
             // default UI actions (click, navigation): needed when the module is created in code
+            // They confirm with the button on the right of a Switch gamepad (A), and with the one at the bottom of the others: see PadStyle.Confirm
             go.GetComponent<InputSystemUIInputModule>().AssignDefaultActions();
             UnityEngine.Object.DontDestroyOnLoad(go);
         }

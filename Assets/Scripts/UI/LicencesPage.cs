@@ -59,7 +59,7 @@ namespace PanicOnBoard
             _bar.gameObject.AddComponent<Image>().color = new Color(MenuKit.Ink.r, MenuKit.Ink.g, MenuKit.Ink.b, 0.92f);
             PromptBar.Create(_bar, new Vector2(0, 0.5f), new Vector2(48, 0), 26, MenuKit.Cream).Show(
                 new PromptBar.Prompt("key_left key_right", "pad_lb pad_rb", Loc.T("ui.page")), new PromptBar.Prompt("key_up key_down", "pad_stick_r", Loc.T("licences.scroll")),
-                new PromptBar.Prompt("key_esc", "pad_b", Loc.T("ui.back")));
+                new PromptBar.Prompt("key_esc", "pad_back", Loc.T("ui.back")));
             var back = (RectTransform)MenuKit.Plank(_bar, Loc.T("ui.back"), Close, 0, 0, 240, 54, 30).transform;
             back.anchorMin = back.anchorMax = new Vector2(1, 0.5f);
             back.anchoredPosition = new Vector2(-48 - 120, 0); // held by its middle, see MenuKit

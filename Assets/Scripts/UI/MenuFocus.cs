@@ -20,7 +20,7 @@ namespace PanicOnBoard
         /// <summary>The player's last input came from a gamepad.</summary>
         public static bool UsingGamepad { get; private set; }
 
-        /// <summary>Raised when the player switches between gamepad and keyboard / mouse.</summary>
+        /// <summary>Raised when the player switches between gamepad and keyboard / mouse, or to a gamepad with other buttons.</summary>
         public static event Action DeviceChanged;
 
         class Entry
@@ -98,6 +98,7 @@ namespace PanicOnBoard
         void Update()
         {
             DetectDevice();
+            if (PadStyle.Refresh(_only)) DeviceChanged?.Invoke();
             _stack.RemoveAll(e => e.root == null || !e.root.gameObject.activeInHierarchy);
             if (_stack.Count == 0) return;
             var top = _stack[_stack.Count - 1];
@@ -113,7 +114,7 @@ namespace PanicOnBoard
         static bool CancelPressed(bool escape)
         {
             var g = Pad;
-            if (g != null && g.buttonEast.wasPressedThisFrame) return true;
+            if (g != null && PadStyle.Back(g).wasPressedThisFrame) return true;
             var k = Keys;
             return escape && k != null && k.escapeKey.wasPressedThisFrame;
         }

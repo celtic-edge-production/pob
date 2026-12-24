@@ -94,17 +94,17 @@ couch.failed,Impossible de démarrer la partie locale.,The local game could not 
 couch.free,Place libre,Free seat
 couch.gamepad,manette,gamepad
 couch.hint,"Jusqu'à 4 joueurs sur cet écran, au clavier et à la manette, avec ou sans bots. Sans Internet.","Up to 4 players on this screen, on keyboard and gamepads, with or without bots. Offline."
-couch.join,Espace ou A,Space or A
+couch.joinWith,Espace ou {0},Space or {0}
 couch.keyboard,clavier et souris,keyboard and mouse
 couch.leave,Rendre ma place,Give up my seat
-couch.lost,"{0} n'a plus sa manette : rebranche-la, ou appuie sur A (Espace au clavier) pour en prendre une libre.","{0} has lost their gamepad: plug it back in, or press A (Space on the keyboard) to take a free one."
-couch.mustPress,{0} doit appuyer sur Espace ou A.,{0} must press Space or A.
+couch.lostPad,"{0} n'a plus sa manette : rebranche-la, ou appuie sur {1} (Espace au clavier) pour en prendre une libre.","{0} has lost their gamepad: plug it back in, or press {1} (Space on the keyboard) to take a free one."
+couch.mustJoin,{0} doit appuyer sur Espace ou {1}.,{0} must press Space or {1}.
 couch.noJoin,Une partie locale ne se rejoint pas.,A local game cannot be joined.
 couch.paused,"Tout est arrêté, même la mèche.","Everything is stopped, even the fuse."
 couch.play,Jouer ici,Play here
 couch.player,Joueur {0},Player {0}
-couch.press,Appuie sur Espace ou A,Press Space or A
-couch.pressA,Appuie sur A,Press A
+couch.pressAny,Appuie sur Espace ou {0},Press Space or {0}
+couch.pressPad,Appuie sur {0},Press {0}
 couch.quit,Quitter la partie,Leave the game
 couch.someone,Un joueur,A player
 couch.throw,Lancer,Throw
@@ -227,6 +227,8 @@ item.whale.desc,"Aspire la bombe et les boulets comme un trou noir, puis les rec
 key.backButton,Souris arrière,Mouse back
 key.backspace,Retour arrière,Backspace
 key.capsLock,Verr. maj,Caps Lock
+key.circle,Rond,Circle
+key.cross,Croix,Cross
 key.downArrow,Flèche bas,Down arrow
 key.enter,Entrée,Enter
 key.escape,Échap,Esc
@@ -242,6 +244,8 @@ key.rightCtrl,Ctrl droit,Right Ctrl
 key.rightShift,Maj droite,Right Shift
 key.rightStickPress,Stick droit (clic),Right stick (click)
 key.space,Espace,Space
+key.square,Carré,Square
+key.triangle,Triangle,Triangle
 key.upArrow,Flèche haut,Up arrow
 keys.cancel,{0} : annuler,{0}: cancel
 keys.cancelled,Changement annulé,Change canceled
@@ -387,7 +391,7 @@ pirate.name,Ton pseudo,Your name
 pirate.outfit,Tenue,Outfit
 pirate.outfit.locked,"{0}, au niveau {1}","{0}, at level {1}"
 pirate.rename,Clique pour changer de nom,Click to change your name
-pirate.rename.pad,A sur le nom pour le changer,A on the name to change it
+pirate.rename.button,{0} sur le nom pour le changer,{0} on the name to change it
 pirate.stats,{0} en {1},{0} in {1}
 pirate.stats.none,Aucune partie jouée,No game played yet
 pirate.wanted,Recherché,Wanted

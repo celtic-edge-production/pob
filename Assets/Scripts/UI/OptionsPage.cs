@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace PanicOnBoard
@@ -38,6 +39,8 @@ namespace PanicOnBoard
         readonly List<Dial> _dials = new List<Dial>();
         Text _window, _resolution, _message;
         Action<string> _language;
+        Action _credits;
+        Button _firstKey;
         bool _windowed, _seenWindowed;
         string _seenSize;
 
@@ -61,6 +64,7 @@ namespace PanicOnBoard
             var p = stage.gameObject.AddComponent<OptionsPage>();
             p._screen = screen;
             p._language = language;
+            p._credits = credits;
             p._seenWindowed = p._windowed = Screen.fullScreenMode == FullScreenMode.Windowed;
             p.BuildSigns(stage, credits);
             p.BuildVolumes(stage, wall);
@@ -81,6 +85,7 @@ namespace PanicOnBoard
             foreach (var o in _general) o.SetActive(pager.page == 0);
             Sheet.gameObject.SetActive(pager.page == 1);
             _message.text = "";
+            LinkSigns();
             Refresh();
             // with LB and RB, the gamepad goes on the new page
             if (MenuFocus.UsingGamepad && MenuFocus.IsTop(_screen) && EventSystem.current != null) EventSystem.current.SetSelectedGameObject(Current.gameObject);
@@ -117,6 +122,7 @@ namespace PanicOnBoard
             int index = _tabs.Count;
             var t = new Tab { button = MenuKit.PictureButton(Head, "sign-" + label, null, onClick, SignX, FirstY + index * SignStep, SignWidth, SignHeight) };
             t.image = (Image)t.button.targetGraphic;
+            t.button.GetComponent<MenuHover>().shadow = 3f * Pixel;
             t.text = AchievementsPage.Fitted(MenuKit.Inked(MenuKit.Label(t.image.transform, label, 46, MenuKit.Cream, TextAnchor.MiddleCenter, 24, 8, SignWidth - 60, 80)), 28);
             t.outline = t.text.GetComponent<InkOutline>();
             _tabs.Add(t);
@@ -215,6 +221,31 @@ namespace PanicOnBoard
                 };
         }
 
+        /// <summary>LB and RB go through the three signs. The credits are only aimed at: they play when the player confirms.</summary>
+        void StepSigns(int by)
+        {
+            var es = EventSystem.current;
+            if (by == 0 || es == null) return;
+            var credits = _tabs[_tabs.Count - 1].button.gameObject;
+            int now = es.currentSelectedGameObject == credits ? _tabs.Count - 1 : _pages.page;
+            int next = (now + by + _tabs.Count) % _tabs.Count;
+            if (next == _tabs.Count - 1) es.SetSelectedGameObject(credits);
+            else Turn(_pages, next - _pages.page);
+        }
+
+        /// <summary>Up and down go from one sign to the next, down to the credits; right goes to the open page.</summary>
+        void LinkSigns()
+        {
+            for (int i = 0; i < _tabs.Count; i++)
+                _tabs[i].button.navigation = new Navigation
+                {
+                    mode = Navigation.Mode.Explicit,
+                    selectOnUp = i > 0 ? _tabs[i - 1].button : null,
+                    selectOnDown = i + 1 < _tabs.Count ? _tabs[i + 1].button : null,
+                    selectOnRight = _pages.page == 0 ? (Selectable)_dials[0] : _firstKey,
+                };
+        }
+
         /// <summary>A setting that left and right change.</summary>
         class Dial : Selectable, ISubmitHandler
         {
@@ -277,6 +308,7 @@ namespace PanicOnBoard
             // orange under the gamepad
             dial.band = MenuKit.Block(Foot, "band-" + label, MenuKit.Orange, x, y, w, h);
             dial.band.enabled = false;
+            dial.GetComponent<MenuHover>().framed = false;
             AchievementsPage.Fitted(MenuKit.Label(Foot, label, 36, MenuKit.Ink, TextAnchor.MiddleLeft, 680, y, 500, h), 22);
             var value = AchievementsPage.Fitted(MenuKit.Label(Foot, "", 36, MenuKit.Ink, TextAnchor.MiddleCenter, left + knob + 8, y, right - left - knob - 16, h), 22);
             Arrow("<", label, () => Turned(-1), left, y + (h - knob) * 0.5f, knob);
@@ -304,8 +336,9 @@ namespace PanicOnBoard
             };
             MenuKit.Label(Sheet, Loc.T("keys.keyboard"), 30, Gold, TextAnchor.MiddleCenter, keyX, 100, width, 48, false);
             MenuKit.Label(Sheet, Loc.T("keys.gamepad"), 30, Gold, TextAnchor.MiddleCenter, padX, 100, width, 48, false);
-            var (_, refresh) = ControlsPanel.Rows(Sheet, _screen, _message, 688 - left, keyX, width, padX, width, top, step, look);
+            var (first, refresh) = ControlsPanel.Rows(Sheet, _screen, _message, 688 - left, keyX, width, padX, width, top, step, look);
             MenuKit.Plank(Sheet, Loc.T("ui.defaults"), () => { InputBindings.ResetAll(); _message.text = Loc.T("keys.reset"); refresh(); }, 684 - left, 97, 250, 50, 28);
+            _firstKey = first;
             _refresh.Add(refresh);
         }
 
@@ -313,7 +346,12 @@ namespace PanicOnBoard
         {
             Move();
             // not under the credits, nor while a new key is awaited
-            if (MenuFocus.IsTop(_screen)) TurnWithPad(_pages);
+            if (MenuFocus.IsTop(_screen))
+            {
+                StepSigns(PadStep());
+                var pad = Gamepad.current;
+                if (pad != null && Still && pad.buttonNorth.wasPressedThisFrame) _credits?.Invoke();
+            }
             var selected = MenuFocus.UsingGamepad && EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
             foreach (var d in _dials) if (d.band != null) d.band.enabled = selected == d.gameObject;
             // Unity changes the window at the end of the image, and Alt + Enter changes it without asking us

@@ -68,8 +68,8 @@ namespace PanicOnBoard
             var back = _bar.gameObject.AddComponent<Image>();
             back.color = new Color(MenuKit.Ink.r, MenuKit.Ink.g, MenuKit.Ink.b, 0.92f);
             PromptBar.Create(_bar, new Vector2(0, 0.5f), new Vector2(48, 0), 26, MenuKit.Cream).Show(
-                new PromptBar.Prompt("key_space", "pad_a", Loc.T("credits.fast")), new PromptBar.Prompt("key_l", "pad_y", Loc.T("licences.title")),
-                new PromptBar.Prompt("key_esc", "pad_b", Loc.T("ui.back")));
+                new PromptBar.Prompt("key_space", "pad_ok", Loc.T("credits.fast")), new PromptBar.Prompt("key_l", "pad_y", Loc.T("licences.title")),
+                new PromptBar.Prompt("key_esc", "pad_back", Loc.T("ui.back")));
             _planks = new[] { Plank(Loc.T("licences.title"), OpenLicences, -48 - 240 - 16 - 120), Plank(Loc.T("ui.back"), Leave, -48 - 120) };
 
             var corner = MenuStage.Create(_set, "corner");
@@ -180,7 +180,7 @@ namespace PanicOnBoard
         {
             var k = Keyboard.current;
             var g = Gamepad.current;
-            return k != null && k.spaceKey.isPressed || g != null && g.buttonSouth.isPressed;
+            return k != null && k.spaceKey.isPressed || g != null && PadStyle.Confirm(g).isPressed;
         }
 
         static bool LicencesPressed()

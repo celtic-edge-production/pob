@@ -360,7 +360,7 @@ namespace PanicOnBoard
             BuildHomeBar();
         }
 
-        void BuildHomeBar() => _homeBar = Bar(_homePage, false, new PromptBar.Prompt("key_up key_down", "pad_dpad", Loc.T("ui.choose")), new PromptBar.Prompt("key_enter", "pad_a", Loc.T("ui.confirm")));
+        void BuildHomeBar() => _homeBar = Bar(_homePage, false, new PromptBar.Prompt("key_up key_down", "pad_dpad", Loc.T("ui.choose")), new PromptBar.Prompt("key_enter", "pad_ok", Loc.T("ui.confirm")));
 
         /// <summary>On the ship, the title is on the sail, and the signs hang under each other.</summary>
         void BuildShipHome()
@@ -412,7 +412,7 @@ namespace PanicOnBoard
             if (_ship != null) BuildShipPanels(stage);
             else BuildPanels(stage);
             _lan.SetActive(false);
-            _playBar = Bar(_play, true, new PromptBar.Prompt("", "pad_dpad", Loc.T("ui.choose")), new PromptBar.Prompt("mouse_left", "pad_a", Loc.T("ui.confirm")), new PromptBar.Prompt("key_esc", "pad_b", Loc.T("ui.back")));
+            _playBar = Bar(_play, true, new PromptBar.Prompt("", "pad_dpad", Loc.T("ui.choose")), new PromptBar.Prompt("mouse_left", "pad_ok", Loc.T("ui.confirm")), new PromptBar.Prompt("key_esc", "pad_back", Loc.T("ui.back")));
             // the page goes up to let the boat cross the screen; on the ship, it hangs from the mast
             if (_ship != null) _ship.Carry(_playPage);
             else if (_voyage != null) _voyage.AddDrop(_playPage, MenuVoyage.Stop.Play, 1200, 0.8f, 0.6f);
@@ -499,6 +499,7 @@ namespace PanicOnBoard
         static Button ShipPlank(Transform parent, string label, System.Action onClick, float x, float y, bool primary)
         {
             var b = MenuKit.PictureButton(parent, "plank-" + label, MenuKit.Art(primary ? "Bateau/bouton_on" : "Bateau/bouton"), onClick, x, y, 484, 108);
+            b.GetComponent<MenuHover>().shadow = 12f;
             var text = MenuKit.Label(b.transform, label, 46, primary ? MenuKit.Ink : MenuKit.Cream, TextAnchor.MiddleCenter, 0, 0, 472, 92);
             if (!primary) MenuKit.Inked(text);
             return b;
@@ -706,7 +707,7 @@ namespace PanicOnBoard
         {
             _pirate = NewScreen("pirate", false);
             var page = Wall(_pirate, "mur_pirate", out var wall, out _);
-            var prompts = new List<PromptBar.Prompt> { new PromptBar.Prompt("", "pad_dpad", Loc.T("ui.choose")), new PromptBar.Prompt("mouse_left", "pad_a", Loc.T("ui.confirm")), new PromptBar.Prompt("key_esc", "pad_b", Loc.T("ui.back")) };
+            var prompts = new List<PromptBar.Prompt> { new PromptBar.Prompt("", "pad_dpad", Loc.T("ui.choose")), new PromptBar.Prompt("mouse_left", "pad_ok", Loc.T("ui.confirm")), new PromptBar.Prompt("key_esc", "pad_back", Loc.T("ui.back")) };
             FinishWall(_pirate, wall, _piratePage = PiratePage.Create(page), prompts);
         }
 
@@ -714,7 +715,7 @@ namespace PanicOnBoard
         {
             _achievements = NewScreen("achievements", false);
             var page = Wall(_achievements, "mur_succes", out var wall, out var decor);
-            var prompts = new List<PromptBar.Prompt> { new PromptBar.Prompt("mouse_left", "pad_dpad", Loc.T("ui.choose")), new PromptBar.Prompt("key_esc", "pad_b", Loc.T("ui.back")) };
+            var prompts = new List<PromptBar.Prompt> { new PromptBar.Prompt("mouse_left", "pad_dpad", Loc.T("ui.choose")), new PromptBar.Prompt("key_esc", "pad_back", Loc.T("ui.back")) };
             FinishWall(_achievements, wall, _achievementsPage = AchievementsPage.Create(page, decor), prompts);
         }
 
@@ -722,7 +723,8 @@ namespace PanicOnBoard
         {
             _options = NewScreen("options", false);
             var page = Wall(_options, "mur_options", out var wall, out var decor);
-            var prompts = new List<PromptBar.Prompt> { new PromptBar.Prompt("", "pad_dpad", Loc.T("ui.choose")), new PromptBar.Prompt("mouse_left", "pad_a", Loc.T("ui.confirm")), new PromptBar.Prompt("key_esc", "pad_b", Loc.T("ui.back")) };
+            var prompts = new List<PromptBar.Prompt> { new PromptBar.Prompt("", "pad_dpad", Loc.T("ui.choose")), new PromptBar.Prompt("mouse_left", "pad_ok", Loc.T("ui.confirm")), new PromptBar.Prompt("key_esc", "pad_back", Loc.T("ui.back")) };
+            prompts.Add(new PromptBar.Prompt("", "pad_y", Loc.T("menu.credits")));
             FinishWall(_options, wall, _optionsPage = OptionsPage.Create(page, decor, _options, OpenCredits, ChangeLanguage), prompts);
         }
 

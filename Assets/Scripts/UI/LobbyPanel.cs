@@ -220,7 +220,7 @@ namespace PanicOnBoard
             var db = GameDatabase.I;
             bool press = Mathf.Repeat(Time.unscaledTime, 1.1f) < 0.75f;
             // what a free device has to press: the key while the keyboard is free, else the button
-            string key = !Couch.KeyboardTaken && Mathf.Repeat(Time.unscaledTime, 4.4f) < 2.2f ? "key_space" : "pad_a";
+            string key = !Couch.KeyboardTaken && Mathf.Repeat(Time.unscaledTime, 4.4f) < 2.2f ? "key_space" : "pad_ok";
             bool nextFree = true; // only the next free seat asks for a player
             for (int i = 0; i < _seats.Count; i++)
             {
@@ -238,7 +238,7 @@ namespace PanicOnBoard
                 Set(row.name, p != null ? p.Name : i == 0 ? Loc.T("couch.player", 1) : Loc.T("couch.free"));
                 bool asks = !ready && (seat != null || (nextFree && Couch.Missing == null));
                 if (seat == null) nextFree = false;
-                Set(row.detail, ready ? Couch.DeviceName(seat) : asks ? Couch.KeyboardTaken ? Loc.T("couch.pressA") : Loc.T("couch.press") : "");
+                Set(row.detail, ready ? Couch.DeviceName(seat) : asks ? Couch.KeyboardTaken ? Loc.T("couch.pressPad", PadStyle.ConfirmName) : Loc.T("couch.pressAny", PadStyle.ConfirmName) : "");
                 row.icon.sprite = ready ? db.Prompt(seat.OnGamepad ? "pad_dpad" : "mouse_left") : asks ? db.Prompt(key) : null;
                 row.icon.enabled = row.icon.sprite != null && (ready || press);
             }

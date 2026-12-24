@@ -46,7 +46,7 @@ namespace PanicOnBoard
             Throw = Changeable("Throw", "throw");
             Punch = Changeable("Punch", "punch");
             Taunt = Changeable("Taunt", "taunt");
-            Confirm = Button("Confirm", "<Mouse>/leftButton", "<Keyboard>/space", "<Keyboard>/enter", "<Gamepad>/buttonSouth");
+            Confirm = Button("Confirm", "<Mouse>/leftButton", "<Keyboard>/space", "<Keyboard>/enter", "<Gamepad>/{Submit}");
             Rotate = Changeable("Rotate", "rotate");
             NextSkin = Button("NextSkin", "<Keyboard>/c", "<Gamepad>/leftShoulder");
             NextVariant = Button("NextVariant", "<Keyboard>/v", "<Gamepad>/leftTrigger");

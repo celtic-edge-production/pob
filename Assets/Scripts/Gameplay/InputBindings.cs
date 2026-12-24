@@ -197,7 +197,7 @@ namespace PanicOnBoard
         public static string Name(string path)
         {
             if (string.IsNullOrEmpty(path)) return "-";
-            if (Names.TryGetValue(path, out var n)) return Loc.Or(n, n);
+            if (Names.TryGetValue(path, out var n)) return DeviceOf(path) == Device.Gamepad && !n.StartsWith("key.") ? PadStyle.Button(n) : Loc.Or(n, n);
             string printed = Printed(path);
             if (printed != null) return printed.ToUpperInvariant();
             var c = Control(path);

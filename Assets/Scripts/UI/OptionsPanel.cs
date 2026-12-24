@@ -91,7 +91,7 @@ namespace PanicOnBoard
         public static PromptBar Prompts(Transform root)
         {
             var bar = PromptBar.Create(root, new Vector2(0.5f, 0), new Vector2(0, 40), 24);
-            bar.Show(new PromptBar.Prompt("", "pad_dpad", Loc.T("ui.choose")), new PromptBar.Prompt("mouse_left", "pad_a", Loc.T("ui.confirm")), new PromptBar.Prompt("key_esc", "pad_b", Loc.T("ui.back")));
+            bar.Show(new PromptBar.Prompt("", "pad_dpad", Loc.T("ui.choose")), new PromptBar.Prompt("mouse_left", "pad_ok", Loc.T("ui.confirm")), new PromptBar.Prompt("key_esc", "pad_back", Loc.T("ui.back")));
             return bar;
         }
 

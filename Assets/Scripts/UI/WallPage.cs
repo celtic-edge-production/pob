@@ -91,13 +91,22 @@ namespace PanicOnBoard
             return pager;
         }
 
+        /// <summary>Neither arriving nor leaving.</summary>
+        protected bool Still => _motion == Motion.None;
+
         /// <summary>LB / RB turn the pages.</summary>
         protected void TurnWithPad(Pager pager)
         {
-            var pad = Gamepad.current;
-            if (pad == null || _motion != Motion.None || pager.count < 2 || TextField.Editing) return;
-            int by = (pad.rightShoulder.wasPressedThisFrame ? 1 : 0) - (pad.leftShoulder.wasPressedThisFrame ? 1 : 0);
+            int by = pager.count < 2 ? 0 : PadStep();
             if (by != 0) Turn(pager, by);
+        }
+
+        /// <summary>1 when RB has just been pressed, -1 for LB, else 0.</summary>
+        protected int PadStep()
+        {
+            var pad = Gamepad.current;
+            if (pad == null || !Still || TextField.Editing) return 0;
+            return (pad.rightShoulder.wasPressedThisFrame ? 1 : 0) - (pad.leftShoulder.wasPressedThisFrame ? 1 : 0);
         }
 
         // ---------------------------------------------------------------- Arriving and leaving

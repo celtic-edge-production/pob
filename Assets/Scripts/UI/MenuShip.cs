@@ -21,7 +21,7 @@ namespace PanicOnBoard
         const float TitleSpot = 798f, PlaySpot = 1062f, TrapX = 1194f;
         const float GoTime = 1.15f, BackTime = 1.15f, DepartTime = 1.85f, ComeBackTime = 1.4f;
         /// <summary>When the trapdoor opens, and how fast he falls (units per second, each second).</summary>
-        const float Opens = 1.15f, Gravity = 1840f;
+        const float Opens = 1.15f, Gravity = 1840f, HoleTop = 222f * Px;
 
         /// <summary>The round that closes on the hole: its middle on the page, and its size when everything can be seen.</summary>
         static readonly Vector2 Hole = new Vector2((TrapX - 960f) * Px, 930f);
@@ -40,8 +40,8 @@ namespace PanicOnBoard
         readonly List<Image> _crew = new List<Image>();
         RectTransform _world, _sky, _far, _bank, _sea, _ship, _title, _carrier, _page;
         CreditsIris _iris;
-        GameObject _hole, _patch, _lid;
-        RectTransform[] _flaps;
+        GameObject _hole;
+        RectTransform[] _planks;
         Image _pirate, _ask;
         SpriteAnim _idle, _run, _jump, _fall, _current;
         float _look = 1f, _height, _cameraX, _hoist, _sunk;
@@ -79,11 +79,9 @@ namespace PanicOnBoard
             _ship = MenuKit.Group(_world, "ship", 0, 0, MenuStage.Width, MenuStage.Height);
             Piece(_ship, "greement", At(0), -130f * Px);
             Piece(_ship, "navire", At(0), 0);
-            // the trapdoor: the hole, the planks that hide it, the lid
-            _hole = Piece(_ship, "trou", At(960), 222f * Px).gameObject;
-            _patch = Piece(_ship, "pont", At(1150), 222f * Px).gameObject;
-            _lid = Piece(_ship, "trappe", At(1158), 222f * Px).gameObject;
-            _flaps = new[] { Flap(At(1158)), Flap(At(1224)) };
+            // the trapdoor: nothing shows it before it opens; then the hole, and the two pieces of deck that were over it
+            _hole = Piece(_ship, "trou", At(TrapX - 38f), HoleTop).gameObject;
+            _planks = new[] { Piece(_ship, "trappe_0", At(TrapX - 36f), HoleTop).rectTransform, Piece(_ship, "trappe_1", At(TrapX), HoleTop).rectTransform };
 
             _title = BuildSail(_ship);
             HomeLand = MenuKit.Group(_ship, "home-land", 0, 0, MenuStage.Width, MenuStage.Height);
@@ -142,15 +140,6 @@ namespace PanicOnBoard
             MenuKit.Inked(MenuKit.Label(title, "on Board!", 150, MenuKit.Orange, TextAnchor.MiddleCenter, x + 4, 246, 1160, 196), 9f, 10f);
             Piece(ship, "vergue", x - 52, y - 36);
             return title;
-        }
-
-        /// <summary>Half of the trapdoor, hanging in the hole.</summary>
-        RectTransform Flap(float x)
-        {
-            var flap = MenuKit.Block(_ship, "flap", MenuKit.Ink, x, 222f * Px, 24, 144).rectTransform;
-            MenuKit.Block(flap, "wood", new Color(176 / 255f, 104 / 255f, 82 / 255f), 4, 0, 16, 140);
-            MenuKit.Block(flap, "light", new Color(217 / 255f, 152 / 255f, 112 / 255f), 4, 0, 4, 140);
-            return flap;
         }
 
         public override void Dress(int skin, int variant)
@@ -214,7 +203,7 @@ namespace PanicOnBoard
         protected override void Evaluate()
         {
             float t = _t, x = _stop == Stop.Play ? PlaySpot : TitleSpot, drop = 0f, look = 1f, open = -1f, round = Wide;
-            bool trap = false, puzzled = false;
+            bool puzzled = false;
             _cameraX = _stop == Stop.Play ? Leg : 0f;
             _hoist = 0f;
             var pose = _idle;
@@ -237,7 +226,6 @@ namespace PanicOnBoard
                     _hoist = Accelerate(t / 0.55f);
                     x = Mathf.Lerp(PlaySpot, TrapX, run);
                     if (run > 0f && run < 1f) pose = _run;
-                    trap = true;
                     open = t - Opens;
                     puzzled = t > 0.84f && open < 0.08f;
                     if (open > 0f)
@@ -260,7 +248,6 @@ namespace PanicOnBoard
                     drop = jump <= 0f ? Hold : jump < 1f ? Mathf.Lerp(260f, 0f, jump) - 260f * Mathf.Sin(jump * Mathf.PI) : 0f;
                     if (jump < 1f) pose = jump < 0.55f ? _jump : _fall;
                     else if (run < 1f) { pose = _run; look = -1f; }
-                    trap = t < ComeBackTime;
                     open = jump < 0.8f ? 1f : -1f;
                     Hear(ref _heardJump, jump > 0f && jump < 1f, GameDatabase.I.sfx.jump, 0.5f, 1f);
                     Hear(ref _heardLand, jump >= 1f, GameDatabase.I.sfx.land, 0.6f, 1f);
@@ -270,13 +257,14 @@ namespace PanicOnBoard
             if (pose != _current) { _current = pose; Pose(pose); }
             _carrier.anchoredPosition = new Vector2(At(x), -(Deck + 1f) * Px - drop);
             _pirate.rectTransform.localScale = new Vector3(_look * look, 1f, 1f);
-            _hole.SetActive(trap);
-            _patch.SetActive(trap && open < 0f);
-            _lid.SetActive(open < 0f);
-            foreach (var flap in _flaps)
+            _hole.SetActive(open >= 0f);
+            for (int i = 0; i < _planks.Length; i++)
             {
-                flap.gameObject.SetActive(open >= 0f);
-                flap.localScale = new Vector3(1f, Mathf.Clamp01(open / 0.1f), 1f);
+                // faster than him, and not together
+                float fallen = Gravity * (1.5f + 0.5f * i) * open * open;
+                bool falls = open >= 0f && fallen < 300f;
+                _planks[i].gameObject.SetActive(falls);
+                if (falls) _planks[i].anchoredPosition = new Vector2(_planks[i].anchoredPosition.x, -HoleTop - Whole(fallen));
             }
             if (_ask.gameObject.activeSelf != puzzled)
             {

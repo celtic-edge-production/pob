@@ -138,8 +138,8 @@ namespace PanicOnBoard
             Piece(ship, "ecoutes", x - 120, y);
             Piece(ship, "voile", x, y).gameObject.AddComponent<SailWave>();
             var title = MenuKit.Group(ship, "title", 0, 0, MenuStage.Width, 460);
-            MenuKit.Inked(MenuKit.Label(title, "Panic", 208, MenuKit.Cream, TextAnchor.MiddleCenter, x + 4, 72, 1160, 256), 10f, 12f);
-            MenuKit.Inked(MenuKit.Label(title, "on Board!", 150, MenuKit.Orange, TextAnchor.MiddleCenter, x + 4, 262, 1160, 196), 9f, 10f);
+            MenuKit.Inked(MenuKit.Label(title, "Panic", 208, MenuKit.Cream, TextAnchor.MiddleCenter, x + 4, 56, 1160, 256), 10f, 12f);
+            MenuKit.Inked(MenuKit.Label(title, "on Board!", 150, MenuKit.Orange, TextAnchor.MiddleCenter, x + 4, 246, 1160, 196), 9f, 10f);
             Piece(ship, "vergue", x - 52, y - 36);
             return title;
         }
